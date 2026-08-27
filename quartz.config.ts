@@ -7,6 +7,7 @@ const betaRepositoryOnlyPatterns = [
   "incoming_docs/**",
   "beta/Funcs/archive/**",
   "beta/Funcs/**/*.contract.mjs",
+  "beta/Funcs/generate-beta-release.mjs",
   "beta/Funcs/*Sequence*.html",
   "beta/Funcs/*Authoring Flow*.html",
   "beta/Funcs/*Impeccable.html",

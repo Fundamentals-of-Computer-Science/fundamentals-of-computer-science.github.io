@@ -10,6 +10,7 @@ const fixturePath = path.join(here, 'flow-ch1-3-truth-tables-compound-evaluation
 const pagePath = path.join(here, 'Ch1-3-Truth-Tables-Compound-Evaluation.html');
 const stagesPath = path.join(here, 'lesson-kit', 'flow-lesson-stages.jsx');
 const conceptKitPath = path.join(here, 'lesson-kit', 'concept-lesson-kit.jsx');
+const releaseManifestPath = path.join(here, 'beta-release-manifest.json');
 
 assert.ok(fs.existsSync(fixturePath), 'Create the C1.3 fixture before this contract can pass.');
 assert.ok(fs.existsSync(pagePath), 'Create the C1.3 standalone page before this contract can pass.');
@@ -45,6 +46,7 @@ evaluateJsx(conceptKitPath, context);
 const stagesSource = evaluateJsx(stagesPath, context);
 const fixtureSource = evaluateJsx(fixturePath, context);
 const pageSource = fs.readFileSync(pagePath, 'utf8');
+const releaseManifest = JSON.parse(fs.readFileSync(releaseManifestPath, 'utf8'));
 
 const lesson = sandbox.window.CH1_COMPOUND_BOOLEAN_LESSON;
 assert.ok(lesson, 'The fixture must expose window.CH1_COMPOUND_BOOLEAN_LESSON.');
@@ -243,13 +245,19 @@ assert.match(stagesSource, /FlowDefinitionCallout/);
 assert.match(stagesSource, /FlowTranslationCallout/);
 assert.match(stagesSource, /FlowLessonRecall/);
 assert.match(pageSource, /candidate-shell flow-authoring-canonical/);
-assert.match(pageSource, /lesson-kit\/concept-lesson-kit\.jsx\?v=task-72-5-1/);
-assert.match(pageSource, /lesson-kit\/flow-lesson-stages\.jsx\?v=task-72-5-1/);
-assert.match(pageSource, /flow-ch1-3-truth-tables-compound-evaluation\.jsx\?v=task-72-5-1/);
-assert.match(pageSource, /lesson-kit\/chapter-overview\.css\?v=task-78-2-3/);
-assert.match(pageSource, /chapter-overview-fixtures\.jsx\?v=task-78-2/);
-assert.match(pageSource, /lesson-kit\/chapter-overview-kit\.jsx\?v=task-78-2/);
-assert.match(pageSource, /tb-ch1-sequence\.jsx\?v=task-72-6-1/);
+for (const asset of [
+  'lesson-kit/flow-lesson.css',
+  'lesson-kit/concept-lesson-kit.jsx',
+  'lesson-kit/flow-lesson-stages.jsx',
+  'flow-ch1-3-truth-tables-compound-evaluation.jsx',
+  'lesson-kit/chapter-overview.css',
+  'chapter-overview-fixtures.jsx',
+  'lesson-kit/chapter-overview-kit.jsx',
+  'tb-ch1-sequence.jsx',
+  'beta-release-state.js',
+]) {
+  assert.ok(pageSource.includes(`${asset}?v=${releaseManifest.buildStamp}`), `${asset} uses the shared beta release stamp.`);
+}
 assert.match(pageSource, /className="funcs-edition-page"/);
 assert.match(pageSource, /Reading: <strong>Beta<\/strong>/);
 assert.match(pageSource, /href="\/ch1\/ch1-2\.html">Switch to Primary<\/a>/);

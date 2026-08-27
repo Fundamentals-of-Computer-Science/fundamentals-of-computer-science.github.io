@@ -13,6 +13,9 @@
   },
   "scripts": {
     "quartz": "./quartz/bootstrap-cli.mjs",
+    "beta:release:check": "node content/beta/Funcs/generate-beta-release.mjs --check",
+    "beta:release:generate": "node content/beta/Funcs/generate-beta-release.mjs",
+    "prebuild:live": "npm run beta:release:check",
     "docs": "npx quartz build --serve -d docs",
     "build:live": "node ./quartz/bootstrap-cli.mjs build",
     "build:beta": "node ./quartz/bootstrap-cli.mjs build -d content-next -o public-next",

@@ -9,12 +9,14 @@ const fixturePath = path.join(funcsDir, 'chapter-overview-fixtures.jsx');
 const kitPath = path.join(funcsDir, 'lesson-kit', 'chapter-overview-kit.jsx');
 const cssPath = path.join(funcsDir, 'lesson-kit', 'chapter-overview.css');
 const htmlPath = path.join(funcsDir, 'Ch1 Chapter Overview Prototype.html');
+const statePath = path.join(funcsDir, 'beta-release-state.js');
 
 const fixtureSource = fs.readFileSync(fixturePath, 'utf8');
 const kitSource = fs.readFileSync(kitPath, 'utf8');
 const cssSource = fs.readFileSync(cssPath, 'utf8');
 const htmlSource = fs.readFileSync(htmlPath, 'utf8');
 const context = { window: {} };
+vm.runInNewContext(fs.readFileSync(statePath, 'utf8'), context, { filename: statePath });
 vm.runInNewContext(fixtureSource, context, { filename: fixturePath });
 const chapter = context.window.CH1_BETA_CHAPTER_OVERVIEW;
 

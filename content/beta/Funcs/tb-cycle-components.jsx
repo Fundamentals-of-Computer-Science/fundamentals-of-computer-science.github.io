@@ -213,6 +213,7 @@ function TBFlowShell({
   title,
   kicker,
   chapterNav,
+  lessonRelease,
   children,
   lessonSelector,
   lessonSelectorOpen,
@@ -223,6 +224,16 @@ function TBFlowShell({
   const chapters = chapterNav && chapterNav.chapters;
   const currentChapter = chapters?.find((chapter) => chapter.current);
   const currentChapterReleased = !currentChapter || funcsBetaIsReleased(currentChapter);
+  const currentLessonReleased = !lessonRelease || funcsBetaIsReleased(lessonRelease);
+  const currentContentReleased = typeof window.funcsBetaReleaseAllows === 'function'
+    ? window.funcsBetaReleaseAllows(currentChapter, lessonRelease)
+    : currentChapterReleased && currentLessonReleased;
+  const releaseGateLabel = currentChapterReleased && lessonRelease
+    ? `Lesson ${lessonRelease.number || ''}`.trim()
+    : currentChapter?.label || `Chapter ${currentChapter?.n}`;
+  const releaseGateCopy = currentChapterReleased && lessonRelease
+    ? 'This lesson is still being prepared for student testing.'
+    : 'This chapter is still being prepared for student testing.';
   const hasLessonSelector = Boolean(lessonSelector);
   const selectorTriggerRef = React.useRef(null);
   const closeLessonSelector = React.useCallback(() => {
@@ -282,7 +293,7 @@ function TBFlowShell({
           </React.Fragment>
         )}
       </div>
-      {currentChapterReleased && lessonSelectorOpen && lessonSelector && (
+      {currentContentReleased && lessonSelectorOpen && lessonSelector && (
         <div
           role="dialog"
           aria-label="Chapter lesson selector"
@@ -299,19 +310,19 @@ function TBFlowShell({
       )}
       <div style={{ flex: 1, minHeight: 0, overflow: 'hidden', position: 'relative' }}>
         <div
-          {...(!currentChapterReleased ? { inert: '', 'aria-hidden': 'true' } : {})}
+          {...(!currentContentReleased ? { inert: '', 'aria-hidden': 'true' } : {})}
           style={{
             width: '100%',
             height: '100%',
-            filter: currentChapterReleased ? 'none' : 'grayscale(0.75) blur(3px)',
-            opacity: currentChapterReleased ? 1 : 0.25,
-            pointerEvents: currentChapterReleased ? 'auto' : 'none',
-            userSelect: currentChapterReleased ? 'auto' : 'none',
+            filter: currentContentReleased ? 'none' : 'grayscale(0.75) blur(3px)',
+            opacity: currentContentReleased ? 1 : 0.25,
+            pointerEvents: currentContentReleased ? 'auto' : 'none',
+            userSelect: currentContentReleased ? 'auto' : 'none',
           }}
         >
           {children}
         </div>
-        {!currentChapterReleased && (
+        {!currentContentReleased && (
           <section
             role="status"
             aria-labelledby="beta-coming-soon-title"
@@ -343,7 +354,7 @@ function TBFlowShell({
                 letterSpacing: '0.12em',
                 textTransform: 'uppercase',
               }}>
-                {currentChapter.label || `Chapter ${currentChapter.n}`}
+                {releaseGateLabel}
               </span>
               <h1 id="beta-coming-soon-title" style={{
                 margin: 0,
@@ -354,7 +365,7 @@ function TBFlowShell({
                 Coming soon
               </h1>
               <p style={{ margin: '12px auto 20px', color: '#64748b', lineHeight: 1.5 }}>
-                This chapter is still being prepared for student testing.
+                {releaseGateCopy}
               </p>
               <a href="/beta/" style={{
                 display: 'inline-flex',
@@ -766,7 +777,7 @@ function TBExampleFirstCycleFlow({ title, kicker, intro, cycles }) {
   );
 }
 
-function TBPageSequence({ title, kicker, chapterNav, pages, learningTarget, availableSyntax, lessonSelector }) {
+function TBPageSequence({ title, kicker, chapterNav, lessonRelease, pages, learningTarget, availableSyntax, lessonSelector }) {
   const [active, setActive] = React.useState(0);
   const [pageControlsState, setPageControlsState] = React.useState({ active: 0, controls: {} });
   const [pageSteps, setPageSteps] = React.useState({});
@@ -905,6 +916,7 @@ function TBPageSequence({ title, kicker, chapterNav, pages, learningTarget, avai
       kicker={kicker}
       title={title}
       chapterNav={chapterNav}
+      lessonRelease={lessonRelease}
       lessonSelector={lessonSelector}
       lessonSelectorOpen={lessonSelectorOpen}
       onToggleLessonSelector={() => setLessonSelectorOpen(prev => !prev)}

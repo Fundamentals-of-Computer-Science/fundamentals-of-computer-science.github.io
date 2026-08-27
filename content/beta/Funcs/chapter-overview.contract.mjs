@@ -19,6 +19,8 @@ const conceptKitPath = path.join(funcsDir, 'lesson-kit', 'concept-lesson-kit.jsx
 const cyclePath = path.join(funcsDir, 'tb-cycle-components.jsx');
 const primaryChapterPath = path.join(contentDir, 'ch1', 'index.md');
 const betaIndexPath = path.join(contentDir, 'beta', 'index.md');
+const statePath = path.join(funcsDir, 'beta-release-state.js');
+const manifestPath = path.join(funcsDir, 'beta-release-manifest.json');
 
 const read = (filePath) => fs.readFileSync(filePath, 'utf8');
 const fixtureSource = read(fixturePath);
@@ -34,8 +36,10 @@ const conceptKitSource = read(conceptKitPath);
 const cycleSource = read(cyclePath);
 const primaryChapterSource = read(primaryChapterPath);
 const betaIndexSource = read(betaIndexPath);
+const manifest = JSON.parse(read(manifestPath));
 
 const context = { window: {} };
+vm.runInNewContext(read(statePath), context, { filename: statePath });
 vm.runInNewContext(fixtureSource, context, { filename: fixturePath });
 const chapter = context.window.CH1_BETA_CHAPTER_OVERVIEW;
 
@@ -94,16 +98,14 @@ assert.match(cssSource, /\.chapter-clickover-row--available:focus-visible/, 'Ava
 assert.match(cssSource, /\.chapter-overview-shell\[data-release-status="coming-soon"\]/, 'Coming-soon overview styles lock the hidden page behind the gate.');
 assert.match(cssSource, /\.chapter-release-gate/, 'The overview gate has explicit overlay styles.');
 assert.match(cssSource, /prefers-reduced-motion/, 'Motion has a reduced-motion path.');
-assert.match(htmlSource, /chapter-overview\.css\?v=task-78-2-3&amp;interaction=task-72-7-1/, 'The production overview cache-busts the row interaction styles.');
-assert.match(htmlSource, /chapter-overview-kit\.jsx\?v=task-78-2&amp;interaction=task-72-7-1/, 'The production overview cache-busts the row interaction component.');
+assert.match(htmlSource, new RegExp(`chapter-overview\\.css\\?v=${manifest.buildStamp}`), 'The production overview uses the shared build stamp for styles.');
+assert.match(htmlSource, new RegExp(`chapter-overview-kit\\.jsx\\?v=${manifest.buildStamp}`), 'The production overview uses the shared build stamp for its component.');
 
 for (const { label, primaryRoute, source } of lessonHtmlSources) {
-  assert.match(source, /chapter-overview\.css\?v=task-78-2-3/, `${label} loads the shared chapter styles.`);
-  assert.match(source, /chapter-overview-fixtures\.jsx\?v=task-78-2/, `${label} loads the shared chapter model.`);
-  assert.match(source, /chapter-overview-kit\.jsx\?v=task-78-2/, `${label} loads the shared chapter renderer.`);
-  assert.match(source, /chapter-overview\.css\?v=task-78-2-3&amp;interaction=task-72-7-1/, `${label} cache-busts the row interaction styles.`);
-  assert.match(source, /chapter-overview-kit\.jsx\?v=task-78-2&amp;interaction=task-72-7-1/, `${label} cache-busts the row interaction component.`);
-  assert.match(source, /tb-ch1-sequence\.jsx\?v=task-72-6-1/, `${label} loads the canonical Chapter 1 selector data.`);
+  assert.match(source, new RegExp(`chapter-overview\\.css\\?v=${manifest.buildStamp}`), `${label} loads the shared chapter styles.`);
+  assert.match(source, new RegExp(`chapter-overview-fixtures\\.jsx\\?v=${manifest.buildStamp}`), `${label} loads the shared chapter model.`);
+  assert.match(source, new RegExp(`chapter-overview-kit\\.jsx\\?v=${manifest.buildStamp}`), `${label} loads the shared chapter renderer.`);
+  assert.match(source, new RegExp(`tb-ch1-sequence\\.jsx\\?v=${manifest.buildStamp}`), `${label} loads the canonical Chapter 1 selector data.`);
   assert.match(source, /className="funcs-edition-page"/, `${label} uses the edition shell.`);
   assert.match(source, /Reading: <strong>Beta<\/strong>/, `${label} identifies the Beta edition.`);
   assert.ok(source.includes(`href="${primaryRoute}">Switch to Primary</a>`), `${label} links to its Primary counterpart.`);

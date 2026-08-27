@@ -7,6 +7,7 @@ import { transformSync } from 'esbuild';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const conceptKitPath = path.join(here, 'lesson-kit', 'concept-lesson-kit.jsx');
+const releaseStatePath = path.join(here, 'beta-release-state.js');
 const fixturePaths = [
   'flow-ch1-1-boolean-values.jsx',
   'flow-ch1-2-simple-decisions.jsx',
@@ -223,6 +224,7 @@ const sandbox = {
   },
 };
 const context = vm.createContext(sandbox);
+vm.runInContext(fs.readFileSync(releaseStatePath, 'utf8'), context, { filename: releaseStatePath });
 evaluateJsx(conceptKitPath, context);
 for (const fixturePath of fixturePaths) evaluateJsx(fixturePath, context);
 

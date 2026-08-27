@@ -722,6 +722,16 @@ function flowResolveLessonStages(lesson) {
   }));
 }
 
+function flowResolveLessonRelease(lesson) {
+  if (typeof window.funcsBetaReleaseLesson !== 'function') return null;
+  const releaseId = lesson.releaseId || `${lesson.chapterId.replace(/^ch/, 'c')}-${lesson.order}`;
+  return window.funcsBetaReleaseLesson(lesson.chapterId, releaseId) || {
+    id: releaseId,
+    number: lesson.order,
+    releaseStatus: 'coming-soon',
+  };
+}
+
 /* Authoring check: what a lesson must supply before the revised flow can render it. */
 function flowValidateLesson(lesson) {
   const missing = [];
@@ -824,6 +834,7 @@ function flowValidateLesson(lesson) {
 function FlowLessonSequence({ lesson }) {
   const { TBPageSequence, FuncsChapterOverviewPanel } = window;
   const validation = flowValidateLesson(lesson);
+  const lessonRelease = flowResolveLessonRelease(lesson);
   const pages = React.useMemo(() => {
     const stages = flowResolveLessonStages(lesson);
     return stages.map((stage, index) => {
@@ -860,6 +871,7 @@ function FlowLessonSequence({ lesson }) {
       learningTarget={lesson.learningTarget}
       availableSyntax={lesson.availableSyntax}
       lessonSelector={<FuncsChapterOverviewPanel lesson={lesson} variant="dropdown" />}
+      lessonRelease={lessonRelease}
       pages={pages}
     />
   );
@@ -868,5 +880,5 @@ function FlowLessonSequence({ lesson }) {
 Object.assign(window, {
   flowBlock, flowNavigationLabel, flowGoalSteps, FlowIntroStage, FlowGoalStage, FlowPreQuizStage, FlowLessonCheck, FlowMainLessonStage,
   FlowRigorousQuizStage, FlowExercisesStage, FLOW_LESSON_STAGES, FLOW_LESSON_RENDERERS,
-  flowSequenceDescriptors, flowResolveLessonStages, flowValidateLesson, FlowLessonSequence,
+  flowSequenceDescriptors, flowResolveLessonStages, flowResolveLessonRelease, flowValidateLesson, FlowLessonSequence,
 });

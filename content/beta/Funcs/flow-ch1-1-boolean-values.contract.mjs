@@ -11,6 +11,7 @@ const pagePath = path.join(here, 'Ch1-1-Boolean-Values-State-Visible-Results.htm
 const roadmapPath = path.join(here, 'tb-ch1-v1-sequence.jsx');
 const roadmapPagePath = path.join(here, 'Ch1 Roadmap.html');
 const betaIndexPath = path.join(here, '..', 'index.md');
+const releaseManifestPath = path.join(here, 'beta-release-manifest.json');
 const presentationPath = path.join(here, 'lesson-kit', 'flow-lesson.css');
 const stagesPath = path.join(here, 'lesson-kit', 'flow-lesson-stages.jsx');
 const flowKitPath = path.join(here, 'lesson-kit', 'flow-lesson-kit.jsx');
@@ -46,6 +47,7 @@ const pageSource = fs.readFileSync(pagePath, 'utf8');
 const roadmapSource = fs.readFileSync(roadmapPath, 'utf8');
 const roadmapPageSource = fs.readFileSync(roadmapPagePath, 'utf8');
 const betaIndexSource = fs.readFileSync(betaIndexPath, 'utf8');
+const releaseManifest = JSON.parse(fs.readFileSync(releaseManifestPath, 'utf8'));
 const presentationSource = fs.readFileSync(presentationPath, 'utf8');
 const flowKitSource = fs.readFileSync(flowKitPath, 'utf8');
 const conceptKitSource = fs.readFileSync(conceptKitPath, 'utf8');
@@ -257,10 +259,10 @@ assert.match(flowKitSource, /overflowWrap:\s*['"]anywhere['"]/);
 assert.match(conceptKitSource, /whiteSpace:\s*['"]pre-wrap['"]/);
 
 const publishedLessonPath = 'Ch1-1-Boolean-Values-State-Visible-Results.html';
-assert.match(
+assert.doesNotMatch(
   betaIndexSource,
   /Chapter 1\.1 Boolean values, state, and visible results.*Ch1-1-Boolean-Values-State-Visible-Results\.html/i,
-  'The public beta index must link to the current C1.1 lesson.',
+  'The public beta index must not link to unreleased C1.1 work.',
 );
 assert.equal(
   (roadmapSource.match(new RegExp(publishedLessonPath, 'g')) || []).length,
@@ -273,13 +275,19 @@ assert.match(
   'The roadmap must cache-bust its updated lesson-map fixture.',
 );
 assert.match(pageSource, /candidate-shell flow-authoring-canonical/);
-assert.match(pageSource, /lesson-kit\/concept-lesson-kit\.jsx\?v=task-72-5-1/);
-assert.match(pageSource, /lesson-kit\/flow-lesson-stages\.jsx\?v=task-72-5-1/);
-assert.match(pageSource, /flow-ch1-1-boolean-values\.jsx\?v=task-72-5-1/);
-assert.match(pageSource, /lesson-kit\/chapter-overview\.css\?v=task-78-2-3/);
-assert.match(pageSource, /chapter-overview-fixtures\.jsx\?v=task-78-2/);
-assert.match(pageSource, /lesson-kit\/chapter-overview-kit\.jsx\?v=task-78-2/);
-assert.match(pageSource, /tb-ch1-sequence\.jsx\?v=task-72-6-1/);
+for (const asset of [
+  'lesson-kit/flow-lesson.css',
+  'lesson-kit/concept-lesson-kit.jsx',
+  'lesson-kit/flow-lesson-stages.jsx',
+  'flow-ch1-1-boolean-values.jsx',
+  'lesson-kit/chapter-overview.css',
+  'chapter-overview-fixtures.jsx',
+  'lesson-kit/chapter-overview-kit.jsx',
+  'tb-ch1-sequence.jsx',
+  'beta-release-state.js',
+]) {
+  assert.ok(pageSource.includes(`${asset}?v=${releaseManifest.buildStamp}`), `${asset} uses the shared beta release stamp.`);
+}
 assert.match(pageSource, /className="funcs-edition-page"/);
 assert.match(pageSource, /Reading: <strong>Beta<\/strong>/);
 assert.match(pageSource, /href="\/ch1\/ch1-1\.html">Switch to Primary<\/a>/);

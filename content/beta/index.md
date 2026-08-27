@@ -2,7 +2,8 @@
 title: Interactive Beta Book
 ---
 
-<link rel="stylesheet" href="/beta/beta-home.css?v=task-79-2">
+<!-- Generated from beta-release-manifest.json · beta-80.1-20260827 -->
+<link rel="stylesheet" href="/beta/beta-home.css?v=beta-80.1-20260827">
 
 <section class="beta-home-hero" aria-labelledby="beta-start-title">
   <p class="beta-home-eyebrow">Start here · Chapter 0</p>
@@ -30,7 +31,7 @@ Hello, Ada!</code></pre>
   </div>
 
   <div class="beta-home-chapter-grid">
-    <article class="beta-home-chapter beta-home-chapter--released">
+    <article class="beta-home-chapter beta-home-chapter--released" data-release-id="ch0">
       <div class="beta-home-chapter-heading">
         <span>Chapter 0</span>
         <strong>Available now</strong>
@@ -42,28 +43,32 @@ Hello, Ada!</code></pre>
         <p>01 · Programs, Input, and Output Tour</p>
       </div>
       <a href="/beta/Funcs/Ch0-1-Programs-Input-Output-Tour.html">Open Chapter 0 <span aria-hidden="true">→</span></a>
-    </article><article class="beta-home-chapter beta-home-chapter--coming-soon" aria-disabled="true">
+    </article>
+    <article class="beta-home-chapter beta-home-chapter--coming-soon" data-release-id="ch1" aria-disabled="true">
       <div class="beta-home-card-preview" aria-hidden="true">
         <div class="beta-home-chapter-heading"><span>Chapter 1</span></div>
         <h3>Booleans</h3>
         <p>Represent program state with true and false, make decisions, control repetition, and define Boolean operations.</p>
       </div>
       <div class="beta-home-coming-soon"><strong>Coming soon</strong><span>Chapter 1 is still in student-testing preparation.</span></div>
-    </article><article class="beta-home-chapter beta-home-chapter--coming-soon" aria-disabled="true">
+    </article>
+    <article class="beta-home-chapter beta-home-chapter--coming-soon" data-release-id="ch2" aria-disabled="true">
       <div class="beta-home-card-preview" aria-hidden="true">
         <div class="beta-home-chapter-heading"><span>Chapter 2</span></div>
         <h3>Integers and Doubles</h3>
         <p>Work with numeric data, memory, loops, and recursive computations.</p>
       </div>
       <div class="beta-home-coming-soon"><strong>Coming soon</strong><span>This chapter is not available for testing yet.</span></div>
-    </article><article class="beta-home-chapter beta-home-chapter--coming-soon" aria-disabled="true">
+    </article>
+    <article class="beta-home-chapter beta-home-chapter--coming-soon" data-release-id="ch3" aria-disabled="true">
       <div class="beta-home-card-preview" aria-hidden="true">
         <div class="beta-home-chapter-heading"><span>Chapter 3</span></div>
         <h3>Arrays</h3>
         <p>Organize related values in sequence and trace how indexed memory changes.</p>
       </div>
       <div class="beta-home-coming-soon"><strong>Coming soon</strong><span>This chapter is not available for testing yet.</span></div>
-    </article><article class="beta-home-chapter beta-home-chapter--coming-soon" aria-disabled="true">
+    </article>
+    <article class="beta-home-chapter beta-home-chapter--coming-soon" data-release-id="ch4" aria-disabled="true">
       <div class="beta-home-card-preview" aria-hidden="true">
         <div class="beta-home-chapter-heading"><span>Chapter 4</span></div>
         <h3>Classes and Linked Lists</h3>
