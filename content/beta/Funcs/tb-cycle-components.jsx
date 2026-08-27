@@ -15,6 +15,19 @@ const TB_TOKEN_TONES = {
   call: ['#cffafe', '#0e7490'],
 };
 
+const FUNCS_BETA_RELEASE_STATUS = Object.freeze({
+  RELEASED: 'released',
+  COMING_SOON: 'coming-soon',
+});
+
+function funcsBetaReleaseStatus(item) {
+  return item?.releaseStatus || FUNCS_BETA_RELEASE_STATUS.COMING_SOON;
+}
+
+function funcsBetaIsReleased(item) {
+  return funcsBetaReleaseStatus(item) === FUNCS_BETA_RELEASE_STATUS.RELEASED;
+}
+
 function TBChapterNavLink({ item, direction }) {
   if (!item) return null;
   const label = item.label || item.title;
@@ -73,7 +86,7 @@ function TBChapterStrip({
   if (!chapters || !chapters.length) return null;
 
   return (
-    <nav aria-label="Chapters" style={{
+    <nav aria-label="Chapter navigation" style={{
       minWidth: 0,
       display: 'grid',
       gridTemplateColumns: `repeat(${chapters.length}, minmax(96px, 1fr))`,
@@ -85,9 +98,10 @@ function TBChapterStrip({
     }}>
       {chapters.map((chapter, index) => {
         const current = Boolean(chapter.current);
+        const released = funcsBetaIsReleased(chapter);
         const label = chapter.label || `Chapter ${chapter.n}`;
         const title = current ? (lessonTitle || chapter.title || null) : null;
-        const selectorEnabled = current && hasLessonSelector;
+        const selectorEnabled = current && released && hasLessonSelector;
         const styles = {
           minWidth: 96,
           height: '100%',
@@ -106,7 +120,8 @@ function TBChapterStrip({
           boxShadow: current ? 'inset 0 -2px 0 #2563eb' : 'none',
           font: 'inherit',
           appearance: 'none',
-          cursor: selectorEnabled ? 'pointer' : current || !chapter.href ? 'default' : 'pointer',
+          opacity: released ? 1 : 0.54,
+          cursor: selectorEnabled ? 'pointer' : current || !chapter.href || !released ? 'default' : 'pointer',
         };
         const content = (
           <React.Fragment>
@@ -140,6 +155,17 @@ function TBChapterStrip({
                 )}
               </span>
             )}
+            {!released && (
+              <span style={{
+                fontSize: 8.5,
+                fontWeight: 850,
+                color: '#64748b',
+                letterSpacing: '0.06em',
+                textTransform: 'uppercase',
+              }}>
+                Coming soon
+              </span>
+            )}
           </React.Fragment>
         );
 
@@ -160,9 +186,14 @@ function TBChapterStrip({
           );
         }
 
-        if (current || !chapter.href) {
+        if (current || !chapter.href || !released) {
           return (
-            <span key={chapter.id || chapter.n} style={styles} aria-current={current ? 'page' : undefined}>
+            <span
+              key={chapter.id || chapter.n}
+              style={styles}
+              aria-current={current ? 'page' : undefined}
+              aria-disabled={!released ? 'true' : undefined}
+            >
               {content}
             </span>
           );
@@ -190,6 +221,8 @@ function TBFlowShell({
   const previousChapter = chapterNav && chapterNav.previous;
   const nextChapter = chapterNav && chapterNav.next;
   const chapters = chapterNav && chapterNav.chapters;
+  const currentChapter = chapters?.find((chapter) => chapter.current);
+  const currentChapterReleased = !currentChapter || funcsBetaIsReleased(currentChapter);
   const hasLessonSelector = Boolean(lessonSelector);
   const selectorTriggerRef = React.useRef(null);
   const closeLessonSelector = React.useCallback(() => {
@@ -249,7 +282,7 @@ function TBFlowShell({
           </React.Fragment>
         )}
       </div>
-      {lessonSelectorOpen && lessonSelector && (
+      {currentChapterReleased && lessonSelectorOpen && lessonSelector && (
         <div
           role="dialog"
           aria-label="Chapter lesson selector"
@@ -264,8 +297,82 @@ function TBFlowShell({
           {resolvedLessonSelector}
         </div>
       )}
-      <div style={{ flex: 1, minHeight: 0, overflow: 'hidden' }}>
-        {children}
+      <div style={{ flex: 1, minHeight: 0, overflow: 'hidden', position: 'relative' }}>
+        <div
+          {...(!currentChapterReleased ? { inert: '', 'aria-hidden': 'true' } : {})}
+          style={{
+            width: '100%',
+            height: '100%',
+            filter: currentChapterReleased ? 'none' : 'grayscale(0.75) blur(3px)',
+            opacity: currentChapterReleased ? 1 : 0.25,
+            pointerEvents: currentChapterReleased ? 'auto' : 'none',
+            userSelect: currentChapterReleased ? 'auto' : 'none',
+          }}
+        >
+          {children}
+        </div>
+        {!currentChapterReleased && (
+          <section
+            role="status"
+            aria-labelledby="beta-coming-soon-title"
+            style={{
+              position: 'absolute',
+              inset: 0,
+              zIndex: 20,
+              display: 'grid',
+              placeItems: 'center',
+              padding: 24,
+              background: 'rgba(241, 245, 249, 0.58)',
+            }}
+          >
+            <div style={{
+              width: 'min(440px, 100%)',
+              padding: '28px 30px',
+              border: '1px solid #cbd5e1',
+              borderRadius: 12,
+              background: 'rgba(255,255,255,0.96)',
+              boxShadow: '0 22px 55px rgba(15,23,42,0.16)',
+              textAlign: 'center',
+            }}>
+              <span style={{
+                display: 'block',
+                marginBottom: 8,
+                color: '#64748b',
+                fontSize: 10,
+                fontWeight: 900,
+                letterSpacing: '0.12em',
+                textTransform: 'uppercase',
+              }}>
+                {currentChapter.label || `Chapter ${currentChapter.n}`}
+              </span>
+              <h1 id="beta-coming-soon-title" style={{
+                margin: 0,
+                color: '#1e293b',
+                fontSize: 28,
+                lineHeight: 1.1,
+              }}>
+                Coming soon
+              </h1>
+              <p style={{ margin: '12px auto 20px', color: '#64748b', lineHeight: 1.5 }}>
+                This chapter is still being prepared for student testing.
+              </p>
+              <a href="/beta/" style={{
+                display: 'inline-flex',
+                minHeight: 42,
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: '8px 14px',
+                borderRadius: 6,
+                background: '#1e3a5f',
+                color: '#fff',
+                fontWeight: 800,
+                textDecoration: 'none',
+              }}>
+                Back to beta home
+              </a>
+            </div>
+          </section>
+        )}
       </div>
     </div>
   );
@@ -1284,6 +1391,9 @@ function TBWriteCodeCheck({ prompts }) {
 Object.assign(window, {
   TB_STAGE_TONES,
   TB_TOKEN_TONES,
+  FUNCS_BETA_RELEASE_STATUS,
+  funcsBetaReleaseStatus,
+  funcsBetaIsReleased,
   TBChapterNavLink,
   TBChapterStrip,
   TBFlowShell,

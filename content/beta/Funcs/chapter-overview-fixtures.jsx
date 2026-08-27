@@ -3,6 +3,7 @@
 const CH1_BETA_CHAPTER_OVERVIEW = {
   id: 'chapter-1',
   number: 1,
+  releaseStatus: 'coming-soon',
   eyebrow: 'Chapter 1',
   title: 'Booleans',
   promise: 'Use true and false values to represent program state, make decisions, control repetition, and define Boolean operations.',
@@ -17,6 +18,7 @@ const CH1_BETA_CHAPTER_OVERVIEW = {
     {
       id: 'c1-1',
       number: 1,
+      releaseStatus: 'coming-soon',
       title: 'Boolean Values, State, and Visible Results',
       shortTitle: 'Values and visible state',
       learningTarget: 'Produce Boolean values, store and copy them, evaluate simple Boolean computations, compare terms, and display program state in the console.',
@@ -28,6 +30,7 @@ const CH1_BETA_CHAPTER_OVERVIEW = {
     {
       id: 'c1-2',
       number: 2,
+      releaseStatus: 'coming-soon',
       title: 'Simple Decisions from Input',
       shortTitle: 'Decisions from input',
       learningTarget: 'Read and store input, compare it to produce a Boolean value, and use that stored result to choose a one-way or two-way branch.',
@@ -38,6 +41,7 @@ const CH1_BETA_CHAPTER_OVERVIEW = {
     {
       id: 'c1-3',
       number: 3,
+      releaseStatus: 'coming-soon',
       title: 'Truth Tables and Compound Evaluation',
       shortTitle: 'Compound evaluation',
       learningTarget: 'Construct truth tables, evaluate grouped Boolean expressions, and determine which operands execute during short-circuit evaluation.',
@@ -48,6 +52,7 @@ const CH1_BETA_CHAPTER_OVERVIEW = {
     {
       id: 'c1-4',
       number: 4,
+      releaseStatus: 'coming-soon',
       title: 'Ordered and Nested Decisions',
       shortTitle: 'Ordered decisions',
       learningTarget: 'Choose the first matching ordered branch, trace dependent decisions, and compare nesting with compound guards that preserve the same behavior.',
@@ -58,6 +63,7 @@ const CH1_BETA_CHAPTER_OVERVIEW = {
     {
       id: 'c1-5',
       number: 5,
+      releaseStatus: 'coming-soon',
       title: 'Boolean Loops and Progress',
       shortTitle: 'Loops and progress',
       learningTarget: 'Establish guard state, evaluate it, run the body when true, update every value the guard depends on, and evaluate the guard again.',
@@ -68,6 +74,7 @@ const CH1_BETA_CHAPTER_OVERVIEW = {
     {
       id: 'c1-6',
       number: 6,
+      releaseStatus: 'coming-soon',
       title: 'Boolean Methods and Operations',
       shortTitle: 'Methods and operations',
       learningTarget: 'Trace a Boolean method call and return, define interfaces with different inputs and result types, and build and verify new Boolean operations.',

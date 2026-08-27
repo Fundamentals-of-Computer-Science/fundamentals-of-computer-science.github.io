@@ -590,6 +590,7 @@ const FUNCS_CHAPTERS = [
     label: 'Chapter 0',
     title: 'Before You Begin',
     href: '/beta/Funcs/Ch0-1-Programs-Input-Output-Tour.html',
+    releaseStatus: 'released',
   },
   {
     n: 1,
@@ -597,6 +598,7 @@ const FUNCS_CHAPTERS = [
     label: 'Chapter 1',
     title: 'Booleans',
     href: '/beta/Funcs/Ch1-Chapter-Overview.html',
+    releaseStatus: 'coming-soon',
     current: true,
   },
   {
@@ -605,6 +607,7 @@ const FUNCS_CHAPTERS = [
     label: 'Chapter 2',
     title: 'Integers and Doubles',
     href: '/beta/Funcs/Ch2-Numeric-Data-Memory-Sequence.html',
+    releaseStatus: 'coming-soon',
   },
   {
     n: 3,
@@ -612,6 +615,7 @@ const FUNCS_CHAPTERS = [
     label: 'Chapter 3',
     title: 'Arrays',
     href: '/beta/Funcs/Ch3-Array-Memory-Sequence.html',
+    releaseStatus: 'coming-soon',
   },
   {
     n: 4,
@@ -619,6 +623,7 @@ const FUNCS_CHAPTERS = [
     label: 'Chapter 4',
     title: 'Classes and Linked Lists',
     href: '/beta/Funcs/Ch4-Linked-Node-Chain-Sequence.html',
+    releaseStatus: 'coming-soon',
   },
 ];
 

@@ -46,14 +46,15 @@ assert.equal(
   'Lessons stay in canonical order.',
 );
 assert.equal(chapter.betaOverviewRoute, '/beta/Funcs/Ch1-Chapter-Overview.html');
+assert.equal(chapter.releaseStatus, 'coming-soon', 'Chapter 1 is explicitly unreleased.');
 assert.equal(context.window.FUNCS_BETA_CHAPTER_OVERVIEWS.ch1, chapter, 'The chapter registry reuses the shared model.');
 assert.ok(
   chapter.lessons.every((lesson) => /^\/beta\/Funcs\/[A-Za-z0-9-]+\.html$/.test(lesson.betaRoute)),
   'Every lesson names an exact normalized beta route.',
 );
 assert.ok(
-  chapter.lessons.every((lesson) => !Object.hasOwn(lesson, 'available') && !Object.hasOwn(lesson, 'published')),
-  'Availability is never fixture-authored.',
+  chapter.lessons.every((lesson) => lesson.releaseStatus === 'coming-soon'),
+  'Every unfinished Chapter 1 lesson is explicitly coming soon.',
 );
 
 const bannedStudentFields = ['source', 'sourceAnchors', 'disposition', 'reviewTags', 'fixtureName', 'provenance'];
@@ -63,7 +64,9 @@ for (const lesson of chapter.lessons) {
   }
 }
 
-assert.match(kitSource, /method:\s*'HEAD'/, 'Availability comes from a same-origin route check.');
+assert.match(kitSource, /function funcsLessonReleaseAvailability\(lessons\)/, 'Availability is derived from authored release state.');
+assert.match(kitSource, /lesson\.releaseStatus === 'released' \? 'available' : 'unavailable'/, 'Only released lessons become available.');
+assert.doesNotMatch(kitSource, /method:\s*'HEAD'|fetch\(/, 'Route existence cannot publish unfinished work.');
 assert.match(kitSource, /function FuncsChapterOverview\(/, 'The canonical overview renderer exists.');
 assert.match(kitSource, /function FuncsAcademicChapterOverviewPanel\(/, 'The canonical lesson clickover exists.');
 assert.match(kitSource, /Current lesson/, 'The clickover identifies the current lesson.');
@@ -72,9 +75,14 @@ assert.match(kitSource, /status === 'available'/, 'Published selector entries br
 assert.match(kitSource, /className="chapter-clickover-row chapter-clickover-row--available"/, 'Published selector entries use one row-level link.');
 assert.match(kitSource, /aria-label=\{`Open Lesson \$\{lesson\.number\}: \$\{lesson\.title\}`\}/, 'The row-level link has a descriptive accessible name.');
 assert.match(kitSource, /<span className="chapter-open-action chapter-open-action--compact" aria-hidden="true">/, 'The visible Open beta treatment is not a nested link.');
-assert.match(kitSource, /<FuncsOpenBetaAction lesson=\{lesson\} status=\{status\} compact \/>/, 'Checking and unavailable rows keep their disabled action.');
-assert.match(kitSource, /<div className="chapter-clickover-row">[\s\S]*?\{rowContent\}[\s\S]*?<\/div>/, 'Checking and unavailable entries remain non-link rows.');
+assert.match(kitSource, /<FuncsOpenBetaAction lesson=\{lesson\} status=\{status\} compact \/>/, 'Coming-soon rows keep their disabled action.');
+assert.match(kitSource, /<div className="chapter-clickover-row">[\s\S]*?\{rowContent\}[\s\S]*?<\/div>/, 'Coming-soon entries remain non-link rows.');
 assert.doesNotMatch(kitSource, /No progress tracking/, 'Internal progress-policy copy is not student-facing.');
+assert.doesNotMatch(kitSource, /Chapter directory/, 'Student-facing lesson lists do not use the ambiguous Chapter directory label.');
+assert.match(kitSource, /Lesson directory/, 'Student-facing lesson lists use the Lesson directory label.');
+assert.match(kitSource, /aria-label="Chapter navigation"/, 'The chapter strip uses the Chapter navigation label.');
+assert.match(kitSource, /className="chapter-release-gate"/, 'The unreleased chapter overview has a full-page release gate.');
+assert.match(kitSource, /\{\.\.\.\(!released \? \{ inert: '', 'aria-hidden': 'true' \} : \{\}\)\}/, 'The gated overview is non-interactive.');
 
 assert.match(htmlSource, /Chapter 1: Booleans - FunCS Beta/, 'The page has a production title.');
 assert.match(htmlSource, /FuncsChapterOverview/, 'The production page renders the canonical component.');
@@ -83,6 +91,8 @@ assert.match(cssSource, /\.chapter-overview-main--index/, 'The selected academic
 assert.match(cssSource, /\.chapter-lesson-clickover/, 'The in-lesson directory styles are present.');
 assert.match(cssSource, /\.chapter-clickover-row--available:hover/, 'Available rows expose a whole-row hover treatment.');
 assert.match(cssSource, /\.chapter-clickover-row--available:focus-visible/, 'Available rows expose a whole-row keyboard focus treatment.');
+assert.match(cssSource, /\.chapter-overview-shell\[data-release-status="coming-soon"\]/, 'Coming-soon overview styles lock the hidden page behind the gate.');
+assert.match(cssSource, /\.chapter-release-gate/, 'The overview gate has explicit overlay styles.');
 assert.match(cssSource, /prefers-reduced-motion/, 'Motion has a reduced-motion path.');
 assert.match(htmlSource, /chapter-overview\.css\?v=task-78-2-3&amp;interaction=task-72-7-1/, 'The production overview cache-busts the row interaction styles.');
 assert.match(htmlSource, /chapter-overview-kit\.jsx\?v=task-78-2&amp;interaction=task-72-7-1/, 'The production overview cache-busts the row interaction component.');
@@ -102,7 +112,8 @@ assert.match(conceptKitSource, /FuncsAcademicChapterOverviewPanel/, 'The lesson 
 assert.match(cycleSource, /React\.cloneElement\(lessonSelector, \{ onClose: closeLessonSelector \}\)/, 'The lesson shell gives the clickover a close action.');
 assert.match(cycleSource, /selectorTriggerRef\.current\?\.focus\(\)/, 'Closing restores focus to the chapter trigger.');
 
-assert.match(primaryChapterSource, /betaUrl: \/beta\/Funcs\/Ch1-Chapter-Overview\.html/, 'Primary Chapter 1 maps to the Beta overview.');
-assert.match(betaIndexSource, /\/beta\/Funcs\/Ch1-Chapter-Overview\.html/, 'The public Beta index links to the overview.');
+assert.doesNotMatch(primaryChapterSource, /betaUrl:/, 'Primary Chapter 1 does not claim an unreleased Beta counterpart.');
+assert.doesNotMatch(betaIndexSource, /\/beta\/Funcs\/Ch1-Chapter-Overview\.html/, 'The public Beta home does not link to the unreleased overview.');
+assert.match(betaIndexSource, /\/beta\/Funcs\/Ch0-1-Programs-Input-Output-Tour\.html/, 'The public Beta home starts with Chapter 0.');
 
 console.log('Chapter overview production contract passed.');

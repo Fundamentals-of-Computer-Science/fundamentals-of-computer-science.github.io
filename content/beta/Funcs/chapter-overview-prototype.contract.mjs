@@ -26,6 +26,8 @@ assert.deepEqual(
 );
 assert.ok(chapter.lessons.every((lesson) => /^\/beta\/Funcs\/[A-Za-z0-9-]+\.html$/.test(lesson.betaRoute)), 'Every lesson names a normalized beta route.');
 assert.ok(chapter.lessons.every((lesson) => !Object.hasOwn(lesson, 'available') && !Object.hasOwn(lesson, 'published')), 'Availability is not fixture-authored.');
+assert.equal(chapter.releaseStatus, 'coming-soon', 'The prototype chapter is explicitly unreleased.');
+assert.ok(chapter.lessons.every((lesson) => lesson.releaseStatus === 'coming-soon'), 'Prototype lesson entries are explicitly coming soon.');
 
 const bannedStudentFields = ['source', 'sourceAnchors', 'disposition', 'reviewTags', 'fixtureName', 'provenance'];
 for (const lesson of chapter.lessons) {
@@ -38,10 +40,11 @@ const existingRoutes = chapter.lessons.filter((lesson) => {
   const filename = lesson.betaRoute.split('/').at(-1);
   return fs.existsSync(path.join(funcsDir, filename));
 });
-assert.equal(existingRoutes.length, 1, 'Exactly one approved Chapter 1 lesson currently resolves in the source tree.');
-assert.equal(existingRoutes[0].id, 'c1-1', 'C1.1 is the currently published lesson.');
+assert.ok(existingRoutes.length > 0, 'Author-review lesson routes may exist while the chapter is unreleased.');
+assert.ok(existingRoutes.every((lesson) => lesson.releaseStatus === 'coming-soon'), 'Existing source routes do not imply release.');
 
-assert.match(kitSource, /method:\s*'HEAD'/, 'The browser checks the current route instead of a fixture flag.');
+assert.match(kitSource, /function funcsLessonReleaseAvailability\(lessons\)/, 'The browser derives availability from authored release state.');
+assert.doesNotMatch(kitSource, /method:\s*'HEAD'|fetch\(/, 'The prototype does not publish work by probing routes.');
 assert.match(kitSource, /URLSearchParams/, 'The chosen variant is shareable in the URL.');
 assert.match(kitSource, /FuncsVariantPath/, 'Guided-path variant exists.');
 assert.match(kitSource, /FuncsVariantIndex/, 'Working-index variant exists.');

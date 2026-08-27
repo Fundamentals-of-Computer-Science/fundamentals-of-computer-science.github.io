@@ -2,6 +2,7 @@
 title: Chapter 0 - Before Beginning
 draft: false
 permalink: ch0
+betaUrl: /beta/Funcs/Ch0-1-Programs-Input-Output-Tour.html
 ---
 
 # Chapter 0: Before You Begin

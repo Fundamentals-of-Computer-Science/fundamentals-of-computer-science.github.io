@@ -18,43 +18,15 @@ function funcsNormalizeBetaRoute(route) {
   return `${url.pathname}${url.search}${url.hash}`;
 }
 
-function funcsUseRouteAvailability(lessons) {
-  const initialState = React.useMemo(
-    () => Object.fromEntries(lessons.map((lesson) => [lesson.id, 'checking'])),
-    [lessons],
-  );
-  const [availability, setAvailability] = React.useState(initialState);
-
-  React.useEffect(() => {
-    let active = true;
-    setAvailability(initialState);
-
-    Promise.all(lessons.map(async (lesson) => {
-      try {
-        const response = await fetch(funcsNormalizeBetaRoute(lesson.betaRoute), {
-          method: 'HEAD',
-          cache: 'no-store',
-        });
-        return [lesson.id, response.ok ? 'available' : 'unavailable'];
-      } catch (error) {
-        return [lesson.id, 'unavailable'];
-      }
-    })).then((entries) => {
-      if (active) setAvailability(Object.fromEntries(entries));
-    });
-
-    return () => { active = false; };
-  }, [lessons, initialState]);
-
-  return availability;
+function funcsLessonReleaseAvailability(lessons) {
+  return Object.fromEntries(lessons.map((lesson) => [
+    lesson.id,
+    lesson.releaseStatus === 'released' ? 'available' : 'unavailable',
+  ]));
 }
 
 function FuncsAvailabilityLabel({ status }) {
-  const label = status === 'available'
-    ? 'Available now'
-    : status === 'checking'
-      ? 'Checking route'
-      : 'Coming to beta';
+  const label = status === 'available' ? 'Available now' : 'Coming soon';
 
   return <span className={`chapter-route-status chapter-route-status--${status}`}>{label}</span>;
 }
@@ -71,7 +43,7 @@ function FuncsOpenBetaAction({ lesson, status, compact = false, label = 'Open be
   }
 
   return (
-    <button className={className} type="button" disabled aria-label={`Open beta for ${lesson.title}, ${status === 'checking' ? 'checking route' : 'not available yet'}`}>
+    <button className={className} type="button" disabled aria-label={`Open beta for ${lesson.title}, not available yet`}>
       {label}
     </button>
   );
@@ -170,7 +142,7 @@ function FuncsVariantIndex({ chapter, availability }) {
       <section className="chapter-index-directory" aria-labelledby="chapter-index-heading">
         <div className="chapter-index-heading-row">
           <div>
-            <p>Chapter directory</p>
+            <p>Lesson directory</p>
             <h2 id="chapter-index-heading">Six lessons, one Boolean learning arc</h2>
           </div>
           <span>{chapter.lessons.length} lessons</span>
@@ -285,7 +257,7 @@ function funcsChapterCurrentLessonId(chapter, lesson) {
   return Number.isFinite(lesson.order) ? `c${chapter.number}-${lesson.order}` : null;
 }
 
-function FuncsChapterDirectoryList({ chapter, availability, currentLessonId = null, className = 'chapter-clickover-list' }) {
+function FuncsLessonDirectoryList({ chapter, availability, currentLessonId = null, className = 'chapter-clickover-list' }) {
   return (
     <ol className={className}>
       {chapter.lessons.map((lesson) => {
@@ -369,7 +341,7 @@ function FuncsChapterOverviewClickover({ chapter, availability, open, onClose })
           <button type="button" onClick={onClose}>Close</button>
         </header>
         <p className="chapter-clickover-promise">{chapter.promise}</p>
-        <FuncsChapterDirectoryList chapter={chapter} availability={availability} />
+        <FuncsLessonDirectoryList chapter={chapter} availability={availability} />
         <footer className="chapter-clickover-footer">
           <span>Viewing the full Chapter 1 overview</span>
           <button type="button" onClick={onClose}>Return to overview</button>
@@ -381,7 +353,7 @@ function FuncsChapterOverviewClickover({ chapter, availability, open, onClose })
 
 function FuncsAcademicChapterOverviewPanel({ lesson, onClose }) {
   const chapter = window.FUNCS_BETA_CHAPTER_OVERVIEWS?.[lesson.chapterId];
-  const availability = funcsUseRouteAvailability(chapter.lessons);
+  const availability = funcsLessonReleaseAvailability(chapter.lessons);
   const currentLessonId = funcsChapterCurrentLessonId(chapter, lesson);
   const panelRef = React.useRef(null);
   const returnFocusRef = React.useRef(null);
@@ -412,12 +384,12 @@ function FuncsAcademicChapterOverviewPanel({ lesson, onClose }) {
       <div className="chapter-lesson-clickover-directory">
         <header>
           <div>
-            <p>Chapter directory</p>
+            <p>Lesson directory</p>
             <h3>Choose a lesson</h3>
           </div>
           <button type="button" onClick={onClose}>Close</button>
         </header>
-        <FuncsChapterDirectoryList
+        <FuncsLessonDirectoryList
           chapter={chapter}
           availability={availability}
           currentLessonId={currentLessonId}
@@ -434,7 +406,7 @@ function FuncsPrototypeSwitcher({ variant, availability, onChange }) {
   const counts = Object.values(availability).reduce((result, status) => {
     result[status] += 1;
     return result;
-  }, { checking: 0, available: 0, unavailable: 0 });
+  }, { available: 0, unavailable: 0 });
 
   const cycle = React.useCallback((direction) => {
     const nextIndex = (currentIndex + direction + FUNCS_CHAPTER_OVERVIEW_VARIANTS.length) % FUNCS_CHAPTER_OVERVIEW_VARIANTS.length;
@@ -452,9 +424,7 @@ function FuncsPrototypeSwitcher({ variant, availability, onChange }) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [cycle]);
 
-  const routeSummary = counts.checking
-    ? `Checking ${counts.checking} routes`
-    : `${counts.available} open · ${counts.unavailable} unavailable`;
+  const routeSummary = `${counts.available} open · ${counts.unavailable} coming soon`;
 
   return (
     <aside className="chapter-prototype-switcher" aria-label="Prototype variants">
@@ -470,10 +440,15 @@ function FuncsPrototypeSwitcher({ variant, availability, onChange }) {
 
 function FuncsChapterOverview({ chapter }) {
   const [clickoverOpen, setClickoverOpen] = React.useState(false);
-  const availability = funcsUseRouteAvailability(chapter.lessons);
+  const availability = funcsLessonReleaseAvailability(chapter.lessons);
+  const released = chapter.releaseStatus === 'released';
 
   return (
-    <div className="chapter-overview-shell" data-variant="index">
+    <div className="chapter-overview-shell" data-variant="index" data-release-status={chapter.releaseStatus}>
+      <div
+        className="chapter-overview-release-content"
+        {...(!released ? { inert: '', 'aria-hidden': 'true' } : {})}
+      >
       <a className="chapter-skip-link" href="#chapter-overview-content">Skip to chapter overview</a>
       <nav className="chapter-edition-navigation" aria-label="Book edition">
         <span>Reading: <strong>Beta</strong></span>
@@ -487,7 +462,7 @@ function FuncsChapterOverview({ chapter }) {
           <a href="/beta/">All chapters</a>
         </div>
       </header>
-      <nav className="chapter-strip" aria-label="Chapters">
+      <nav className="chapter-strip" aria-label="Chapter navigation">
         {[0, 1, 2, 3, 4].map((number) => number === chapter.number ? (
           <button
             key={number}
@@ -515,6 +490,17 @@ function FuncsChapterOverview({ chapter }) {
         open={clickoverOpen}
         onClose={() => setClickoverOpen(false)}
       />
+      </div>
+      {!released && (
+        <section className="chapter-release-gate" role="status" aria-labelledby="chapter-release-title">
+          <div className="chapter-release-card">
+            <p>{chapter.eyebrow}</p>
+            <h1 id="chapter-release-title">Coming soon</h1>
+            <span>This chapter is still being prepared for student testing.</span>
+            <a href="/beta/">Back to beta home</a>
+          </div>
+        </section>
+      )}
     </div>
   );
 }
@@ -527,7 +513,7 @@ function FuncsChapterOverviewPrototype({ chapter }) {
   };
   const [variant, setVariant] = React.useState(getVariant);
   const [clickoverOpen, setClickoverOpen] = React.useState(false);
-  const availability = funcsUseRouteAvailability(chapter.lessons);
+  const availability = funcsLessonReleaseAvailability(chapter.lessons);
 
   const changeVariant = React.useCallback((nextVariant) => {
     const url = new URL(window.location.href);
@@ -565,7 +551,7 @@ function FuncsChapterOverviewPrototype({ chapter }) {
           <a href="/beta/">All chapters</a>
         </div>
       </header>
-      <nav className="chapter-strip" aria-label="Chapters">
+      <nav className="chapter-strip" aria-label="Chapter navigation">
         {[0, 1, 2, 3, 4].map((number) => number === chapter.number ? (
           <button
             key={number}
@@ -603,7 +589,7 @@ function FuncsChapterOverviewPrototype({ chapter }) {
 Object.assign(window, {
   FUNCS_CHAPTER_OVERVIEW_VARIANTS,
   funcsNormalizeBetaRoute,
-  funcsUseRouteAvailability,
+  funcsLessonReleaseAvailability,
   FuncsAcademicChapterOverviewPanel,
   FuncsChapterOverviewClickover,
   FuncsChapterOverview,
