@@ -138,21 +138,24 @@ When `flow.sequence` is absent, `FlowLessonSequence` renders the standard order:
 
 An extended sequence may add any number of `intro` pages. It must keep the
 canonical stage order and include each canonical `blockType` exactly once.
-Every page needs a unique `id`. Each Intro descriptor names a key from
-`flow.intros`:
+Every page needs a unique `id` and one canonical `phaseId`. Pages in the same
+Phase stay contiguous, and the five Phases remain in order. Each Intro
+descriptor names a key from `flow.intros`. The canonical Phase ids are
+`full-example`, `pre-quiz`, `main-lesson`, `post-reading-quiz`, and
+`exercises`:
 
 ```js
 flow: {
   sequence: [
-    { id: 'intro-start', blockType: 'intro', intro: 'start', title: 'How This Lesson Works' },
-    { id: 'goal', blockType: 'fullExample' },
-    { id: 'intro-pre-quiz', blockType: 'intro', intro: 'preQuiz', title: 'Prepare for the Pre-Quiz' },
-    { id: 'pre-quiz', blockType: 'preQuiz' },
-    { id: 'main-lesson', blockType: 'mainLesson' },
-    { id: 'intro-rigorous-quiz', blockType: 'intro', intro: 'rigorousQuiz', title: 'Try a New Program' },
-    { id: 'rigorous-quiz', blockType: 'rigorousQuiz' },
-    { id: 'intro-exercises', blockType: 'intro', intro: 'exercises', title: 'Practice Independently' },
-    { id: 'exercises', blockType: 'exercises' },
+    { id: 'intro-start', phaseId: 'full-example', blockType: 'intro', intro: 'start', title: 'How This Lesson Works' },
+    { id: 'goal', phaseId: 'full-example', blockType: 'fullExample' },
+    { id: 'intro-pre-quiz', phaseId: 'pre-quiz', blockType: 'intro', intro: 'preQuiz', title: 'Prepare for the Pre-Quiz' },
+    { id: 'pre-quiz', phaseId: 'pre-quiz', blockType: 'preQuiz' },
+    { id: 'main-lesson', phaseId: 'main-lesson', blockType: 'mainLesson' },
+    { id: 'intro-rigorous-quiz', phaseId: 'post-reading-quiz', blockType: 'intro', intro: 'rigorousQuiz', title: 'Try a New Program' },
+    { id: 'rigorous-quiz', phaseId: 'post-reading-quiz', blockType: 'rigorousQuiz' },
+    { id: 'intro-exercises', phaseId: 'exercises', blockType: 'intro', intro: 'exercises', title: 'Practice Independently' },
+    { id: 'exercises', phaseId: 'exercises', blockType: 'exercises' },
   ],
   intros: {
     start: {
@@ -328,8 +331,10 @@ Then open a page under `http://127.0.0.1:8123/beta/Funcs/`. Do not use
 
 - The standard flow renders five tabs. An approved extended flow renders its
   authored tab count and still contains all five canonical stages.
-- Extended sequences use only known `blockType` values, unique IDs, and shared
-  data-authored Intro pages.
+- Extended sequences use only known `blockType` values, unique IDs, canonical
+  `phaseId` values in Phase order, and shared data-authored Intro pages.
+- The public journey labels the current Phase and Step, locks every future
+  Step, and displays the prior-Step prerequisite without relying on a tooltip.
 - Goal focus precedes executable source steps.
 - Code highlighting, memory state, and console output describe the same moment.
 - Every `evalDetail` opens base-only, reveals one upward result per action, and

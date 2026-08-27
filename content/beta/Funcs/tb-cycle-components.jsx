@@ -77,6 +77,7 @@ function TBChapterNavLink({ item, direction }) {
 
 function TBChapterStrip({
   chapters,
+  lessonNumber,
   lessonTitle,
   hasLessonSelector,
   lessonSelectorOpen,
@@ -100,7 +101,10 @@ function TBChapterStrip({
         const current = Boolean(chapter.current);
         const released = funcsBetaIsReleased(chapter);
         const label = chapter.label || `Chapter ${chapter.n}`;
-        const title = current ? (lessonTitle || chapter.title || null) : null;
+        const currentLessonTitle = lessonTitle || chapter.title || null;
+        const title = current && currentLessonTitle
+          ? `Lesson${lessonNumber ? ` ${lessonNumber}` : ''} · ${currentLessonTitle}`
+          : null;
         const selectorEnabled = current && released && hasLessonSelector;
         const styles = {
           minWidth: 96,
@@ -263,6 +267,7 @@ function TBFlowShell({
         {chapters ? (
           <TBChapterStrip
             chapters={chapters}
+            lessonNumber={lessonRelease?.number}
             lessonTitle={title}
             hasLessonSelector={hasLessonSelector}
             lessonSelectorOpen={lessonSelectorOpen}
@@ -777,8 +782,42 @@ function TBExampleFirstCycleFlow({ title, kicker, intro, cycles }) {
   );
 }
 
+function tbInitialJourneyState() {
+  return { active: 0, highestUnlocked: 0 };
+}
+
+function tbJourneyTransition(state, event, pageCount) {
+  const lastIndex = Math.max(0, pageCount - 1);
+  const current = {
+    active: Math.max(0, Math.min(lastIndex, state.active)),
+    highestUnlocked: Math.max(0, Math.min(lastIndex, state.highestUnlocked)),
+  };
+
+  if (event.type === 'next') {
+    const next = Math.min(lastIndex, current.active + 1);
+    return { active: next, highestUnlocked: Math.max(current.highestUnlocked, next) };
+  }
+  if (event.type === 'back') {
+    return { ...current, active: Math.max(0, current.active - 1) };
+  }
+  if (
+    event.type === 'select' &&
+    Number.isInteger(event.index) &&
+    event.index >= 0 &&
+    event.index <= current.highestUnlocked
+  ) {
+    return { ...current, active: event.index };
+  }
+  return current;
+}
+
+function tbJourneyStepLocked(state, index) {
+  return index > state.highestUnlocked;
+}
+
 function TBPageSequence({ title, kicker, chapterNav, lessonRelease, pages, learningTarget, availableSyntax, lessonSelector }) {
-  const [active, setActive] = React.useState(0);
+  const [journey, setJourney] = React.useState(tbInitialJourneyState);
+  const { active, highestUnlocked } = journey;
   const [pageControlsState, setPageControlsState] = React.useState({ active: 0, controls: {} });
   const [pageSteps, setPageSteps] = React.useState({});
   const [footerStacked, setFooterStacked] = React.useState(false);
@@ -794,8 +833,12 @@ function TBPageSequence({ title, kicker, chapterNav, lessonRelease, pages, learn
   const hasInternalSteps = stepCount > 1;
   const atLastStep = currentStep >= stepCount - 1;
 
-  const goPrevPage = React.useCallback(() => setActive(prev => Math.max(0, prev - 1)), []);
-  const goNextPage = React.useCallback(() => setActive(prev => Math.min(pages.length - 1, prev + 1)), [pages.length]);
+  const goPrevPage = React.useCallback(() => {
+    setJourney(prev => tbJourneyTransition(prev, { type: 'back' }, pages.length));
+  }, [pages.length]);
+  const goNextPage = React.useCallback(() => {
+    setJourney(prev => tbJourneyTransition(prev, { type: 'next' }, pages.length));
+  }, [pages.length]);
   const registerControls = React.useCallback((controls) => {
     setPageControlsState({ active, controls: controls || {} });
   }, [active]);
@@ -826,6 +869,7 @@ function TBPageSequence({ title, kicker, chapterNav, lessonRelease, pages, learn
 
   const sequence = React.useMemo(() => ({
     active,
+    highestUnlocked,
     pageCount: pages.length,
     currentStep,
     stepCount,
@@ -835,7 +879,7 @@ function TBPageSequence({ title, kicker, chapterNav, lessonRelease, pages, learn
     goNextPage,
     setCurrentStep,
     registerControls,
-  }), [active, currentStep, pages.length, registerControls, goNextPage, goPrevPage, setCurrentStep, stepCount]);
+  }), [active, currentStep, highestUnlocked, pages.length, registerControls, goNextPage, goPrevPage, setCurrentStep, stepCount]);
 
   const pageControls = pageControlsState.active === active ? pageControlsState.controls : {};
   const defaultCanBack = hasInternalSteps ? currentStep > 0 || active > 0 : active > 0;
@@ -984,12 +1028,25 @@ function TBPageSequence({ title, kicker, chapterNav, lessonRelease, pages, learn
           gap: 2px;
         }
 
+        .tb-page-sequence-tab:disabled {
+          cursor: not-allowed;
+        }
+
         .tb-page-sequence-tab-title {
           font-size: 11.8px;
           font-weight: 800;
           line-height: 1.1;
           color: #1e293b;
           white-space: nowrap;
+        }
+
+        .tb-page-sequence-tab-lock {
+          max-width: 148px;
+          color: #64748b;
+          font-size: 9px;
+          font-weight: 700;
+          line-height: 1.15;
+          white-space: normal;
         }
 
         .tb-page-sequence-controls {
@@ -1157,18 +1214,43 @@ function TBPageSequence({ title, kicker, chapterNav, lessonRelease, pages, learn
               const itemStepCount = item.stepCount || 1;
               const itemStep = Math.min(pageSteps[item.id] || 0, itemStepCount - 1);
               const itemHasSteps = itemStepCount > 1;
+              const locked = tbJourneyStepLocked(journey, i);
+              const lockReason = locked
+                ? `Complete ${pages[i - 1].title} to unlock this Step.`
+                : null;
+              const journeyLabel = item.phaseNumber && item.phaseStepNumber
+                ? `Phase ${item.phaseNumber}: ${item.phaseTitle}, Step ${item.phaseStepNumber} of ${item.phaseStepCount}`
+                : item.kicker || `Page ${i + 1}`;
               return (
-                <button key={item.id} type="button" className="tb-page-sequence-tab" onClick={() => setActive(i)} style={{
-                  border: i === active ? '1px solid #2563eb' : '1px solid #dbe4ef',
-                  background: i === active ? '#eff6ff' : '#fff',
-                }}>
+                <button
+                  key={item.id}
+                  type="button"
+                  className="tb-page-sequence-tab"
+                  disabled={locked}
+                  aria-disabled={locked ? 'true' : undefined}
+                  aria-current={i === active ? 'step' : undefined}
+                  aria-label={`${journeyLabel}: ${item.title}${lockReason ? `. ${lockReason}` : ''}`}
+                  onClick={() => {
+                    setJourney(prev => tbJourneyTransition(prev, { type: 'select', index: i }, pages.length));
+                  }}
+                  style={{
+                    border: i === active ? '1px solid #2563eb' : '1px solid #dbe4ef',
+                    background: i === active ? '#eff6ff' : locked ? '#f8fafc' : '#fff',
+                    opacity: locked ? 0.58 : 1,
+                  }}
+                >
                   <span style={{
                     fontSize: 8.5, fontWeight: 800, color: i === active ? '#2563eb' : '#94a3b8',
                     textTransform: 'uppercase', letterSpacing: '0.08em',
-                  }}>{item.kicker || `Page ${i + 1}`}</span>
+                  }}>
+                    {item.phaseNumber && item.phaseStepNumber
+                      ? `Phase ${item.phaseNumber} · Step ${item.phaseStepNumber}/${item.phaseStepCount}`
+                      : item.kicker || `Page ${i + 1}`}
+                  </span>
                   <span className="tb-page-sequence-tab-title">
                     {item.title}
                   </span>
+                  {locked && <span className="tb-page-sequence-tab-lock">Complete prior Step</span>}
                   {itemHasSteps && (
                     <span style={{
                       display: 'grid', gridTemplateColumns: 'auto 1fr', gap: 6,
@@ -1178,7 +1260,7 @@ function TBPageSequence({ title, kicker, chapterNav, lessonRelease, pages, learn
                         fontFamily: "'JetBrains Mono', monospace", fontSize: 9,
                         color: i === active ? '#2563eb' : '#94a3b8', fontWeight: 700,
                         whiteSpace: 'nowrap',
-                      }}>step {itemStep}/{itemStepCount - 1}</span>
+                      }}>progress {itemStep}/{itemStepCount - 1}</span>
                       <span style={{ display: 'flex', gap: 2 }}>
                         {Array.from({ length: itemStepCount }).map((_, dotIndex) => (
                           <span key={dotIndex} style={{
@@ -1422,6 +1504,9 @@ Object.assign(window, {
   TBTransferCheck,
   TBCycleButton,
   TBExampleFirstCycleFlow,
+  tbInitialJourneyState,
+  tbJourneyTransition,
+  tbJourneyStepLocked,
   TBPageSequence,
   TBInlineCycleReadingPage,
   TBQuizFrame,

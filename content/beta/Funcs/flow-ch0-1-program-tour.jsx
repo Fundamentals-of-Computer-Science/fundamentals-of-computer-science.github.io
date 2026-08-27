@@ -275,15 +275,15 @@ const CH0_PROGRAM_TOUR_LESSON = {
 
   flow: {
     sequence: [
-      { id: 'intro-start', blockType: 'intro', intro: 'start', kicker: 'Start', title: 'How This Lesson Works' },
-      { id: 'goal', blockType: 'fullExample', kicker: 'Example', title: 'Full Example' },
-      { id: 'intro-pre-quiz', blockType: 'intro', intro: 'preQuiz', kicker: 'Prepare', title: 'Pre-Quiz Guide' },
-      { id: 'pre-quiz', blockType: 'preQuiz', kicker: 'Check', title: 'Pre-Quiz' },
-      { id: 'main-lesson', blockType: 'mainLesson', kicker: 'Read', title: 'Main Lesson' },
-      { id: 'intro-post-quiz', blockType: 'intro', intro: 'postQuiz', kicker: 'Prepare', title: 'Try a New Program' },
-      { id: 'rigorous-quiz', blockType: 'rigorousQuiz', kicker: 'Check', title: 'Post-Reading Quiz' },
-      { id: 'intro-exercises', blockType: 'intro', intro: 'exercises', kicker: 'Prepare', title: 'Practice Independently' },
-      { id: 'exercises', blockType: 'exercises', kicker: 'Practice', title: 'Exercises' },
+      { id: 'intro-start', phaseId: 'full-example', blockType: 'intro', intro: 'start', kicker: 'Start', title: 'How This Lesson Works' },
+      { id: 'goal', phaseId: 'full-example', blockType: 'fullExample', kicker: 'Example', title: 'Full Example' },
+      { id: 'intro-pre-quiz', phaseId: 'pre-quiz', blockType: 'intro', intro: 'preQuiz', kicker: 'Prepare', title: 'Pre-Quiz Guide' },
+      { id: 'pre-quiz', phaseId: 'pre-quiz', blockType: 'preQuiz', kicker: 'Check', title: 'Pre-Quiz' },
+      { id: 'main-lesson', phaseId: 'main-lesson', blockType: 'mainLesson', kicker: 'Read', title: 'Main Lesson' },
+      { id: 'intro-post-quiz', phaseId: 'post-reading-quiz', blockType: 'intro', intro: 'postQuiz', kicker: 'Prepare', title: 'Try a New Program' },
+      { id: 'rigorous-quiz', phaseId: 'post-reading-quiz', blockType: 'rigorousQuiz', kicker: 'Check', title: 'Post-Reading Quiz' },
+      { id: 'intro-exercises', phaseId: 'exercises', blockType: 'intro', intro: 'exercises', kicker: 'Prepare', title: 'Practice Independently' },
+      { id: 'exercises', phaseId: 'exercises', blockType: 'exercises', kicker: 'Practice', title: 'Exercises' },
     ],
 
     intros: {

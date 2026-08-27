@@ -143,7 +143,7 @@ function FlowGoalStage({ lesson, chrome, sequence, navigation }) {
   const controls = {
     tone: started ? 'run' : 'read',
     backLabel: started
-      ? 'Back: previous step'
+      ? 'Back: previous view'
       : navigation?.prev ? flowNavigationLabel('Back', navigation.prev, 'previous page') : 'previous page',
     canBack: started || Boolean(navigation?.prev && sequence?.goPrevPage),
     nextLabel: !started
@@ -680,12 +680,20 @@ function FlowExercisesStage({ lesson, chrome, sequence, navigation }) {
   );
 }
 
+const FLOW_LESSON_PHASES = [
+  { id: 'full-example', title: 'Full Example', blockType: 'fullExample' },
+  { id: 'pre-quiz', title: 'Pre-Quiz', blockType: 'preQuiz' },
+  { id: 'main-lesson', title: 'Main Lesson', blockType: 'mainLesson' },
+  { id: 'post-reading-quiz', title: 'Post-Reading Quiz', blockType: 'rigorousQuiz' },
+  { id: 'exercises', title: 'Exercises', blockType: 'exercises' },
+];
+
 const FLOW_LESSON_STAGES = [
-  { id: 'goal', kicker: 'Example', title: 'Goal Introduction', blockType: 'fullExample', component: FlowGoalStage },
-  { id: 'pre-quiz', kicker: 'Check', title: 'Pre-Quiz', blockType: 'preQuiz', component: FlowPreQuizStage },
-  { id: 'main-lesson', kicker: 'Lesson', title: 'Main Lesson', blockType: 'mainLesson', component: FlowMainLessonStage },
-  { id: 'rigorous-quiz', kicker: 'Quiz', title: 'Rigorous Quiz', blockType: 'rigorousQuiz', component: FlowRigorousQuizStage },
-  { id: 'exercises', kicker: 'Practice', title: 'Exercises', blockType: 'exercises', component: FlowExercisesStage },
+  { id: 'goal', phaseId: 'full-example', kicker: 'Example', title: 'Goal Introduction', blockType: 'fullExample', component: FlowGoalStage },
+  { id: 'pre-quiz', phaseId: 'pre-quiz', kicker: 'Check', title: 'Pre-Quiz', blockType: 'preQuiz', component: FlowPreQuizStage },
+  { id: 'main-lesson', phaseId: 'main-lesson', kicker: 'Lesson', title: 'Main Lesson', blockType: 'mainLesson', component: FlowMainLessonStage },
+  { id: 'rigorous-quiz', phaseId: 'post-reading-quiz', kicker: 'Quiz', title: 'Rigorous Quiz', blockType: 'rigorousQuiz', component: FlowRigorousQuizStage },
+  { id: 'exercises', phaseId: 'exercises', kicker: 'Practice', title: 'Exercises', blockType: 'exercises', component: FlowExercisesStage },
 ];
 
 const FLOW_LESSON_RENDERERS = {
@@ -697,12 +705,38 @@ const FLOW_LESSON_RENDERERS = {
   exercises: FlowExercisesStage,
 };
 
+function flowAnnotatePhaseSteps(stages) {
+  const phaseById = new Map(FLOW_LESSON_PHASES.map((phase, index) => [phase.id, { ...phase, number: index + 1 }]));
+  const phaseByBlockType = new Map(Array.from(phaseById.values(), phase => [phase.blockType, phase]));
+  const resolved = stages.map(stage => {
+    const phase = phaseById.get(stage.phaseId) || phaseByBlockType.get(stage.blockType);
+    return phase ? {
+      ...stage,
+      phaseId: phase.id,
+      phaseNumber: phase.number,
+      phaseTitle: phase.title,
+      phaseCount: FLOW_LESSON_PHASES.length,
+    } : { ...stage };
+  });
+  const phaseStepCounts = resolved.reduce((counts, stage) => {
+    if (stage.phaseId) counts.set(stage.phaseId, (counts.get(stage.phaseId) || 0) + 1);
+    return counts;
+  }, new Map());
+  const nextStepByPhase = new Map();
+  return resolved.map(stage => {
+    if (!stage.phaseId) return stage;
+    const stepNumber = (nextStepByPhase.get(stage.phaseId) || 0) + 1;
+    nextStepByPhase.set(stage.phaseId, stepNumber);
+    return { ...stage, stepNumber, stepCount: phaseStepCounts.get(stage.phaseId) };
+  });
+}
+
 function flowSequenceDescriptors(lesson) {
   const authored = lesson.flow?.sequence;
   if (!Array.isArray(authored)) {
-    return FLOW_LESSON_STAGES.map(({ component, ...stage }) => ({ ...stage }));
+    return flowAnnotatePhaseSteps(FLOW_LESSON_STAGES.map(({ component, ...stage }) => ({ ...stage })));
   }
-  return authored.map(stage => {
+  return flowAnnotatePhaseSteps(authored.map(stage => {
     const canonical = FLOW_LESSON_STAGES.find(candidate => candidate.blockType === stage.blockType);
     const { component, ...canonicalData } = canonical || {};
     return {
@@ -712,7 +746,7 @@ function flowSequenceDescriptors(lesson) {
       kicker: stage.kicker || canonicalData.kicker || 'Introduction',
       title: stage.title || canonicalData.title || 'Introduction',
     };
-  });
+  }));
 }
 
 function flowResolveLessonStages(lesson) {
@@ -797,6 +831,7 @@ function flowValidateLesson(lesson) {
       missing.push('flow.sequence[]');
     } else {
       const knownTypes = new Set(Object.keys(FLOW_LESSON_RENDERERS));
+      const knownPhaseIds = FLOW_LESSON_PHASES.map(phase => phase.id);
       const ids = new Set();
       flow.sequence.forEach((page, index) => {
         if (!page?.id) missing.push(`flow.sequence[${index}].id`);
@@ -806,6 +841,13 @@ function flowValidateLesson(lesson) {
         if (!knownTypes.has(page?.blockType)) {
           missing.push(`flow.sequence[${index}].blockType`);
           return;
+        }
+        if (!knownPhaseIds.includes(page.phaseId)) {
+          missing.push(`flow.sequence[${index}].phaseId`);
+        }
+        const canonicalPhase = FLOW_LESSON_PHASES.find(phase => phase.blockType === page.blockType);
+        if (canonicalPhase && page.phaseId !== canonicalPhase.id) {
+          missing.push(`flow.sequence[${index}].phaseId for ${page.blockType}`);
         }
         if (page.blockType === 'intro') {
           if (!page.intro) missing.push(`flow.sequence[${index}].intro`);
@@ -825,6 +867,10 @@ function flowValidateLesson(lesson) {
         .filter(index => index >= 0);
       if (canonicalOrder.some((value, index) => index > 0 && value <= canonicalOrder[index - 1])) {
         missing.push('flow.sequence canonical stage order');
+      }
+      const phaseOrder = flow.sequence.map(page => knownPhaseIds.indexOf(page.phaseId));
+      if (phaseOrder.some((value, index) => value < 0 || (index > 0 && value < phaseOrder[index - 1]))) {
+        missing.push('flow.sequence phase order');
       }
     }
   }
@@ -856,6 +902,12 @@ function FlowLessonSequence({ lesson }) {
         id: stage.id,
         kicker: stage.kicker,
         title: stage.title,
+        phaseId: stage.phaseId,
+        phaseNumber: stage.phaseNumber,
+        phaseTitle: stage.phaseTitle,
+        phaseCount: stage.phaseCount,
+        phaseStepNumber: stage.stepNumber,
+        phaseStepCount: stage.stepCount,
         component: FlowSequenceStage,
       };
     });
@@ -879,6 +931,6 @@ function FlowLessonSequence({ lesson }) {
 
 Object.assign(window, {
   flowBlock, flowNavigationLabel, flowGoalSteps, FlowIntroStage, FlowGoalStage, FlowPreQuizStage, FlowLessonCheck, FlowMainLessonStage,
-  FlowRigorousQuizStage, FlowExercisesStage, FLOW_LESSON_STAGES, FLOW_LESSON_RENDERERS,
-  flowSequenceDescriptors, flowResolveLessonStages, flowResolveLessonRelease, flowValidateLesson, FlowLessonSequence,
+  FlowRigorousQuizStage, FlowExercisesStage, FLOW_LESSON_PHASES, FLOW_LESSON_STAGES, FLOW_LESSON_RENDERERS,
+  flowAnnotatePhaseSteps, flowSequenceDescriptors, flowResolveLessonStages, flowResolveLessonRelease, flowValidateLesson, FlowLessonSequence,
 });
