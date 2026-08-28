@@ -26,6 +26,11 @@ const FLOW_RESPONSIVE_STYLES = `
     outline-offset: 2px;
   }
 
+  .flow-goal-code,
+  .flow-rigorous-code {
+    overflow-x: hidden !important;
+  }
+
   @media (max-width: 760px) {
     .flow-goal-layout,
     .flow-rigorous-layout {
@@ -39,7 +44,8 @@ const FLOW_RESPONSIVE_STYLES = `
     .flow-rigorous-code {
       border-right: 0 !important;
       border-bottom: 1px solid #e2e6ee;
-      overflow: visible !important;
+      overflow-y: visible !important;
+      overflow-x: hidden !important;
     }
 
     .flow-goal-state,
@@ -73,12 +79,23 @@ const FLOW_RESPONSIVE_STYLES = `
     }
 
     .flow-prequiz-category .funcs-subgoal-tag {
+      max-width: 100%;
+      min-width: 0;
       white-space: normal !important;
+    }
+
+    .flow-prequiz-category button {
+      max-width: 100%;
+      min-width: 0;
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
 
     .flow-prequiz-category .funcs-subgoal-tag > :last-child {
       overflow: visible !important;
       text-overflow: clip !important;
+      white-space: normal !important;
+      overflow-wrap: anywhere;
     }
   }
 `;

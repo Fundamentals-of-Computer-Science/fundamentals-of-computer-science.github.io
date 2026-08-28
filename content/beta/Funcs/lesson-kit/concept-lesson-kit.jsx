@@ -701,10 +701,9 @@ function FuncsCodeLineSource({ text, tokenSpec, onDef }) {
       style={{
         minWidth: 0,
         flex: '1 1 auto',
-        overflowX: 'auto',
+        overflowX: 'visible',
         overflowY: 'hidden',
         whiteSpace: 'nowrap',
-        scrollbarWidth: 'thin',
       }}
     >
       {funcsTokenPieces(text || '', tokenSpec).map((piece, idx) => piece.tone ? (
@@ -1322,7 +1321,10 @@ function FuncsCodeBlock({
   }
 
   return (
-    <React.Fragment>
+    <div
+      className="funcs-code-block-scroll"
+      style={{ minWidth: 0, maxWidth: '100%', overflowX: 'auto', overflowY: 'hidden' }}
+    >
       {lines.map((line, i) => {
         const lineKey = funcsCodeLineKey(line, i);
         const scopedKeys = (Array.isArray(line.scope) ? line.scope : [])
@@ -1349,7 +1351,7 @@ function FuncsCodeBlock({
           />
         );
       })}
-    </React.Fragment>
+    </div>
   );
 }
 
@@ -2132,7 +2134,7 @@ function FuncsFullExamplePage({ sequence, lesson }) {
               </div>
             </div>
           )}
-          <div style={{ flex: 1, overflow: 'auto', paddingTop: 8 }}>
+          <div style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden', paddingTop: 8 }}>
             <FuncsCodeBlock
               code={fullExample.code}
               translations={fullExample.translations}
@@ -2293,7 +2295,8 @@ function FuncsQuizWorkspace({
           border: 1px solid #e2e8f0;
           border-radius: 8px;
           background: #f8fafc;
-          overflow: auto;
+          overflow-y: auto;
+          overflow-x: hidden;
           max-height: calc(100vh - 220px);
           min-width: 0;
         }
@@ -2304,7 +2307,7 @@ function FuncsQuizWorkspace({
 
         .funcs-quiz-code-body {
           padding: 10px 0 8px;
-          min-width: max-content;
+          min-width: 0;
         }
 
         .funcs-quiz-flow {

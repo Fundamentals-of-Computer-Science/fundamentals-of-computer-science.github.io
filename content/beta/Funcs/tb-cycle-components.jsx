@@ -815,17 +815,57 @@ function tbJourneyStepLocked(state, index) {
   return index > state.highestUnlocked;
 }
 
+function tbJourneyProgress(pages, active) {
+  const safePages = Array.isArray(pages) && pages.length ? pages : [{}];
+  const safeActive = Math.max(0, Math.min(safePages.length - 1, active || 0));
+  const current = safePages[safeActive] || {};
+  const phaseCount = safePages.reduce((highest, item) => (
+    Math.max(highest, Number(item.phaseNumber) || 0)
+  ), 0) || 1;
+
+  return {
+    phaseNumber: Number(current.phaseNumber) || safeActive + 1,
+    phaseCount,
+    phaseTitle: current.phaseTitle || current.kicker || current.title || 'Lesson',
+    stepNumber: Number(current.phaseStepNumber ?? current.stepNumber) || 1,
+    stepCount: Number(current.phaseStepCount ?? current.stepCount) || 1,
+    overallPosition: safeActive + 1,
+    overallCount: safePages.length,
+  };
+}
+
+function tbActionPresentation(authoredLabel, actionRole = 'primary') {
+  const raw = String(authoredLabel || '').trim();
+  const rules = actionRole === 'back'
+    ? [{ label: 'Back', pattern: /^(?:back|previous(?:\s+(?:line|view))?)(?:\s*[:—-]\s*|\s+)?/i }]
+    : [
+      { label: 'Run line', pattern: /^run(?:\s+next)?\s+line(?:\s*[:—-]\s*|\s+)?/i },
+      { label: 'Check', pattern: /^check(?:\s*[:—-]\s*|\s+)?/i },
+      { label: 'Try again', pattern: /^(?:try again|retry)(?:\s*[:—-]\s*|\s+)?/i },
+      { label: 'Reveal', pattern: /^(?:reveal|show(?:\s+(?:the\s+)?(?:answer|model answer))?)(?:\s*[:—-]\s*|\s+)?/i },
+      { label: 'Continue', pattern: /^(?:continue|next)(?:\s*[:—-]\s*|\s+)?/i },
+    ];
+  const fallbackLabel = actionRole === 'back' ? 'Back' : 'Continue';
+  const rule = rules.find(candidate => candidate.pattern.test(raw));
+  const label = rule?.label || fallbackLabel;
+  const detail = rule ? raw.replace(rule.pattern, '').trim() : raw;
+
+  return {
+    label,
+    detail,
+    ariaLabel: detail ? `${label}: ${detail}` : label,
+  };
+}
+
 function TBPageSequence({ title, kicker, chapterNav, lessonRelease, pages, learningTarget, availableSyntax, lessonSelector }) {
   const [journey, setJourney] = React.useState(tbInitialJourneyState);
   const { active, highestUnlocked } = journey;
   const [pageControlsState, setPageControlsState] = React.useState({ active: 0, controls: {} });
   const [pageSteps, setPageSteps] = React.useState({});
-  const [footerStacked, setFooterStacked] = React.useState(false);
+  const [stagesOpen, setStagesOpen] = React.useState(false);
   const [lessonSelectorOpen, setLessonSelectorOpen] = React.useState(false);
-  const footerRef = React.useRef(null);
-  const tabsRef = React.useRef(null);
-  const controlsRef = React.useRef(null);
   const contentRef = React.useRef(null);
+  const stagesTriggerRef = React.useRef(null);
   const page = pages[active];
   const PageComponent = page.component;
   const stepCount = page.stepCount || 1;
@@ -884,10 +924,10 @@ function TBPageSequence({ title, kicker, chapterNav, lessonRelease, pages, learn
   const pageControls = pageControlsState.active === active ? pageControlsState.controls : {};
   const defaultCanBack = hasInternalSteps ? currentStep > 0 || active > 0 : active > 0;
   const defaultCanNext = hasInternalSteps ? active < pages.length - 1 || !atLastStep : active < pages.length - 1;
-  const defaultBackLabel = hasInternalSteps && currentStep > 0 ? 'Previous line' : 'Back';
+  const defaultBackLabel = 'Back';
   const defaultNextLabel = hasInternalSteps && !atLastStep
-    ? 'Run next line'
-    : active === pages.length - 1 ? 'Done' : 'Next';
+    ? 'Run line'
+    : 'Continue';
   const defaultStatus = hasInternalSteps ? `${currentStep} of ${stepCount - 1}` : `${active + 1} of ${pages.length}`;
   const canBack = pageControls.canBack ?? defaultCanBack;
   const canNext = pageControls.canNext ?? defaultCanNext;
@@ -896,56 +936,15 @@ function TBPageSequence({ title, kicker, chapterNav, lessonRelease, pages, learn
   const statusLabel = pageControls.status || defaultStatus;
   const runPrev = pageControls.onBack || goPrev;
   const runNext = pageControls.onNext || goNext;
-
-  const measureFooterStack = React.useCallback(() => {
-    const footer = footerRef.current;
-    const tabs = tabsRef.current;
-    const controls = controlsRef.current;
-    if (!footer || !tabs || !controls) return;
-
-    const readGap = (element) => {
-      const styles = window.getComputedStyle(element);
-      return parseFloat(styles.columnGap || styles.gap || '0') || 0;
-    };
-
-    const footerStyles = window.getComputedStyle(footer);
-    const horizontalPadding =
-      (parseFloat(footerStyles.paddingLeft) || 0) +
-      (parseFloat(footerStyles.paddingRight) || 0);
-    const availableWidth = footer.clientWidth - horizontalPadding;
-    const tabsGap = readGap(tabs);
-    const tabButtons = Array.from(tabs.children);
-    const tabsNeeded = tabButtons.reduce((sum, item) => (
-      sum + item.getBoundingClientRect().width
-    ), 0) + Math.max(0, tabButtons.length - 1) * tabsGap;
-    const controlsNeeded = controls.getBoundingClientRect().width;
-    const requiredWidth = tabsNeeded + controlsNeeded + readGap(footer);
-
-    setFooterStacked(prev => {
-      const buffer = prev ? 28 : 0;
-      const shouldStack = requiredWidth > availableWidth - buffer;
-      return prev === shouldStack ? prev : shouldStack;
-    });
-  }, []);
-
-  React.useLayoutEffect(() => {
-    measureFooterStack();
-    const targets = [footerRef.current, tabsRef.current, controlsRef.current].filter(Boolean);
-    const resizeObserver = typeof ResizeObserver !== 'undefined'
-      ? new ResizeObserver(measureFooterStack)
-      : null;
-    targets.forEach(target => resizeObserver && resizeObserver.observe(target));
-    window.addEventListener('resize', measureFooterStack);
-
-    return () => {
-      window.removeEventListener('resize', measureFooterStack);
-      if (resizeObserver) resizeObserver.disconnect();
-    };
-  }, [measureFooterStack]);
-
-  React.useLayoutEffect(() => {
-    measureFooterStack();
-  }, [active, currentStep, measureFooterStack, statusLabel, backLabel, nextLabel]);
+  const progress = React.useMemo(() => tbJourneyProgress(pages, active), [active, pages]);
+  const backAction = React.useMemo(
+    () => tbActionPresentation(backLabel, 'back'),
+    [backLabel],
+  );
+  const nextAction = React.useMemo(
+    () => tbActionPresentation(nextLabel, 'primary'),
+    [nextLabel],
+  );
 
   React.useLayoutEffect(() => {
     if (contentRef.current) {
@@ -953,6 +952,7 @@ function TBPageSequence({ title, kicker, chapterNav, lessonRelease, pages, learn
       contentRef.current.scrollLeft = 0;
     }
     setLessonSelectorOpen(false);
+    setStagesOpen(false);
   }, [active]);
 
   return (
@@ -991,41 +991,110 @@ function TBPageSequence({ title, kicker, chapterNav, lessonRelease, pages, learn
           background: #fff;
           padding: 8px 10px;
           display: grid;
-          grid-template-columns: minmax(0, 1fr) auto;
+          grid-template-columns: minmax(0, 1fr) minmax(244px, 320px);
           gap: 10px;
           align-items: center;
+          min-width: 0;
+        }
+
+        .tb-page-sequence-progress {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) auto;
+          gap: 6px 10px;
+          align-items: center;
+          min-width: 0;
+        }
+
+        .tb-page-sequence-progress-copy {
+          min-width: 0;
+          display: flex;
+          align-items: baseline;
+          flex-wrap: wrap;
+          gap: 2px 8px;
+        }
+
+        .tb-page-sequence-progress-phase {
+          color: #2563eb;
+          font-size: 9px;
+          font-weight: 900;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+        }
+
+        .tb-page-sequence-progress-title {
+          min-width: 0;
+          color: #1e293b;
+          font-size: 12px;
+          line-height: 1.2;
+          overflow-wrap: anywhere;
+        }
+
+        .tb-page-sequence-progress-step {
+          color: #64748b;
+          font-family: 'JetBrains Mono', monospace;
+          font-size: 9.5px;
+          font-weight: 700;
+        }
+
+        .tb-page-sequence-progress-track {
+          grid-column: 1 / -1;
+          height: 4px;
+          overflow: hidden;
+          border-radius: 999px;
+          background: #e2e8f0;
+        }
+
+        .tb-page-sequence-progress-value {
+          display: block;
+          height: 100%;
+          border-radius: inherit;
+          background: #2563eb;
+          transition: width 160ms ease;
+        }
+
+        .tb-page-sequence-stages-trigger,
+        .tb-page-syntax-trigger {
+          border: 1px solid #bfdbfe;
+          border-radius: 6px;
+          background: #eff6ff;
+          color: #1d4ed8;
+          padding: 5px 10px;
+          font-size: 11px;
+          font-weight: 850;
+          cursor: pointer;
+        }
+
+        .tb-page-sequence-stages-trigger {
+          min-height: 31px;
+          white-space: normal;
         }
 
         .tb-page-sequence-tabs {
-          display: flex;
+          grid-column: 1 / -1;
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
           gap: 7px;
+          width: 100%;
           min-width: 0;
-          overflow-x: auto;
-          overflow-y: hidden;
-          padding-bottom: 1px;
-          scrollbar-gutter: auto;
-          scrollbar-width: thin;
-        }
-
-        .tb-page-sequence-tabs::-webkit-scrollbar {
-          height: 6px;
-        }
-
-        .tb-page-sequence-tabs::-webkit-scrollbar-thumb {
-          background: #cbd5e1;
-          border-radius: 999px;
+          max-height: min(38vh, 300px);
+          overflow-x: hidden;
+          overflow-y: auto;
+          padding: 8px;
+          border: 1px solid #dbe4ef;
+          border-radius: 8px;
+          background: #f8fafc;
         }
 
         .tb-page-sequence-tab {
-          flex: 0 0 max-content;
-          width: max-content;
-          min-width: max-content;
+          width: 100%;
+          min-width: 0;
           border-radius: 7px;
           padding: 6px 9px;
           text-align: left;
           cursor: pointer;
           display: grid;
           gap: 2px;
+          overflow-wrap: anywhere;
         }
 
         .tb-page-sequence-tab:disabled {
@@ -1037,7 +1106,8 @@ function TBPageSequence({ title, kicker, chapterNav, lessonRelease, pages, learn
           font-weight: 800;
           line-height: 1.1;
           color: #1e293b;
-          white-space: nowrap;
+          white-space: normal;
+          overflow-wrap: anywhere;
         }
 
         .tb-page-sequence-tab-lock {
@@ -1051,18 +1121,18 @@ function TBPageSequence({ title, kicker, chapterNav, lessonRelease, pages, learn
 
         .tb-page-sequence-controls {
           display: grid;
-          grid-template-columns: 136px 136px;
+          grid-template-columns: repeat(2, minmax(92px, 1fr));
           grid-template-rows: auto auto;
           align-items: center;
           gap: 5px 8px;
           justify-content: end;
-          width: 280px;
-          min-width: 280px;
+          width: 100%;
+          min-width: 0;
         }
 
         .tb-page-sequence-control-status {
           grid-column: 1 / -1;
-          justify-self: center;
+          justify-self: stretch;
           max-width: 100%;
           font-family: 'JetBrains Mono', monospace;
           font-size: 9.5px;
@@ -1070,11 +1140,17 @@ function TBPageSequence({ title, kicker, chapterNav, lessonRelease, pages, learn
           color: #64748b;
           background: #f1f5f9;
           border: 1px solid #e2e8f0;
-          border-radius: 999px;
-          padding: 2px 9px;
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
+          border-radius: 7px;
+          padding: 3px 8px;
+          white-space: normal;
+          overflow-wrap: anywhere;
+          text-align: center;
+        }
+
+        .tb-page-sequence-action-detail {
+          color: #475569;
+          font-family: 'Source Sans 3', sans-serif;
+          font-weight: 650;
         }
 
         .tb-page-sequence-control-button {
@@ -1083,105 +1159,29 @@ function TBPageSequence({ title, kicker, chapterNav, lessonRelease, pages, learn
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
+          white-space: normal;
+          overflow-wrap: anywhere;
         }
 
         .tb-page-syntax-trigger {
-          border: 1px solid #bfdbfe;
-          border-radius: 6px;
-          background: #eff6ff;
-          color: #1d4ed8;
           min-height: 29px;
-          padding: 5px 10px;
-          font-size: 11px;
-          font-weight: 850;
-          cursor: pointer;
         }
 
-        .tb-page-sequence-footer-stacked {
-          grid-template-columns: 1fr;
-          gap: 7px;
-          padding: 7px 9px 8px;
-          justify-items: stretch;
-        }
-
-        .tb-page-sequence-footer-stacked .tb-page-sequence-controls {
-          order: 1;
-          grid-template-columns: minmax(76px, 1fr) minmax(96px, 136px) minmax(104px, 148px);
-          grid-template-rows: auto;
-          align-items: center;
-          justify-content: stretch;
-          width: min(100%, 720px);
-          min-width: 0;
-          justify-self: center;
-        }
-
-        .tb-page-sequence-footer-stacked .tb-page-sequence-control-status {
-          grid-column: auto;
-          justify-self: stretch;
-          text-align: center;
-        }
-
-        .tb-page-sequence-footer-stacked .tb-page-sequence-tabs {
-          order: 2;
-          width: 100%;
-          justify-self: center;
-          justify-content: flex-start;
-          flex-wrap: nowrap;
-          overflow-x: auto;
-          overflow-y: hidden;
-          padding-bottom: 2px;
-          scrollbar-width: none;
-        }
-
-        .tb-page-sequence-footer-stacked .tb-page-sequence-tabs::-webkit-scrollbar {
-          display: none;
-        }
-
-        .tb-page-sequence-footer-stacked .tb-page-sequence-tab {
-          flex: 0 0 142px;
-          width: 142px;
-          min-width: 142px;
-          max-width: 142px;
-        }
-
-        @media (max-width: 560px) {
+        @media (max-width: 680px) {
           .tb-page-sequence-footer {
             grid-template-columns: 1fr;
             gap: 6px;
             padding: 6px 8px 7px;
           }
 
-          .tb-page-sequence-tabs {
-            flex-wrap: nowrap;
-            overflow-x: auto;
-            overflow-y: hidden;
-          }
-
-          .tb-page-sequence-tab {
-            flex: 0 0 128px;
-            min-width: 128px;
-            width: 128px;
-            padding: 5px 8px;
-          }
-
           .tb-page-sequence-controls {
-            display: grid;
-            grid-template-columns: minmax(68px, 1fr) minmax(82px, 112px) minmax(92px, 124px);
-            grid-template-rows: auto;
-            width: 100%;
-            min-width: 0;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 5px;
           }
 
-          .tb-page-sequence-control-status {
-            grid-column: auto;
-            justify-self: stretch;
-            text-align: center;
-            padding-left: 6px;
-            padding-right: 6px;
+          .tb-page-sequence-tabs {
+            grid-template-columns: 1fr;
+            max-height: min(42vh, 320px);
           }
 
           .tb-page-sequence-control-button {
@@ -1191,12 +1191,8 @@ function TBPageSequence({ title, kicker, chapterNav, lessonRelease, pages, learn
           }
         }
 
-        @media (max-width: 380px) {
-          .tb-page-sequence-tab {
-            flex-basis: 120px;
-            min-width: 120px;
-            width: 120px;
-          }
+        @media (prefers-reduced-motion: reduce) {
+          .tb-page-sequence-progress-value { transition: none; }
         }
       `}</style>
       <div className="tb-page-sequence-frame">
@@ -1205,94 +1201,159 @@ function TBPageSequence({ title, kicker, chapterNav, lessonRelease, pages, learn
             {PageComponent ? <PageComponent sequence={sequence} /> : page.element}
           </div>
         </div>
-        <div
-          ref={footerRef}
-          className={`tb-page-sequence-footer${footerStacked ? ' tb-page-sequence-footer-stacked' : ''}`}
-        >
-          <div ref={tabsRef} className="tb-page-sequence-tabs">
-            {pages.map((item, i) => {
-              const itemStepCount = item.stepCount || 1;
-              const itemStep = Math.min(pageSteps[item.id] || 0, itemStepCount - 1);
-              const itemHasSteps = itemStepCount > 1;
-              const locked = tbJourneyStepLocked(journey, i);
-              const lockReason = locked
-                ? `Complete ${pages[i - 1].title} to unlock this Step.`
-                : null;
-              const journeyLabel = item.phaseNumber && item.phaseStepNumber
-                ? `Phase ${item.phaseNumber}: ${item.phaseTitle}, Step ${item.phaseStepNumber} of ${item.phaseStepCount}`
-                : item.kicker || `Page ${i + 1}`;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  className="tb-page-sequence-tab"
-                  disabled={locked}
-                  aria-disabled={locked ? 'true' : undefined}
-                  aria-current={i === active ? 'step' : undefined}
-                  aria-label={`${journeyLabel}: ${item.title}${lockReason ? `. ${lockReason}` : ''}`}
-                  onClick={() => {
-                    setJourney(prev => tbJourneyTransition(prev, { type: 'select', index: i }, pages.length));
-                  }}
-                  style={{
-                    border: i === active ? '1px solid #2563eb' : '1px solid #dbe4ef',
-                    background: i === active ? '#eff6ff' : locked ? '#f8fafc' : '#fff',
-                    opacity: locked ? 0.58 : 1,
-                  }}
-                >
-                  <span style={{
-                    fontSize: 8.5, fontWeight: 800, color: i === active ? '#2563eb' : '#94a3b8',
-                    textTransform: 'uppercase', letterSpacing: '0.08em',
-                  }}>
-                    {item.phaseNumber && item.phaseStepNumber
-                      ? `Phase ${item.phaseNumber} · Step ${item.phaseStepNumber}/${item.phaseStepCount}`
-                      : item.kicker || `Page ${i + 1}`}
-                  </span>
-                  <span className="tb-page-sequence-tab-title">
-                    {item.title}
-                  </span>
-                  {locked && <span className="tb-page-sequence-tab-lock">Complete prior Step</span>}
-                  {itemHasSteps && (
+        <footer className="tb-page-sequence-footer">
+          <section className="tb-page-sequence-progress" aria-label="Lesson progress">
+            <div className="tb-page-sequence-progress-copy">
+              <span className="tb-page-sequence-progress-phase">
+                Phase {progress.phaseNumber} of {progress.phaseCount}
+              </span>
+              <strong className="tb-page-sequence-progress-title">{progress.phaseTitle}</strong>
+              <span className="tb-page-sequence-progress-step">
+                Step {progress.stepNumber} of {progress.stepCount}
+              </span>
+            </div>
+            <button
+              ref={stagesTriggerRef}
+              type="button"
+              className="tb-page-sequence-stages-trigger"
+              aria-expanded={stagesOpen}
+              aria-controls="tb-page-sequence-all-stages"
+              onClick={() => setStagesOpen(open => !open)}
+            >
+              All stages
+            </button>
+            <div
+              className="tb-page-sequence-progress-track"
+              role="progressbar"
+              aria-label={`Current stage position: ${progress.overallPosition} of ${progress.overallCount}`}
+              aria-valuemin="1"
+              aria-valuemax={progress.overallCount}
+              aria-valuenow={progress.overallPosition}
+            >
+              <span
+                className="tb-page-sequence-progress-value"
+                style={{ width: `${(progress.overallPosition / progress.overallCount) * 100}%` }}
+              />
+            </div>
+          </section>
+          <section className="tb-page-sequence-controls" aria-label="Lesson actions">
+            <span className="tb-page-sequence-control-status">
+              {backAction.detail && (
+                <span className="tb-page-sequence-action-detail">Back: {backAction.detail} · </span>
+              )}
+              <span>{statusLabel}</span>
+              {nextAction.detail && (
+                <span className="tb-page-sequence-action-detail"> · {nextAction.label}: {nextAction.detail}</span>
+              )}
+            </span>
+            <button
+              type="button"
+              disabled={!canBack}
+              onClick={runPrev}
+              aria-label={backAction.ariaLabel}
+              className="tb-page-sequence-control-button"
+              style={{
+                border: '1px solid #dbe4ef', borderRadius: 5,
+                background: '#fff', color: '#475569', padding: '6px 10px',
+                fontSize: 11.5, fontWeight: 700, opacity: canBack ? 1 : 0.35,
+                cursor: canBack ? 'pointer' : 'default',
+              }}
+            >
+              {backAction.label}
+            </button>
+            <button
+              type="button"
+              disabled={!canNext}
+              onClick={runNext}
+              aria-label={nextAction.ariaLabel}
+              className="tb-page-sequence-control-button"
+              style={{
+                border: 'none', borderRadius: 5,
+                background: '#2563eb', color: '#fff', padding: '6px 12px',
+                fontSize: 11.5, fontWeight: 700, opacity: canNext ? 1 : 0.4,
+                cursor: canNext ? 'pointer' : 'default',
+              }}
+            >
+              {nextAction.label}
+            </button>
+          </section>
+          {stagesOpen && (
+            <nav
+              id="tb-page-sequence-all-stages"
+              className="tb-page-sequence-tabs"
+              aria-label="All lesson stages"
+            >
+              {pages.map((item, i) => {
+                const itemStepCount = item.stepCount || 1;
+                const itemStep = Math.min(pageSteps[item.id] || 0, itemStepCount - 1);
+                const itemHasSteps = itemStepCount > 1;
+                const locked = tbJourneyStepLocked(journey, i);
+                const lockReason = locked
+                  ? `Complete ${pages[i - 1].title} to unlock this Step.`
+                  : null;
+                const journeyLabel = item.phaseNumber && item.phaseStepNumber
+                  ? `Phase ${item.phaseNumber}: ${item.phaseTitle}, Step ${item.phaseStepNumber} of ${item.phaseStepCount}`
+                  : item.kicker || `Page ${i + 1}`;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className="tb-page-sequence-tab"
+                    disabled={locked}
+                    aria-disabled={locked ? 'true' : undefined}
+                    aria-current={i === active ? 'step' : undefined}
+                    aria-label={`${journeyLabel}: ${item.title}${lockReason ? `. ${lockReason}` : ''}`}
+                    onClick={() => {
+                      setJourney(prev => tbJourneyTransition(prev, { type: 'select', index: i }, pages.length));
+                      setStagesOpen(false);
+                      window.requestAnimationFrame(() => stagesTriggerRef.current?.focus());
+                    }}
+                    style={{
+                      border: i === active ? '1px solid #2563eb' : '1px solid #dbe4ef',
+                      background: i === active ? '#eff6ff' : locked ? '#f8fafc' : '#fff',
+                      opacity: locked ? 0.58 : 1,
+                    }}
+                  >
                     <span style={{
-                      display: 'grid', gridTemplateColumns: 'auto 1fr', gap: 6,
-                      alignItems: 'center', marginTop: 2,
+                      fontSize: 8.5, fontWeight: 800, color: i === active ? '#2563eb' : '#94a3b8',
+                      textTransform: 'uppercase', letterSpacing: '0.08em',
                     }}>
-                      <span style={{
-                        fontFamily: "'JetBrains Mono', monospace", fontSize: 9,
-                        color: i === active ? '#2563eb' : '#94a3b8', fontWeight: 700,
-                        whiteSpace: 'nowrap',
-                      }}>progress {itemStep}/{itemStepCount - 1}</span>
-                      <span style={{ display: 'flex', gap: 2 }}>
-                        {Array.from({ length: itemStepCount }).map((_, dotIndex) => (
-                          <span key={dotIndex} style={{
-                            width: 7, height: 3, borderRadius: 999,
-                            background: dotIndex <= itemStep
-                              ? i === active ? '#2563eb' : '#94a3b8'
-                              : '#dbe4ef',
-                          }} />
-                        ))}
-                      </span>
+                      {item.phaseNumber && item.phaseStepNumber
+                        ? `Phase ${item.phaseNumber} · Step ${item.phaseStepNumber}/${item.phaseStepCount}`
+                        : item.kicker || `Page ${i + 1}`}
                     </span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-          <div ref={controlsRef} className="tb-page-sequence-controls">
-            <span className="tb-page-sequence-control-status">{statusLabel}</span>
-            <button type="button" disabled={!canBack} onClick={runPrev} className="tb-page-sequence-control-button" style={{
-              border: '1px solid #dbe4ef', borderRadius: 5,
-              background: '#fff', color: '#475569', padding: '6px 10px',
-              fontSize: 11.5, fontWeight: 700, opacity: canBack ? 1 : 0.35,
-              cursor: canBack ? 'pointer' : 'default', whiteSpace: 'nowrap',
-            }}>{backLabel}</button>
-            <button type="button" disabled={!canNext} onClick={runNext} className="tb-page-sequence-control-button" style={{
-              border: 'none', borderRadius: 5,
-              background: '#2563eb', color: '#fff', padding: '6px 12px',
-              fontSize: 11.5, fontWeight: 700, opacity: canNext ? 1 : 0.4,
-              cursor: canNext ? 'pointer' : 'default', whiteSpace: 'nowrap',
-            }}>{nextLabel}</button>
-          </div>
-        </div>
+                    <span className="tb-page-sequence-tab-title">
+                      {item.title}
+                    </span>
+                    {locked && <span className="tb-page-sequence-tab-lock">Complete prior Step</span>}
+                    {itemHasSteps && (
+                      <span style={{
+                        display: 'grid', gridTemplateColumns: 'auto 1fr', gap: 6,
+                        alignItems: 'center', marginTop: 2,
+                      }}>
+                        <span style={{
+                          fontFamily: "'JetBrains Mono', monospace", fontSize: 9,
+                          color: i === active ? '#2563eb' : '#94a3b8', fontWeight: 700,
+                          whiteSpace: 'nowrap',
+                        }}>progress {itemStep}/{itemStepCount - 1}</span>
+                        <span style={{ display: 'flex', gap: 2 }}>
+                          {Array.from({ length: itemStepCount }).map((_, dotIndex) => (
+                            <span key={dotIndex} style={{
+                              width: 7, height: 3, borderRadius: 999,
+                              background: dotIndex <= itemStep
+                                ? i === active ? '#2563eb' : '#94a3b8'
+                                : '#dbe4ef',
+                            }} />
+                          ))}
+                        </span>
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </nav>
+          )}
+        </footer>
       </div>
     </TBFlowShell>
   );
@@ -1507,6 +1568,8 @@ Object.assign(window, {
   tbInitialJourneyState,
   tbJourneyTransition,
   tbJourneyStepLocked,
+  tbJourneyProgress,
+  tbActionPresentation,
   TBPageSequence,
   TBInlineCycleReadingPage,
   TBQuizFrame,

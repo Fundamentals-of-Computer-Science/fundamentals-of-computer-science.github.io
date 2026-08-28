@@ -329,12 +329,16 @@ Then open a page under `http://127.0.0.1:8123/beta/Funcs/`. Do not use
 
 ## Author review checklist
 
-- The standard flow renders five tabs. An approved extended flow renders its
-  authored tab count and still contains all five canonical stages.
+- The standard flow renders five Steps. An approved extended flow renders its
+  authored Step count and still contains all five canonical Phases.
 - Extended sequences use only known `blockType` values, unique IDs, canonical
   `phaseId` values in Phase order, and shared data-authored Intro pages.
 - The public journey labels the current Phase and Step, locks every future
   Step, and displays the prior-Step prerequisite without relying on a tooltip.
+- Compact progress and the separate action region stay readable without
+  ellipsis. `All stages` opens a wrapping in-viewport list, and visible actions
+  use `Back`, `Continue`, `Run line`, `Check`, `Try again`, or `Reveal` with
+  any destination or status kept as secondary detail.
 - Goal focus precedes executable source steps.
 - Code highlighting, memory state, and console output describe the same moment.
 - Every `evalDetail` opens base-only, reveals one upward result per action, and
@@ -350,7 +354,8 @@ Then open a page under `http://127.0.0.1:8123/beta/Funcs/`. Do not use
 - Model answers and feedback diagnose the failed code subgoal when they are
   part of the approved content.
 - Keyboard focus is visible and controls retain usable touch targets.
-- Desktop and 390px views have no page-level horizontal overflow.
+- Desktop and 390px views have no page-level horizontal overflow; non-code
+  controls wrap, and each code panel owns at most one horizontal scroller.
 - The fixture and touched JSX files parse; the static route and Quartz build pass.
 
 When the fixture contract, shared renderer, page sequence, or authoring workflow
