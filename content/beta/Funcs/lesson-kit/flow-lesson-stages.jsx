@@ -230,7 +230,7 @@ function FlowGoalStage({ lesson, chrome, sequence, navigation }) {
 /* 2 · Pre-Quiz — part 1 asks for the order of the categories, part 2 opens each
    category in that order for one detail question. */
 function FlowPreQuizStage({ lesson, chrome, sequence, navigation }) {
-  const { FlowStageFrame, FlowQuestion, FlowExplain, FlowTypeTag, FuncsSubgoalTag, FLOW_MONO, flowQuestionRight, flowQuestionKind } = window;
+  const { FlowStageFrame, FlowQuestion, FlowAssessmentFeedback, FlowTypeTag, FuncsSubgoalTag, FLOW_MONO, flowQuestionRight, flowQuestionKind, flowAssessmentItemSemantics } = window;
   const pq = flowBlock(lesson, 'preQuiz');
   const categories = pq.categories || [];
   const byId = Object.fromEntries(categories.map(cat => [cat.id, cat]));
@@ -296,9 +296,9 @@ function FlowPreQuizStage({ lesson, chrome, sequence, navigation }) {
             )}
             <FlowQuestion question={orderQuestion} value={order} onChange={setOrder} revealed={orderChecked} />
             {orderChecked && (
-              <FlowExplain correct={orderScore === correctOrder.length}>
+              <FlowAssessmentFeedback correct={orderScore === correctOrder.length} context="Pre-Quiz order">
                 {orderScore === correctOrder.length ? pq.orderSuccess : pq.orderRetry}
-              </FlowExplain>
+              </FlowAssessmentFeedback>
             )}
           </React.Fragment>
         ) : (
@@ -310,8 +310,18 @@ function FlowPreQuizStage({ lesson, chrome, sequence, navigation }) {
                 const ans = answers[id];
                 const ok = flowQuestionRight(question, ans);
                 const isFocus = focus === id;
+                const semantics = flowAssessmentItemSemantics({ current: isFocus, completed: ans != null });
+                const stateLabel = `${isFocus ? 'Current. ' : ''}${ans != null ? `Completed. ${ok ? 'Correct.' : 'Not yet.'}` : 'Available.'}`;
+                const categoryLabel = byId[id].label.replace(/[.!?]\s*$/, '');
                 return (
-                  <button className="flow-prequiz-category" key={id} type="button" onClick={() => setFocus(id)} style={{
+                  <button
+                    className="flow-prequiz-category"
+                    key={id}
+                    type="button"
+                    {...semantics}
+                    aria-label={`${i + 1}. ${categoryLabel}. ${stateLabel}`}
+                    onClick={() => setFocus(id)}
+                    style={{
                     display: 'flex', alignItems: 'center', gap: 9, textAlign: 'left', padding: '7px 10px', borderRadius: 8, cursor: 'pointer',
                     minWidth: 0, width: '100%', maxWidth: '100%', overflow: 'hidden',
                     border: `1.5px solid ${isFocus ? '#2563eb' : ans != null ? (ok ? '#bbf7d0' : '#fed7aa') : '#e2e8f0'}`,
@@ -334,7 +344,7 @@ function FlowPreQuizStage({ lesson, chrome, sequence, navigation }) {
                 )}
                 <div style={{ fontSize: 14.5, fontWeight: 800, lineHeight: 1.35, color: '#1e293b', overflowWrap: 'anywhere' }}>{detail.q}</div>
                 <FlowQuestion question={detail} value={given} onChange={(v) => setAnswers(prev => ({ ...prev, [focus]: v }))} revealed={given != null} />
-                {given != null && <FlowExplain correct={flowQuestionRight(detail, given)}>{detail.why}</FlowExplain>}
+                {given != null && <FlowAssessmentFeedback correct={flowQuestionRight(detail, given)} context={`${byId[focus].label} answer`}>{detail.why}</FlowAssessmentFeedback>}
               </section>
             )}
           </React.Fragment>
@@ -347,11 +357,16 @@ function FlowPreQuizStage({ lesson, chrome, sequence, navigation }) {
 /* 3 · Main Lesson — one page. The continuation stays visible but blurred and inert
    until the current check is answered. */
 function FlowLessonCheck({ check, index, answer, onAnswer }) {
-  const { FlowQuestion, FlowExplain, FlowTypeTag, flowQuestionRight, flowQuestionKind } = window;
+  const { FlowQuestion, FlowAssessmentFeedback, FlowTypeTag, flowQuestionRight, flowQuestionKind, flowAssessmentItemSemantics } = window;
   const answered = answer != null;
   const correct = answered && flowQuestionRight(check, answer);
+  const semantics = flowAssessmentItemSemantics({ current: !answered, completed: answered });
   return (
-    <section style={{ border: `1.5px solid ${answered ? (correct ? '#bbf7d0' : '#fed7aa') : '#bfdbfe'}`, borderRadius: 9, background: '#fff', overflow: 'hidden' }}>
+    <section
+      {...semantics}
+      aria-label={`Check ${index + 1}. ${answered ? `Completed. ${correct ? 'Correct.' : 'Not yet.'}` : 'Current. Required to continue.'}`}
+      style={{ border: `1.5px solid ${answered ? (correct ? '#bbf7d0' : '#fed7aa') : '#bfdbfe'}`, borderRadius: 9, background: '#fff', overflow: 'hidden' }}
+    >
       <div style={{ padding: '7px 12px', background: answered ? (correct ? '#f0fdf4' : '#fff7ed') : '#eff6ff', borderBottom: '1px solid #edf2f7', display: 'flex', alignItems: 'center', gap: 8 }}>
         <span style={{ fontSize: 9.5, fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.08em', color: answered ? (correct ? '#047857' : '#b45309') : '#2563eb' }}>
           Check {index + 1} {answered ? (correct ? '· correct' : '· see why') : '· required to continue'}
@@ -361,7 +376,7 @@ function FlowLessonCheck({ check, index, answer, onAnswer }) {
       <div style={{ padding: 11, display: 'grid', gap: 8 }}>
         <div style={{ fontSize: 14, fontWeight: 800, lineHeight: 1.4, color: '#1e293b' }}>{check.q}</div>
         <FlowQuestion question={check} value={answer} onChange={onAnswer} revealed={answered} />
-        {answered && <FlowExplain correct={correct}>{check.why}</FlowExplain>}
+        {answered && <FlowAssessmentFeedback correct={correct} context={`Check ${index + 1}`}>{check.why}</FlowAssessmentFeedback>}
       </div>
     </section>
   );
@@ -541,7 +556,7 @@ function FlowMainLessonStage({ lesson, chrome, sequence, navigation }) {
 /* 4 · Rigorous Quiz — one question in view at a time, each scoped to a single
    moment of the trace, in whatever assessment type suits it. */
 function FlowRigorousQuizStage({ lesson, chrome, sequence, navigation }) {
-  const { FlowStageFrame, FlowQuestion, FlowExplain, FlowTypeTag, FuncsCodeBlock, FLOW_MONO, flowQuestionDone, flowQuestionRight, flowQuestionSummary, flowQuestionKind } = window;
+  const { FlowStageFrame, FlowQuestion, FlowAssessmentFeedback, FlowTypeTag, FuncsCodeBlock, FLOW_MONO, flowQuestionDone, flowQuestionRight, flowQuestionSummary, flowQuestionKind, flowAssessmentItemSemantics } = window;
   const quiz = lesson.rigorousQuiz;
   const flow = flowBlock(lesson, 'rigorousQuiz');
   const cards = flow.cards || [];
@@ -574,23 +589,23 @@ function FlowRigorousQuizStage({ lesson, chrome, sequence, navigation }) {
             const finished = flowQuestionDone(card, value);
             const isActive = i === activeIdx;
             if (!finished && !isActive) {
-              return <div key={card.id} style={{ border: '1px dashed #dbe4ef', borderRadius: 8, padding: '7px 11px', color: '#c1c8d4', fontSize: 11.5, fontStyle: 'italic' }}>Question {i + 1} · {card.type || flowQuestionKind(card)}</div>;
+              return <div key={card.id} role="group" {...flowAssessmentItemSemantics({ available: false })} aria-label={`Question ${i + 1}. Unavailable until the previous question is completed.`} style={{ border: '1px dashed #dbe4ef', borderRadius: 8, padding: '7px 11px', color: '#64748b', fontSize: 11.5, fontStyle: 'italic' }}>Question {i + 1} · unavailable until the previous question is completed</div>;
             }
             if (finished) {
               const right = flowQuestionRight(card, value);
               return (
-                <div key={card.id} style={{ border: `1px solid ${right ? '#bbf7d0' : '#fecaca'}`, borderRadius: 8, background: right ? '#f0fdf4' : '#fef2f2', padding: '8px 11px', display: 'grid', gap: 3 }}>
+                <div key={card.id} role="group" {...flowAssessmentItemSemantics({ completed: true })} aria-label={`Question ${i + 1}. Completed. ${right ? 'Correct.' : 'Not yet.'}`} style={{ border: `1px solid ${right ? '#bbf7d0' : '#fecaca'}`, borderRadius: 8, background: '#fff', padding: '8px 11px', display: 'grid', gap: 7 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <span style={{ fontSize: 11, fontWeight: 900, color: right ? '#16a34a' : '#dc2626' }}>{right ? '✓' : '✗'} Q{i + 1}</span>
+                    <span style={{ fontSize: 11, fontWeight: 900, color: right ? '#047857' : '#b45309' }}>Q{i + 1} · completed</span>
                     <span style={{ fontSize: 12, color: '#475569' }}>{card.q}</span>
                   </div>
                   <div style={{ fontFamily: FLOW_MONO, fontSize: 11, color: '#1e293b', paddingLeft: 22 }}>{flowQuestionSummary(card, value)}</div>
-                  {!right && <div style={{ fontSize: 11.5, color: '#9a3412', paddingLeft: 22, lineHeight: 1.4 }}>{card.why}</div>}
+                  <FlowAssessmentFeedback correct={right} context={`Question ${i + 1}`}>{card.why}</FlowAssessmentFeedback>
                 </div>
               );
             }
             return (
-              <section key={card.id} style={{ border: '1.5px solid #bfdbfe', borderRadius: 9, background: '#fff', padding: 12, display: 'grid', gap: 9 }}>
+              <section key={card.id} {...flowAssessmentItemSemantics({ current: true })} aria-label={`Question ${i + 1}. Current.`} style={{ border: '1.5px solid #bfdbfe', borderRadius: 9, background: '#fff', padding: 12, display: 'grid', gap: 9 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                   <span style={{ fontSize: 9.5, fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#2563eb' }}>Question {i + 1}</span>
                   <span style={{ marginLeft: 'auto' }}><FlowTypeTag>{card.type || flowQuestionKind(card)}</FlowTypeTag></span>
@@ -601,9 +616,9 @@ function FlowRigorousQuizStage({ lesson, chrome, sequence, navigation }) {
             );
           })}
           {done && (
-            <FlowExplain correct={score === cards.length}>
+            <FlowAssessmentFeedback correct={score === cards.length} context="Post-Reading Quiz">
               {score === cards.length ? flow.success : `${score}/${cards.length} correct — each red card carries your answer next to the reason.`}
-            </FlowExplain>
+            </FlowAssessmentFeedback>
           )}
         </div>
       </div>
@@ -618,12 +633,17 @@ function FlowExercisesStage({ lesson, chrome, sequence, navigation }) {
   const problems = flow.problems || [];
   const set = lesson.exercises || {};
   const hasNextPage = Boolean(sequence?.goNextPage && navigation?.next);
+  const completion = flow.completion;
+  const hasCompletionDestination = Boolean(completion?.href);
 
   const controls = {
-    tone: 'read', backLabel: flowNavigationLabel('Back', navigation?.prev, 'Rigorous Quiz'), canBack: Boolean(sequence?.goPrevPage), canNext: hasNextPage, nextLabel: hasNextPage ? flowNavigationLabel('Next', navigation.next, 'Next page') : 'End of lesson',
-    status: `${(set.title || 'exercises').toLowerCase()} · ${problems.length} problems`,
+    tone: 'read', backLabel: flowNavigationLabel('Back', navigation?.prev, 'Rigorous Quiz'), canBack: Boolean(sequence?.goPrevPage), canNext: hasNextPage || hasCompletionDestination, nextLabel: hasNextPage ? flowNavigationLabel('Next', navigation.next, 'Next page') : hasCompletionDestination ? `Continue to ${completion.label}` : 'Lesson complete',
+    status: `lesson complete · ${problems.length} practice problems`,
     onBack: () => sequence?.goPrevPage(),
-    onNext: () => sequence?.goNextPage(),
+    onNext: () => {
+      if (hasNextPage) sequence?.goNextPage();
+      else if (hasCompletionDestination) window.location.assign(completion.href);
+    },
   };
 
   return (
@@ -632,6 +652,10 @@ function FlowExercisesStage({ lesson, chrome, sequence, navigation }) {
         <div>
           <div style={{ fontSize: 10, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#2563eb', marginBottom: 4 }}>Exercises · {lesson.title}</div>
           <div style={{ fontSize: 13.5, color: '#475569', lineHeight: 1.45 }}>{flow.intro || set.intro}</div>
+        </div>
+        <div role="status" aria-live="polite" aria-atomic="true" style={{ border: '1.5px solid #bbf7d0', background: '#f0fdf4', borderRadius: 9, padding: '11px 13px', fontSize: 13, lineHeight: 1.5, color: '#166534' }}>
+          <strong>Lesson complete.</strong> You reached the independent practice set.
+          {hasCompletionDestination && <> When you finish, continue to {completion.label}.</>}
         </div>
         {problems.map(ex => (
           <article key={ex.n} style={{ border: '1px solid #dbe4ef', borderRadius: 9, background: '#fff', overflow: 'hidden' }}>
@@ -813,6 +837,10 @@ function flowValidateLesson(lesson) {
   if (!flow.rigorousQuiz?.cards?.length) missing.push('flow.rigorousQuiz.cards[]');
   if (!lesson.rigorousQuiz?.transferCode) missing.push('rigorousQuiz.transferCode');
   if (!flow.exercises?.problems?.length) missing.push('flow.exercises.problems[]');
+  if (flow.exercises?.completion != null) {
+    if (!flow.exercises.completion.label) missing.push('flow.exercises.completion.label');
+    if (!flow.exercises.completion.href) missing.push('flow.exercises.completion.href');
+  }
 
   (lesson.fullExample?.states || []).forEach((state, stateIndex) => {
     if (!state?.evalDetail) return;

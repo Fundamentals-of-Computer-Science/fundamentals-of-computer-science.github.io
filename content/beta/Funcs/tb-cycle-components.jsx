@@ -1261,6 +1261,13 @@ function TBPageSequence({ title, kicker, chapterNav, lessonRelease, pages, learn
           white-space: normal;
         }
 
+        .tb-page-sequence-tab-state {
+          color: #166534;
+          font-size: 9px;
+          font-weight: 800;
+          line-height: 1.15;
+        }
+
         .tb-page-sequence-controls {
           display: grid;
           grid-template-columns: repeat(2, minmax(92px, 1fr));
@@ -1430,6 +1437,8 @@ function TBPageSequence({ title, kicker, chapterNav, lessonRelease, pages, learn
                 const itemStep = Math.min(pageSteps[item.id] || 0, itemStepCount - 1);
                 const itemHasSteps = itemStepCount > 1;
                 const locked = tbJourneyStepLocked(journey, i);
+                const completed = i < highestUnlocked;
+                const current = i === active;
                 const lockReason = locked
                   ? `Complete ${pages[i - 1].title} to unlock this Step.`
                   : null;
@@ -1443,8 +1452,9 @@ function TBPageSequence({ title, kicker, chapterNav, lessonRelease, pages, learn
                     className="tb-page-sequence-tab"
                     disabled={locked}
                     aria-disabled={locked ? 'true' : undefined}
-                    aria-current={i === active ? 'step' : undefined}
-                    aria-label={`${journeyLabel}: ${item.title}${lockReason ? `. ${lockReason}` : ''}`}
+                    aria-current={current ? 'step' : undefined}
+                    data-journey-state={locked ? 'unavailable' : current && completed ? 'current completed' : current ? 'current' : completed ? 'completed' : 'available'}
+                    aria-label={`${journeyLabel}: ${item.title}. ${current ? 'Current Step. ' : ''}${completed ? 'Completed Step. ' : ''}${lockReason || ''}`.trim()}
                     onClick={() => {
                       setJourney(prev => tbJourneyTransition(prev, { type: 'select', index: i }, pages.length));
                       setStagesOpen(false);
@@ -1467,6 +1477,7 @@ function TBPageSequence({ title, kicker, chapterNav, lessonRelease, pages, learn
                     <span className="tb-page-sequence-tab-title">
                       {item.title}
                     </span>
+                    {completed && <span className="tb-page-sequence-tab-state">Completed Step</span>}
                     {locked && <span className="tb-page-sequence-tab-lock">Complete prior Step</span>}
                     {itemHasSteps && (
                       <span style={{

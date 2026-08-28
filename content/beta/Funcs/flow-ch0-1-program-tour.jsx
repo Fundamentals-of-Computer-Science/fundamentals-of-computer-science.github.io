@@ -545,6 +545,7 @@ const CH0_PROGRAM_TOUR_LESSON = {
     exercises: {
       intent: 'Fade support from a labeled trace to independent construction without adding numeric input or Boolean evaluation.',
       intro: 'Record your prediction before running each program. Open the model answer after you finish.',
+      completion: { label: 'Beta home', href: '/beta/' },
       problems: [
         {
           n: 1, title: 'Trace a food program', tag: 'guided trace',

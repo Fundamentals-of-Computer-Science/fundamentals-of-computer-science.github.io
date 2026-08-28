@@ -357,12 +357,15 @@ Then open a page under `http://127.0.0.1:8123/beta/Funcs/`. Do not use
   uses a later action for each rightward substitution; no active lesson fixture
   contains a horizontal `frames` payload.
 - Pre-quiz ordering gates details; all details gate Main Lesson.
+- Ordering remove controls name the affected item and position; Pre-Quiz, Main Lesson checks, and Post-Reading Quiz render results through the shared visible and live feedback model.
+- Current, completed, disabled, and unavailable assessment states are available without relying on color or symbols.
 - Quiz questions include their own required source, avoid ordinal and
   answer-position cues, and keep reference code at full opacity.
 - Each lesson act has one check. When recall cards are authored, they appear
   after the check and later acts stay locked until every answer is revealed.
 - Rigorous Quiz uses the transfer program and advances one card at a time.
 - Exercises are open-ended and do not introduce a new renderer.
+- Terminal Exercises confirms lesson completion and enables the authored `flow.exercises.completion` destination when one exists.
 - Model answers and feedback diagnose the failed code subgoal when they are
   part of the approved content.
 - Keyboard focus is visible and controls retain usable touch targets.
