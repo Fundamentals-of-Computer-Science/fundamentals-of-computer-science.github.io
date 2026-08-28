@@ -111,8 +111,10 @@ for (const { label, primaryRoute, source } of lessonHtmlSources) {
   assert.ok(source.includes(`href="${primaryRoute}">Switch to Primary</a>`), `${label} links to its Primary counterpart.`);
 }
 assert.match(conceptKitSource, /FuncsAcademicChapterOverviewPanel/, 'The lesson kit delegates to the academic clickover when available.');
-assert.match(cycleSource, /React\.cloneElement\(lessonSelector, \{ onClose: closeLessonSelector \}\)/, 'The lesson shell gives the clickover a close action.');
-assert.match(cycleSource, /selectorTriggerRef\.current\?\.focus\(\)/, 'Closing restores focus to the chapter trigger.');
+assert.match(cycleSource, /tbHandleLessonDirectoryKeyDown/, 'The shared lesson shell owns the directory keyboard interaction.');
+assert.match(cycleSource, /aria-modal="true"/, 'The shared lesson shell exposes modal directory semantics.');
+assert.match(cycleSource, />\s*Close\s*</, 'The shared lesson shell gives the directory a visible close action.');
+assert.match(cycleSource, /triggerRef\?\.current\?\.focus\(\)/, 'Closing restores focus to the supplied chapter trigger.');
 
 assert.doesNotMatch(primaryChapterSource, /betaUrl:/, 'Primary Chapter 1 does not claim an unreleased Beta counterpart.');
 assert.doesNotMatch(betaIndexSource, /\/beta\/Funcs\/Ch1-Chapter-Overview\.html/, 'The public Beta home does not link to the unreleased overview.');

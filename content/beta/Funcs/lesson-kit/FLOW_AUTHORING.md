@@ -22,6 +22,18 @@ Start from `flow-lesson-template.jsx`. Use
 - Backlog `doc-22`: authoring contract and workflow.
 - Backlog `doc-23`: local preview and browser-verification workflow.
 
+### Lesson directory interaction
+
+Callers pass `lessonDirectoryCount={tbLessonDirectoryCount(lesson)}` from the
+authored chapter model. A chapter with one lesson shows the current lesson as
+orientation and does not open a one-item selector. Multi-lesson lesson and
+chapter-overview surfaces reuse `TBLessonDirectoryModal`: content supplies
+rows only, while its viewport portal owns the backdrop, visible **Close**
+action, Escape and Tab behavior, whole-app background isolation, and focus
+restoration to the opening trigger. Do not add chapter-local dropdown,
+popover, dialog, or focus-management code, and do not make the shell inspect a
+rendered child to recover directory data.
+
 ## Write a lesson in this order
 
 1. State the target procedure and learner prerequisites.

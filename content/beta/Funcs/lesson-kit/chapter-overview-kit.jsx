@@ -228,29 +228,6 @@ function FuncsVariantMap({ chapter, availability }) {
   );
 }
 
-function funcsHandleDialogKeyDown(event, root, onClose) {
-  if (event.key === 'Escape') {
-    event.preventDefault();
-    onClose?.();
-    return;
-  }
-  if (event.key !== 'Tab') return;
-
-  const focusable = Array.from(root.querySelectorAll(
-    'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
-  ));
-  if (!focusable.length) return;
-  const first = focusable[0];
-  const last = focusable[focusable.length - 1];
-  if (event.shiftKey && document.activeElement === first) {
-    event.preventDefault();
-    last.focus();
-  } else if (!event.shiftKey && document.activeElement === last) {
-    event.preventDefault();
-    first.focus();
-  }
-}
-
 function funcsChapterCurrentLessonId(chapter, lesson) {
   if (!chapter || !lesson) return null;
   if (lesson.overviewLessonId) return lesson.overviewLessonId;
@@ -306,74 +283,33 @@ function FuncsLessonDirectoryList({ chapter, availability, currentLessonId = nul
   );
 }
 
-function FuncsChapterOverviewClickover({ chapter, availability, open, onClose }) {
-  const dialogRef = React.useRef(null);
-  const returnFocusRef = React.useRef(null);
-
-  React.useEffect(() => {
-    if (!open) return undefined;
-    returnFocusRef.current = document.activeElement;
-    const frame = window.requestAnimationFrame(() => dialogRef.current?.focus());
-    return () => {
-      window.cancelAnimationFrame(frame);
-      returnFocusRef.current?.focus?.();
-    };
-  }, [open]);
-
-  if (!open) return null;
-
+function FuncsChapterOverviewDirectoryContent({ chapter, availability }) {
   return (
-    <div className="chapter-clickover-backdrop" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-      <section
-        ref={dialogRef}
-        className="chapter-clickover"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="chapter-clickover-title"
-        tabIndex="-1"
-        onKeyDown={(event) => funcsHandleDialogKeyDown(event, dialogRef.current, onClose)}
-      >
-        <header className="chapter-clickover-header">
-          <div>
-            <p>{chapter.eyebrow} overview</p>
-            <h2 id="chapter-clickover-title">{chapter.title}</h2>
-          </div>
-          <button type="button" onClick={onClose}>Close</button>
-        </header>
-        <p className="chapter-clickover-promise">{chapter.promise}</p>
-        <FuncsLessonDirectoryList chapter={chapter} availability={availability} />
-        <footer className="chapter-clickover-footer">
-          <span>Viewing the full Chapter 1 overview</span>
-          <button type="button" onClick={onClose}>Return to overview</button>
-        </footer>
-      </section>
-    </div>
+    <React.Fragment>
+      <header className="chapter-clickover-header">
+        <div>
+          <p>{chapter.eyebrow} overview</p>
+          <h2>{chapter.title}</h2>
+        </div>
+      </header>
+      <p className="chapter-clickover-promise">{chapter.promise}</p>
+      <FuncsLessonDirectoryList chapter={chapter} availability={availability} />
+      <footer className="chapter-clickover-footer">
+        <span>Viewing the full Chapter 1 overview</span>
+      </footer>
+    </React.Fragment>
   );
 }
 
-function FuncsAcademicChapterOverviewPanel({ lesson, onClose }) {
+function FuncsAcademicChapterOverviewPanel({ lesson }) {
   const chapter = window.FUNCS_BETA_CHAPTER_OVERVIEWS?.[lesson.chapterId];
   const availability = funcsLessonReleaseAvailability(chapter.lessons);
   const currentLessonId = funcsChapterCurrentLessonId(chapter, lesson);
-  const panelRef = React.useRef(null);
-  const returnFocusRef = React.useRef(null);
-
-  React.useEffect(() => {
-    returnFocusRef.current = document.activeElement;
-    const frame = window.requestAnimationFrame(() => panelRef.current?.focus());
-    return () => {
-      window.cancelAnimationFrame(frame);
-      returnFocusRef.current?.focus?.();
-    };
-  }, []);
 
   return (
     <section
-      ref={panelRef}
       className="chapter-lesson-clickover"
       aria-labelledby="chapter-lesson-clickover-title"
-      tabIndex="-1"
-      onKeyDown={(event) => funcsHandleDialogKeyDown(event, panelRef.current, onClose)}
     >
       <aside className="chapter-lesson-clickover-orientation">
         <p>{chapter.eyebrow} / Overview</p>
@@ -387,7 +323,6 @@ function FuncsAcademicChapterOverviewPanel({ lesson, onClose }) {
             <p>Lesson directory</p>
             <h3>Choose a lesson</h3>
           </div>
-          <button type="button" onClick={onClose}>Close</button>
         </header>
         <FuncsLessonDirectoryList
           chapter={chapter}
@@ -439,9 +374,11 @@ function FuncsPrototypeSwitcher({ variant, availability, onChange }) {
 }
 
 function FuncsChapterOverview({ chapter }) {
+  const { TBLessonDirectoryModal } = window;
   const [clickoverOpen, setClickoverOpen] = React.useState(false);
   const availability = funcsLessonReleaseAvailability(chapter.lessons);
   const released = chapter.releaseStatus === 'released';
+  const chapterTriggerRef = React.useRef(null);
 
   return (
     <div className="chapter-overview-shell" data-variant="index" data-release-status={chapter.releaseStatus}>
@@ -465,6 +402,7 @@ function FuncsChapterOverview({ chapter }) {
       <nav className="chapter-strip" aria-label="Chapter navigation">
         {[0, 1, 2, 3, 4].map((number) => number === chapter.number ? (
           <button
+            ref={chapterTriggerRef}
             key={number}
             type="button"
             className="chapter-strip-current"
@@ -484,13 +422,17 @@ function FuncsChapterOverview({ chapter }) {
 
       <FuncsVariantIndex chapter={chapter} availability={availability} />
 
-      <FuncsChapterOverviewClickover
-        chapter={chapter}
-        availability={availability}
-        open={clickoverOpen}
-        onClose={() => setClickoverOpen(false)}
-      />
       </div>
+      <TBLessonDirectoryModal
+        open={released && clickoverOpen}
+        onClose={() => setClickoverOpen(false)}
+        triggerRef={chapterTriggerRef}
+        title={`${chapter.title} lesson directory`}
+        backdropClassName="chapter-clickover-backdrop"
+        dialogClassName="chapter-clickover"
+      >
+        <FuncsChapterOverviewDirectoryContent chapter={chapter} availability={availability} />
+      </TBLessonDirectoryModal>
       {!released && (
         <section className="chapter-release-gate" role="status" aria-labelledby="chapter-release-title">
           <div className="chapter-release-card">
@@ -506,6 +448,7 @@ function FuncsChapterOverview({ chapter }) {
 }
 
 function FuncsChapterOverviewPrototype({ chapter }) {
+  const { TBLessonDirectoryModal } = window;
   const variantKeys = FUNCS_CHAPTER_OVERVIEW_VARIANTS.map((item) => item.key);
   const getVariant = () => {
     const requested = new URLSearchParams(window.location.search).get('variant');
@@ -514,6 +457,7 @@ function FuncsChapterOverviewPrototype({ chapter }) {
   const [variant, setVariant] = React.useState(getVariant);
   const [clickoverOpen, setClickoverOpen] = React.useState(false);
   const availability = funcsLessonReleaseAvailability(chapter.lessons);
+  const chapterTriggerRef = React.useRef(null);
 
   const changeVariant = React.useCallback((nextVariant) => {
     const url = new URL(window.location.href);
@@ -554,6 +498,7 @@ function FuncsChapterOverviewPrototype({ chapter }) {
       <nav className="chapter-strip" aria-label="Chapter navigation">
         {[0, 1, 2, 3, 4].map((number) => number === chapter.number ? (
           <button
+            ref={chapterTriggerRef}
             key={number}
             type="button"
             className="chapter-strip-current"
@@ -573,12 +518,16 @@ function FuncsChapterOverviewPrototype({ chapter }) {
 
       <VariantComponent chapter={chapter} availability={availability} />
 
-      <FuncsChapterOverviewClickover
-        chapter={chapter}
-        availability={availability}
+      <TBLessonDirectoryModal
         open={clickoverOpen}
         onClose={() => setClickoverOpen(false)}
-      />
+        triggerRef={chapterTriggerRef}
+        title={`${chapter.title} lesson directory`}
+        backdropClassName="chapter-clickover-backdrop"
+        dialogClassName="chapter-clickover"
+      >
+        <FuncsChapterOverviewDirectoryContent chapter={chapter} availability={availability} />
+      </TBLessonDirectoryModal>
       {showPrototypeControls && !clickoverOpen && (
         <FuncsPrototypeSwitcher variant={variant} availability={availability} onChange={changeVariant} />
       )}
@@ -591,7 +540,7 @@ Object.assign(window, {
   funcsNormalizeBetaRoute,
   funcsLessonReleaseAvailability,
   FuncsAcademicChapterOverviewPanel,
-  FuncsChapterOverviewClickover,
+  FuncsChapterOverviewDirectoryContent,
   FuncsChapterOverview,
   FuncsChapterOverviewPrototype,
 });

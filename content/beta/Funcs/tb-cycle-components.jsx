@@ -213,6 +213,154 @@ function TBChapterStrip({
   );
 }
 
+function tbLessonDirectoryCount(lesson) {
+  const canonicalLessons = window.FUNCS_BETA_CHAPTER_OVERVIEWS?.[lesson?.chapterId]?.lessons;
+  if (Array.isArray(canonicalLessons)) return canonicalLessons.length;
+  return Array.isArray(lesson?.chapterExamples) ? lesson.chapterExamples.length : 0;
+}
+
+function tbHandleLessonDirectoryKeyDown(event, root, onClose) {
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    onClose();
+    return;
+  }
+  if (event.key !== 'Tab' || !root) return;
+
+  const focusable = Array.from(root.querySelectorAll(
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+  ));
+  if (!focusable.length) {
+    event.preventDefault();
+    root.focus();
+    return;
+  }
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (document.activeElement === root) {
+    event.preventDefault();
+    (event.shiftKey ? last : first).focus();
+  } else if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
+function TBLessonDirectoryModal({
+  open,
+  onClose,
+  triggerRef,
+  children,
+  title = 'Lesson directory',
+  backdropClassName = '',
+  dialogClassName = '',
+}) {
+  const dialogRef = React.useRef(null);
+  const portalHostRef = React.useRef(null);
+  const titleId = React.useId();
+
+  if (!portalHostRef.current && typeof document !== 'undefined') {
+    portalHostRef.current = document.createElement('div');
+    portalHostRef.current.className = 'tb-lesson-directory-portal';
+  }
+
+  React.useEffect(() => {
+    if (!open) return undefined;
+    const portalHost = portalHostRef.current;
+    const backgroundRoot = triggerRef?.current?.closest('#root') || document.getElementById('root');
+    const backgroundWasInert = backgroundRoot?.hasAttribute('inert');
+    const previousAriaHidden = backgroundRoot?.getAttribute('aria-hidden');
+    document.body.appendChild(portalHost);
+    backgroundRoot?.setAttribute('inert', '');
+    backgroundRoot?.setAttribute('aria-hidden', 'true');
+    const focusFrame = window.requestAnimationFrame(() => dialogRef.current?.focus());
+    return () => {
+      window.cancelAnimationFrame(focusFrame);
+      if (backgroundRoot) {
+        if (!backgroundWasInert) backgroundRoot.removeAttribute('inert');
+        if (previousAriaHidden == null) backgroundRoot.removeAttribute('aria-hidden');
+        else backgroundRoot.setAttribute('aria-hidden', previousAriaHidden);
+      }
+      portalHost.remove();
+      window.requestAnimationFrame(() => triggerRef?.current?.focus());
+    };
+  }, [open, triggerRef]);
+
+  if (!open || !portalHostRef.current) return null;
+
+  return ReactDOM.createPortal((
+    <div
+      className={`tb-lesson-directory-backdrop ${backdropClassName}`.trim()}
+      onMouseDown={(event) => event.target === event.currentTarget && onClose()}
+      style={{
+        position: 'fixed',
+        inset: 0,
+        zIndex: 70,
+        display: 'grid',
+        alignItems: 'start',
+        padding: 'clamp(12px, 4vw, 28px)',
+        background: 'rgba(15, 23, 42, 0.56)',
+      }}
+    >
+      <section
+        ref={dialogRef}
+        className={dialogClassName || undefined}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        tabIndex="-1"
+        onKeyDown={(event) => tbHandleLessonDirectoryKeyDown(event, dialogRef.current, onClose)}
+        style={{
+          width: 'min(960px, 100%)',
+          maxHeight: 'calc(100dvh - 2 * clamp(12px, 4vw, 28px))',
+          margin: '0 auto',
+          display: 'flex',
+          flexDirection: 'column',
+          overflow: 'hidden',
+          border: '1px solid #bfdbfe',
+          borderRadius: 10,
+          background: '#fff',
+          boxShadow: '0 24px 64px rgba(15, 23, 42, 0.3)',
+        }}
+      >
+        <header style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: 12,
+          padding: '10px 14px',
+          borderBottom: '1px solid #dbe4ef',
+          background: '#f8fafc',
+        }}>
+          <h2 id={titleId} style={{ margin: 0, color: '#1e293b', fontSize: 15 }}>
+            {title}
+          </h2>
+          <button
+            type="button"
+            onClick={onClose}
+            style={{
+              minHeight: 32,
+              border: '1px solid #bfdbfe',
+              borderRadius: 6,
+              background: '#fff',
+              color: '#1d4ed8',
+              padding: '5px 11px',
+              fontWeight: 800,
+              cursor: 'pointer',
+            }}
+          >
+            Close
+          </button>
+        </header>
+        <div style={{ minHeight: 0, overflow: 'auto' }}>{children}</div>
+      </section>
+    </div>
+  ), portalHostRef.current);
+}
+
 function TBFlowShell({
   title,
   kicker,
@@ -220,6 +368,7 @@ function TBFlowShell({
   lessonRelease,
   children,
   lessonSelector,
+  lessonDirectoryCount,
   lessonSelectorOpen,
   onToggleLessonSelector,
 }) {
@@ -238,16 +387,13 @@ function TBFlowShell({
   const releaseGateCopy = currentChapterReleased && lessonRelease
     ? 'This lesson is still being prepared for student testing.'
     : 'This chapter is still being prepared for student testing.';
-  const hasLessonSelector = Boolean(lessonSelector);
+  const hasLessonSelector = Boolean(lessonSelector) && lessonDirectoryCount > 1;
+  const directoryOpen = currentContentReleased && hasLessonSelector && Boolean(lessonSelectorOpen);
   const selectorTriggerRef = React.useRef(null);
   const closeLessonSelector = React.useCallback(() => {
-    if (!lessonSelectorOpen) return;
+    if (!directoryOpen) return;
     onToggleLessonSelector();
-    window.requestAnimationFrame(() => selectorTriggerRef.current?.focus());
-  }, [lessonSelectorOpen, onToggleLessonSelector]);
-  const resolvedLessonSelector = React.isValidElement(lessonSelector)
-    ? React.cloneElement(lessonSelector, { onClose: closeLessonSelector })
-    : lessonSelector;
+  }, [directoryOpen, onToggleLessonSelector]);
 
   return (
     <div style={{
@@ -256,14 +402,17 @@ function TBFlowShell({
       fontFamily: "'Source Sans 3', sans-serif",
       position: 'relative',
       }}>
-      <div style={{
+      <div
+        {...(directoryOpen ? { inert: '', 'aria-hidden': 'true' } : {})}
+        style={{
         height: chapters ? 52 : 42,
         display: 'grid',
         gridTemplateColumns: chapters ? 'minmax(0, 1fr)' : 'auto minmax(0, 1fr) auto',
         alignItems: 'center', gap: 12,
         padding: '0 18px', borderBottom: '1px solid #e2e6ee',
         background: '#fff', flexShrink: 0, zIndex: 30,
-      }}>
+        }}
+      >
         {chapters ? (
           <TBChapterStrip
             chapters={chapters}
@@ -298,31 +447,23 @@ function TBFlowShell({
           </React.Fragment>
         )}
       </div>
-      {currentContentReleased && lessonSelectorOpen && lessonSelector && (
-        <div
-          role="dialog"
-          aria-label="Chapter lesson selector"
-          style={{
-            position: 'absolute',
-            top: chapters ? 52 : 42,
-            left: 18,
-            right: 18,
-            zIndex: 40,
-          }}
-        >
-          {resolvedLessonSelector}
-        </div>
-      )}
+      <TBLessonDirectoryModal
+        open={directoryOpen}
+        onClose={closeLessonSelector}
+        triggerRef={selectorTriggerRef}
+      >
+        {lessonSelector}
+      </TBLessonDirectoryModal>
       <div style={{ flex: 1, minHeight: 0, overflow: 'hidden', position: 'relative' }}>
         <div
-          {...(!currentContentReleased ? { inert: '', 'aria-hidden': 'true' } : {})}
+          {...(!currentContentReleased || directoryOpen ? { inert: '', 'aria-hidden': 'true' } : {})}
           style={{
             width: '100%',
             height: '100%',
             filter: currentContentReleased ? 'none' : 'grayscale(0.75) blur(3px)',
             opacity: currentContentReleased ? 1 : 0.25,
-            pointerEvents: currentContentReleased ? 'auto' : 'none',
-            userSelect: currentContentReleased ? 'auto' : 'none',
+            pointerEvents: currentContentReleased && !directoryOpen ? 'auto' : 'none',
+            userSelect: currentContentReleased && !directoryOpen ? 'auto' : 'none',
           }}
         >
           {children}
@@ -857,7 +998,7 @@ function tbActionPresentation(authoredLabel, actionRole = 'primary') {
   };
 }
 
-function TBPageSequence({ title, kicker, chapterNav, lessonRelease, pages, learningTarget, availableSyntax, lessonSelector }) {
+function TBPageSequence({ title, kicker, chapterNav, lessonRelease, pages, learningTarget, availableSyntax, lessonSelector, lessonDirectoryCount = 0 }) {
   const [journey, setJourney] = React.useState(tbInitialJourneyState);
   const { active, highestUnlocked } = journey;
   const [pageControlsState, setPageControlsState] = React.useState({ active: 0, controls: {} });
@@ -962,6 +1103,7 @@ function TBPageSequence({ title, kicker, chapterNav, lessonRelease, pages, learn
       chapterNav={chapterNav}
       lessonRelease={lessonRelease}
       lessonSelector={lessonSelector}
+      lessonDirectoryCount={lessonDirectoryCount}
       lessonSelectorOpen={lessonSelectorOpen}
       onToggleLessonSelector={() => setLessonSelectorOpen(prev => !prev)}
     >
@@ -1549,6 +1691,9 @@ Object.assign(window, {
   FUNCS_BETA_RELEASE_STATUS,
   funcsBetaReleaseStatus,
   funcsBetaIsReleased,
+  tbLessonDirectoryCount,
+  tbHandleLessonDirectoryKeyDown,
+  TBLessonDirectoryModal,
   TBChapterNavLink,
   TBChapterStrip,
   TBFlowShell,

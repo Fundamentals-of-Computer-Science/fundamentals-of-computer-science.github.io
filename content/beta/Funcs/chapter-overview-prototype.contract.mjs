@@ -51,11 +51,14 @@ assert.match(kitSource, /URLSearchParams/, 'The chosen variant is shareable in t
 assert.match(kitSource, /FuncsVariantPath/, 'Guided-path variant exists.');
 assert.match(kitSource, /FuncsVariantIndex/, 'Working-index variant exists.');
 assert.match(kitSource, /FuncsVariantMap/, 'Concept-map variant exists.');
-assert.match(kitSource, /FuncsChapterOverviewClickover/, 'The compact clickover uses the shared model.');
+assert.match(kitSource, /FuncsChapterOverviewDirectoryContent/, 'The compact lesson-directory content uses the shared model.');
+assert.match(kitSource, /<TBLessonDirectoryModal/, 'The prototype uses the shared modal interaction.');
 assert.match(kitSource, /ArrowLeft/, 'Keyboard variant switching is present.');
 
 assert.match(htmlSource, /Prototype: Chapter 1 Overview/, 'The page is clearly identified as a prototype.');
 assert.match(htmlSource, /chapter-overview-fixtures\.jsx/, 'The page loads the shared chapter model.');
+assert.match(htmlSource, /beta-release-state\.js/, 'The page loads authored release state before the shared chapter model.');
+assert.match(htmlSource, /tb-cycle-components\.jsx/, 'The page loads the shared lesson-directory modal.');
 assert.match(htmlSource, /chapter-overview-kit\.jsx/, 'The page loads the prototype components.');
 assert.match(cssSource, /\[data-variant="path"\]/, 'Guided-path styles are present.');
 assert.match(cssSource, /\[data-variant="index"\]/, 'Working-index styles are present.');

@@ -38,7 +38,7 @@ assert.match(shellSource, /aria-disabled=\{!released \? 'true' : undefined\}/, '
 assert.match(shellSource, /const currentChapterReleased = !currentChapter \|\| funcsBetaIsReleased\(currentChapter\)/, 'Direct lesson routes resolve their current chapter release state.');
 assert.match(shellSource, /funcsBetaReleaseAllows\(currentChapter, lessonRelease\)/, 'Direct lesson routes require both chapter and lesson release.');
 assert.match(shellSource, /filter: currentContentReleased \? 'none' : 'grayscale\(0\.75\) blur\(3px\)'/, 'Unreleased lesson content is visually gated.');
-assert.match(shellSource, /\{\.\.\.\(!currentContentReleased \? \{ inert: '', 'aria-hidden': 'true' \} : \{\}\)\}/, 'Unreleased lesson content is non-interactive and hidden from assistive technology.');
+assert.match(shellSource, /\{\.\.\.\(!currentContentReleased \|\| directoryOpen \? \{ inert: '', 'aria-hidden': 'true' \} : \{\}\)\}/, 'Unreleased content and modal-directory backgrounds are non-interactive and hidden from assistive technology.');
 assert.match(shellSource, /Back to beta home/, 'The direct-route gate returns students to the curated Beta home.');
 
 assert.match(chapterZeroSource, /const CH0_PROGRAM_CHAPTERS[\s\S]*?current: chapter\.id === 'ch0'/, 'Chapter 0 marks itself current in shared navigation.');

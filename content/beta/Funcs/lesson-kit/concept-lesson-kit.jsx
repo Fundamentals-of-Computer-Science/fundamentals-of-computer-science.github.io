@@ -1651,11 +1651,11 @@ function FuncsMemoryStatePanel({ state }) {
   );
 }
 
-function FuncsChapterOverviewPanel({ lesson, variant = 'inline', onClose }) {
+function FuncsChapterOverviewPanel({ lesson, variant = 'inline' }) {
   const AcademicChapterOverviewPanel = window.FuncsAcademicChapterOverviewPanel;
   const academicChapter = window.FUNCS_BETA_CHAPTER_OVERVIEWS?.[lesson.chapterId];
   if (AcademicChapterOverviewPanel && academicChapter) {
-    return <AcademicChapterOverviewPanel lesson={lesson} onClose={onClose} />;
+    return <AcademicChapterOverviewPanel lesson={lesson} />;
   }
 
   const { chapterExamples = [] } = lesson;
@@ -4115,7 +4115,7 @@ function funcsValidateConceptLesson(lesson) {
 }
 
 function ConceptLessonSequence({ lesson, renderers }) {
-  const { TBPageSequence } = window;
+  const { TBPageSequence, tbLessonDirectoryCount } = window;
   const validation = funcsValidateConceptLesson(lesson);
 
   if (!validation.valid) {
@@ -4139,6 +4139,7 @@ function ConceptLessonSequence({ lesson, renderers }) {
       learningTarget={lesson.learningTarget}
       availableSyntax={lesson.availableSyntax}
       lessonSelector={<FuncsChapterOverviewPanel lesson={lesson} variant="dropdown" />}
+      lessonDirectoryCount={tbLessonDirectoryCount(lesson)}
       pages={pages}
     />
   );

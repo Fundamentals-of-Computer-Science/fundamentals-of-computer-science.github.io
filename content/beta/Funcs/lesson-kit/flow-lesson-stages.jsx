@@ -878,7 +878,7 @@ function flowValidateLesson(lesson) {
 }
 
 function FlowLessonSequence({ lesson }) {
-  const { TBPageSequence, FuncsChapterOverviewPanel } = window;
+  const { TBPageSequence, FuncsChapterOverviewPanel, tbLessonDirectoryCount } = window;
   const validation = flowValidateLesson(lesson);
   const lessonRelease = flowResolveLessonRelease(lesson);
   const pages = React.useMemo(() => {
@@ -923,6 +923,7 @@ function FlowLessonSequence({ lesson }) {
       learningTarget={lesson.learningTarget}
       availableSyntax={lesson.availableSyntax}
       lessonSelector={<FuncsChapterOverviewPanel lesson={lesson} variant="dropdown" />}
+      lessonDirectoryCount={tbLessonDirectoryCount(lesson)}
       lessonRelease={lessonRelease}
       pages={pages}
     />
