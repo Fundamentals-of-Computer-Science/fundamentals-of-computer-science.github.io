@@ -463,9 +463,7 @@ const CH1_COMPOUND_BOOLEAN_LESSON = {
       activeGoal: 'evaluate',
       activeSubgoal: 'initialize',
       activeKey: 'entry-line-1',
-      startLabel: 'Start example',
       startStatus: 'example not yet run',
-      runLabel: 'Run next executed row',
       note: 'The walkthrough uses the authored starting values. Opening the evaluation detail shows only the base expression before each result is revealed.',
     },
 

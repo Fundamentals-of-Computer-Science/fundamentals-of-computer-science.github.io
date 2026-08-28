@@ -45,9 +45,12 @@ rendered child to recover directory data.
    instructional function.
 5. Write `fullExample.states[]` and, when execution order matters,
    `fullExample.executionTrace[]`. State and console output must show the
-   evidence produced by each executable step. When a state includes expression
-   evaluation, author `evalDetail` with the mandatory vertical stepping rule
-   below.
+   evidence produced by each executable step. Put the owning `goal` or
+   `subgoal` id on executable trace rows, and make each `rowKey` name an
+   authored `code.lines[].id`; do not add goal-only trace rows. The shared
+   renderer inserts a goal transition at each execution boundary. When a state
+   includes expression evaluation, author `evalDetail` with the mandatory
+   vertical stepping rule below.
 6. Write the three `mainLesson.acts[]`, one idea per act, then one local check
    per act in `flow.mainLesson.checks[]`. When an act introduces vocabulary or
    a reusable code reading, add `definitions[]`, displayed `translations[]`,
@@ -351,7 +354,13 @@ Then open a page under `http://127.0.0.1:8123/beta/Funcs/`. Do not use
   ellipsis. `All stages` opens a wrapping in-viewport list, and visible actions
   use `Back`, `Continue`, `Run line`, `Check`, `Try again`, or `Reveal` with
   any destination or status kept as secondary detail.
-- Goal focus precedes executable source steps.
+- Goal transitions appear immediately before the executable rows they own;
+  `Run line` advances only an executable row, and a goal boundary uses
+  `Continue to Goal X`.
+- Goal-transition progress is distinct from the rows-run count. Back reverses
+  the same visible events and preserves program evidence at goal boundaries.
+- Every execution trace row resolves to an authored source row and a known
+  goal relationship; the validator rejects missing or mistyped ownership.
 - Code highlighting, memory state, and console output describe the same moment.
 - Every `evalDetail` opens base-only, reveals one upward result per action, and
   uses a later action for each rightward substitution; no active lesson fixture

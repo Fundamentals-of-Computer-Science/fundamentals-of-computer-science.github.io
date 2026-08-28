@@ -532,9 +532,7 @@ const CH1_SIMPLE_DECISIONS_LESSON = {
       activeGoal: 'decide',
       activeSubgoal: 'retrieve',
       activeKey: 'ready-line-1',
-      startLabel: 'Start example',
       startStatus: 'example not yet run',
-      runLabel: 'Run next executed row',
       note: 'This trace uses the input yes. Source-row stepping shows that the true scope runs and the else scope is skipped.',
     },
 

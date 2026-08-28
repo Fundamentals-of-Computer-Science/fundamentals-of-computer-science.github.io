@@ -131,9 +131,7 @@ const TEMPLATE_LESSON = {
       activeGoal: 'first',
       activeSubgoal: 'step1',
       activeKey: 'line-1',
-      startLabel: 'Continue — start running',
       startStatus: 'goal · nothing has run',
-      runLabel: 'Run next line',
       note: '',
     },
 

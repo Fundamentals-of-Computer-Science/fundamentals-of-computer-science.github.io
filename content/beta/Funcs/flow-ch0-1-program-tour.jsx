@@ -402,9 +402,7 @@ const CH0_PROGRAM_TOUR_LESSON = {
       activeGoal: 'interact',
       activeSubgoal: 'prompt',
       activeKey: 'tour-line-1',
-      startLabel: 'Start running the example',
       startStatus: 'example not yet run',
-      runLabel: 'Run next line',
       note: 'Source shows the instruction. Program State shows stored values. Console shows the interaction.',
     },
 

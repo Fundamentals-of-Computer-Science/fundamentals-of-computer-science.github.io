@@ -84,41 +84,120 @@ function FlowIntroStage({ lesson, page, chrome, sequence, navigation }) {
 }
 
 function flowGoalSteps(fullExample) {
-  const initialStep = { id: 'before-execution', stateIndex: 0 };
-  const goals = Object.values(fullExample.goals || fullExample.code?.goals || {});
-  const goalSteps = goals.map((goal, index) => ({
-    id: `goal-intro-${goal.id || index + 1}`,
-    stateIndex: 0,
-    goal: goal.id,
-    goalFocus: goal.id,
-    rowState: {
-      label: goal.n ? `Goal ${goal.n}` : `Goal ${index + 1}`,
-      desc: goal.gloss || goal.label,
-      memory: [],
-      console: [],
-    },
-  }));
+  const initialStep = { id: 'before-execution', eventType: 'orientation', stateIndex: 0 };
+  const goals = fullExample.goals || fullExample.code?.goals || {};
+  const subgoals = fullExample.subgoals || fullExample.code?.subgoals || {};
+  const lines = fullExample.code?.lines || [];
+  const linesById = Object.fromEntries(lines.map(line => [line.id, line]));
+  let executionSteps;
 
   if (fullExample.executionTrace?.length) {
-    return [initialStep, ...goalSteps, ...fullExample.executionTrace];
+    executionSteps = fullExample.executionTrace.map(step => ({ ...step, eventType: 'execution' }));
+  } else {
+    executionSteps = (fullExample.states || []).slice(1).map((state, offset) => {
+      const index = offset + 1;
+      const line = lines.length ? lines[Math.min(index - 1, lines.length - 1)] : null;
+      return {
+        id: `state-${index}`,
+        eventType: 'execution',
+        stateIndex: index,
+        rowKey: line?.id || null,
+        subgoal: line?.subgoal || null,
+        goal: line?.subgoal ? subgoals[line.subgoal]?.goal : null,
+      };
+    });
   }
-  const lines = fullExample.code?.lines || [];
-  const stateSteps = (fullExample.states || []).slice(1).map((state, offset) => {
-    const index = offset + 1;
-    const line = lines.length ? lines[Math.min(index - 1, lines.length - 1)] : null;
-    return {
-      id: `state-${index}`,
-      stateIndex: index,
-      rowKey: line?.id || null,
-      subgoal: line?.subgoal || null,
-      goal: line?.subgoal ? fullExample.subgoals?.[line.subgoal]?.goal : null,
-    };
+
+  const steps = [initialStep];
+  let activeGoal = null;
+  let previousExecution = initialStep;
+  let transitionCount = 0;
+
+  executionSteps.forEach((executionStep) => {
+    const line = linesById[executionStep.rowKey];
+    const subgoalId = executionStep.subgoal || executionStep.activeSubgoal || line?.subgoal;
+    const goalId = executionStep.goal || executionStep.activeGoal || subgoals[subgoalId]?.goal || null;
+    if (goalId && goalId !== activeGoal) {
+      const goal = goals[goalId] || { id: goalId, label: goalId };
+      const previousState = flowGoalStepState(fullExample, previousExecution);
+      transitionCount += 1;
+      steps.push({
+        id: `goal-transition-${goalId}-${transitionCount}`,
+        eventType: 'goal-transition',
+        stateIndex: previousExecution.stateIndex ?? 0,
+        goal: goalId,
+        goalFocus: goalId,
+        rowState: {
+          label: goal.n ? `Goal ${goal.n}` : `Goal ${transitionCount}`,
+          desc: goal.gloss || goal.label,
+          memory: previousState.memory || [],
+          console: previousState.console || [],
+        },
+      });
+      activeGoal = goalId;
+    }
+    const normalizedExecution = { ...executionStep, goal: goalId || executionStep.goal || null };
+    steps.push(normalizedExecution);
+    previousExecution = normalizedExecution;
   });
-  return [initialStep, ...goalSteps, ...stateSteps];
+
+  return steps;
 }
 
-/* 1 · Goal Introduction — the shipped walkthrough; only the footer verb changes
-   until execution starts. */
+function flowGoalStepState(fullExample, step) {
+  if (step?.rowState) return step.rowState;
+  const states = fullExample.states || [];
+  const stateIndex = Math.min(step?.stateIndex || 0, Math.max(0, states.length - 1));
+  return states[stateIndex] || states[0] || { label: 'Before execution', desc: '', memory: [], console: [] };
+}
+
+function flowGoalEventProgress(steps, stepIndex) {
+  const safeIndex = Math.max(0, Math.min(stepIndex, Math.max(0, steps.length - 1)));
+  const throughCurrent = steps.slice(0, safeIndex + 1);
+  return {
+    executedRows: throughCurrent.filter(step => step.eventType === 'execution').length,
+    totalExecutedRows: steps.filter(step => step.eventType === 'execution').length,
+    transitionNumber: throughCurrent.filter(step => step.eventType === 'goal-transition').length,
+    totalTransitions: steps.filter(step => step.eventType === 'goal-transition').length,
+  };
+}
+
+function flowGoalEventPresentation(fullExample, steps, stepIndex, options = {}) {
+  const safeIndex = Math.max(0, Math.min(stepIndex, Math.max(0, steps.length - 1)));
+  const current = steps[safeIndex] || { eventType: 'orientation', stateIndex: 0 };
+  const next = steps[safeIndex + 1] || null;
+  const previous = steps[safeIndex - 1] || null;
+  const currentState = flowGoalStepState(fullExample, current);
+  const previousState = flowGoalStepState(fullExample, previous);
+  const progress = flowGoalEventProgress(steps, safeIndex);
+  const nextLabel = next?.eventType === 'execution'
+    ? 'Run line'
+    : next?.eventType === 'goal-transition'
+      ? `Continue to ${next.rowState?.label || 'next goal'}`
+      : null;
+  const backTarget = previous?.eventType === 'orientation'
+    ? 'before execution'
+    : previous?.eventType === 'goal-transition'
+      ? previous.rowState?.label || 'previous goal'
+      : previous ? previousState.label : null;
+  const status = current.eventType === 'orientation'
+    ? (options.startStatus || 'example not yet run')
+    : current.eventType === 'goal-transition'
+      ? `Goal transition ${progress.transitionNumber} of ${progress.totalTransitions} · ${progress.executedRows} of ${progress.totalExecutedRows} rows run`
+      : `${currentState.label} · ${progress.executedRows} of ${progress.totalExecutedRows} rows run`;
+
+  return {
+    tone: next?.eventType === 'execution' ? 'run' : 'read',
+    nextLabel,
+    nextEventType: next?.eventType || null,
+    backLabel: backTarget ? `Back: ${backTarget}` : null,
+    backEventType: previous?.eventType || null,
+    status,
+    ...progress,
+  };
+}
+
+/* 1 · Goal Introduction — goal focus and executable rows are separate events. */
 function FlowGoalStage({ lesson, chrome, sequence, navigation }) {
   const { FlowStageFrame, FlowPaneLabel, FLOW_MONO, FuncsCodeGoalHeader, FuncsCodeBlock, FuncsMemoryStatePanel, FuncsConsole, FuncsStackedEvaluationDetail } = window;
   const goal = flowBlock(lesson, 'goal');
@@ -127,31 +206,30 @@ function FlowGoalStage({ lesson, chrome, sequence, navigation }) {
   const [stepIndex, setStepIndex] = React.useState(0);
   const [showEval, setShowEval] = React.useState(false);
   const step = steps[stepIndex] || steps[0] || { stateIndex: 0 };
-  const stateIndex = Math.min(step.stateIndex ?? stepIndex, Math.max(0, full.states.length - 1));
-  const state = step.rowState || full.states[stateIndex] || full.states[0];
+  const state = flowGoalStepState(full, step);
   const started = stepIndex > 0;
   const atEnd = stepIndex >= steps.length - 1;
-  const goalFocused = Boolean(step.goalFocus);
-  const activeKey = started && !goalFocused ? (step.rowKey || goal.activeKey) : null;
-  const activeSubgoal = started && !goalFocused ? (step.subgoal || step.activeSubgoal || goal.activeSubgoal) : null;
+  const executionEvent = step.eventType === 'execution';
+  const activeKey = executionEvent ? (step.rowKey || goal.activeKey) : null;
+  const activeSubgoal = executionEvent ? (step.subgoal || step.activeSubgoal || goal.activeSubgoal) : null;
   const activeGoal = started ? (step.goal || step.activeGoal || goal.activeGoal) : null;
+  const eventPresentation = React.useMemo(
+    () => flowGoalEventPresentation(full, steps, stepIndex, { startStatus: goal.startStatus }),
+    [full, goal.startStatus, stepIndex, steps],
+  );
 
   React.useEffect(() => {
     setShowEval(false);
   }, [stepIndex]);
 
   const controls = {
-    tone: started ? 'run' : 'read',
+    tone: eventPresentation.tone,
     backLabel: started
-      ? 'Back: previous view'
+      ? eventPresentation.backLabel
       : navigation?.prev ? flowNavigationLabel('Back', navigation.prev, 'previous page') : 'previous page',
     canBack: started || Boolean(navigation?.prev && sequence?.goPrevPage),
-    nextLabel: !started
-      ? (goal.startLabel || 'Continue — start running')
-      : atEnd ? flowNavigationLabel('Next', navigation?.next, 'continue') : (goal.runLabel || 'Run next line'),
-    status: !started
-      ? (goal.startStatus || 'goal · nothing has run')
-      : `${state.label} · ${stepIndex}/${Math.max(1, steps.length - 1)}`,
+    nextLabel: atEnd ? flowNavigationLabel('Next', navigation?.next, 'continue') : eventPresentation.nextLabel,
+    status: eventPresentation.status,
     canNext: !atEnd || Boolean(sequence?.goNextPage),
     onBack: () => {
       if (started) setStepIndex(index => Math.max(0, index - 1));
@@ -794,7 +872,31 @@ function flowResolveLessonRelease(lesson) {
 function flowValidateLesson(lesson) {
   const missing = [];
   const flow = lesson.flow || {};
+  const fullExample = lesson.fullExample || {};
+  const fullExampleLines = fullExample.code?.lines || [];
+  const fullExampleLinesById = Object.fromEntries(fullExampleLines.map(line => [line.id, line]));
+  const fullExampleTrace = fullExample.executionTrace || [];
+  const fullExampleGoals = fullExample.goals || fullExample.code?.goals || {};
+  const fullExampleEvents = flowGoalSteps(fullExample).filter(step => step.eventType === 'execution');
   if (!lesson.fullExample?.code) missing.push('fullExample.code');
+  fullExampleEvents.forEach((step, index) => {
+    const eventPath = fullExampleTrace.length
+      ? `fullExample.executionTrace[${index}]`
+      : `fullExample.executionEvents[${index}]`;
+    const traceStep = fullExampleTrace[index];
+    const sourceLine = fullExampleTrace.length
+      ? fullExampleLinesById[step.rowKey]
+      : fullExampleLines[Math.min(index, Math.max(0, fullExampleLines.length - 1))];
+    if (!step.rowKey || !fullExampleLinesById[step.rowKey]) {
+      missing.push(`${eventPath}.rowKey`);
+    }
+    const ownershipClaimed = Object.keys(fullExampleGoals).length > 0
+      || Boolean(traceStep?.goal || traceStep?.activeGoal || traceStep?.subgoal || traceStep?.activeSubgoal)
+      || Boolean(sourceLine?.subgoal || step.goal);
+    if (ownershipClaimed && (!step.goal || !fullExampleGoals[step.goal])) {
+      missing.push(`${eventPath}.goal`);
+    }
+  });
   if (!flow.goal) missing.push('flow.goal');
   if (!flow.preQuiz?.categories?.length) missing.push('flow.preQuiz.categories[]');
   if (!flow.preQuiz?.details) missing.push('flow.preQuiz.details{}');
@@ -959,7 +1061,8 @@ function FlowLessonSequence({ lesson }) {
 }
 
 Object.assign(window, {
-  flowBlock, flowNavigationLabel, flowGoalSteps, FlowIntroStage, FlowGoalStage, FlowPreQuizStage, FlowLessonCheck, FlowMainLessonStage,
+  flowBlock, flowNavigationLabel, flowGoalSteps, flowGoalStepState, flowGoalEventProgress, flowGoalEventPresentation,
+  FlowIntroStage, FlowGoalStage, FlowPreQuizStage, FlowLessonCheck, FlowMainLessonStage,
   FlowRigorousQuizStage, FlowExercisesStage, FLOW_LESSON_PHASES, FLOW_LESSON_STAGES, FLOW_LESSON_RENDERERS,
   flowAnnotatePhaseSteps, flowSequenceDescriptors, flowResolveLessonStages, flowResolveLessonRelease, flowValidateLesson, FlowLessonSequence,
 });
