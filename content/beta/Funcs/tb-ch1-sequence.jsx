@@ -118,39 +118,31 @@ const CH1_FULL_STATES = [
       layout: "verticalStack",
       blocks: [
         {
-          showAt: 0,
           levels: [
             {
               expression: "bool copy_of_x = x",
-              showAt: 0,
               activeAt: [0, 1, 2],
               evalSpan: [17, 18],
               label: "var",
-              lineShowAt: 1,
               lineActiveAt: [1],
               strike: {
-                showAt: 2,
                 activeAt: [2],
                 span: [17, 18],
               },
             },
             {
               expression: "true",
-              showAt: 1,
               activeAt: [1],
             },
           ],
           arrowAfter: {
-            showAt: 2,
             activeAt: [2],
           },
         },
         {
-          showAt: 2,
           levels: [
             {
               expression: "bool copy_of_x = true",
-              showAt: 2,
               activeAt: [2],
             },
           ],
@@ -188,39 +180,31 @@ const CH1_FULL_STATES = [
       layout: "verticalStack",
       blocks: [
         {
-          showAt: 0,
           levels: [
             {
               expression: "x = false",
-              showAt: 0,
               activeAt: [0, 1, 2],
               evalSpan: [4, 9],
               label: "literal",
-              lineShowAt: 1,
               lineActiveAt: [1],
               strike: {
-                showAt: 2,
                 activeAt: [2],
                 span: [4, 9],
               },
             },
             {
               expression: "false",
-              showAt: 1,
               activeAt: [1],
             },
           ],
           arrowAfter: {
-            showAt: 2,
             activeAt: [2],
           },
         },
         {
-          showAt: 2,
           levels: [
             {
               expression: "write x = false",
-              showAt: 2,
               activeAt: [2],
             },
           ],
@@ -254,62 +238,36 @@ const CH1_FULL_STATES = [
           label: "Substitute",
           note: "Substitute `true` for `copy_of_x`, so the call receives the copied value.",
         },
-        {
-          label: "Print",
-          note: "WriteLine sends the evaluated value to the console output.",
-        },
       ],
       layout: "verticalStack",
       blocks: [
         {
-          showAt: 0,
           levels: [
             {
               expression: "Console.WriteLine(copy_of_x)",
-              showAt: 0,
               activeAt: [0, 1, 2],
               evalSpan: [18, 27],
               label: "var",
-              lineShowAt: 1,
               lineActiveAt: [1],
               strike: {
-                showAt: 2,
                 activeAt: [2],
                 span: [18, 27],
               },
             },
             {
               expression: "true",
-              showAt: 1,
               activeAt: [1],
             },
           ],
           arrowAfter: {
-            showAt: 2,
             activeAt: [2],
           },
         },
         {
-          showAt: 2,
           levels: [
             {
               expression: "Console.WriteLine(true)",
-              showAt: 2,
-              activeAt: [2, 3],
-            },
-          ],
-          arrowAfter: {
-            showAt: 3,
-            activeAt: [3],
-          },
-        },
-        {
-          showAt: 3,
-          levels: [
-            {
-              expression: "stdout: true",
-              showAt: 3,
-              activeAt: [3],
+              activeAt: [2],
             },
           ],
         },

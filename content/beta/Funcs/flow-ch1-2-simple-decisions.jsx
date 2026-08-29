@@ -133,49 +133,40 @@ const CH1_SIMPLE_DECISION_STATES = [
       layout: 'verticalStack',
       blocks: [
         {
-          showAt: 0,
           levels: [
             {
               expression: 'bool isReady = answer == "yes"',
-              showAt: 0,
               activeAt: [0],
               evalSpan: [15, 21],
               label: 'var',
-              lineShowAt: 0,
               lineActiveAt: [0],
-              strike: { showAt: 0, activeAt: [0], span: [15, 21] },
+              strike: { activeAt: [0], span: [15, 21] },
             },
-            { expression: '"yes"', showAt: 0, activeAt: [0] },
+            { expression: '"yes"', activeAt: [0] },
           ],
-          arrowAfter: { showAt: 0, activeAt: [0] },
+          arrowAfter: { activeAt: [0] },
         },
         {
-          showAt: 0,
           levels: [
             {
               expression: 'bool isReady = "yes" == "yes"',
-              showAt: 0,
               activeAt: [0, 1],
               evalSpan: [15, 29],
               label: '==',
-              lineShowAt: 1,
               lineActiveAt: [1],
-              strike: { showAt: 1, activeAt: [1], span: [15, 29] },
+              strike: { activeAt: [1], span: [15, 29] },
             },
-            { expression: 'true', showAt: 1, activeAt: [1] },
+            { expression: 'true', activeAt: [1] },
           ],
-          arrowAfter: { showAt: 1, activeAt: [1] },
+          arrowAfter: { activeAt: [1] },
         },
         {
-          showAt: 1,
           levels: [
             {
               expression: 'bool isReady = true',
-              showAt: 1,
               activeAt: [1, 2],
               evalSpan: [15, 19],
               label: 'value',
-              lineShowAt: 1,
               lineActiveAt: [1, 2],
             },
           ],

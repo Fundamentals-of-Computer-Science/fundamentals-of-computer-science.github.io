@@ -168,7 +168,7 @@ const FUNCS_EVALUATION_AUTHORING_RULES = {
   simplifyAcross: 'On the Next action after the terminal upward result, use strike + arrow to reveal the simplified containing expression in the next block.',
   substituteOnlyTerminalResults: 'Only values or other terminal results may cross the arrow between blocks; unfinished expressions remain in the current upward evaluation.',
   hideFutureWork: 'No evaluated result, substitution arrow, or future block may appear before its reveal action.',
-  engineOwnsTiming: 'Authors order blocks and levels; the shared engine derives every reveal index so fixtures cannot group multiple evaluation actions on one click.',
+  engineOwnsTiming: 'Authors order blocks and levels; do not author showAt or lineShowAt. The shared engine derives every reveal index, and validation rejects fixture-owned reveal timing.',
   canonicalLayout: 'Every evalDetail uses layout "verticalStack" with blocks and one caption for every base, upward, or substitution reveal state. The horizontal frames payload is invalid.',
 };
 
@@ -193,12 +193,12 @@ const FUNCS_EVALUATION_STEP_INTERACTION = {
   },
   blockShape: {
     stackSlots: 'optional evalDetail-level bottom-to-top reduction skeleton used by every block to preserve the same stack shape and inherited evaluation bars across substitutions',
-    revealTiming: 'derived by the shared engine from block and level order; authored showAt values are not used to decide click chronology',
+    revealTiming: 'derived by the shared engine from block and level order; authored showAt and lineShowAt fields are invalid',
     baseLevelCount: 'optional number of existing context levels revealed together when a substitution recreates a waiting expression stack; defaults to 1 and the first block must use 1',
     levels: 'bottom-to-top expressions in one upward evaluation block; base context levels appear with the block and each newly evaluated result uses a later unique reveal state',
     slot: 'optional level index into stackSlots or block.slots; replacement expressions stay anchored to that original stack level instead of reflowing; unchanged slot expressions inherit the slot evaluation bar unless inheritSlotLine is false',
     evalSpan: 'optional span on a level that draws the evaluation bar leading to the next visible level',
-    strike: 'optional span struck on the same reveal state as the substitution arrow',
+    strike: 'required on exactly one level in every non-final block and invalid on the final block; its span is struck on the same reveal state as the substitution arrow',
     arrowAfter: 'required on every non-final block; its reveal state must follow the terminal upward result and match the next block base',
   },
 };
@@ -3510,6 +3510,24 @@ function funcsValidateStackedEvaluationDetail(detail) {
         return;
       }
 
+      if (Object.prototype.hasOwnProperty.call(block, 'showAt')) {
+        missing.push(`blocks[${index}].showAt (reveal timing is derived)`);
+      }
+      if (Object.prototype.hasOwnProperty.call(block?.arrowAfter || {}, 'showAt')) {
+        missing.push(`blocks[${index}].arrowAfter.showAt (reveal timing is derived)`);
+      }
+      block.levels.forEach((level, levelIndex) => {
+        if (Object.prototype.hasOwnProperty.call(level, 'showAt')) {
+          missing.push(`blocks[${index}].levels[${levelIndex}].showAt (reveal timing is derived)`);
+        }
+        if (Object.prototype.hasOwnProperty.call(level, 'lineShowAt')) {
+          missing.push(`blocks[${index}].levels[${levelIndex}].lineShowAt (reveal timing is derived)`);
+        }
+        if (Object.prototype.hasOwnProperty.call(level?.strike || {}, 'showAt')) {
+          missing.push(`blocks[${index}].levels[${levelIndex}].strike.showAt (reveal timing is derived)`);
+        }
+      });
+
       const baseLevelCount = block.baseLevelCount ?? 1;
       if (!Number.isInteger(baseLevelCount) || baseLevelCount < 1 || baseLevelCount > block.levels.length) {
         missing.push(`blocks[${index}].baseLevelCount (between 1 and levels.length)`);
@@ -3521,9 +3539,18 @@ function funcsValidateStackedEvaluationDetail(detail) {
       if (index < detail.blocks.length - 1 && !block?.arrowAfter) {
         missing.push(`blocks[${index}].arrowAfter`);
       }
+      if (index < detail.blocks.length - 1) {
+        const strikeCount = block.levels.filter(level => level?.strike).length;
+        if (strikeCount !== 1) {
+          missing.push(`blocks[${index}].levels[].strike (exactly one target is required for substitution)`);
+        }
+      }
 
       if (index === detail.blocks.length - 1 && block?.arrowAfter) {
         missing.push(`blocks[${index}].arrowAfter (final block must not substitute again)`);
+      }
+      if (index === detail.blocks.length - 1 && block.levels.some(level => level?.strike)) {
+        missing.push(`blocks[${index}].levels[].strike (final block must not substitute again)`);
       }
 
     });

@@ -82,13 +82,17 @@ across**.
   next containing expression.
 - A future upward layer, arrow, or right-hand block never appears early.
 - Authors order `blocks[]` and `levels[]`; the shared engine derives reveal
-  timing. Do not coordinate click behavior with authored `showAt` numbers.
+  timing. Do not author `showAt` or `lineShowAt`; shared validation rejects
+  fixture-owned reveal timing.
 - Use `layout: 'verticalStack'` and `blocks[]`. The horizontal `frames` payload
   is invalid and is rejected by both the shared validator and
   `flowValidateLesson`.
 - Supply at least two blocks, at least one block with two or more levels, and
-  `arrowAfter` on every non-final block. Supply one `steps[]` caption for the
-  opening base, every higher level, and every rightward substitution.
+  `arrowAfter` on every non-final block. Every non-final block also needs
+  exactly one `strike` target, which the engine reveals with the arrow and the
+  next containing expression. The final block has neither an arrow nor a
+  strike. Supply one `steps[]` caption for the opening base, every higher level,
+  and every rightward substitution.
 - When a recursive substitution must repeat several waiting context levels in
   the next block, set `baseLevelCount` on that block. It defaults to `1`; the
   opening block always has one base expression.

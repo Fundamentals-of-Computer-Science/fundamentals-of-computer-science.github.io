@@ -654,11 +654,9 @@ const CH3_ARRAY_STATES = [
       layout: 'verticalStack',
       blocks: [
         {
-          showAt: 0,
           levels: [
             {
               expression: 'double today = temperatures[3]',
-              showAt: 0,
               activeAt: [
                 0,
                 1,
@@ -669,12 +667,10 @@ const CH3_ARRAY_STATES = [
                 30
               ],
               label: 'array[3]',
-              lineShowAt: 1,
               lineActiveAt: [
                 1
               ],
               strike: {
-                showAt: 2,
                 activeAt: [
                   2
                 ],
@@ -686,31 +682,26 @@ const CH3_ARRAY_STATES = [
             },
             {
               expression: 'cell at index 3',
-              showAt: 1,
               evalSpan: [0, 15],
               label: 'read',
             },
             {
               expression: '71.5',
-              showAt: 2,
               activeAt: [
                 2
               ]
             }
           ],
           arrowAfter: {
-            showAt: 2,
             activeAt: [
               2
             ]
           }
         },
         {
-          showAt: 2,
           levels: [
             {
               expression: 'double today = 71.5',
-              showAt: 2,
               activeAt: [
                 2,
                 3
