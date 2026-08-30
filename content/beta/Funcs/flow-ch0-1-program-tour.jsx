@@ -102,18 +102,102 @@ const CH0_PROGRAM_STATES = [
     desc: 'The expression name supplied Ada, and WriteLine displayed it.',
     memory: [{ name: 'name', type: 'string', value: '"Ada"' }],
     console: ['Type your name: Ada', 'Ada'],
+    evalDetail: {
+      title: 'Evaluate the displayed name',
+      sourceLine: 'Console.WriteLine(name);',
+      steps: [
+        { label: 'Call', note: 'Start with the complete output call. The evaluation bar marks name as the argument to evaluate.' },
+        { label: 'Lookup', note: 'Read the string "Ada" from name. That immediate result appears above the call.' },
+        { label: 'Substitute', note: 'Substitute "Ada" for name. WriteLine can display the completed argument value.' },
+      ],
+      layout: 'verticalStack',
+      blocks: [
+        {
+          levels: [
+            {
+              expression: 'Console.WriteLine(name);',
+              evalSpan: [18, 22],
+              label: 'var',
+              strike: { span: [18, 22] },
+            },
+            { expression: '"Ada"' },
+          ],
+          arrowAfter: {},
+        },
+        {
+          levels: [{ expression: 'Console.WriteLine("Ada");' }],
+        },
+      ],
+      minCanvasWidth: 560,
+    },
   },
   {
     label: 'After line 4',
     desc: 'name.Length supplied 3, and WriteLine displayed it. Program state did not change.',
     memory: [{ name: 'name', type: 'string', value: '"Ada"' }],
     console: ['Type your name: Ada', 'Ada', '3'],
+    evalDetail: {
+      title: 'Evaluate the displayed length',
+      sourceLine: 'Console.WriteLine(name.Length);',
+      steps: [
+        { label: 'Call', note: 'Start with the complete output call. The evaluation bar marks name.Length as the argument to evaluate.' },
+        { label: 'Property value', note: 'The stored string has three characters, so name.Length supplies 3.' },
+        { label: 'Substitute', note: 'Substitute 3 for name.Length. WriteLine can display the completed argument value.' },
+      ],
+      layout: 'verticalStack',
+      blocks: [
+        {
+          levels: [
+            {
+              expression: 'Console.WriteLine(name.Length);',
+              evalSpan: [18, 29],
+              label: 'property',
+              strike: { span: [18, 29] },
+            },
+            { expression: '3' },
+          ],
+          arrowAfter: {},
+        },
+        {
+          levels: [{ expression: 'Console.WriteLine(3);' }],
+        },
+      ],
+      minCanvasWidth: 560,
+    },
   },
   {
     label: 'After line 5',
     desc: 'The expression 5 + 3 supplied 8, and WriteLine displayed it.',
     memory: [{ name: 'name', type: 'string', value: '"Ada"' }],
     console: ['Type your name: Ada', 'Ada', '3', '8'],
+    evalDetail: {
+      title: 'Evaluate the displayed sum',
+      sourceLine: 'Console.WriteLine(5 + 3);',
+      steps: [
+        { label: 'Call', note: 'Start with the complete output call. The evaluation bar marks 5 + 3 as the argument to evaluate.' },
+        { label: 'Add', note: 'Add 5 and 3. The immediate result is 8.' },
+        { label: 'Substitute', note: 'Substitute 8 for 5 + 3. WriteLine can display the completed argument value.' },
+      ],
+      layout: 'verticalStack',
+      blocks: [
+        {
+          levels: [
+            {
+              expression: 'Console.WriteLine(5 + 3);',
+              evalSpan: [18, 23],
+              label: '+',
+              strike: { span: [18, 23] },
+            },
+            { expression: '8' },
+          ],
+          arrowAfter: {},
+        },
+        {
+          levels: [{ expression: 'Console.WriteLine(8);' }],
+        },
+      ],
+      minCanvasWidth: 560,
+    },
   },
 ];
 

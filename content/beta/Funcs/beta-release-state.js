@@ -1,7 +1,7 @@
 /* Generated from beta-release-manifest.json. Do not edit directly. */
 ;(() => {
   const release = {
-    buildStamp: "beta-80.2-20260827",
+    buildStamp: "beta-80.7-20260830",
     chapters: [
       {
         n: 0,

@@ -9,6 +9,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const conceptKitPath = path.join(here, 'lesson-kit', 'concept-lesson-kit.jsx');
 const releaseStatePath = path.join(here, 'beta-release-state.js');
 const fixturePaths = [
+  'flow-ch0-1-program-tour.jsx',
   'flow-ch1-1-boolean-values.jsx',
   'flow-ch1-2-simple-decisions.jsx',
   'flow-ch1-3-truth-tables-compound-evaluation.jsx',
@@ -341,8 +342,32 @@ assert.throws(
 
 for (const fixturePath of fixturePaths) evaluateJsx(fixturePath, context);
 
+const chapterZeroStates = sandbox.window.CH0_PROGRAM_STATES;
+assert.equal(chapterZeroStates.length, 6, 'Chapter 0 keeps its six authored program states.');
+assert.equal(
+  chapterZeroStates.slice(0, 3).some(state => state.evalDetail),
+  false,
+  'Prompt and input/storage states must remain plain program evidence.',
+);
+assert.deepEqual(
+  Array.from(chapterZeroStates.slice(3), state => state.evalDetail?.sourceLine),
+  [
+    'Console.WriteLine(name);',
+    'Console.WriteLine(name.Length);',
+    'Console.WriteLine(5 + 3);',
+  ],
+  'Chapter 0 must attach evaluation detail to its three deterministic output expressions.',
+);
+assert.deepEqual(
+  Array.from(chapterZeroStates.slice(3), state => state.console.at(-1)),
+  ['Ada', '3', '8'],
+  'Each Chapter 0 evaluation must remain attached to the matching post-line console evidence.',
+);
+
 const details = collectEvaluationDetails(sandbox.window);
-assert.equal(details.length, 24, 'The active evaluation inventory must contain all 24 walkthroughs.');
+const chapterZeroDetails = collectEvaluationDetails(sandbox.window.CH0_PROGRAM_TOUR_LESSON);
+assert.equal(chapterZeroDetails.length, 3, 'The released Chapter 0 lesson must contribute exactly three walkthroughs.');
+assert.equal(details.length, 27, 'The active evaluation inventory must contain all 27 walkthroughs.');
 
 for (const [index, detail] of details.entries()) {
   const atomicDetail = sandbox.window.funcsBuildAtomicEvaluationDetail(detail);

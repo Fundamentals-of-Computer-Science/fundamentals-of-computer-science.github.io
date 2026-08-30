@@ -186,7 +186,7 @@ function FlowShell({ intent, children, footer }) {
   );
 }
 
-function FlowFooter({ backLabel = 'Back', nextLabel = 'Next', status = '', canBack = true, canNext = true, onBack, onNext, tone = 'read' }) {
+function FlowFooter({ backLabel = 'Back', nextLabel = 'Next', status = '', canBack = true, canNext = true, hidePrimaryAction = false, onBack, onNext, tone = 'read' }) {
   const run = tone === 'run';
   const btn = { border: '1px solid #cbd5e1', borderRadius: 6, background: '#fff', color: '#475569', padding: '6px 12px', fontSize: 12, fontWeight: 800, cursor: 'pointer', fontFamily: FLOW_FONT, whiteSpace: 'nowrap' };
   return (
@@ -196,7 +196,9 @@ function FlowFooter({ backLabel = 'Back', nextLabel = 'Next', status = '', canBa
       </span>
       <span style={{ flex: 1, fontFamily: FLOW_MONO, fontSize: 10, color: '#94a3b8', textAlign: 'center', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{status}</span>
       <button type="button" disabled={!canBack} onClick={onBack} style={{ ...btn, opacity: canBack ? 1 : 0.35, cursor: canBack ? 'pointer' : 'default' }}>{backLabel}</button>
-      <button type="button" disabled={!canNext} onClick={onNext} style={{ ...btn, border: 'none', background: run ? '#059669' : '#2563eb', color: '#fff', opacity: canNext ? 1 : 0.4, cursor: canNext ? 'pointer' : 'default' }}>{run ? '▶ ' : ''}{nextLabel}</button>
+      {!hidePrimaryAction && (
+        <button type="button" disabled={!canNext} onClick={onNext} style={{ ...btn, border: 'none', background: run ? '#059669' : '#2563eb', color: '#fff', opacity: canNext ? 1 : 0.4, cursor: canNext ? 'pointer' : 'default' }}>{run ? '▶ ' : ''}{nextLabel}</button>
+      )}
     </div>
   );
 }
@@ -221,10 +223,11 @@ function FlowStageFrame({ chrome = 'standalone', intent, controls = {}, sequence
       backLabel: controls.backLabel,
       nextLabel: controls.nextLabel,
       status: controls.status,
+      hidePrimaryAction: controls.hidePrimaryAction,
       onBack: runBack,
       onNext: runNext,
     });
-  }, [chrome, registerControls, controls.canBack, controls.canNext, controls.backLabel, controls.nextLabel, controls.status, runBack, runNext]);
+  }, [chrome, registerControls, controls.canBack, controls.canNext, controls.backLabel, controls.nextLabel, controls.status, controls.hidePrimaryAction, runBack, runNext]);
 
   if (chrome === 'sequence') {
     return (

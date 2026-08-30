@@ -28,7 +28,7 @@ const context = vm.createContext(sandbox)
 const stagesSource = evaluateJsx(stagesPath, context)
 evaluateJsx(chapterZeroPath, context)
 const shellSource = evaluateJsx(shellPath, context)
-const conceptKitSource = fs.readFileSync(conceptKitPath, "utf8")
+const conceptKitSource = evaluateJsx(conceptKitPath, context)
 const flowKitSource = fs.readFileSync(flowKitPath, "utf8")
 
 const chapterZero = sandbox.window.CH0_PROGRAM_TOUR_LESSON

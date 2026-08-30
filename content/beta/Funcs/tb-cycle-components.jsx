@@ -1063,6 +1063,7 @@ function TBPageSequence({ title, kicker, chapterNav, lessonRelease, pages, learn
   }), [active, currentStep, highestUnlocked, pages.length, registerControls, goNextPage, goPrevPage, setCurrentStep, stepCount]);
 
   const pageControls = pageControlsState.active === active ? pageControlsState.controls : {};
+  const hidePrimaryAction = pageControls.hidePrimaryAction === true;
   const defaultCanBack = hasInternalSteps ? currentStep > 0 || active > 0 : active > 0;
   const defaultCanNext = hasInternalSteps ? active < pages.length - 1 || !atLastStep : active < pages.length - 1;
   const defaultBackLabel = 'Back';
@@ -1279,6 +1280,10 @@ function TBPageSequence({ title, kicker, chapterNav, lessonRelease, pages, learn
           min-width: 0;
         }
 
+        .tb-page-sequence-controls-secondary-only {
+          grid-template-columns: minmax(92px, 1fr);
+        }
+
         .tb-page-sequence-control-status {
           grid-column: 1 / -1;
           justify-self: stretch;
@@ -1326,6 +1331,10 @@ function TBPageSequence({ title, kicker, chapterNav, lessonRelease, pages, learn
           .tb-page-sequence-controls {
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 5px;
+          }
+
+          .tb-page-sequence-controls-secondary-only {
+            grid-template-columns: minmax(0, 1fr);
           }
 
           .tb-page-sequence-tabs {
@@ -1385,13 +1394,13 @@ function TBPageSequence({ title, kicker, chapterNav, lessonRelease, pages, learn
               />
             </div>
           </section>
-          <section className="tb-page-sequence-controls" aria-label="Lesson actions">
+          <section className={`tb-page-sequence-controls${hidePrimaryAction ? ' tb-page-sequence-controls-secondary-only' : ''}`} aria-label="Lesson actions">
             <span className="tb-page-sequence-control-status">
               {backAction.detail && (
                 <span className="tb-page-sequence-action-detail">Back: {backAction.detail} · </span>
               )}
               <span>{statusLabel}</span>
-              {nextAction.detail && (
+              {!hidePrimaryAction && nextAction.detail && (
                 <span className="tb-page-sequence-action-detail"> · {nextAction.label}: {nextAction.detail}</span>
               )}
             </span>
@@ -1410,21 +1419,23 @@ function TBPageSequence({ title, kicker, chapterNav, lessonRelease, pages, learn
             >
               {backAction.label}
             </button>
-            <button
-              type="button"
-              disabled={!canNext}
-              onClick={runNext}
-              aria-label={nextAction.ariaLabel}
-              className="tb-page-sequence-control-button"
-              style={{
-                border: 'none', borderRadius: 5,
-                background: '#2563eb', color: '#fff', padding: '6px 12px',
-                fontSize: 11.5, fontWeight: 700, opacity: canNext ? 1 : 0.4,
-                cursor: canNext ? 'pointer' : 'default',
-              }}
-            >
-              {nextAction.label}
-            </button>
+            {!hidePrimaryAction && (
+              <button
+                type="button"
+                disabled={!canNext}
+                onClick={runNext}
+                aria-label={nextAction.ariaLabel}
+                className="tb-page-sequence-control-button"
+                style={{
+                  border: 'none', borderRadius: 5,
+                  background: '#2563eb', color: '#fff', padding: '6px 12px',
+                  fontSize: 11.5, fontWeight: 700, opacity: canNext ? 1 : 0.4,
+                  cursor: canNext ? 'pointer' : 'default',
+                }}
+              >
+                {nextAction.label}
+              </button>
+            )}
           </section>
           {stagesOpen && (
             <nav

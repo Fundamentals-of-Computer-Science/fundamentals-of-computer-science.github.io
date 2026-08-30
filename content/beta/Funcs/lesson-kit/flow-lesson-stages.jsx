@@ -199,14 +199,16 @@ function flowGoalEventPresentation(fullExample, steps, stepIndex, options = {}) 
 
 /* 1 · Goal Introduction — goal focus and executable rows are separate events. */
 function FlowGoalStage({ lesson, chrome, sequence, navigation }) {
-  const { FlowStageFrame, FlowPaneLabel, FLOW_MONO, FuncsCodeGoalHeader, FuncsCodeBlock, FuncsMemoryStatePanel, FuncsConsole, FuncsStackedEvaluationDetail } = window;
+  const { FlowStageFrame, FlowPaneLabel, FLOW_MONO, FuncsCodeGoalHeader, FuncsCodeBlock, FuncsMemoryStatePanel, FuncsConsole, funcsResolveStateEvaluationView, FuncsStateEvaluationControl, FuncsStackedEvaluationDetail } = window;
   const goal = flowBlock(lesson, 'goal');
   const full = lesson.fullExample;
   const steps = React.useMemo(() => flowGoalSteps(full), [full]);
   const [stepIndex, setStepIndex] = React.useState(0);
-  const [showEval, setShowEval] = React.useState(false);
+  const [requestedStateView, setRequestedStateView] = React.useState('state');
   const step = steps[stepIndex] || steps[0] || { stateIndex: 0 };
   const state = flowGoalStepState(full, step);
+  const stateEvaluationView = funcsResolveStateEvaluationView(state, requestedStateView);
+  const evaluationActive = stateEvaluationView.evaluationActive;
   const started = stepIndex > 0;
   const atEnd = stepIndex >= steps.length - 1;
   const executionEvent = step.eventType === 'execution';
@@ -219,7 +221,7 @@ function FlowGoalStage({ lesson, chrome, sequence, navigation }) {
   );
 
   React.useEffect(() => {
-    setShowEval(false);
+    setRequestedStateView('state');
   }, [stepIndex]);
 
   const controls = {
@@ -231,6 +233,7 @@ function FlowGoalStage({ lesson, chrome, sequence, navigation }) {
     nextLabel: atEnd ? flowNavigationLabel('Next', navigation?.next, 'continue') : eventPresentation.nextLabel,
     status: eventPresentation.status,
     canNext: !atEnd || Boolean(sequence?.goNextPage),
+    hidePrimaryAction: stateEvaluationView.hidePrimaryAction,
     onBack: () => {
       if (started) setStepIndex(index => Math.max(0, index - 1));
       else sequence?.goPrevPage();
@@ -264,26 +267,14 @@ function FlowGoalStage({ lesson, chrome, sequence, navigation }) {
           <div style={{ padding: 14, display: 'grid', gap: 12, alignContent: 'start' }}>
             {state.evalDetail && (
               <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-                <button
-                  type="button"
-                  onClick={() => setShowEval(value => !value)}
-                  style={{
-                    border: `1px solid ${showEval ? '#bfdbfe' : '#f59e0b'}`,
-                    background: showEval ? '#dbeafe' : '#fff7ed',
-                    color: showEval ? '#1d4ed8' : '#92400e',
-                    borderRadius: 5,
-                    padding: '5px 10px',
-                    fontSize: 11.5,
-                    fontWeight: 800,
-                    cursor: 'pointer',
-                  }}
-                >
-                  {showEval ? 'Show memory state' : 'Show evaluation steps'}
-                </button>
+                <FuncsStateEvaluationControl
+                  view={stateEvaluationView.view}
+                  onViewChange={setRequestedStateView}
+                />
               </div>
             )}
-            {showEval && state.evalDetail ? (
-              <FuncsStackedEvaluationDetail detail={state.evalDetail} onClose={() => setShowEval(false)} />
+            {evaluationActive ? (
+              <FuncsStackedEvaluationDetail detail={state.evalDetail} />
             ) : (
               <React.Fragment>
                 <div>

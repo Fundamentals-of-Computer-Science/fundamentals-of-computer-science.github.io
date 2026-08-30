@@ -178,8 +178,13 @@ const FUNCS_EVALUATION_STEP_INTERACTION = {
   visualizerGrammar: FUNCS_VISUALIZER_GRAMMAR.reduction,
   component: 'FuncsStackedEvaluationDetail',
   authoringRules: FUNCS_EVALUATION_AUTHORING_RULES,
-  triggerLabel: 'Show evaluation steps',
-  returnLabel: 'Show memory state',
+  viewControl: {
+    groupLabel: 'State or evaluation view',
+    stateLabel: 'State',
+    evaluationLabel: 'Evaluation',
+  },
+  primaryAction: 'Next',
+  hideOuterPrimaryWhileActive: true,
   panelRole: 'vertical evaluate-upward, simplify-across detail',
   sequenceField: 'steps',
   blockField: 'blocks',
@@ -2011,18 +2016,84 @@ function FuncsLoopStepperDetail({ detail, currentStep = 0, onStepChange, onClose
   );
 }
 
+function funcsResolveStateEvaluationView(programState, requestedView = 'state') {
+  const evaluationAvailable = Boolean(programState?.evalDetail);
+  const view = requestedView === 'evaluation' && evaluationAvailable ? 'evaluation' : 'state';
+
+  return {
+    view,
+    programState,
+    evaluationAvailable,
+    evaluationActive: view === 'evaluation',
+    hidePrimaryAction: view === 'evaluation',
+  };
+}
+
+function FuncsStateEvaluationControl({ view = 'state', onViewChange }) {
+  const viewControl = FUNCS_EVALUATION_STEP_INTERACTION.viewControl;
+  const options = [
+    { id: 'state', label: viewControl.stateLabel },
+    { id: 'evaluation', label: viewControl.evaluationLabel },
+  ];
+
+  return (
+    <div
+      className="funcs-state-evaluation-control"
+      role="group"
+      aria-label={viewControl.groupLabel}
+      style={{
+        display: 'inline-grid',
+        gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+        padding: 2,
+        border: '1px solid #cbd5e1',
+        borderRadius: 7,
+        background: '#f1f5f9',
+      }}
+    >
+      {options.map(option => {
+        const selected = view === option.id;
+        return (
+          <button
+            key={option.id}
+            type="button"
+            aria-pressed={selected}
+            onClick={() => onViewChange?.(option.id)}
+            style={{
+              minHeight: 30,
+              border: selected ? '1px solid #bfdbfe' : '1px solid transparent',
+              borderRadius: 5,
+              background: selected ? '#fff' : 'transparent',
+              color: selected ? '#1d4ed8' : '#64748b',
+              boxShadow: selected ? '0 1px 2px rgba(15, 23, 42, 0.08)' : 'none',
+              padding: '5px 10px',
+              fontSize: 11.5,
+              fontWeight: 800,
+              cursor: 'pointer',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {option.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 function FuncsFullExamplePage({ sequence, lesson }) {
   const fullExample = lesson.fullExample;
   const header = fullExample.header;
   const step = sequence?.currentStep ?? 0;
   const [expandedLine, setExpandedLine] = React.useState(null);
-  const [showEval, setShowEval] = React.useState(false);
+  const [requestedStateView, setRequestedStateView] = React.useState('state');
   const [showLoopTrace, setShowLoopTrace] = React.useState(false);
   const [loopTraceStep, setLoopTraceStep] = React.useState(0);
   const tokenSpec = funcsNormalizeTokenSpec(fullExample.code, fullExample.tokens, fullExample.definitions);
   const executionSteps = funcsBuildFullExampleSteps(fullExample);
   const activeStep = executionSteps[Math.min(step, Math.max(executionSteps.length - 1, 0))] || executionSteps[0];
   const state = funcsFullExampleStateForStep(fullExample, activeStep);
+  const stateEvaluationView = funcsResolveStateEvaluationView(state, requestedStateView);
+  const evaluationActive = stateEvaluationView.evaluationActive;
   const activeLine = activeStep?.lineIndex ?? null;
   const activeKey = activeStep?.rowKey ?? null;
   const activeSourceLabel = activeStep?.sourceLabel || 'before execution';
@@ -2053,7 +2124,7 @@ function FuncsFullExamplePage({ sequence, lesson }) {
 
   React.useEffect(() => {
     setExpandedLine(null);
-    setShowEval(false);
+    setRequestedStateView('state');
     setShowLoopTrace(false);
     setLoopTraceStep(0);
   }, [step]);
@@ -2061,8 +2132,9 @@ function FuncsFullExamplePage({ sequence, lesson }) {
   React.useEffect(() => {
     sequence?.registerControls?.({
       status: `${activeSourceLabel} · ${progressLabel}`,
+      hidePrimaryAction: stateEvaluationView.hidePrimaryAction,
     });
-  }, [activeSourceLabel, progressLabel, sequence]);
+  }, [activeSourceLabel, progressLabel, sequence, stateEvaluationView.hidePrimaryAction]);
 
   return (
     <div style={{
@@ -2118,7 +2190,7 @@ function FuncsFullExamplePage({ sequence, lesson }) {
         flex: 1,
         minHeight: 0,
         display: 'grid',
-        gridTemplateColumns: showEval ? '34% 66%' : '55% 45%',
+        gridTemplateColumns: evaluationActive ? '34% 66%' : '55% 45%',
       }}>
         <div className="funcs-full-example-code-pane" style={{ borderRight: '1px solid #e2e6ee', minHeight: 0, display: 'flex', flexDirection: 'column' }}>
           {Object.keys(goals).length > 0 ? (
@@ -2164,22 +2236,13 @@ function FuncsFullExamplePage({ sequence, lesson }) {
           <div style={{ flex: 1, overflow: 'auto', padding: 16, display: 'grid', gap: 14, alignContent: 'start' }}>
             {state.evalDetail && (
               <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-                <button
-                  type="button"
-                  className={!showEval ? 'funcs-eval-prompt' : undefined}
-                  onClick={() => {
+                <FuncsStateEvaluationControl
+                  view={stateEvaluationView.view}
+                  onViewChange={(view) => {
                     setShowLoopTrace(false);
-                    setShowEval(prev => !prev);
+                    setRequestedStateView(view);
                   }}
-                  style={{
-                    border: showEval ? '1px solid #bfdbfe' : '1px solid #f59e0b',
-                    background: showEval ? '#dbeafe' : '#fff7ed',
-                    color: '#1d4ed8', borderRadius: 5, padding: '5px 10px',
-                    fontSize: 11.5, fontWeight: 800, cursor: 'pointer',
-                    animation: !showEval ? 'funcsEvalPromptGlow 2.25s ease-in-out infinite' : 'none',
-                  }}>
-                  {showEval ? 'Show memory state' : 'Show evaluation steps'}
-                </button>
+                />
               </div>
             )}
             {state.loopTrace && !showLoopTrace && (
@@ -2188,7 +2251,7 @@ function FuncsFullExamplePage({ sequence, lesson }) {
                   type="button"
                   className="funcs-eval-prompt"
                   onClick={() => {
-                    setShowEval(false);
+                    setRequestedStateView('state');
                     setLoopTraceStep(0);
                     setShowLoopTrace(true);
                   }}
@@ -2203,8 +2266,8 @@ function FuncsFullExamplePage({ sequence, lesson }) {
                 </button>
               </div>
             )}
-            {showEval ? (
-              <FuncsStackedEvaluationDetail detail={state.evalDetail} onClose={() => setShowEval(false)} />
+            {evaluationActive ? (
+              <FuncsStackedEvaluationDetail detail={state.evalDetail} />
             ) : showLoopTrace ? (
               <FuncsLoopStepperDetail
                 detail={state.loopTrace}
@@ -3851,7 +3914,7 @@ function FuncsStackedEvaluationScene({ detail, subStep }) {
   return <FuncsVerticalStackEvaluationScene detail={detail} subStep={subStep} />;
 }
 
-function FuncsStackedEvaluationDetail({ detail, onClose }) {
+function FuncsStackedEvaluationDetail({ detail }) {
   const [sub, setSub] = React.useState(0);
   const sceneScrollRef = React.useRef(null);
   const atomicDetail = React.useMemo(() => funcsBuildAtomicEvaluationDetail(detail), [detail]);
@@ -3962,7 +4025,7 @@ function FuncsStackedEvaluationDetail({ detail, onClose }) {
         borderBottom: '1px solid #dbeafe',
         background: '#f8fafc',
         display: 'grid',
-        gridTemplateColumns: '1fr auto',
+        gridTemplateColumns: '1fr',
         gap: 10,
         alignItems: 'center',
       }}>
@@ -3972,16 +4035,6 @@ function FuncsStackedEvaluationDetail({ detail, onClose }) {
           </div>
           <div style={{ fontSize: 12.5, color: '#1e293b', fontWeight: 800 }}>{detail.title}</div>
         </div>
-        {onClose && (
-          <button type="button" onClick={onClose} style={{
-            ...btnBase,
-            borderColor: '#bfdbfe',
-            color: '#1d4ed8',
-            background: '#eff6ff',
-          }}>
-            Memory
-          </button>
-        )}
       </div>
       <div style={{ padding: 14, display: 'grid', gap: 10, minHeight: 0 }}>
         <div style={{
@@ -4185,6 +4238,8 @@ Object.assign(window, {
   funcsBuildAtomicEvaluationDetail,
   funcsValidateStackedEvaluationDetail,
   funcsValidateLoopTrace,
+  funcsResolveStateEvaluationView,
+  FuncsStateEvaluationControl,
   FuncsStackedEvaluationDetail,
   FuncsLoopStepperDetail,
   FuncsSubgoalTag,

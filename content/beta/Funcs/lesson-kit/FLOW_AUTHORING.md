@@ -75,6 +75,12 @@ across**.
 - Opening the detail shows only the complete base expression at the bottom.
 - Draw an evaluation bar over the selected term. Each **Next** action reveals
   exactly one immediate result above the previous layer.
+- For a completed output state, attach `evalDetail` when a deterministic
+  `Console.WriteLine` argument becomes the displayed value. Variable reads,
+  property accesses, and operator expressions are valid reduction targets;
+  `state.console` still records the post-line evidence. Do not attach this
+  detail to prompt-only `Console.Write` or input/storage `Console.ReadLine`
+  states unless that transformation is itself the approved teaching target.
 - If an upward result is still an expression, keep evaluating upward inside
   the same block.
 - On the **Next** action after the upward result is a value or cannot be
