@@ -2,8 +2,8 @@
 title: Interactive Beta Book
 ---
 
-<!-- Generated from beta-release-manifest.json · beta-80.7-20260830 -->
-<link rel="stylesheet" href="/beta/beta-home.css?v=beta-80.7-20260830">
+<!-- Generated from beta-release-manifest.json · beta-80.8-20260830 -->
+<link rel="stylesheet" href="/beta/beta-home.css?v=beta-80.8-20260830">
 
 <section class="beta-home-hero" aria-labelledby="beta-start-title">
   <p class="beta-home-eyebrow">Start here · Chapter 0</p>
