@@ -3,12 +3,15 @@ import test, { describe } from "node:test"
 import { requiresFullDocumentNavigation } from "./spa"
 
 describe("requiresFullDocumentNavigation", () => {
-  test("matches the standalone beta application route and its descendants", () => {
+  test("matches standalone beta application routes and their descendants", () => {
     const standaloneRoutes = [
       "/beta/Funcs",
       "/beta/Funcs/",
       "/beta/Funcs/Ch1-1-Boolean-Values-State-Visible-Results.html",
       "/beta/Funcs/lesson-kit/FLOW_AUTHORING.html?mode=review#questions",
+      "/beta/practice",
+      "/beta/practice/#set=example",
+      "/beta/practice/index.html",
     ]
 
     for (const route of standaloneRoutes) {
@@ -27,6 +30,7 @@ describe("requiresFullDocumentNavigation", () => {
       "/beta/Funcs-archive/lesson.html",
       "/beta/Functions/lesson.html",
       "/beta/funcs/lesson.html",
+      "/beta/practice-notes.html",
       "/ch1/ch1-1.html",
     ]
 

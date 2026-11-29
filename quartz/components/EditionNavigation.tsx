@@ -17,6 +17,7 @@ const EditionNavigation: QuartzComponent = ({ fileData }: QuartzComponentProps) 
   const edition = readingBeta ? "Beta" : "Primary"
   const switchLabel = readingBeta ? "Switch to Primary" : "Switch to Beta"
   const switchUrl = readingBeta ? "/" : (betaUrl ?? "/beta/")
+  const isHome = fileData.slug === "index" || fileData.slug === "beta/index"
 
   return (
     <nav class="edition-navigation" aria-label="Book edition">
@@ -27,6 +28,11 @@ const EditionNavigation: QuartzComponent = ({ fileData }: QuartzComponentProps) 
       <a class="edition-navigation__switch" href={switchUrl}>
         {switchLabel}
       </a>
+      {isHome && (
+        <a class="edition-navigation__switch" href="/beta/practice/">
+          Switch to Practice Mode
+        </a>
+      )}
     </nav>
   )
 }

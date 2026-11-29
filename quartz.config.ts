@@ -15,7 +15,7 @@ const config: QuartzConfig = {
     analytics: null,
     locale: "en-US",
     baseUrl: "fundamentals-of-computer-science.github.io",
-    ignorePatterns: ["private", "templates", ".obsidian"],
+    ignorePatterns: ["private", "templates", ".obsidian", "docs/practice/practice-mode/**"],
     defaultDateType: "created",
     generateSocialImages: false,
     theme: {
