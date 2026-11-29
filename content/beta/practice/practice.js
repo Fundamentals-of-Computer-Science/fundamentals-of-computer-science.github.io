@@ -232,6 +232,8 @@ class Practice extends View {
     this.state = {
       screen: "start",
       mode: "set",
+      advancedOpen: false,
+      progressOpen: false,
       openP: null,
       count: shared ? shared.count : 4,
       tools: shared ? shared.tools : {},
@@ -474,7 +476,6 @@ class Practice extends View {
     }
     const session = s.frozen || build()
     const unlimited = s.count >= 16
-    const branchesIn = new Set(session.map(mainB)).size
     const ck = session[Math.min(s.i, session.length - 1)]
     const cur = ck === undefined ? null : P[ck]
 
@@ -593,12 +594,37 @@ class Practice extends View {
     }
     const res = s.res
     const nSel = Object.values(s.sel).filter(Boolean).length
-    const nBrSel = BR.filter((b) => b[4].some((l) => s.sel[l[0]])).length
+    const coveredTopics = Object.keys(coveredSet(s.upTo))
+    const usingCoveredTopics =
+      coveredTopics.length === nSel && coveredTopics.every((code) => s.sel[code])
+    const setCoverage = (upTo, applyToSet) => {
+      if (!SECS[upTo]) return
+      try {
+        localStorage.setItem("funcs-course-section", String(upTo))
+      } catch {}
+      const sel = applyToSet ? coveredSet(upTo) : s.sel
+      this.setState({ upTo, sel, focus: null, shareUrl: "" })
+    }
+    const scopes = [
+      usingCoveredTopics ? "" : "Move the review slider to use book sections.",
+      picked.length ? "Using " + picked.map((key) => TOOL[key].name).join(", ") + "." : "",
+    ].filter(Boolean)
 
     // ---- the picking matrix: rows are branches (grouped by trunk), columns are book sections with plans in them
     const COLS = SECS.map((x, k) => k).filter((k) =>
       Object.keys(LEAF).some((c) => LEAF[c].sec === SECS[k][0]),
     )
+    // Advanced can save a cutoff in a section that does not add new topics.
+    const reviewStops = COLS.includes(s.upTo) ? COLS : [...COLS, s.upTo].sort((a, b) => a - b)
+    const sectionLabel = (index) => SECS[index].join(" · ")
+    const countLabel = (count) =>
+      count === 16 ? "Unlimited" : count + (count === 1 ? " problem" : " problems")
+    const previewRange = (labelFor) => (event) => {
+      const input = event.currentTarget
+      const label = labelFor(input.valueAsNumber)
+      document.getElementById(input.id + "-label").textContent = label
+      input.setAttribute("aria-valuetext", label)
+    }
     const RW = BR.map((b, bi) => bi)
     const cellCodes = (r, c) =>
       BR[RW[r]][4].map((l) => l[0]).filter((code) => LEAF[code].sec === SECS[COLS[c]][0])
@@ -728,33 +754,33 @@ class Practice extends View {
       isStart: s.screen === "start",
       isSession: s.screen === "session",
       isDone: s.screen === "done",
+      advancedOpen: s.advancedOpen,
+      toggleAdvanced: () => this.setState({ advancedOpen: !s.advancedOpen }),
+      progressOpen: s.progressOpen,
+      toggleProgress: () => this.setState({ progressOpen: !s.progressOpen }),
+      scopeDetail: scopes.join(" "),
+      reviewThroughMax: reviewStops.length - 1,
+      reviewThroughIndex: reviewStops.indexOf(s.upTo),
+      reviewThroughLabel: usingCoveredTopics
+        ? sectionLabel(s.upTo)
+        : nSel
+          ? nSel + (nSel === 1 ? " custom topic" : " custom topics")
+          : "No topics selected",
+      previewReviewThrough: previewRange((index) => sectionLabel(reviewStops[index])),
+      setReviewThrough: (event) =>
+        setCoverage(reviewStops[event.currentTarget.valueAsNumber], true),
       count: s.count,
-      countLabel: s.count >= 16 ? "∞" : String(s.count),
-      countText: s.count >= 16 ? "No limit" : s.count + (s.count === 1 ? " problem" : " problems"),
-      previewCount: (event) => {
-        const count = Number(event.target.value)
-        document.getElementById("count-output").textContent = count === 16 ? "∞" : String(count)
-        event.target.setAttribute(
-          "aria-valuetext",
-          count === 16 ? "No limit" : count + (count === 1 ? " problem" : " problems"),
-        )
-      },
-      setCount: (e) =>
-        this.setState({ count: Math.max(1, Math.min(16, +e.target.value || 1)), shareUrl: "" }),
+      countLabel: countLabel(s.count),
+      previewCount: previewRange(countLabel),
+      setCount: (event) =>
+        this.setState({ count: event.currentTarget.valueAsNumber, shareUrl: "" }),
 
-      courseSections: SECS.map(([num, name], index) => ({
+      courseSections: SECS.map((_, index) => ({
         index,
-        label: num + " · " + name,
+        label: sectionLabel(index),
         selected: index === s.upTo,
       })),
-      setUpTo: (event) => {
-        const upTo = Number(event.target.value)
-        if (!SECS[upTo]) return
-        try {
-          localStorage.setItem("funcs-course-section", String(upTo))
-        } catch {}
-        this.setState({ upTo, sel: coveredSet(upTo), shareUrl: "" })
-      },
+      setUpTo: (event) => setCoverage(Number(event.currentTarget.value), usingCoveredTopics),
       clearTopics: () => this.setState({ sel: {}, focus: null, shareUrl: "" }),
       pickCovered: () => this.setState({ sel: coveredSet(s.upTo), shareUrl: "" }),
       gridStyle: "--topic-columns:" + COLS.length,
@@ -877,26 +903,15 @@ class Practice extends View {
       codeMsg: s.codeMsg,
       hasCodeMsg: !!s.codeMsg,
       noProblems: !session.length,
-      planLine:
-        session.length === 0
-          ? "no matching problems"
-          : unlimited && !s.frozen
-            ? "no limit, across " + branchesIn + (branchesIn === 1 ? " group" : " groups")
-            : session.length +
-              (session.length === 1 ? " problem" : " problems") +
-              " across " +
-              branchesIn +
-              (branchesIn === 1 ? " group" : " groups"),
-      selLine:
-        nSel === 0
-          ? "Nothing picked yet"
-          : nSel +
-            " plans picked in " +
-            nBrSel +
-            (nBrSel === 1 ? " group" : " groups") +
-            (!unlimited && session.length < s.count && session.length > 0
-              ? " · only " + session.length + " problems fit these picks"
-              : ""),
+      startLine: !nSel
+        ? "Choose topics to start."
+        : !session.length
+          ? "No problems match these settings."
+          : unlimited
+            ? "Unlimited set"
+            : session.length < s.count
+              ? session.length + " of " + s.count + " problems available"
+              : session.length + (session.length === 1 ? " problem ready" : " problems ready"),
       start: () => {
         if (session.length)
           this.setState({
@@ -1012,14 +1027,10 @@ class Practice extends View {
       moreFails: () => this.setState({ stage: "not" }),
       isSetMode: s.mode !== "browse",
       isBrowse: s.mode === "browse",
+      viewMode: s.mode,
       startTitle: s.mode === "browse" ? "Browse problems" : "Build a practice set",
-      modes: [
-        ["set", "Practice set"],
-        ["browse", "Browse problems"],
-      ].map((o) => {
-        const on = (s.mode || "set") === o[0]
-        return { key: o[0], name: o[1], on, pick: () => this.setState({ mode: o[0] }) }
-      }),
+      showSet: () => this.setState({ mode: "set" }),
+      showBrowse: () => this.setState({ mode: "browse" }),
       browse:
         s.mode !== "browse"
           ? []
