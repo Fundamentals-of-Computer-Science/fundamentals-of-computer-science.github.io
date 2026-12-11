@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function update(theme) {
     root.dataset.theme = theme
-    toggle.textContent = theme === "dark" ? "Light theme" : "Dark theme"
+    toggle.textContent = theme === "dark" ? "Light mode" : "Dark mode"
     toggle.hidden = false
   }
 

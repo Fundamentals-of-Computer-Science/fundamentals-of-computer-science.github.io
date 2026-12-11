@@ -443,7 +443,7 @@
    "choose"
   ],
   "refs": [],
-  "extraChecks": "IsPrime(0) and IsPrime(-7) return false. 4.5-B, 12.2-A, K3 and K4 reuse it",
+  "extraChecks": "IsPrime(0) and IsPrime(-7) return false",
   "pins": []
  },
  {
@@ -685,7 +685,7 @@
    },
    {
     "kind": "p",
-    "text": "Structure: use 1.4a-B's `ReverseNumber`."
+    "text": "Structure: use `ReverseNumber`."
    }
   ],
   "examples": "IsPalindromeNumber(12321);   // returns true\nIsPalindromeNumber(1221);    // returns true\nIsPalindromeNumber(10);      // returns false\nIsPalindromeNumber(0);       // returns true",
@@ -1025,7 +1025,7 @@
   "statement": [
    {
     "kind": "p",
-    "text": "Write a method `MatineePrice` that takes an age and a true/false value `matinee`, and returns the ticket price. Without a matinee the price is 1.2a-A's. At a matinee every ticket costs 3 less, but never less than 0."
+    "text": "Write a method `MatineePrice` that takes an age and a true/false value `matinee`, and returns the ticket price. The regular price is 0 for ages under 3, 8 for ages 3 to 12, 15 for ages 13 to 64, and 10 for ages 65 and up. At a matinee every ticket costs 3 less, but never less than 0."
    },
    {
     "kind": "p",
@@ -1033,7 +1033,7 @@
    },
    {
     "kind": "p",
-    "text": "Structure: use 1.2a-A's `TicketPrice`."
+    "text": "Structure: use `TicketPrice`."
    }
   ],
   "examples": "MatineePrice(30, false);   // returns 15\nMatineePrice(10, true);    // returns 5\nMatineePrice(70, true);    // returns 7\nMatineePrice(2, true);     // returns 0",
@@ -1094,7 +1094,7 @@
    },
    {
     "kind": "p",
-    "text": "Structure: use 1.3b-A's `IsPrime`."
+    "text": "Structure: use `IsPrime`."
    }
   ],
   "examples": "CountPrimesUpTo(10);   // returns 4\nCountPrimesUpTo(2);    // returns 1\nCountPrimesUpTo(1);    // returns 0",
@@ -1126,7 +1126,7 @@
    },
    {
     "kind": "p",
-    "text": "Structure: use 1.3b-A's `IsPrime`."
+    "text": "Structure: use `IsPrime`."
    }
   ],
   "examples": "NextPrime(7);    // returns 11\nNextPrime(13);   // returns 17\nNextPrime(1);    // returns 2\nNextPrime(0);    // returns 2",
@@ -1894,7 +1894,7 @@
   "statement": [
    {
     "kind": "p",
-    "text": "Write a method `StartOfLongestIncreasingRun` that takes an array of integers, `prices`, and returns the index where the longest increasing stretch begins, using 2.6-C's meaning of a stretch. If two stretches are equally long, return the earlier one. If `prices` is empty, return -1."
+    "text": "Write a method `StartOfLongestIncreasingRun` that takes an array of integers, `prices`, and returns the index where the longest increasing stretch begins. A stretch is a sequence of consecutive prices where each price is greater than the one before it. A single price counts as a stretch of length 1. If two stretches are equally long, return the earlier one. If `prices` is empty, return -1."
    }
   ],
   "examples": "StartOfLongestIncreasingRun({1, 3, 5, 4, 6, 7, 8, 2});   // returns 3\nStartOfLongestIncreasingRun({5, 4, 3});                  // returns 0\nStartOfLongestIncreasingRun({9});                        // returns 0\nStartOfLongestIncreasingRun({});                         // returns -1",
@@ -1984,7 +1984,7 @@
   "statement": [
    {
     "kind": "p",
-    "text": "Solve C1 again with a method `CountAboveAverage` that takes a linked list of integers, `scores`, instead of an array. Use the list's `Fold`, `Filter` and `Count` methods instead of writing a loop. Lists are written in brackets, head first."
+    "text": "Write a method `CountAboveAverage` that takes a linked list of integers, `scores`, and returns how many scores are greater than their average. If the list is empty, return 0. Use the list's `Fold`, `Filter` and `Count` methods instead of writing a loop. Lists are written in brackets, head first."
    }
   ],
   "examples": "CountAboveAverage([70, 80, 90]);   // returns 1\nCountAboveAverage([-1, -2]);       // returns 1\nCountAboveAverage([]);             // returns 0",
@@ -2495,7 +2495,7 @@
    },
    {
     "kind": "p",
-    "text": "Structure: use 4.2-B's `Slice`."
+    "text": "Structure: use `Slice`."
    }
   ],
   "examples": "LastN({1, 2, 3, 4}, 2);   // returns {3, 4}\nLastN({1, 2}, 5);         // returns {1, 2}\nLastN({1}, 0);            // returns {}",
@@ -3649,7 +3649,7 @@
    },
    {
     "kind": "p",
-    "text": "Structure: use 6.3-A's `Contains`."
+    "text": "Structure: use `Contains`."
    }
   ],
   "examples": "Intersection({5, 1, 3}, {3, 5, 9});   // returns {5, 3}\nIntersection({1}, {2});               // returns {}\nIntersection({}, {1});                // returns {}",
@@ -3681,7 +3681,7 @@
    },
    {
     "kind": "p",
-    "text": "Structure: use 6.3-A's `Contains`."
+    "text": "Structure: use `Contains`."
    }
   ],
   "examples": "Difference({1, 2, 3, 4}, {2, 4});   // returns {1, 3}\nDifference({1, 2}, {});             // returns {1, 2}\nDifference({}, {1});                // returns {}",
@@ -4163,7 +4163,7 @@
    },
    {
     "kind": "p",
-    "text": "Structure: use 1.2a-C's `IsLeapYear`."
+    "text": "Structure: use `IsLeapYear`."
    }
   ],
   "examples": "DayOfYear(new Date(2024, 1, 1));     // returns 1\nDayOfYear(new Date(2023, 3, 1));     // returns 60\nDayOfYear(new Date(2024, 3, 1));     // returns 61\nDayOfYear(new Date(2024, 12, 31));   // returns 366",
@@ -4342,7 +4342,7 @@
    },
    {
     "kind": "p",
-    "text": "Structure: use your `Product` struct and `LineTotal` method from 10.1-A."
+    "text": "Structure: use your `Product` struct and `LineTotal` method for the price times the quantity."
    }
   ],
   "examples": "Product[] items =\n{\n    new Product(\"Pen\", 1.50, 4, true),\n    new Product(\"Pad\", 2.00, 3, true)\n};\nInventoryValue(items);               // returns 12.0\nInventoryValue(new Product[] {});    // returns 0.0",
@@ -4612,7 +4612,7 @@
   "statement": [
    {
     "kind": "p",
-    "text": "Write a method `ClampInPlace` that takes an array of integers and two integers, `lo` and `hi`, and returns nothing. It does what 3.1-C's `ClampAll` does, but changes the array in place instead of returning a new one."
+    "text": "Write a method `ClampInPlace` that takes an array of integers and two integers, `lo` and `hi`, and returns nothing. In the original array, replace values below `lo` with `lo` and values above `hi` with `hi`. Leave the other values unchanged."
    },
    {
     "kind": "p",
@@ -4620,7 +4620,7 @@
    },
    {
     "kind": "p",
-    "text": "Structure: use 3.1-C's `Clamp`."
+    "text": "Structure: use `Clamp`."
    }
   ],
   "examples": "int[] a = {-5, 3, 12};\nClampInPlace(a, 0, 10);\n// a is now {0, 3, 10}\n\nint[] b = {};\nClampInPlace(b, 0, 1);\n// b is still {}",
@@ -4647,7 +4647,7 @@
   "statement": [
    {
     "kind": "p",
-    "text": "Write a method `RunningTotalInPlace` that takes an array of integers and returns nothing. It does what 3.4-A's `RunningTotal` does, but changes the array in place."
+    "text": "Write a method `RunningTotalInPlace` that takes an array of integers and returns nothing. Replace each value in place with the sum of the original values from the start through that position."
    }
   ],
   "examples": "int[] a = {3, 1, 4};\nRunningTotalInPlace(a);\n// a is now {3, 4, 8}\n\nint[] b = {};\nRunningTotalInPlace(b);\n// b is still {}",
@@ -4709,7 +4709,7 @@
    },
    {
     "kind": "p",
-    "text": "Structure: use 7.1-C's `LetterCounts` and 6.1-C's `ArraysEqual`."
+    "text": "Structure: use `LetterCounts` and `ArraysEqual`."
    }
   ],
   "examples": "IsAnagram(\"listen\", \"silent\");   // returns true\nIsAnagram(\"aab\", \"abb\");         // returns false\nIsAnagram(\"ab\", \"abc\");          // returns false\nIsAnagram(\"\", \"\");               // returns true",
@@ -4802,7 +4802,7 @@
   "statement": [
    {
     "kind": "p",
-    "text": "Write a method `TopThree` that takes an array of 10.3-C's `Result` values and returns a new array of strings holding the names of the three highest scorers, highest first. If there are fewer than three results, it returns all of the names, highest first. The original array is left unchanged."
+    "text": "Write a method `TopThree` that takes an array of `Result` values (each with a string `Name` and an integer `Score`) and returns a new array of strings holding the names of the three highest scorers, highest first. If there are fewer than three results, it returns all of the names, highest first. The original array is left unchanged."
    },
    {
     "kind": "p",
@@ -4877,7 +4877,7 @@
    },
    {
     "kind": "p",
-    "text": "Structure: compute the totals with 7.2-B's `SumByCategory`."
+    "text": "Structure: compute the totals with `SumByCategory`."
    }
   ],
   "examples": "CategoryReport({\"food\", \"rent\", \"fun\"}, {0, 1, 0, 2}, {30, 500, 20, 40});\n// prints:\n// rent: 500\n// food: 50\n// fun: 40",
@@ -5126,7 +5126,7 @@
    },
    {
     "kind": "p",
-    "text": "Structure: use 8.3-A's `CountNeighbors`."
+    "text": "Structure: use `CountNeighbors`."
    }
   ],
   "examples": "bool[,] blinker = {\n    {false, false, false},\n    {true,  true,  true },\n    {false, false, false}\n};\nbool[,] next = LifeStep(blinker);\n// next is {\n//     {false, true, false},\n//     {false, true, false},\n//     {false, true, false}\n// }",
@@ -5162,7 +5162,7 @@
    },
    {
     "kind": "p",
-    "text": "Structure: use 8.3-A's `InBounds`."
+    "text": "Structure: use `InBounds`."
    }
   ],
   "examples": "int[,] g = {{1, 2, 1}, {2, 5, 2}, {1, 2, 1}};\nIsLocalMax(g, 1, 1);   // returns true\nIsLocalMax(g, 0, 1);   // returns false\nIsLocalMax(g, 0, 0);   // returns false\n\nint[,] h = {{9, 1}, {1, 1}};\nIsLocalMax(h, 0, 0);   // returns true",
@@ -5568,7 +5568,7 @@
    },
    {
     "kind": "p",
-    "text": "Structure: test each candidate with 4.5-B's `IsPrime`."
+    "text": "Structure: test each candidate with `IsPrime`."
    }
   ],
   "examples": "FirstNPrimes(5);   // returns {2, 3, 5, 7, 11}\nFirstNPrimes(1);   // returns {2}\nFirstNPrimes(0);   // returns {}",
@@ -5600,7 +5600,7 @@
    },
    {
     "kind": "p",
-    "text": "Structure: test each number with branch 1's K2 `IsPerfect`."
+    "text": "Structure: test each number with `IsPerfect`."
    }
   ],
   "examples": "PerfectNumbersUpTo(30);   // returns {6, 28}\nPerfectNumbersUpTo(5);    // returns {}",
@@ -5636,7 +5636,7 @@
    },
    {
     "kind": "p",
-    "text": "Structure: size the array with 1.5-A's `CollatzSteps`."
+    "text": "Structure: size the array with `CollatzSteps`."
    }
   ],
   "examples": "CollatzSequence(6);   // returns {6, 3, 10, 5, 16, 8, 4, 2, 1}\nCollatzSequence(2);   // returns {2, 1}\nCollatzSequence(1);   // returns {1}",
@@ -5918,7 +5918,7 @@
    },
    {
     "kind": "li",
-    "text": "`Run` takes a 2D array of true/false values and an integer `steps`, and returns a new grid after applying 8.3-B's `LifeStep` `steps` times. With 0 steps it returns a copy. The original grid is left unchanged."
+    "text": "`Run` takes a 2D array of true/false values and an integer `steps`, and returns a new grid after applying `LifeStep` `steps` times. With 0 steps it returns a copy. The original grid is left unchanged."
    },
    {
     "kind": "li",
@@ -5930,7 +5930,7 @@
    },
    {
     "kind": "p",
-    "text": "Structure: use 8.3-B's `LifeStep`."
+    "text": "Structure: use `LifeStep`."
    }
   ],
   "examples": "bool[,] blinker = {\n    {false, false, false},\n    {true,  true,  true },\n    {false, false, false}\n};\nGridsEqual(Run(blinker, 2), blinker);   // returns true\nGridsEqual(Run(blinker, 1), blinker);   // returns false\n\nbool[,] block = {\n    {false, false, false, false},\n    {false, true,  true,  false},\n    {false, true,  true,  false},\n    {false, false, false, false}\n};\nGridsEqual(Run(block, 5), block);       // returns true",
@@ -6027,7 +6027,7 @@
    },
    {
     "kind": "p",
-    "text": "Structure: use 8.3-A's `InBounds`."
+    "text": "Structure: use `InBounds`."
    },
    {
     "kind": "p",
@@ -6131,7 +6131,7 @@
    },
    {
     "kind": "p",
-    "text": "Structure: do the conversion with 1.1-A's `CelsiusToFahrenheit`."
+    "text": "Structure: do the conversion with `CelsiusToFahrenheit`."
    },
    {
     "kind": "code",
@@ -6422,7 +6422,7 @@
    },
    {
     "kind": "p",
-    "text": "Structure: read the choice with 13.2-A's `ReadIntInRange`."
+    "text": "Structure: read the choice with `ReadIntInRange`."
    }
   ],
   "examples": "1) Add  2) Multiply  0) Quit\nChoice: [1]\na: [3]\nb: [4]\n7\nChoice: [5]\nMust be between 0 and 2.\nChoice: [2]\na: [5]\nb: [6]\n30\nChoice: [0]",
@@ -6750,7 +6750,7 @@
    },
    {
     "kind": "p",
-    "text": "Structure: reduce with 1.5-B's `Gcd`."
+    "text": "Structure: reduce with `Gcd`."
    }
   ],
   "examples": "Fraction f = new Fraction(2, 4);    // f.Num is 1, f.Den is 2\nFraction g = new Fraction(3, -6);   // g.Num is -1, g.Den is 2\nFraction h = new Fraction(0, 5);    // h.Num is 0, h.Den is 1\nnew Fraction(1, 0);                 // throws ArgumentException",
@@ -6987,7 +6987,7 @@
   "statement": [
    {
     "kind": "p",
-    "text": "Write a second version of 14.1-A's `BankAccount` whose `Withdraw` takes an integer `amount` and returns nothing. It subtracts `amount` from the balance."
+    "text": "Write a second version of `BankAccount` whose `Withdraw` takes an integer `amount` and returns nothing. It subtracts `amount` from the balance."
    },
    {
     "kind": "p",
@@ -7047,7 +7047,7 @@
   "statement": [
    {
     "kind": "p",
-    "text": "Add a method `TryPop` to 15.5-A's `IntStack`. It returns `true` or `false`, and gives back an integer through an `out` parameter named `value`. On a non-empty stack it removes the top value, sets `value` to it, and returns `true`. On an empty stack it sets `value` to 0 and returns `false`. It never throws."
+    "text": "Add a method `TryPop` to `IntStack`. It returns `true` or `false`, and gives back an integer through an `out` parameter named `value`. On a non-empty stack it removes the top value, sets `value` to it, and returns `true`. On an empty stack it sets `value` to 0 and returns `false`. It never throws."
    }
   ],
   "examples": "IntStack s = new IntStack();\nint v;\ns.TryPop(out v);   // returns false, v is 0\ns.Push(4);\ns.TryPop(out v);   // returns true, v is 4\ns.IsEmpty();       // returns true",
@@ -7074,7 +7074,7 @@
   "statement": [
    {
     "kind": "p",
-    "text": "Add a method `Transfer` to 14.1-A's `BankAccount`. It takes another `BankAccount`, `other`, and an integer `amount`, and returns `true` or `false`. It moves `amount` from this account to `other`. It returns `false` and changes nothing if `Withdraw` would refuse the amount, or if `other` is this same account."
+    "text": "Add a method `Transfer` to `BankAccount`. It takes another `BankAccount`, `other`, and an integer `amount`, and returns `true` or `false`. It moves `amount` from this account to `other`. It returns `false` and changes nothing if `Withdraw` would refuse the amount, or if `other` is this same account."
    },
    {
     "kind": "p",
@@ -7156,7 +7156,7 @@
   "statement": [
    {
     "kind": "p",
-    "text": "Add a method `Plus` to 14.2-A's `Fraction`. It takes another `Fraction` and returns a new `Fraction` holding the sum, in lowest terms. Both original fractions are left unchanged."
+    "text": "Add a method `Plus` to `Fraction`. It takes another `Fraction` and returns a new `Fraction` holding the sum, in lowest terms. Both original fractions are left unchanged."
    },
    {
     "kind": "p",
@@ -7311,7 +7311,7 @@
    },
    {
     "kind": "p",
-    "text": "Structure: read each score with 13.2-A's `ReadIntInRange`, and put the letter rule in a helper method `LetterFor` that takes an integer and returns a string."
+    "text": "Structure: read each score with `ReadIntInRange`, and put the letter rule in a helper method `LetterFor` that takes an integer and returns a string."
    },
    {
     "kind": "code",
@@ -7351,7 +7351,7 @@
    },
    {
     "kind": "p",
-    "text": "Structure: read each guess with 13.2-A's `ReadIntInRange`."
+    "text": "Structure: read each guess with `ReadIntInRange`."
    }
   ],
   "examples": "Play(37);   // runs this session:\nGuess: [50]\nToo high\nGuess: [20]\nToo low\nGuess: [37]\nCorrect! Guesses: 3",
@@ -7380,7 +7380,7 @@
   "statement": [
    {
     "kind": "p",
-    "text": "Write a method `Atm` that takes no arguments and returns nothing. It runs a menu over one `BankAccount` from 14.1-A that starts at 0:"
+    "text": "Write a method `Atm` that takes no arguments and returns nothing. It runs a menu over one `BankAccount` that starts at 0:"
    },
    {
     "kind": "li",
@@ -7484,7 +7484,7 @@
    },
    {
     "kind": "p",
-    "text": "Structure: use 14.1-B's `Roster`. You may add members to it."
+    "text": "Structure: use `Roster`. You may add members to it."
    }
   ],
   "examples": "Name: [Ana]\nName: [Ben]\nName: [Ana]\nAna is already on the roster.\nName: [Cy]\nName: [Dee]\nThe roster is full.\nName: []\n1. Ana\n2. Ben\n3. Cy",
@@ -7975,7 +7975,7 @@
    },
    {
     "kind": "p",
-    "text": "Structure: use 17.4-A's `Athlete` and `Best`."
+    "text": "Structure: use `Athlete` and `Best`."
    },
    {
     "kind": "p",
@@ -8200,7 +8200,7 @@
    },
    {
     "kind": "p",
-    "text": "Structure: start from 15.5-A's `IntStack`, and store the values in a private `LinkedList<T>`."
+    "text": "Structure: start from `IntStack`, and store the values in a private `LinkedList<T>`."
    }
   ],
   "examples": "ListStack<string> s = new ListStack<string>();\ns.Push(\"a\");\ns.Push(\"b\");\ns.Pop();       // returns \"b\"\ns.Peek();      // returns \"a\"\ns.Pop();       // returns \"a\"\ns.IsEmpty();   // returns true\ns.Pop();       // throws InvalidOperationException",
@@ -8333,7 +8333,7 @@
     "text": "Write a generic method `IndexOf` that works for an array of any element type. It takes the array and a target of the same type, and returns the first index whose element equals the target, or -1 if none does. The original array is left unchanged."
    }
   ],
-  "examples": "IndexOf(new string[] {\"a\", \"b\"}, \"b\");   // returns 1\nIndexOf(new int[] {}, 4);                // returns -1\n\nPoint[] pts = { new Point(0, 0), new Point(1, 2) };\nIndexOf(pts, new Point(1, 2));   // returns 1 with 17.7-A's Equals override, and -1 without it",
+  "examples": "IndexOf(new string[] {\"a\", \"b\"}, \"b\");   // returns 1\nIndexOf(new int[] {}, 4);                // returns -1\n\nPoint[] pts = { new Point(0, 0), new Point(1, 2) };\nIndexOf(pts, new Point(1, 2));   // returns 1 with a coordinate-based Equals override, and -1 without it",
   "plans": [
    "17.7"
   ],
