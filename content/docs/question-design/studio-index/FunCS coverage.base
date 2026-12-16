@@ -1,0 +1,20 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - 'note.funcs_record != null'
+views:
+  - type: table
+    name: Questions by skill
+    filters:
+      and:
+        - 'note.funcs_record == "question"'
+    groupBy:
+      property: note.skill
+      direction: ASC
+    order: [title, stage, position, level, help, feedback, solution, review]
+  - type: table
+    name: Problems and solutions
+    filters:
+      and:
+        - 'note.funcs_record != "question"'
+    order: [file.name, title, skill, plan, problem, cases, steps, events]

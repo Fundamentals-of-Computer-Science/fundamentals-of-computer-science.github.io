@@ -1,0 +1,5677 @@
+{
+  "version": 2,
+  "chapters": [
+    "Before you begin",
+    "Booleans",
+    "Integers and doubles",
+    "Arrays",
+    "Classes and linked lists"
+  ],
+  "units": [
+    {
+      "start": "RUN",
+      "title": "Read a program",
+      "goal": "Connect a prediction to observable evidence."
+    },
+    {
+      "start": "BIND",
+      "title": "Store an answer and act on it",
+      "goal": "A student can explain what was stored and why one branch ran."
+    },
+    {
+      "start": "LOGIC",
+      "title": "Combine and prioritize rules",
+      "goal": "Separate a truth value, the work used to produce it and the path taken."
+    },
+    {
+      "start": "SCOPE",
+      "title": "Name and check a rule",
+      "goal": "Give a Boolean decision a reusable interface and test it exhaustively."
+    },
+    {
+      "start": "WHILE",
+      "title": "Make progress",
+      "goal": "Decide when to read again and when to stop."
+    },
+    {
+      "start": "STRUCT",
+      "title": "Represent a small system",
+      "goal": "Pass a record through decisions and produce a report."
+    },
+    {
+      "start": "DIV",
+      "title": "Represent quantities",
+      "goal": "Predict what arithmetic can preserve and what it loses."
+    },
+    {
+      "start": "RANGE",
+      "title": "Classify and validate",
+      "goal": "Distinguish input conversion, acceptance and classification."
+    },
+    {
+      "start": "COUNT",
+      "title": "Loop forms",
+      "goal": "Spell one counted progression as a while loop and as a for loop."
+    },
+    {
+      "start": "TOTAL",
+      "title": "Collect or stop",
+      "goal": "Choose a contribution or a stopping witness over a range."
+    },
+    {
+      "start": "DIGIT",
+      "title": "Decompose a computation",
+      "goal": "Shrink data, reuse helpers and explain suspended work."
+    },
+    {
+      "start": "MEASURE",
+      "title": "Model and report",
+      "goal": "Compose numeric transformations over records."
+    },
+    {
+      "start": "ARR",
+      "title": "Locate and share storage",
+      "goal": "Identify a slot and all the names that can see its value."
+    },
+    {
+      "start": "VISIT",
+      "title": "Traverse and modify",
+      "goal": "Control bounds, then choose between changing the input and building a fresh result."
+    },
+    {
+      "start": "AGG",
+      "title": "Keep a result",
+      "goal": "Choose the state that survives a full scan and its empty-input policy."
+    },
+    {
+      "start": "FIND",
+      "title": "Stop early",
+      "goal": "Decide when one element settles the answer and when every element must be checked."
+    },
+    {
+      "start": "KEEP",
+      "title": "Build a separate result",
+      "goal": "Choose a size and map read positions to written positions."
+    },
+    {
+      "start": "SELECT",
+      "title": "Order and check",
+      "goal": "Defend a pass invariant and distinguish a defect from redundant work."
+    },
+    {
+      "start": "BEHAV",
+      "title": "Use and build a traversal",
+      "goal": "Call a supplied traversal, then implement one that keeps the same contract."
+    },
+    {
+      "start": "FOLD",
+      "title": "Combine passes",
+      "goal": "Make the update an argument, then feed one pass’s result into the next."
+    },
+    {
+      "start": "ROWS",
+      "title": "Compute across records",
+      "goal": "Explain nested sharing and choose a record by a derived criterion."
+    },
+    {
+      "start": "CLASS",
+      "title": "Protect a changing object",
+      "goal": "Assign responsibility to the receiver and control access."
+    },
+    {
+      "start": "NODE",
+      "title": "Follow a chain",
+      "goal": "Traverse reachable nodes and expose a safe public query."
+    },
+    {
+      "start": "HEAD",
+      "title": "Edit a chain",
+      "goal": "Preserve every surviving link while changing the list."
+    },
+    {
+      "start": "REST",
+      "title": "Compute on the remaining list",
+      "goal": "Connect recursive frames to shorter chains, then inspect alternate notation."
+    },
+    {
+      "start": "LCOPY",
+      "title": "Move array ideas to lists",
+      "goal": "Compose order-preserving transforms and accumulator-passing recursion."
+    },
+    {
+      "start": "GEN",
+      "title": "Abstract over data types",
+      "goal": "Separate the element type, equality policy and result type."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "RUN",
+      "chapter": 0,
+      "title": "Follow one complete run",
+      "type": "model",
+      "object": "Input, computation and visible output",
+      "recap": [],
+      "objectives": [
+        {
+          "id": "RUN-1",
+          "level": "Model",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Distinguish input, stored data, transformation and visible output in a supplied program",
+          "trap": "The screen is all of memory",
+          "requires": []
+        },
+        {
+          "id": "RUN-2",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Predict the transcript of a supplied straight-line program and reconcile it with a run",
+          "trap": "A prompt reads the response",
+          "requires": [
+            "RUN-1"
+          ]
+        },
+        {
+          "id": "RUN-3",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "program",
+          "act": "Identify the first divergence between a prediction and the run and state a precise correction",
+          "trap": "Replacing the answer explains the error",
+          "requires": [
+            "RUN-2"
+          ]
+        }
+      ],
+      "sources": [
+        "index--L1",
+        "index--L6",
+        "index--L14",
+        "index--L23",
+        "ch0--index--L1",
+        "ch0--index--L8",
+        "ch0--index--L10",
+        "ch0--index--L47",
+        "ch0--index--L61",
+        "ch0--index--L77",
+        "ch0--index--L81",
+        "ch0--index--L87",
+        "ch0--index--L100",
+        "ch0--index--L106",
+        "ch0--index--L110",
+        "ch0--index--L122",
+        "ch0--index--L154"
+      ],
+      "boundary": "Supply the console program, literals and call shapes. Preserve the five questions and the library analogy. Have students predict, run, compare and correct. No independent C# yet.",
+      "unit": "RUN"
+    },
+    {
+      "id": "BIND",
+      "chapter": 1,
+      "title": "What did the assignment keep?",
+      "type": "construct",
+      "object": "Boolean declaration and rebinding; int and double storage",
+      "recap": [],
+      "objectives": [
+        {
+          "id": "BIND-1",
+          "level": "Recognize",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Identify legal declarations and reads of initialized Boolean variables",
+          "trap": "A name is a value",
+          "requires": [
+            "RUN-2"
+          ]
+        },
+        {
+          "id": "BIND-2",
+          "level": "Translate",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Distinguish declaring a binding from changing its stored value in words",
+          "trap": "Every assignment declares",
+          "requires": [
+            "BIND-1"
+          ]
+        },
+        {
+          "id": "BIND-3",
+          "level": "Model",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Show which value is read before the target changes",
+          "trap": "Assignment links two variables",
+          "requires": [
+            "BIND-2"
+          ]
+        },
+        {
+          "id": "BIND-4",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace two independent copies through reassignment and display",
+          "trap": "Both copies change",
+          "requires": [
+            "BIND-3"
+          ]
+        },
+        {
+          "id": "BIND-5",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Name the role of a saved flag after the current flag changes",
+          "trap": "Saved means live",
+          "requires": [
+            "BIND-4"
+          ]
+        },
+        {
+          "id": "BIND-6",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "block",
+          "act": "Write a sequence that preserves a previous status while updating the current one",
+          "trap": "Saving after the update",
+          "requires": [
+            "BIND-5"
+          ]
+        },
+        {
+          "id": "BIND-7",
+          "level": "Model",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Represent a bounded 32-bit count and an approximate measurement in typed storage",
+          "trap": "All numbers fit exactly",
+          "requires": [
+            "BIND-4"
+          ]
+        },
+        {
+          "id": "BIND-8",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace legal numeric copies, widening and rejected assignments",
+          "trap": "Whole-looking doubles narrow automatically",
+          "requires": [
+            "BIND-7"
+          ]
+        },
+        {
+          "id": "BIND-9",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Explain a mismatch using representable range or precision",
+          "trap": "Precision and range are interchangeable",
+          "requires": [
+            "BIND-8"
+          ]
+        },
+        {
+          "id": "BIND-10",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "block",
+          "act": "Select and declare types for counts and measurements with stated bounds",
+          "trap": "Extra precision can recover an already rounded input",
+          "requires": [
+            "BIND-9"
+          ]
+        }
+      ],
+      "sources": [
+        "ch1--ch1-1--L1",
+        "ch1--ch1-1--L6",
+        "ch1--ch1-1--L10",
+        "ch1--ch1-1--L22",
+        "ch1--ch1-1--L36",
+        "ch1--ch1-1--L81",
+        "ch1--ch1-1--L111",
+        "ch1--ch1-1--L146",
+        "ch1--ch1-1--L172",
+        "ch1--ch1-1--L233",
+        "ch1--ch1-1--L268",
+        "ch1--ch1-1--L298",
+        "ch1--ch1-1--L350",
+        "ch1--ch1-1--L354",
+        "ch1--ch1-1--L367",
+        "ch1--ch1-1--L378",
+        "ch1--ch1-1--L388",
+        "ch1--index--L1",
+        "ch1--index--L7",
+        "ch1--index--L15",
+        "ch2--ch2-1--L1",
+        "ch2--ch2-1--L6",
+        "ch2--ch2-1--L10",
+        "ch2--ch2-1--L37",
+        "ch2--ch2-1--L89",
+        "ch2--ch2-1--L162",
+        "ch2--ch2-1--L209",
+        "ch2--ch2-1--L270",
+        "ch2--ch2-1--L332",
+        "ch2--ch2-1--L351",
+        "ch2--index--L1",
+        "ch2--index--L7",
+        "ch2--index--L15"
+      ],
+      "boundary": "Use WriteLine as a supplied window into state. Begin a running distinction between the exact translation of a line and its purpose. Include range, approximation and assignment compatibility. Bit layouts support reasoning about limits. Apply overflow rules in DIV.",
+      "unit": "BIND",
+      "woven": {
+        "merged": "NUM",
+        "title": "What can this number represent?",
+        "reason": "Tight cycle: each idea is defined in terms of the other (weaving decision, 16 Dec 2026)"
+      }
+    },
+    {
+      "id": "INPUT",
+      "chapter": 1,
+      "title": "Turn an answer into a flag",
+      "type": "construct",
+      "object": "Console input and string equality",
+      "recap": [
+        "RUN-1"
+      ],
+      "objectives": [
+        {
+          "id": "INPUT-1",
+          "level": "Recognize",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Identify a string literal, a console read and a comparison with a literal",
+          "trap": "Input arrives as a Boolean",
+          "requires": [
+            "BIND-4"
+          ]
+        },
+        {
+          "id": "INPUT-2",
+          "level": "Translate",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Read prompt, line input, equality and inequality in execution order",
+          "trap": "Write reads a value",
+          "requires": [
+            "INPUT-1"
+          ]
+        },
+        {
+          "id": "INPUT-3",
+          "level": "Model",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Give the input and result types of a comparison",
+          "trap": "Comparing updates the stored text",
+          "requires": [
+            "INPUT-2"
+          ]
+        },
+        {
+          "id": "INPUT-4",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Predict which flags result from changes in case or spacing",
+          "trap": "A near match counts",
+          "requires": [
+            "INPUT-3"
+          ]
+        },
+        {
+          "id": "INPUT-5",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Locate the point where an answer becomes a decision value",
+          "trap": "The prompt enforces the choices",
+          "requires": [
+            "INPUT-4"
+          ]
+        },
+        {
+          "id": "INPUT-6",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "block",
+          "act": "Capture a line once and store whether it matches a specified response",
+          "trap": "Reading again compares the same line",
+          "requires": [
+            "INPUT-5"
+          ]
+        }
+      ],
+      "sources": [
+        "ch1--ch1-2--L308",
+        "ch1--ch1-3--L805",
+        "ch1--ch1-3--L827",
+        "ch1--ch1-3--L841"
+      ],
+      "boundary": "Take string equality as the first comparison. Leave case conversion and text algorithms outside this requirement.",
+      "unit": "BIND"
+    },
+    {
+      "id": "IF",
+      "chapter": 1,
+      "title": "Choose one response",
+      "type": "construct",
+      "object": "if and if/else",
+      "recap": [
+        "INPUT-4"
+      ],
+      "objectives": [
+        {
+          "id": "IF-1",
+          "level": "Recognize",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Identify a Boolean condition and the statements it controls",
+          "trap": "Indentation alone controls execution",
+          "requires": [
+            "BIND-4"
+          ]
+        },
+        {
+          "id": "IF-2",
+          "level": "Translate",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Describe the two outcomes including a missing else",
+          "trap": "False ends the program",
+          "requires": [
+            "IF-1"
+          ]
+        },
+        {
+          "id": "IF-3",
+          "level": "Model",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Mark the next statement for each condition value",
+          "trap": "Both arms run",
+          "requires": [
+            "IF-2"
+          ]
+        },
+        {
+          "id": "IF-4",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace a conditional update and the next unconditional statement",
+          "trap": "A skipped write clears the value",
+          "requires": [
+            "IF-3"
+          ]
+        },
+        {
+          "id": "IF-5",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "State what the two paths accomplish together",
+          "trap": "Only the true case matters",
+          "requires": [
+            "IF-4"
+          ]
+        },
+        {
+          "id": "IF-6",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "block",
+          "act": "Write a two-way response to a stored decision",
+          "trap": "A second independent test is always equivalent",
+          "requires": [
+            "IF-5"
+          ]
+        }
+      ],
+      "sources": [
+        "ch1--ch1-3--L1",
+        "ch1--ch1-3--L6",
+        "ch1--ch1-3--L16",
+        "ch1--ch1-3--L273",
+        "ch1--ch1-3--L352",
+        "ch1--ch1-3--L417",
+        "ch1--ch1-3--L881"
+      ],
+      "boundary": "A stored flag suffices. Add a text comparison only after INPUT. Priority and nesting belong to CASE.",
+      "unit": "BIND"
+    },
+    {
+      "id": "LOGIC",
+      "chapter": 1,
+      "title": "Combine rules and predict skipped work",
+      "type": "construct",
+      "object": "Boolean operations · 1.0",
+      "recap": [
+        "INPUT-3"
+      ],
+      "objectives": [
+        {
+          "id": "LOGIC-1",
+          "level": "Recognize",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Identify valid operands and results for negation, conjunction, disjunction and equality",
+          "trap": "Operands and results have interchangeable types",
+          "requires": [
+            "BIND-4"
+          ]
+        },
+        {
+          "id": "LOGIC-2",
+          "level": "Translate",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Translate a parenthesized rule with nested operations",
+          "trap": "Or excludes both",
+          "requires": [
+            "LOGIC-1"
+          ]
+        },
+        {
+          "id": "LOGIC-3",
+          "level": "Model",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Reduce the next subexpression respecting grouping and precedence",
+          "trap": "Always evaluate from the left",
+          "requires": [
+            "LOGIC-2"
+          ]
+        },
+        {
+          "id": "LOGIC-4",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace evaluated and skipped operands separately from the result",
+          "trap": "False means skipped",
+          "requires": [
+            "LOGIC-3"
+          ]
+        },
+        {
+          "id": "LOGIC-5",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Name the cases accepted by a rule from its truth table",
+          "trap": "One example defines the rule",
+          "requires": [
+            "LOGIC-4"
+          ]
+        },
+        {
+          "id": "LOGIC-6",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "block",
+          "act": "Construct a rule for a specified set of true cases",
+          "trap": "Negating one operand negates the group",
+          "requires": [
+            "LOGIC-5",
+            "BIND-6"
+          ]
+        }
+      ],
+      "sources": [
+        "ch1--ch1-2--L1",
+        "ch1--ch1-2--L6",
+        "ch1--ch1-2--L12",
+        "ch1--ch1-2--L42",
+        "ch1--ch1-2--L58",
+        "ch1--ch1-2--L142",
+        "ch1--ch1-2--L227",
+        "ch1--ch1-2--L382",
+        "ch1--ch1-2--L495",
+        "ch1--ch1-2--L543",
+        "ch1--ch1-2--L547",
+        "ch1--ch1-2--L559",
+        "ch1--ch1-2--L590",
+        "ch1--ch1-2--L601",
+        "ch1--ch1-2--L612"
+      ],
+      "boundary": "Define Boolean equality and the input and output types for each operator here. Reuse the signature notation for headers. Add observable short-circuit effects only after EFFECT.",
+      "unit": "LOGIC"
+    },
+    {
+      "id": "CASE",
+      "chapter": 1,
+      "title": "Which rule wins?",
+      "type": "plan",
+      "object": "Ordered and nested alternatives · 1.2b",
+      "recap": [],
+      "objectives": [
+        {
+          "id": "CASE-1",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "State the priority rule implemented by an ordered branch chain",
+          "trap": "All matching branches run",
+          "requires": [
+            "IF-4",
+            "LOGIC-4"
+          ]
+        },
+        {
+          "id": "CASE-2",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Locate which earlier tests restrict entry to an inner decision",
+          "trap": "An inner test stands alone",
+          "requires": [
+            "CASE-1"
+          ]
+        },
+        {
+          "id": "CASE-3",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace overlapping and uncovered cases to their first selected action",
+          "trap": "Last match wins",
+          "requires": [
+            "CASE-2"
+          ]
+        },
+        {
+          "id": "CASE-4",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Find an input that distinguishes ordered branches from independent tests",
+          "trap": "Reordering is harmless",
+          "requires": [
+            "CASE-3"
+          ]
+        },
+        {
+          "id": "CASE-5",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Implement a priority rule with nested or ordered decisions",
+          "trap": "The general case goes first",
+          "requires": [
+            "CASE-4",
+            "IF-6"
+          ]
+        }
+      ],
+      "sources": [
+        "ch1--ch1-3--L488",
+        "ch1--ch1-3--L562",
+        "ch1--ch1-3--L646",
+        "ch1--ch1-3--L754",
+        "ch1--ch1-3--L1222",
+        "ch1--ch1-3--L1226",
+        "ch1--ch1-3--L1239",
+        "ch1--ch1-3--L1255",
+        "ch1--ch1-3--L1269"
+      ],
+      "shared": [
+        "ch2--ch2-3--L762"
+      ],
+      "unit": "LOGIC"
+    },
+    {
+      "id": "SCOPE",
+      "chapter": 1,
+      "title": "Where can a name be used?",
+      "type": "model",
+      "object": "Block scope and definite assignment",
+      "recap": [
+        "CASE-3"
+      ],
+      "objectives": [
+        {
+          "id": "SCOPE-1",
+          "level": "Model",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Mark the block that owns each declaration",
+          "trap": "Braces reset all variables",
+          "requires": [
+            "IF-4"
+          ]
+        },
+        {
+          "id": "SCOPE-2",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace when a local is available and when a read has an assigned value",
+          "trap": "In scope implies initialized",
+          "requires": [
+            "SCOPE-1"
+          ]
+        },
+        {
+          "id": "SCOPE-3",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Distinguish out-of-scope access from a reachable unassigned read",
+          "trap": "A declaration in either arm is enough",
+          "requires": [
+            "SCOPE-2"
+          ]
+        }
+      ],
+      "sources": [
+        "ch1--ch1-3--L125"
+      ],
+      "unit": "SCOPE"
+    },
+    {
+      "id": "CALL",
+      "chapter": 1,
+      "title": "Give a rule a name",
+      "type": "construct",
+      "object": "Named method signature, parameters and return",
+      "recap": [
+        "LOGIC-4"
+      ],
+      "objectives": [
+        {
+          "id": "CALL-1",
+          "level": "Recognize",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Match a call to a header by parameter and result types",
+          "trap": "Arguments declare parameters",
+          "requires": [
+            "SCOPE-3",
+            "BIND-4"
+          ]
+        },
+        {
+          "id": "CALL-2",
+          "level": "Translate",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Read a typed signature and a return statement in words",
+          "trap": "A header calls the method",
+          "requires": [
+            "CALL-1"
+          ]
+        },
+        {
+          "id": "CALL-3",
+          "level": "Model",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Bind evaluated arguments to fresh parameter slots by position",
+          "trap": "A parameter is the caller variable",
+          "requires": [
+            "CALL-2"
+          ]
+        },
+        {
+          "id": "CALL-4",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace a call, local update, return and resumption in the caller",
+          "trap": "Return updates the caller argument",
+          "requires": [
+            "CALL-3"
+          ]
+        },
+        {
+          "id": "CALL-5",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Describe the result contract independently of local names",
+          "trap": "The last local is the result",
+          "requires": [
+            "CALL-4"
+          ]
+        },
+        {
+          "id": "CALL-6",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Write and call a value-returning method with zero or more parameters",
+          "trap": "A returned value is automatically stored",
+          "requires": [
+            "CALL-5"
+          ]
+        }
+      ],
+      "sources": [
+        "ch1--ch1-4--L1",
+        "ch1--ch1-4--L14",
+        "ch1--ch1-4--L40",
+        "ch1--ch1-4--L112",
+        "ch1--ch1-4--L198",
+        "ch1--ch1-4--L684",
+        "ch1--ch1-4--L688",
+        "ch1--ch1-4--L699",
+        "ch1--ch1-4--L710",
+        "ch1--ch1-4--L721"
+      ],
+      "shared": [
+        "ch2--ch2-3--L823"
+      ],
+      "boundary": "Use supplied top-level structure and a single return first. A call is a useful tool before a loop needs a helper.",
+      "unit": "SCOPE"
+    },
+    {
+      "id": "EFFECT",
+      "chapter": 1,
+      "title": "Return a value or perform an action?",
+      "type": "construct",
+      "object": "void and observable effects",
+      "recap": [
+        "INPUT-4"
+      ],
+      "objectives": [
+        {
+          "id": "EFFECT-1",
+          "level": "Recognize",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Recognize calls that cannot occupy a value position",
+          "trap": "Every call yields a value",
+          "requires": [
+            "CALL-4",
+            "RUN-2"
+          ]
+        },
+        {
+          "id": "EFFECT-2",
+          "level": "Translate",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Translate an action header and a standalone invocation",
+          "trap": "Void means no parameters",
+          "requires": [
+            "EFFECT-1"
+          ]
+        },
+        {
+          "id": "EFFECT-3",
+          "level": "Model",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Locate the effect and the point where control resumes",
+          "trap": "Printing returns a string",
+          "requires": [
+            "EFFECT-2"
+          ]
+        },
+        {
+          "id": "EFFECT-4",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace interleaved output and returned values across calls",
+          "trap": "Returned text appears automatically",
+          "requires": [
+            "EFFECT-3"
+          ]
+        },
+        {
+          "id": "EFFECT-5",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Classify a helper by what a caller can observe",
+          "trap": "Same printed output implies the same interface",
+          "requires": [
+            "EFFECT-4"
+          ]
+        },
+        {
+          "id": "EFFECT-6",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Write an action and use a separate query for its value",
+          "trap": "Computing a value displays it",
+          "requires": [
+            "EFFECT-5",
+            "CALL-6"
+          ]
+        }
+      ],
+      "sources": [
+        "ch1--ch1-4--L275"
+      ],
+      "boundary": "Include printing with labeled string concatenation. A query can be tested without a transcript.",
+      "unit": "SCOPE"
+    },
+    {
+      "id": "PROVE",
+      "chapter": 1,
+      "title": "Can any case break the rule?",
+      "type": "testing",
+      "object": "Exhaustive Boolean verification",
+      "recap": [],
+      "objectives": [
+        {
+          "id": "PROVE-1",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Find a truth-table row that falsifies a proposed operation",
+          "trap": "A typical row suffices",
+          "requires": [
+            "LOGIC-6",
+            "CALL-6",
+            "CASE-3",
+            "LOGIC-5"
+          ]
+        },
+        {
+          "id": "PROVE-2",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Justify equivalence of a composed expression and branches over every Boolean input",
+          "trap": "Different code implies different behavior",
+          "requires": [
+            "PROVE-1"
+          ]
+        },
+        {
+          "id": "PROVE-3",
+          "level": "Create",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Construct a named operation from cases and a complete check of its input space",
+          "trap": "Testing both values separately covers every pair",
+          "requires": [
+            "PROVE-2",
+            "CASE-5"
+          ]
+        }
+      ],
+      "sources": [
+        "ch1--ch1-4--L356",
+        "ch1--ch1-4--L360",
+        "ch1--ch1-4--L412",
+        "ch1--ch1-4--L462",
+        "ch1--ch1-4--L499",
+        "ch1--ch1-4--L503",
+        "ch1--ch1-4--L564",
+        "ch1--ch1-4--L596",
+        "ch1--ch1-4--L640",
+        "ch1--ch1-4--L732"
+      ],
+      "shared": [
+        "ch1--ch1-2--L559"
+      ],
+      "boundary": "XOR, NOR, NAND and implication are variations. Exhaustiveness comes from the finite domain.",
+      "unit": "SCOPE"
+    },
+    {
+      "id": "WHILE",
+      "chapter": 1,
+      "title": "What makes the next check different?",
+      "type": "construct",
+      "object": "while and progress",
+      "recap": [
+        "CALL-4"
+      ],
+      "objectives": [
+        {
+          "id": "WHILE-1",
+          "level": "Recognize",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Identify the guard, body and continuation",
+          "trap": "The guard is checked after the body",
+          "requires": [
+            "IF-4",
+            "SCOPE-2"
+          ]
+        },
+        {
+          "id": "WHILE-2",
+          "level": "Translate",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Describe the return from the body to the guard",
+          "trap": "The check runs only once",
+          "requires": [
+            "WHILE-1"
+          ]
+        },
+        {
+          "id": "WHILE-3",
+          "level": "Model",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Compute the next guard from the changed state",
+          "trap": "The first guard value is cached",
+          "requires": [
+            "WHILE-2"
+          ]
+        },
+        {
+          "id": "WHILE-4",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace zero, one and several passes including the final failed check",
+          "trap": "Checks equal passes",
+          "requires": [
+            "WHILE-3"
+          ]
+        },
+        {
+          "id": "WHILE-5",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Identify what could make the loop stop or continue indefinitely",
+          "trap": "Any update ensures termination",
+          "requires": [
+            "WHILE-4"
+          ]
+        },
+        {
+          "id": "WHILE-6",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "block",
+          "act": "Write a pretested loop with an explicit source of progress",
+          "trap": "Updating a different flag changes the guard",
+          "requires": [
+            "WHILE-5"
+          ]
+        }
+      ],
+      "sources": [
+        "ch1--ch1-3--L940",
+        "ch1--ch1-3--L1014",
+        "ch1--ch1-3--L1126",
+        "ch1--ch1-3--L1162",
+        "ch1--ch1-3--L1304"
+      ],
+      "unit": "WHILE"
+    },
+    {
+      "id": "RETRY",
+      "chapter": 1,
+      "title": "When is the next answer wanted?",
+      "type": "plan",
+      "object": "Validation and sentinel input · 13.2, 13.3",
+      "recap": [
+        "CASE-3"
+      ],
+      "objectives": [
+        {
+          "id": "RETRY-1",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Distinguish a rejected input from a signal to end the session",
+          "trap": "Every nonanswer means retry",
+          "requires": [
+            "WHILE-4",
+            "INPUT-4",
+            "LOGIC-4",
+            "IF-4"
+          ]
+        },
+        {
+          "id": "RETRY-2",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Locate the first read, acceptance rule and repeated read",
+          "trap": "An invalid value fixes itself",
+          "requires": [
+            "RETRY-1"
+          ]
+        },
+        {
+          "id": "RETRY-3",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace first-try success and several retries including the stop signal",
+          "trap": "The sentinel is ordinary data",
+          "requires": [
+            "RETRY-2"
+          ]
+        },
+        {
+          "id": "RETRY-4",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Give an input sequence that exposes a skipped or duplicated read",
+          "trap": "A valid first entry proves termination",
+          "requires": [
+            "RETRY-3"
+          ]
+        },
+        {
+          "id": "RETRY-5",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Write a terminating input protocol assuming a stopping response eventually arrives",
+          "trap": "One more read is needed after success",
+          "requires": [
+            "RETRY-4",
+            "WHILE-6",
+            "INPUT-6"
+          ]
+        }
+      ],
+      "sources": [
+        "ch1--ch1-3--L1107",
+        "ch1--ch1-3--L1343"
+      ],
+      "unit": "WHILE"
+    },
+    {
+      "id": "STRUCT",
+      "chapter": 1,
+      "title": "Keep related flags together",
+      "type": "construct",
+      "object": "Struct definition, fields and value copying",
+      "recap": [
+        "CALL-3"
+      ],
+      "objectives": [
+        {
+          "id": "STRUCT-1",
+          "level": "Recognize",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Identify type declarations, instances, public fields and legal access",
+          "trap": "The type stores one shared set of fields",
+          "requires": [
+            "BIND-4",
+            "SCOPE-2"
+          ]
+        },
+        {
+          "id": "STRUCT-2",
+          "level": "Translate",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Translate field reads and writes with their receiver",
+          "trap": "The field is a standalone local",
+          "requires": [
+            "STRUCT-1"
+          ]
+        },
+        {
+          "id": "STRUCT-3",
+          "level": "Model",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Mark initialized fields before a whole struct can be read",
+          "trap": "Every local field starts usable",
+          "requires": [
+            "STRUCT-2"
+          ]
+        },
+        {
+          "id": "STRUCT-4",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace a struct assignment followed by different field updates",
+          "trap": "The two records stay linked",
+          "requires": [
+            "STRUCT-3"
+          ]
+        },
+        {
+          "id": "STRUCT-5",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "State which facts belong to one instance",
+          "trap": "Same field names imply shared state",
+          "requires": [
+            "STRUCT-4"
+          ]
+        },
+        {
+          "id": "STRUCT-6",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "block",
+          "act": "Define, initialize and copy a small status record",
+          "trap": "A partial local is ready to pass",
+          "requires": [
+            "STRUCT-5",
+            "BIND-6"
+          ]
+        }
+      ],
+      "sources": [
+        "ch1--ch1-5--L1",
+        "ch1--ch1-5--L32",
+        "ch1--ch1-5--L119",
+        "ch1--ch1-5--L144",
+        "ch1--ch1-5--L205",
+        "ch1--ch1-5--L282",
+        "ch1--ch1-5--L336",
+        "ch1--ch1-5--L763",
+        "ch1--ch1-5--L767",
+        "ch1--ch1-5--L778",
+        "ch1--ch1-5--L791",
+        "ch1--ch1-5--L803"
+      ],
+      "unit": "STRUCT"
+    },
+    {
+      "id": "DOOR",
+      "chapter": 1,
+      "title": "From a conversation to a decision",
+      "type": "composition",
+      "object": "Input, record, query and report",
+      "recap": [
+        "PROVE-1",
+        "RETRY-3"
+      ],
+      "objectives": [
+        {
+          "id": "DOOR-1",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Separate the responsibilities of reading, constructing, deciding and displaying",
+          "trap": "The record must read its own input",
+          "requires": [
+            "STRUCT-4",
+            "CALL-4",
+            "INPUT-4",
+            "IF-4"
+          ]
+        },
+        {
+          "id": "DOOR-2",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Write a factory and query whose results can be checked without a console",
+          "trap": "An update to a parameter changes its caller",
+          "requires": [
+            "DOOR-1",
+            "CALL-6",
+            "STRUCT-6",
+            "LOGIC-6"
+          ]
+        },
+        {
+          "id": "DOOR-3",
+          "level": "Create",
+          "direction": "writing",
+          "scale": "program",
+          "act": "Compose an independent status program using a record, a rule and an action",
+          "trap": "Duplicating the rule in the display is necessary",
+          "requires": [
+            "DOOR-2",
+            "EFFECT-6",
+            "INPUT-6",
+            "IF-6",
+            "CASE-5"
+          ]
+        }
+      ],
+      "sources": [
+        "ch1--ch1-5--L394",
+        "ch1--ch1-5--L482",
+        "ch1--ch1-5--L573",
+        "ch1--ch1-5--L654",
+        "ch1--ch1-5--L829",
+        "ch1--ch1-5--L841"
+      ],
+      "boundary": "Use the Door or Lock family. A validation loop is a later variant unless RETRY is available.",
+      "unit": "STRUCT"
+    },
+    {
+      "id": "DIV",
+      "chapter": 2,
+      "title": "Whole groups and leftovers",
+      "type": "construct",
+      "object": "Integer arithmetic and comparison · 1.4b",
+      "recap": [],
+      "objectives": [
+        {
+          "id": "DIV-1",
+          "level": "Recognize",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Identify integer operands and legal arithmetic operations",
+          "trap": "An integer result forces integer operands",
+          "requires": [
+            "BIND-8"
+          ]
+        },
+        {
+          "id": "DIV-2",
+          "level": "Translate",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Translate quotient and remainder including units",
+          "trap": "Remainder is a fraction",
+          "requires": [
+            "DIV-1"
+          ]
+        },
+        {
+          "id": "DIV-3",
+          "level": "Model",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Reduce an integer calculation and comparison in the stated arithmetic context",
+          "trap": "Every overflow wraps",
+          "requires": [
+            "DIV-2"
+          ]
+        },
+        {
+          "id": "DIV-4",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace quotient, remainder and integer comparisons for signs, exact multiples and invalid divisors",
+          "trap": "Truncation always rounds down",
+          "requires": [
+            "DIV-3"
+          ]
+        },
+        {
+          "id": "DIV-5",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Explain the relation between the whole groups and remaining units",
+          "trap": "The remainder follows the divisor sign",
+          "requires": [
+            "DIV-4"
+          ]
+        },
+        {
+          "id": "DIV-6",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "block",
+          "act": "Compute a split and reconstruction for a new unit conversion",
+          "trap": "Using the quotient as the leftover",
+          "requires": [
+            "DIV-5",
+            "BIND-10"
+          ]
+        }
+      ],
+      "sources": [
+        "ch2--ch2-2--L1",
+        "ch2--ch2-2--L6",
+        "ch2--ch2-2--L12",
+        "ch2--ch2-2--L42",
+        "ch2--ch2-2--L177",
+        "ch2--ch2-2--L263",
+        "ch2--ch2-2--L915",
+        "ch2--ch2-2--L630"
+      ],
+      "boundary": "Use comparisons on whole units here so a counting loop never requires floating-point precision.",
+      "unit": "DIV"
+    },
+    {
+      "id": "REAL",
+      "chapter": 2,
+      "title": "When does a fraction disappear?",
+      "type": "construct",
+      "object": "Promotion, casts and numeric comparisons · 1.1",
+      "recap": [],
+      "objectives": [
+        {
+          "id": "REAL-1",
+          "level": "Recognize",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Identify which operation first has a double operand",
+          "trap": "A double target promotes all subexpressions",
+          "requires": [
+            "DIV-4",
+            "BIND-9",
+            "LOGIC-4"
+          ]
+        },
+        {
+          "id": "REAL-2",
+          "level": "Translate",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Translate a cast and a compound numeric comparison",
+          "trap": "Casting always rounds",
+          "requires": [
+            "REAL-1"
+          ]
+        },
+        {
+          "id": "REAL-3",
+          "level": "Model",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Reduce a mixed expression with conversions at the right point",
+          "trap": "A late cast restores a fraction",
+          "requires": [
+            "REAL-2"
+          ]
+        },
+        {
+          "id": "REAL-4",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace close values across a boundary with a stated comparison policy",
+          "trap": "Decimal-looking values always compare exactly",
+          "requires": [
+            "REAL-3"
+          ]
+        },
+        {
+          "id": "REAL-5",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Explain which computation lost information",
+          "trap": "Formatting changes the stored result",
+          "requires": [
+            "REAL-4"
+          ]
+        },
+        {
+          "id": "REAL-6",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "block",
+          "act": "Construct a fractional formula and an appropriate boundary test",
+          "trap": "A universal tolerance fits every scale",
+          "requires": [
+            "REAL-5"
+          ]
+        }
+      ],
+      "sources": [
+        "ch2--ch2-2--L354",
+        "ch2--ch2-2--L428",
+        "ch2--ch2-2--L569",
+        "ch2--ch2-2--L759",
+        "ch2--ch2-2--L847",
+        "ch2--ch2-2--L885"
+      ],
+      "boundary": "Supply Math.Sqrt and Math.PI with their input and result types. Ask which operation loses precision.",
+      "unit": "DIV"
+    },
+    {
+      "id": "RANGE",
+      "chapter": 2,
+      "title": "Turn a range into a result",
+      "type": "construct",
+      "object": "Numeric cases and switch expressions · 1.2a",
+      "recap": [
+        "PROVE-2"
+      ],
+      "objectives": [
+        {
+          "id": "RANGE-1",
+          "level": "Recognize",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Identify arms, relational patterns and the fallback",
+          "trap": "A switch arm always performs an action",
+          "requires": [
+            "CASE-3",
+            "DIV-4"
+          ]
+        },
+        {
+          "id": "RANGE-2",
+          "level": "Translate",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Translate a range as inclusion or exclusion of each endpoint",
+          "trap": "Adjacent ranges include the same endpoint",
+          "requires": [
+            "RANGE-1"
+          ]
+        },
+        {
+          "id": "RANGE-3",
+          "level": "Model",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Pick the first matching arm and determine the value type",
+          "trap": "The most specific match always wins",
+          "requires": [
+            "RANGE-2"
+          ]
+        },
+        {
+          "id": "RANGE-4",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace values on both sides of each threshold",
+          "trap": "Testing a midpoint covers a boundary",
+          "requires": [
+            "RANGE-3"
+          ]
+        },
+        {
+          "id": "RANGE-5",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Distinguish choosing a value from choosing statements",
+          "trap": "A mapping must print its answer",
+          "requires": [
+            "RANGE-4"
+          ]
+        },
+        {
+          "id": "RANGE-6",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "block",
+          "act": "Write an integer classification using ordered ranges and a fallback",
+          "trap": "An untested gap is impossible",
+          "requires": [
+            "RANGE-5",
+            "CASE-5"
+          ]
+        }
+      ],
+      "sources": [
+        "ch2--ch2-3--L1",
+        "ch2--ch2-3--L6",
+        "ch2--ch2-3--L14",
+        "ch2--ch2-3--L145",
+        "ch2--ch2-3--L262",
+        "ch2--ch2-3--L1097",
+        "ch2--ch2-3--L1101",
+        "ch2--ch2-3--L1117",
+        "ch2--ch2-3--L1145"
+      ],
+      "boundary": "Separate switch expressions that produce values from branches that perform actions. Use integer cutoffs before fractional variants.",
+      "unit": "RANGE"
+    },
+    {
+      "id": "PARSE",
+      "chapter": 2,
+      "title": "Readable text, acceptable number?",
+      "type": "plan",
+      "object": "Numeric input contract · 13.1",
+      "recap": [
+        "RANGE-4"
+      ],
+      "objectives": [
+        {
+          "id": "PARSE-1",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Identify conversion and range acceptance as separate jobs",
+          "trap": "A parsed number is valid",
+          "requires": [
+            "RETRY-3",
+            "DIV-4"
+          ]
+        },
+        {
+          "id": "PARSE-2",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Locate the operation that can fail before a range check",
+          "trap": "A check after Parse catches malformed text",
+          "requires": [
+            "PARSE-1"
+          ]
+        },
+        {
+          "id": "PARSE-3",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace a stream of numeric strings through rejection and eventual acceptance",
+          "trap": "Rejected input keeps its old numeric value",
+          "requires": [
+            "PARSE-2"
+          ]
+        },
+        {
+          "id": "PARSE-4",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Give one format failure and one domain failure under the stated input contract",
+          "trap": "Both failures have the same cause",
+          "requires": [
+            "PARSE-3"
+          ]
+        },
+        {
+          "id": "PARSE-5",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Write range validation for guaranteed parseable input and state its limit",
+          "trap": "Range checking makes arbitrary text safe",
+          "requires": [
+            "PARSE-4",
+            "RETRY-5"
+          ]
+        }
+      ],
+      "sources": [
+        "ch2--ch2-3--L335"
+      ],
+      "boundary": "Assume syntactically valid text in independent work. Distinguish malformed input from a parsed value outside the contract.",
+      "unit": "RANGE"
+    },
+    {
+      "id": "COUNT",
+      "chapter": 2,
+      "title": "Which values does this loop visit?",
+      "type": "construct",
+      "object": "Counting loops and update shorthand",
+      "recap": [
+        "RETRY-3"
+      ],
+      "objectives": [
+        {
+          "id": "COUNT-1",
+          "level": "Recognize",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Recognize starting value, bound, update and compound assignment",
+          "trap": "The bound counts iterations",
+          "requires": [
+            "WHILE-4",
+            "DIV-4"
+          ]
+        },
+        {
+          "id": "COUNT-2",
+          "level": "Translate",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Translate standalone increment, decrement and compound updates",
+          "trap": "Increment changes every counter",
+          "requires": [
+            "COUNT-1"
+          ]
+        },
+        {
+          "id": "COUNT-3",
+          "level": "Model",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Predict the first, next and last admitted values given a step",
+          "trap": "The endpoint is always visited",
+          "requires": [
+            "COUNT-2"
+          ]
+        },
+        {
+          "id": "COUNT-4",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace ascending, descending and initially empty ranges including the exit state",
+          "trap": "The last body value equals the exit value",
+          "requires": [
+            "COUNT-3"
+          ]
+        },
+        {
+          "id": "COUNT-5",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Describe the sequence visited and its length",
+          "trap": "One step means one unit",
+          "requires": [
+            "COUNT-4"
+          ]
+        },
+        {
+          "id": "COUNT-6",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "block",
+          "act": "Write a bounded loop for a specified sequence in either direction",
+          "trap": "Changing direction only changes the comparison",
+          "requires": [
+            "COUNT-5",
+            "WHILE-6",
+            "DIV-6"
+          ]
+        }
+      ],
+      "sources": [
+        "ch2--ch2-3--L404",
+        "ch2--ch2-3--L538",
+        "ch2--ch2-3--L1158"
+      ],
+      "unit": "COUNT"
+    },
+    {
+      "id": "FOR",
+      "chapter": 2,
+      "title": "Move the update into the header",
+      "type": "construct",
+      "object": "for as a counted loop",
+      "recap": [],
+      "objectives": [
+        {
+          "id": "FOR-1",
+          "level": "Recognize",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Identify the three header positions and their scope",
+          "trap": "Header locals survive the loop",
+          "requires": [
+            "COUNT-4",
+            "SCOPE-3"
+          ]
+        },
+        {
+          "id": "FOR-2",
+          "level": "Translate",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Translate a simple for into initialization, guard, body and update",
+          "trap": "The update precedes the body",
+          "requires": [
+            "FOR-1"
+          ]
+        },
+        {
+          "id": "FOR-3",
+          "level": "Model",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Locate the next operation at each control transfer",
+          "trap": "Setup repeats each time",
+          "requires": [
+            "FOR-2"
+          ]
+        },
+        {
+          "id": "FOR-4",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace an empty or descending loop and its final test",
+          "trap": "The last update is skipped",
+          "requires": [
+            "FOR-3"
+          ]
+        },
+        {
+          "id": "FOR-5",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "State the progression preserved by a while-to-for rewrite",
+          "trap": "Equivalent headers imply equivalent bodies",
+          "requires": [
+            "FOR-4"
+          ]
+        },
+        {
+          "id": "FOR-6",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "block",
+          "act": "Rewrite a simple counted loop in either form preserving order and scope",
+          "trap": "The old body update stays too",
+          "requires": [
+            "FOR-5",
+            "COUNT-6"
+          ]
+        }
+      ],
+      "sources": [
+        "ch3--ch3-4--L12"
+      ],
+      "unit": "COUNT"
+    },
+    {
+      "id": "TOTAL",
+      "chapter": 2,
+      "title": "Turn a range into one answer",
+      "type": "plan",
+      "object": "Range accumulation · 1.3a, 1.3c",
+      "recap": [
+        "FOR-4"
+      ],
+      "objectives": [
+        {
+          "id": "TOTAL-1",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Distinguish a sum, product and conditional count from the values visited",
+          "trap": "The counter is the result",
+          "requires": [
+            "COUNT-4",
+            "IF-4",
+            "DIV-4"
+          ]
+        },
+        {
+          "id": "TOTAL-2",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Locate the identity, contribution rule and place of update",
+          "trap": "A running total resets on every pass",
+          "requires": [
+            "TOTAL-1"
+          ]
+        },
+        {
+          "id": "TOTAL-3",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace empty ranges and selective contributions without losing progress",
+          "trap": "Skipping a contribution skips progress",
+          "requires": [
+            "TOTAL-2"
+          ]
+        },
+        {
+          "id": "TOTAL-4",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Choose a boundary case that exposes a wrong seed or condition",
+          "trap": "Product starts at zero",
+          "requires": [
+            "TOTAL-3"
+          ]
+        },
+        {
+          "id": "TOTAL-5",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Write a bounded accumulation with a conditional contribution",
+          "trap": "Testing the position always tests the contribution",
+          "requires": [
+            "TOTAL-4",
+            "COUNT-6",
+            "DIV-6",
+            "IF-6"
+          ]
+        }
+      ],
+      "sources": [
+        "ch2--ch2-3--L562",
+        "ch2--ch2-3--L662",
+        "ch2--ch2-3--L762"
+      ],
+      "boundary": "Use while or the equivalent for if available. A single divisibility test suffices. FizzBuzz waits for CASE and LOGIC so overlapping rules are familiar.",
+      "unit": "TOTAL"
+    },
+    {
+      "id": "SEEK",
+      "chapter": 2,
+      "title": "Stop at the first witness",
+      "type": "plan",
+      "object": "Bounded search · 1.3b",
+      "recap": [
+        "TOTAL-2"
+      ],
+      "objectives": [
+        {
+          "id": "SEEK-1",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "State exactly which match or absence is requested",
+          "trap": "Any satisfying result is first",
+          "requires": [
+            "COUNT-4",
+            "LOGIC-4",
+            "IF-4"
+          ]
+        },
+        {
+          "id": "SEEK-2",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Separate the candidate, stopping condition and evidence of success",
+          "trap": "Leaving the loop proves success",
+          "requires": [
+            "SEEK-1"
+          ]
+        },
+        {
+          "id": "SEEK-3",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace immediate success, final success and exhaustion",
+          "trap": "The final candidate always matched",
+          "requires": [
+            "SEEK-2"
+          ]
+        },
+        {
+          "id": "SEEK-4",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Break a search that increments past its answer",
+          "trap": "Checking absence alone covers success",
+          "requires": [
+            "SEEK-3"
+          ]
+        },
+        {
+          "id": "SEEK-5",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Write a search preserving the first witness or an explicit missing result",
+          "trap": "A failed final test yields a valid answer",
+          "requires": [
+            "SEEK-4",
+            "COUNT-6",
+            "LOGIC-6"
+          ]
+        }
+      ],
+      "sources": [
+        "ch2--ch2-3--L893"
+      ],
+      "unit": "TOTAL"
+    },
+    {
+      "id": "DIGIT",
+      "chapter": 2,
+      "title": "Use a digit, then discard it",
+      "type": "plan",
+      "object": "Digit decomposition · 1.4a",
+      "recap": [
+        "SEEK-3"
+      ],
+      "objectives": [
+        {
+          "id": "DIGIT-1",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Name the quantity computed over the digits",
+          "trap": "The input itself is the contribution",
+          "requires": [
+            "TOTAL-3",
+            "DIV-4",
+            "WHILE-4"
+          ]
+        },
+        {
+          "id": "DIGIT-2",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Separate extraction, contribution and shrinking the remainder",
+          "trap": "Taking a remainder consumes a digit",
+          "requires": [
+            "DIGIT-1"
+          ]
+        },
+        {
+          "id": "DIGIT-3",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace internal zeros and the final nonzero digit",
+          "trap": "A zero digit ends the loop",
+          "requires": [
+            "DIGIT-2"
+          ]
+        },
+        {
+          "id": "DIGIT-4",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Distinguish zero as a number from an exhausted representation",
+          "trap": "Zero always has zero digits",
+          "requires": [
+            "DIGIT-3"
+          ]
+        },
+        {
+          "id": "DIGIT-5",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Write a digit reduction for an explicit nonnegative domain and zero policy",
+          "trap": "Dividing before using a digit preserves it",
+          "requires": [
+            "DIGIT-4",
+            "TOTAL-5",
+            "DIV-6"
+          ]
+        }
+      ],
+      "sources": [
+        "ch2--ch2-3--L991",
+        "ch2--ch2-3--L1183"
+      ],
+      "unit": "DIGIT"
+    },
+    {
+      "id": "HELP",
+      "chapter": 2,
+      "title": "Which work belongs in a helper?",
+      "type": "composition",
+      "object": "Composing numeric methods",
+      "recap": [
+        "DIGIT-3",
+        "EFFECT-4"
+      ],
+      "objectives": [
+        {
+          "id": "HELP-1",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Trace ownership of numeric locals and the result needed at each call site",
+          "trap": "Names join locals across calls",
+          "requires": [
+            "CALL-4",
+            "TOTAL-3"
+          ]
+        },
+        {
+          "id": "HELP-2",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Package a bounded computation and use its result in a second method",
+          "trap": "Return inside the loop yields the total",
+          "requires": [
+            "HELP-1",
+            "CALL-6",
+            "TOTAL-5"
+          ]
+        },
+        {
+          "id": "HELP-3",
+          "level": "Create",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Design a numeric calculation around reusable helpers with deliberate result types",
+          "trap": "Integer helper results preserve fractional information",
+          "requires": [
+            "HELP-2",
+            "REAL-6"
+          ]
+        }
+      ],
+      "sources": [
+        "ch2--ch2-3--L823",
+        "ch2--ch2-4--L1",
+        "ch2--ch2-4--L6",
+        "ch2--ch2-4--L12",
+        "ch2--ch2-4--L158",
+        "ch2--ch2-4--L218",
+        "ch2--ch2-4--L370",
+        "ch2--ch2-4--L777",
+        "ch2--ch2-4--L788",
+        "ch2--ch2-4--L820"
+      ],
+      "boundary": "Keep integer AverageDigit distinct from a fractional average. Digit-specific versions wait for DIGIT.",
+      "unit": "DIGIT"
+    },
+    {
+      "id": "RECUR",
+      "chapter": 2,
+      "title": "What is waiting for a return?",
+      "type": "model",
+      "object": "Recursive call frames",
+      "recap": [
+        "HELP-1"
+      ],
+      "objectives": [
+        {
+          "id": "RECUR-1",
+          "level": "Model",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Represent each outstanding call with its own argument and pending operation",
+          "trap": "One argument slot serves every call",
+          "requires": [
+            "CALL-4",
+            "IF-4",
+            "DIV-4"
+          ]
+        },
+        {
+          "id": "RECUR-2",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace calls down to the base case and values back to the caller",
+          "trap": "Returning at the base ends all callers",
+          "requires": [
+            "RECUR-1"
+          ]
+        },
+        {
+          "id": "RECUR-3",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Identify the measure that must shrink and the operation pending in each frame",
+          "trap": "A base case guarantees progress",
+          "requires": [
+            "RECUR-2"
+          ]
+        },
+        {
+          "id": "RECUR-4",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Complete a recursive definition with a reachable base case and a smaller call",
+          "trap": "Calling again with the same argument is progress",
+          "requires": [
+            "RECUR-3",
+            "CALL-6",
+            "IF-6",
+            "DIV-6"
+          ]
+        }
+      ],
+      "sources": [
+        "ch2--ch2-4--L478",
+        "ch2--ch2-4--L757",
+        "ch2--ch2-4--L761",
+        "ch2--ch2-4--L832"
+      ],
+      "unit": "DIGIT"
+    },
+    {
+      "id": "REDUCE",
+      "chapter": 2,
+      "title": "One computation, loop or recursion?",
+      "type": "plan",
+      "object": "Numeric recursive definitions · 1.6",
+      "recap": [
+        "DIGIT-4"
+      ],
+      "objectives": [
+        {
+          "id": "REDUCE-1",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "State the common operation of iterative and recursive reductions",
+          "trap": "Different control flow means different output",
+          "requires": [
+            "RECUR-3",
+            "TOTAL-3"
+          ]
+        },
+        {
+          "id": "REDUCE-2",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Relate the base case to the identity and the smaller call to the remaining range",
+          "trap": "The step handles the entire problem",
+          "requires": [
+            "REDUCE-1"
+          ]
+        },
+        {
+          "id": "REDUCE-3",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace both versions at the smallest valid inputs and a larger one",
+          "trap": "The argument decreases after return",
+          "requires": [
+            "REDUCE-2"
+          ]
+        },
+        {
+          "id": "REDUCE-4",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Find an input exposing a mismatched domain, step or identity",
+          "trap": "Positive samples cover zero",
+          "requires": [
+            "REDUCE-3"
+          ]
+        },
+        {
+          "id": "REDUCE-5",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Write both forms for a new numeric recurrence with explicit bounds",
+          "trap": "Every recursive call contributes after return",
+          "requires": [
+            "REDUCE-4",
+            "RECUR-4",
+            "TOTAL-5"
+          ]
+        }
+      ],
+      "sources": [
+        "ch2--ch2-4--L691",
+        "ch2--ch2-4--L847"
+      ],
+      "unit": "DIGIT"
+    },
+    {
+      "id": "MEASURE",
+      "chapter": 2,
+      "title": "Make a value out of several numbers",
+      "type": "composition",
+      "object": "Unit conversion and numeric records · 10.1",
+      "recap": [
+        "DOOR-2"
+      ],
+      "objectives": [
+        {
+          "id": "MEASURE-1",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Distinguish stored fields from derived quantities and identify what gets copied",
+          "trap": "A copied point shares its coordinates",
+          "requires": [
+            "STRUCT-4",
+            "DIV-4",
+            "CALL-4"
+          ]
+        },
+        {
+          "id": "MEASURE-2",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Construct numeric records and return transformed copies while preserving the source",
+          "trap": "Changing a parameter changes its caller",
+          "requires": [
+            "MEASURE-1",
+            "STRUCT-6",
+            "CALL-6",
+            "BIND-10"
+          ]
+        },
+        {
+          "id": "MEASURE-3",
+          "level": "Create",
+          "direction": "writing",
+          "scale": "program",
+          "act": "Design a conversion through a common unit and return a normalized record",
+          "trap": "Adding fields independently normalizes them",
+          "requires": [
+            "MEASURE-2",
+            "DIV-6"
+          ]
+        }
+      ],
+      "sources": [
+        "ch2--ch2-5--L1",
+        "ch2--ch2-5--L6",
+        "ch2--ch2-5--L30",
+        "ch2--ch2-5--L98",
+        "ch2--ch2-5--L174",
+        "ch2--ch2-5--L247",
+        "ch2--ch2-5--L305",
+        "ch2--ch2-5--L402",
+        "ch2--ch2-5--L490",
+        "ch2--ch2-5--L543",
+        "ch2--ch2-5--L845",
+        "ch2--ch2-5--L849",
+        "ch2--ch2-5--L860",
+        "ch2--ch2-5--L902",
+        "ch2--ch2-5--L916"
+      ],
+      "boundary": "Use ordinary named methods for Point, Rectangle and Time. Use integer conversion for normalization. Fractional versions wait for REAL and delegate versions for BEHAV.",
+      "unit": "MEASURE"
+    },
+    {
+      "id": "REPORT",
+      "chapter": 2,
+      "title": "Separate input, calculation and reporting",
+      "type": "composition",
+      "object": "Validated record report",
+      "recap": [
+        "DOOR-3",
+        "HELP-1"
+      ],
+      "objectives": [
+        {
+          "id": "REPORT-1",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Locate which stage is responsible for a rejected value or incorrect classification",
+          "trap": "The display must repair invalid data",
+          "requires": [
+            "MEASURE-2",
+            "PARSE-3",
+            "RANGE-4"
+          ]
+        },
+        {
+          "id": "REPORT-2",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Connect a validated numeric reader, record factory and classification method",
+          "trap": "The first value read is the value stored",
+          "requires": [
+            "REPORT-1",
+            "PARSE-5",
+            "RANGE-6"
+          ]
+        },
+        {
+          "id": "REPORT-3",
+          "level": "Create",
+          "direction": "writing",
+          "scale": "program",
+          "act": "Design a complete report with calculations testable separately from its output",
+          "trap": "A printed report is enough to test a calculation",
+          "requires": [
+            "REPORT-2",
+            "EFFECT-6",
+            "REAL-6",
+            "HELP-2"
+          ]
+        }
+      ],
+      "sources": [
+        "ch2--ch2-5--L605",
+        "ch2--ch2-5--L609",
+        "ch2--ch2-5--L641",
+        "ch2--ch2-5--L662",
+        "ch2--ch2-5--L941",
+        "ch2--ch2-5--L981"
+      ],
+      "unit": "MEASURE"
+    },
+    {
+      "id": "ARR",
+      "chapter": 3,
+      "title": "Which slot does this name?",
+      "type": "construct",
+      "object": "Allocation, indexing and Length; array reference identity",
+      "recap": [
+        "STRUCT-4"
+      ],
+      "objectives": [
+        {
+          "id": "ARR-1",
+          "level": "Recognize",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Identify legal array types, allocations and subscripts",
+          "trap": "The length is a valid position",
+          "requires": [
+            "BIND-8",
+            "DIV-4"
+          ]
+        },
+        {
+          "id": "ARR-2",
+          "level": "Translate",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Translate an element read and an element write with a computed index",
+          "trap": "A subscript is the stored value",
+          "requires": [
+            "ARR-1"
+          ]
+        },
+        {
+          "id": "ARR-3",
+          "level": "Model",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Represent fixed storage and default elements including a zero-length allocation",
+          "trap": "An empty array has no identity",
+          "requires": [
+            "ARR-2"
+          ]
+        },
+        {
+          "id": "ARR-4",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace accesses and identify the first invalid one",
+          "trap": "Out-of-bounds reads return a default",
+          "requires": [
+            "ARR-3"
+          ]
+        },
+        {
+          "id": "ARR-5",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "State the relationship between length and the set of valid slots",
+          "trap": "Every array has a last element",
+          "requires": [
+            "ARR-4"
+          ]
+        },
+        {
+          "id": "ARR-6",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "block",
+          "act": "Create and initialize an array using valid offsets for a stated size",
+          "trap": "Writing an extra element expands the array",
+          "requires": [
+            "ARR-5",
+            "BIND-10"
+          ]
+        },
+        {
+          "id": "ARR-7",
+          "level": "Model",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Draw one object per allocation and one reference per binding",
+          "trap": "One array per variable",
+          "requires": [
+            "ARR-4",
+            "BIND-4"
+          ]
+        },
+        {
+          "id": "ARR-8",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace element mutation followed by rebinding one alias",
+          "trap": "Rebinding changes the shared object",
+          "requires": [
+            "ARR-7"
+          ]
+        },
+        {
+          "id": "ARR-9",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Distinguish equal contents, shared identity and independent storage",
+          "trap": "Equal arrays are the same object",
+          "requires": [
+            "ARR-8"
+          ]
+        }
+      ],
+      "sources": [
+        "ch3--ch3-1--L1",
+        "ch3--ch3-1--L6",
+        "ch3--ch3-1--L24",
+        "ch3--ch3-1--L40",
+        "ch3--ch3-1--L98",
+        "ch3--ch3-1--L126",
+        "ch3--ch3-1--L169",
+        "ch3--ch3-1--L182",
+        "ch3--ch3-1--L195",
+        "ch3--ch3-1--L215",
+        "ch3--ch3-1--L243",
+        "ch3--ch3-1--L286",
+        "ch3--ch3-1--L518",
+        "ch3--ch3-1--L522",
+        "ch3--ch3-1--L535",
+        "ch3--ch3-1--L549",
+        "ch3--ch3-1--L558",
+        "ch3--index--L1",
+        "ch3--index--L7",
+        "ch3--index--L17",
+        "ch3--ch3-1--L72",
+        "ch3--ch3-1--L310",
+        "ch3--ch3-1--L406",
+        "ch3--ch3-1--L465",
+        "ch3--ch3-1--L572",
+        "ch3--ch3-1--L598"
+      ],
+      "unit": "ARR",
+      "boundary": "Use the zero-based offset model. Supply the values and length. Reading an index precedes writing a traversal.",
+      "woven": {
+        "merged": "ALIAS",
+        "title": "Two variables, how many arrays?",
+        "reason": "Tight cycle: each idea is defined in terms of the other (weaving decision, 16 Dec 2026)"
+      }
+    },
+    {
+      "id": "PARAM",
+      "chapter": 3,
+      "title": "What can a caller see afterwards?",
+      "type": "model",
+      "object": "Copied references at method boundaries",
+      "recap": [
+        "EFFECT-4"
+      ],
+      "objectives": [
+        {
+          "id": "PARAM-1",
+          "level": "Model",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Show a caller slot and a distinct parameter holding the same reference",
+          "trap": "A parameter aliases the caller variable itself",
+          "requires": [
+            "ARR-9",
+            "CALL-4"
+          ]
+        },
+        {
+          "id": "PARAM-2",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace element writes, parameter reassignment and a returned reference",
+          "trap": "Returning a reference always creates an array",
+          "requires": [
+            "PARAM-1"
+          ]
+        },
+        {
+          "id": "PARAM-3",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Classify a method as read-only, in-place or fresh-result from observable identities",
+          "trap": "Unchanged contents prove no alias",
+          "requires": [
+            "PARAM-2"
+          ]
+        },
+        {
+          "id": "PARAM-4",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Write and call a small mutator with a precise preservation guarantee",
+          "trap": "Replacing a parameter replaces the caller array",
+          "requires": [
+            "PARAM-3",
+            "EFFECT-6",
+            "ARR-6"
+          ]
+        }
+      ],
+      "sources": [
+        "ch3--ch3-4--L1",
+        "ch3--ch3-4--L130",
+        "ch3--ch3-4--L171",
+        "ch3--ch3-4--L217",
+        "ch3--ch3-4--L261"
+      ],
+      "shared": [
+        "ch3--ch3-4--L424"
+      ],
+      "unit": "ARR"
+    },
+    {
+      "id": "VISIT",
+      "chapter": 3,
+      "title": "Visit every slot once",
+      "type": "plan",
+      "object": "Index traversal and direction",
+      "recap": [
+        "COUNT-5"
+      ],
+      "objectives": [
+        {
+          "id": "VISIT-1",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Describe the positions visited by a loop in order",
+          "trap": "Traversal always starts at zero",
+          "requires": [
+            "ARR-4",
+            "FOR-4"
+          ]
+        },
+        {
+          "id": "VISIT-2",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Relate each access to the bound that makes it legal",
+          "trap": "Length and last index coincide",
+          "requires": [
+            "VISIT-1"
+          ]
+        },
+        {
+          "id": "VISIT-3",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace forward and backward traversals on empty and singleton arrays",
+          "trap": "Empty backward traversal starts at zero",
+          "requires": [
+            "VISIT-2"
+          ]
+        },
+        {
+          "id": "VISIT-4",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Give a length exposing an off-by-one error or missed endpoint",
+          "trap": "Sample output proves full coverage",
+          "requires": [
+            "VISIT-3"
+          ]
+        },
+        {
+          "id": "VISIT-5",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Write both traversals with a supplied action for each element",
+          "trap": "Changing the start alone reverses the order",
+          "requires": [
+            "VISIT-4",
+            "FOR-6"
+          ]
+        }
+      ],
+      "sources": [
+        "ch3--ch3-1--L226",
+        "ch3--ch3-2--L1",
+        "ch3--ch3-2--L6",
+        "ch3--ch3-2--L12",
+        "ch3--ch3-2--L50",
+        "ch3--ch3-2--L69",
+        "ch3--ch3-2--L87",
+        "ch3--ch3-2--L142",
+        "ch3--ch3-2--L567",
+        "ch3--ch3-2--L605",
+        "ch3--ch3-2--L773",
+        "ch3--ch3-2--L777",
+        "ch3--ch3-2--L785",
+        "ch3--ch3-2--L795",
+        "ch3--ch3-2--L835"
+      ],
+      "boundary": "Use for as the default and supply the action. Array construction is a separate production claim.",
+      "unit": "VISIT"
+    },
+    {
+      "id": "WRITE",
+      "chapter": 3,
+      "title": "Change values without losing one",
+      "type": "plan",
+      "object": "In-place fill and swap · 11.1",
+      "recap": [
+        "PARSE-3"
+      ],
+      "objectives": [
+        {
+          "id": "WRITE-1",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Identify whether an update uses position, current value or both",
+          "trap": "An index test is a value test",
+          "requires": [
+            "VISIT-3",
+            "ARR-8"
+          ]
+        },
+        {
+          "id": "WRITE-2",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Locate values needed after their slots are overwritten",
+          "trap": "The original is still available",
+          "requires": [
+            "WRITE-1"
+          ]
+        },
+        {
+          "id": "WRITE-3",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace a computed fill and a swap through an alias",
+          "trap": "The second write reads the old first slot",
+          "requires": [
+            "WRITE-2"
+          ]
+        },
+        {
+          "id": "WRITE-4",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Show when a proposed exchange duplicates one value",
+          "trap": "Equal input values prove the swap",
+          "requires": [
+            "WRITE-3",
+            "ARR-9"
+          ]
+        },
+        {
+          "id": "WRITE-5",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Write an in-place transformation and exchange two positions safely",
+          "trap": "A new array satisfies a mutation contract",
+          "requires": [
+            "WRITE-4",
+            "VISIT-5",
+            "PARAM-4",
+            "DIV-6"
+          ]
+        }
+      ],
+      "sources": [
+        "ch3--ch3-2--L236",
+        "ch3--ch3-2--L263",
+        "ch3--ch3-2--L289",
+        "ch3--ch3-2--L308",
+        "ch3--ch3-2--L365",
+        "ch3--ch3-2--L690",
+        "ch3--ch3-2--L823",
+        "ch3--ch3-2--L879"
+      ],
+      "unit": "VISIT"
+    },
+    {
+      "id": "NEW",
+      "chapter": 3,
+      "title": "Build a result without touching the source",
+      "type": "plan",
+      "object": "Position-aware output and reversal · 3.2, 5.1",
+      "recap": [
+        "WRITE-3"
+      ],
+      "objectives": [
+        {
+          "id": "NEW-1",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Distinguish a same-length transformation from an in-place rearrangement",
+          "trap": "Matching output proves a fresh result",
+          "requires": [
+            "VISIT-3",
+            "PARAM-3"
+          ]
+        },
+        {
+          "id": "NEW-2",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Derive the source and destination index relationship",
+          "trap": "The last offset equals length",
+          "requires": [
+            "NEW-1"
+          ]
+        },
+        {
+          "id": "NEW-3",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace reversal into a separate allocation including odd lengths",
+          "trap": "The middle position needs two writes",
+          "requires": [
+            "NEW-2"
+          ]
+        },
+        {
+          "id": "NEW-4",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Expose an alias disguised as a copy using a later mutation",
+          "trap": "Equal output proves independence",
+          "requires": [
+            "NEW-3"
+          ]
+        },
+        {
+          "id": "NEW-5",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Write a length-preserving transform and reverse mapping with independent storage",
+          "trap": "Returning the input is safe for singleton arrays",
+          "requires": [
+            "NEW-4",
+            "VISIT-5",
+            "ARR-6",
+            "CALL-6",
+            "DIV-6"
+          ]
+        }
+      ],
+      "sources": [
+        "ch3--ch3-3--L826",
+        "ch3--ch3-4--L329"
+      ],
+      "unit": "VISIT"
+    },
+    {
+      "id": "AGG",
+      "chapter": 3,
+      "title": "Which value survives the scan?",
+      "type": "plan",
+      "object": "Array accumulation · 2.1",
+      "recap": [],
+      "objectives": [
+        {
+          "id": "AGG-1",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Classify a scan as sum, product or count by its contribution",
+          "trap": "Any increment counts iterations",
+          "requires": [
+            "VISIT-3",
+            "TOTAL-3",
+            "CALL-4"
+          ]
+        },
+        {
+          "id": "AGG-2",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Locate seed, update and final return across the loop boundary",
+          "trap": "The loop index is the accumulator",
+          "requires": [
+            "AGG-1"
+          ]
+        },
+        {
+          "id": "AGG-3",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace a conditional reduction with no matching values and on an empty array",
+          "trap": "No matches means no result",
+          "requires": [
+            "AGG-2"
+          ]
+        },
+        {
+          "id": "AGG-4",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Refute a proposed seed or early return with a minimal input",
+          "trap": "The first item is a universal seed",
+          "requires": [
+            "AGG-3"
+          ]
+        },
+        {
+          "id": "AGG-5",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Write a whole-array reduction with the correct empty result",
+          "trap": "Initializing inside the loop preserves prior work",
+          "requires": [
+            "AGG-4",
+            "TOTAL-5",
+            "VISIT-5",
+            "CALL-6"
+          ]
+        }
+      ],
+      "sources": [
+        "ch3--ch3-2--L424",
+        "ch3--ch3-2--L468",
+        "ch3--ch3-3--L1",
+        "ch3--ch3-3--L6",
+        "ch3--ch3-3--L14",
+        "ch3--ch3-3--L1288",
+        "ch3--ch3-3--L1292",
+        "ch3--ch3-4--L364"
+      ],
+      "boundary": "The new demand is identifying the contribution from the element rather than its position. Split out means and extrema.",
+      "unit": "AGG"
+    },
+    {
+      "id": "MEAN",
+      "chapter": 3,
+      "title": "What is the denominator?",
+      "type": "composition",
+      "object": "Derived summaries · 2.7",
+      "recap": [
+        "HELP-1"
+      ],
+      "objectives": [
+        {
+          "id": "MEAN-1",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Identify the population measured by each running quantity",
+          "trap": "The array length is always the denominator",
+          "requires": [
+            "AGG-3",
+            "REAL-4"
+          ]
+        },
+        {
+          "id": "MEAN-2",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Write a fractional mean with an explicit empty-input contract",
+          "trap": "Casting the quotient fixes truncation",
+          "requires": [
+            "MEAN-1",
+            "AGG-5",
+            "REAL-6"
+          ]
+        },
+        {
+          "id": "MEAN-3",
+          "level": "Create",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Design a summary for a selected population with a stated no-match policy",
+          "trap": "Nonempty input implies a defined subgroup mean",
+          "requires": [
+            "MEAN-2"
+          ]
+        }
+      ],
+      "sources": [
+        "ch3--ch3-3--L151"
+      ],
+      "shared": [
+        "ch3--ch3-4--L424"
+      ],
+      "boundary": "A method that computes a mean states its empty-input policy. An average over selected data has a separate denominator.",
+      "unit": "AGG"
+    },
+    {
+      "id": "BEST",
+      "chapter": 3,
+      "title": "Keep a value or its position?",
+      "type": "plan",
+      "object": "Select best · 2.2",
+      "recap": [
+        "AGG-2"
+      ],
+      "objectives": [
+        {
+          "id": "BEST-1",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Distinguish best value from position of the best",
+          "trap": "An extreme value is its index",
+          "requires": [
+            "VISIT-3",
+            "IF-4",
+            "DIV-4"
+          ]
+        },
+        {
+          "id": "BEST-2",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Identify the candidate and the prefix it represents",
+          "trap": "Zero belongs to every input",
+          "requires": [
+            "BEST-1"
+          ]
+        },
+        {
+          "id": "BEST-3",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace a best-so-far scan on ties and all-negative values",
+          "trap": "Strict and inclusive comparisons preserve the same winner",
+          "requires": [
+            "BEST-2"
+          ]
+        },
+        {
+          "id": "BEST-4",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Find a counterexample to the wrong seed or tie policy",
+          "trap": "Distinct positives suffice",
+          "requires": [
+            "BEST-3"
+          ]
+        },
+        {
+          "id": "BEST-5",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Write an extremum or best-index method for a specified domain and tie rule",
+          "trap": "There is always a first candidate",
+          "requires": [
+            "BEST-4",
+            "VISIT-5",
+            "CALL-6",
+            "IF-6"
+          ]
+        }
+      ],
+      "sources": [
+        "ch3--ch3-3--L78",
+        "ch3--ch3-3--L480",
+        "ch3--ch3-4--L370"
+      ],
+      "shared": [
+        "ch3--ch3-3--L151"
+      ],
+      "unit": "AGG"
+    },
+    {
+      "id": "FIND",
+      "chapter": 3,
+      "title": "First match or no match?",
+      "type": "plan",
+      "object": "Linear search · 2.4",
+      "recap": [
+        "BEST-2"
+      ],
+      "objectives": [
+        {
+          "id": "FIND-1",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Name whether the caller needs a value, a position or absence",
+          "trap": "A match flag answers every search",
+          "requires": [
+            "VISIT-3",
+            "SEEK-3",
+            "CALL-4"
+          ]
+        },
+        {
+          "id": "FIND-2",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Identify the success exit and the exhaustion exit",
+          "trap": "First mismatch proves absence",
+          "requires": [
+            "FIND-1"
+          ]
+        },
+        {
+          "id": "FIND-3",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace matches at zero, repeated matches and no match",
+          "trap": "Zero means missing",
+          "requires": [
+            "FIND-2"
+          ]
+        },
+        {
+          "id": "FIND-4",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Find an input that separates first and last occurrence",
+          "trap": "Unique data tests firstness",
+          "requires": [
+            "FIND-3"
+          ]
+        },
+        {
+          "id": "FIND-5",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Write an index search with an unambiguous missing result",
+          "trap": "The missing sentinel can be indexed",
+          "requires": [
+            "FIND-4",
+            "VISIT-5",
+            "CALL-6"
+          ]
+        }
+      ],
+      "sources": [
+        "ch3--ch3-3--L298",
+        "ch3--ch3-3--L553",
+        "ch3--ch3-3--L1300",
+        "ch3--ch3-3--L1377",
+        "ch3--ch3-3--L1393"
+      ],
+      "unit": "FIND"
+    },
+    {
+      "id": "QUANT",
+      "chapter": 3,
+      "title": "One witness or every element?",
+      "type": "plan",
+      "object": "Any and all · 2.3",
+      "recap": [],
+      "objectives": [
+        {
+          "id": "QUANT-1",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "State the claim decided by a Boolean scan",
+          "trap": "All and any agree on mixed input",
+          "requires": [
+            "FIND-3",
+            "LOGIC-4"
+          ]
+        },
+        {
+          "id": "QUANT-2",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Identify a decisive witness or counterexample",
+          "trap": "One passing element proves all",
+          "requires": [
+            "QUANT-1"
+          ]
+        },
+        {
+          "id": "QUANT-3",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace early termination and exhaustion including empty input",
+          "trap": "Both answers are false on empty input",
+          "requires": [
+            "QUANT-2"
+          ]
+        },
+        {
+          "id": "QUANT-4",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Distinguish a last-element test from a universal test",
+          "trap": "Reassigning the result each pass preserves prior violations",
+          "requires": [
+            "QUANT-3"
+          ]
+        },
+        {
+          "id": "QUANT-5",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Write dual checks with justified early exits and empty results",
+          "trap": "Failure and exhaustion have the same meaning",
+          "requires": [
+            "QUANT-4",
+            "FIND-5",
+            "LOGIC-6"
+          ]
+        }
+      ],
+      "sources": [
+        "ch3--ch3-3--L397"
+      ],
+      "unit": "FIND"
+    },
+    {
+      "id": "PAIR",
+      "chapter": 3,
+      "title": "Is the whole sequence in order?",
+      "type": "plan",
+      "object": "Adjacent comparison · 2.5",
+      "recap": [
+        "BEST-4"
+      ],
+      "objectives": [
+        {
+          "id": "PAIR-1",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Name a property of pairs rather than single values",
+          "trap": "Checking each sign proves sortedness",
+          "requires": [
+            "QUANT-3",
+            "VISIT-3"
+          ]
+        },
+        {
+          "id": "PAIR-2",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Derive the valid indices for two neighboring reads",
+          "trap": "All positions have a successor",
+          "requires": [
+            "PAIR-1"
+          ]
+        },
+        {
+          "id": "PAIR-3",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace an adjacent check on zero, one and two values",
+          "trap": "A singleton has one pair",
+          "requires": [
+            "PAIR-2"
+          ]
+        },
+        {
+          "id": "PAIR-4",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Choose data exposing a skipped final pair or wrong equality policy",
+          "trap": "Strict and nondecreasing are equivalent",
+          "requires": [
+            "PAIR-3"
+          ]
+        },
+        {
+          "id": "PAIR-5",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Write an order check that stops at the first violation",
+          "trap": "Comparing every element to the first is sufficient",
+          "requires": [
+            "PAIR-4",
+            "QUANT-5"
+          ]
+        }
+      ],
+      "sources": [
+        "ch3--ch3-4--L424"
+      ],
+      "shared": [
+        "ch3--ch3-3--L298"
+      ],
+      "unit": "FIND"
+    },
+    {
+      "id": "KEEP",
+      "chapter": 3,
+      "title": "How big must the answer be?",
+      "type": "plan",
+      "object": "Stable count then fill · 4.5",
+      "recap": [
+        "QUANT-2"
+      ],
+      "objectives": [
+        {
+          "id": "KEEP-1",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Identify why the result size depends on the data",
+          "trap": "An input length allocation is exact",
+          "requires": [
+            "AGG-3",
+            "NEW-3"
+          ]
+        },
+        {
+          "id": "KEEP-2",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Distinguish count, read position and write position",
+          "trap": "Both positions advance together",
+          "requires": [
+            "KEEP-1"
+          ]
+        },
+        {
+          "id": "KEEP-3",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace passes for no matches, gaps and all matches",
+          "trap": "A rejected element leaves an output hole",
+          "requires": [
+            "KEEP-2"
+          ]
+        },
+        {
+          "id": "KEEP-4",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Choose a sequence that exposes a changed predicate or unstable order",
+          "trap": "Matching lengths prove matching results",
+          "requires": [
+            "KEEP-3"
+          ]
+        },
+        {
+          "id": "KEEP-5",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Write a stable filter with exact allocation and source preservation",
+          "trap": "The count pass may use a different rule",
+          "requires": [
+            "KEEP-4",
+            "AGG-5",
+            "NEW-5"
+          ]
+        }
+      ],
+      "sources": [
+        "ch3--ch3-3--L674",
+        "ch3--ch3-3--L1044",
+        "ch3--ch3-3--L1081"
+      ],
+      "boundary": "Require stable order and fresh storage. A conditional sum does not require constructing a filtered array.",
+      "unit": "KEEP"
+    },
+    {
+      "id": "SELECT",
+      "chapter": 3,
+      "title": "Place the next minimum",
+      "type": "plan",
+      "object": "Selection sort · 5.3",
+      "recap": [
+        "PAIR-2"
+      ],
+      "objectives": [
+        {
+          "id": "SELECT-1",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "State what is final after one selection pass",
+          "trap": "One pass sorts the entire suffix",
+          "requires": [
+            "BEST-3",
+            "WRITE-3",
+            "VISIT-3",
+            "FOR-4"
+          ]
+        },
+        {
+          "id": "SELECT-2",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Locate the nested search, candidate position and exchange boundary",
+          "trap": "Every comparison requires a swap",
+          "requires": [
+            "SELECT-1"
+          ]
+        },
+        {
+          "id": "SELECT-3",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace the sorted prefix and remaining suffix through duplicate minima",
+          "trap": "The candidate must always move",
+          "requires": [
+            "SELECT-2"
+          ]
+        },
+        {
+          "id": "SELECT-4",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Separate a redundant self-comparison from an actual sorting defect",
+          "trap": "Extra comparisons imply wrong output",
+          "requires": [
+            "SELECT-3"
+          ]
+        },
+        {
+          "id": "SELECT-5",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Implement selection sort with one final placement per pass",
+          "trap": "Reusing a prior pass candidate is safe",
+          "requires": [
+            "SELECT-4",
+            "BEST-5",
+            "WRITE-5",
+            "FOR-6"
+          ]
+        }
+      ],
+      "sources": [
+        "ch3--ch3-3--L884",
+        "ch3--ch3-3--L1477",
+        "ch3--ch3-4--L393"
+      ],
+      "unit": "SELECT"
+    },
+    {
+      "id": "INSERT",
+      "chapter": 3,
+      "title": "Make room in a sorted prefix",
+      "type": "plan",
+      "object": "Insertion sort · 5.3",
+      "recap": [
+        "SELECT-2",
+        "PAIR-2"
+      ],
+      "objectives": [
+        {
+          "id": "INSERT-1",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "State what is ordered after each insertion",
+          "trap": "The prefix already contains the final minima",
+          "requires": [
+            "WRITE-3",
+            "VISIT-3",
+            "LOGIC-4"
+          ]
+        },
+        {
+          "id": "INSERT-2",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Identify the saved key, moving gap and safe guard order",
+          "trap": "A shift is a swap",
+          "requires": [
+            "INSERT-1"
+          ]
+        },
+        {
+          "id": "INSERT-3",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace shifts to the front and past ties",
+          "trap": "The key remains in its original slot",
+          "requires": [
+            "INSERT-2"
+          ]
+        },
+        {
+          "id": "INSERT-4",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Produce a case exposing a lost key or invalid predecessor access",
+          "trap": "The bounds check may run second",
+          "requires": [
+            "INSERT-3"
+          ]
+        },
+        {
+          "id": "INSERT-5",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Implement insertion sort by preserving a key and shifting larger values",
+          "trap": "Writing the key inside every shift is sufficient",
+          "requires": [
+            "INSERT-4",
+            "WRITE-5",
+            "LOGIC-6",
+            "FOR-6"
+          ]
+        }
+      ],
+      "sources": [
+        "ch3--ch3-3--L979"
+      ],
+      "unit": "SELECT"
+    },
+    {
+      "id": "AUDIT",
+      "chapter": 3,
+      "title": "Can a passing example hide a bug?",
+      "type": "testing",
+      "object": "Array contracts and test adequacy",
+      "recap": [
+        "SELECT-4",
+        "INSERT-4",
+        "PROVE-2"
+      ],
+      "objectives": [
+        {
+          "id": "AUDIT-1",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Separate an incorrect result, an unintended mutation and redundant work",
+          "trap": "Every inefficiency changes the answer",
+          "requires": [
+            "PARAM-3",
+            "KEEP-3"
+          ]
+        },
+        {
+          "id": "AUDIT-2",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Choose cases that distinguish wrong size, order and identity independently",
+          "trap": "Checking length and values proves preservation",
+          "requires": [
+            "AUDIT-1"
+          ]
+        },
+        {
+          "id": "AUDIT-3",
+          "level": "Create",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Design a compact test set and explain which plausible faults remain undetected",
+          "trap": "Passing a sample proves a universal claim",
+          "requires": [
+            "AUDIT-2",
+            "KEEP-5"
+          ]
+        }
+      ],
+      "sources": [
+        "ch3--ch3-3--L1420"
+      ],
+      "boundary": "Use sorting defects only after the relevant sort. Independently check contract, preservation and aliasing.",
+      "unit": "SELECT"
+    },
+    {
+      "id": "BEHAV",
+      "chapter": 3,
+      "title": "Pass the operation itself",
+      "type": "construct",
+      "object": "Action, Func and lambda expressions · 17.1",
+      "recap": [
+        "VISIT-2"
+      ],
+      "objectives": [
+        {
+          "id": "BEHAV-1",
+          "level": "Recognize",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Match an action, predicate, transform or combiner to a delegate signature",
+          "trap": "The result type is the first parameter",
+          "requires": [
+            "CALL-4",
+            "EFFECT-4"
+          ]
+        },
+        {
+          "id": "BEHAV-2",
+          "level": "Translate",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Translate a named method reference and a lambda as behavior values",
+          "trap": "Mentioning a method invokes it",
+          "requires": [
+            "BEHAV-1"
+          ]
+        },
+        {
+          "id": "BEHAV-3",
+          "level": "Model",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Bind a behavior argument and identify when its body runs",
+          "trap": "Passing a function also passes its result",
+          "requires": [
+            "BEHAV-2"
+          ]
+        },
+        {
+          "id": "BEHAV-4",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace invocation with changing arguments and a fixed behavior",
+          "trap": "One callback value implies one call",
+          "requires": [
+            "BEHAV-3"
+          ]
+        },
+        {
+          "id": "BEHAV-5",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Explain what changes when the caller supplies another operation",
+          "trap": "All choices change the traversal",
+          "requires": [
+            "BEHAV-4"
+          ]
+        },
+        {
+          "id": "BEHAV-6",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "block",
+          "act": "Write a matching named behavior and lambda for a supplied consumer",
+          "trap": "An action must return its argument",
+          "requires": [
+            "BEHAV-5",
+            "CALL-6",
+            "EFFECT-6"
+          ]
+        }
+      ],
+      "sources": [
+        "ch1--ch1-4--L494",
+        "ch3--ch3-4--L775",
+        "ch3--ch3-4--L1156",
+        "ch3--ch3-4--L1163",
+        "ch3--ch3-4--L1167",
+        "ch3--ch3-4--L1179"
+      ],
+      "boundary": "Supply a small consumer. Start with named methods, then lambda equivalents. Include case conversion and labeled text as supplied operations. Revisit Chapter 2 record operations here.",
+      "unit": "BEHAV"
+    },
+    {
+      "id": "USE",
+      "chapter": 3,
+      "title": "Choose a supplied traversal",
+      "type": "composition",
+      "object": "Clients of ForEach, Map, Filter and Fold · 17.2",
+      "recap": [],
+      "objectives": [
+        {
+          "id": "USE-1",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Distinguish a returned collection, a reduction and an effect across supplied calls",
+          "trap": "Every traversal returns an array",
+          "requires": [
+            "BEHAV-4",
+            "KEEP-3",
+            "AGG-3"
+          ]
+        },
+        {
+          "id": "USE-2",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Use supplied operations with a matching behavior and handle the result",
+          "trap": "Map updates its source",
+          "requires": [
+            "USE-1",
+            "BEHAV-6"
+          ]
+        },
+        {
+          "id": "USE-3",
+          "level": "Create",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Compose a selection, transformation and reduction in a justified order",
+          "trap": "Swapping calls preserves the contract",
+          "requires": [
+            "USE-2",
+            "CALL-6"
+          ]
+        }
+      ],
+      "sources": [
+        "ch3--ch3-4--L746",
+        "ch3--ch3-4--L883",
+        "ch3--ch3-4--L944",
+        "ch3--ch3-4--L973",
+        "ch3--ch3-4--L993",
+        "ch3--ch3-4--L995",
+        "ch3--ch3-4--L1053",
+        "ch3--ch3-4--L1120",
+        "ch3--ch3-4--L1191",
+        "ch3--ch3-4--L1202",
+        "ch3--ch3-4--L1212"
+      ],
+      "boundary": "Supply all four implementations. The contract, callback shape and result are the client’s responsibility.",
+      "unit": "BEHAV"
+    },
+    {
+      "id": "BUILD",
+      "chapter": 3,
+      "title": "Factor behavior out of a loop",
+      "type": "plan",
+      "object": "Implement ForEach, Map and Filter · 17.3",
+      "recap": [
+        "USE-2"
+      ],
+      "objectives": [
+        {
+          "id": "BUILD-1",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Name the shared traversal and what differs between specializations",
+          "trap": "Only the variable names vary",
+          "requires": [
+            "BEHAV-4",
+            "KEEP-3",
+            "PARAM-3"
+          ]
+        },
+        {
+          "id": "BUILD-2",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Separate invocation, storage and selection policy",
+          "trap": "A predicate returns the transformed value",
+          "requires": [
+            "BUILD-1"
+          ]
+        },
+        {
+          "id": "BUILD-3",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace callback arguments, effects and destination writes on a small input",
+          "trap": "Filter invokes a predicate only on matches",
+          "requires": [
+            "BUILD-2"
+          ]
+        },
+        {
+          "id": "BUILD-4",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Identify a client that exposes an ignored result or a repeated effect in a two-pass implementation",
+          "trap": "Repeating an effectful call is harmless",
+          "requires": [
+            "BUILD-3"
+          ]
+        },
+        {
+          "id": "BUILD-5",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Implement effect, mapping and filtering loops with explicit callback assumptions",
+          "trap": "The callback owns iteration",
+          "requires": [
+            "BUILD-4",
+            "BEHAV-6",
+            "NEW-5",
+            "KEEP-5"
+          ]
+        }
+      ],
+      "sources": [
+        "ch3--ch3-4--L598",
+        "ch3--ch3-4--L669",
+        "ch3--ch3-4--L849",
+        "ch3--ch3-4--L896",
+        "ch3--ch3-4--L1142"
+      ],
+      "boundary": "Use effectful traversal for ForEach and pure deterministic callbacks for two-pass Filter. Deriving the traversal is distinct from supplying its behavior.",
+      "unit": "BEHAV"
+    },
+    {
+      "id": "FOLD",
+      "chapter": 3,
+      "title": "Make the update an argument",
+      "type": "plan",
+      "object": "Fold over arrays · 17.3",
+      "recap": [
+        "USE-2",
+        "BUILD-2"
+      ],
+      "objectives": [
+        {
+          "id": "FOLD-1",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Identify what the accumulator represents at each prefix",
+          "trap": "The accumulator is the index",
+          "requires": [
+            "AGG-3",
+            "BEHAV-4"
+          ]
+        },
+        {
+          "id": "FOLD-2",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Locate the initial value, ordered arguments and returned accumulator",
+          "trap": "The caller passes a finished total",
+          "requires": [
+            "FOLD-1"
+          ]
+        },
+        {
+          "id": "FOLD-3",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace a noncommutative combine and the empty input",
+          "trap": "Swapping arguments never matters",
+          "requires": [
+            "FOLD-2"
+          ]
+        },
+        {
+          "id": "FOLD-4",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "method",
+          "act": "Distinguish a wrong seed from a reversed argument order",
+          "trap": "Addition tests every combiner",
+          "requires": [
+            "FOLD-3"
+          ]
+        },
+        {
+          "id": "FOLD-5",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Implement a fold and express two reductions as clients",
+          "trap": "The implementation must know the operation",
+          "requires": [
+            "FOLD-4",
+            "AGG-5",
+            "BEHAV-6",
+            "CALL-6"
+          ]
+        }
+      ],
+      "sources": [
+        "ch3--ch3-4--L703",
+        "ch3--ch3-4--L1122",
+        "ch3--ch3-4--L1132",
+        "ch3--ch3-4--L1227"
+      ],
+      "unit": "FOLD"
+    },
+    {
+      "id": "PIPE",
+      "chapter": 3,
+      "title": "Which result feeds the next pass?",
+      "type": "composition",
+      "object": "Summarize, select, then reduce",
+      "recap": [
+        "AUDIT-2"
+      ],
+      "objectives": [
+        {
+          "id": "PIPE-1",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Draw dependencies between a threshold, selected values and a final result",
+          "trap": "All passes can run in any order",
+          "requires": [
+            "KEEP-3",
+            "MEAN-2"
+          ]
+        },
+        {
+          "id": "PIPE-2",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Combine ordinary array methods with explicit intermediate results",
+          "trap": "Each call updates the original array",
+          "requires": [
+            "PIPE-1",
+            "KEEP-5",
+            "AGG-5"
+          ]
+        },
+        {
+          "id": "PIPE-3",
+          "level": "Create",
+          "direction": "writing",
+          "scale": "program",
+          "act": "Design a multi-pass report with a policy for empty intermediate results",
+          "trap": "The second pass uses the original population",
+          "requires": [
+            "PIPE-2",
+            "EFFECT-6"
+          ]
+        }
+      ],
+      "sources": [
+        "ch3--ch3-3--L1481",
+        "ch3--ch3-4--L562"
+      ],
+      "unit": "FOLD"
+    },
+    {
+      "id": "ROWS",
+      "chapter": 3,
+      "title": "Which record did I change?",
+      "type": "model",
+      "object": "Arrays of structs · 10.3",
+      "recap": [
+        "MEASURE-2"
+      ],
+      "objectives": [
+        {
+          "id": "ROWS-1",
+          "level": "Model",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Represent related fields in one element and identify the risk in parallel arrays",
+          "trap": "Separate positions stay aligned automatically",
+          "requires": [
+            "STRUCT-4",
+            "ARR-4",
+            "ARR-8"
+          ]
+        },
+        {
+          "id": "ROWS-2",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace direct field writes and writes to a local record copy",
+          "trap": "Extracting an element aliases its fields",
+          "requires": [
+            "ROWS-1"
+          ]
+        },
+        {
+          "id": "ROWS-3",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Determine which updates require writing a record back to the array",
+          "trap": "Every use of the dot operator mutates shared data",
+          "requires": [
+            "ROWS-2"
+          ]
+        },
+        {
+          "id": "ROWS-4",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "block",
+          "act": "Build and update a record array without losing a change to a copy",
+          "trap": "Reassigning a local replaces the slot",
+          "requires": [
+            "ROWS-3",
+            "STRUCT-6",
+            "ARR-6"
+          ]
+        }
+      ],
+      "sources": [
+        "ch3--ch3-5--L1",
+        "ch3--ch3-5--L9",
+        "ch3--ch3-5--L55",
+        "ch3--ch3-5--L88",
+        "ch3--ch3-5--L121",
+        "ch3--ch3-5--L144",
+        "ch3--ch3-5--L861",
+        "ch3--ch3-5--L865",
+        "ch3--ch3-5--L873",
+        "ch3--ch3-5--L884",
+        "ch3--ch3-5--L892"
+      ],
+      "shared": [
+        "ch1--ch1-5--L336"
+      ],
+      "unit": "ROWS"
+    },
+    {
+      "id": "INSIDE",
+      "chapter": 3,
+      "title": "What is shared inside a copy?",
+      "type": "model",
+      "object": "Structs containing arrays",
+      "recap": [
+        "ROWS-3"
+      ],
+      "objectives": [
+        {
+          "id": "INSIDE-1",
+          "level": "Model",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Represent independent scalar fields and a shared array reached through two records",
+          "trap": "A value copy duplicates the entire object graph",
+          "requires": [
+            "STRUCT-4",
+            "ARR-9"
+          ]
+        },
+        {
+          "id": "INSIDE-2",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace a nested element write and a later field reassignment",
+          "trap": "Rebinding a field redirects both records",
+          "requires": [
+            "INSIDE-1"
+          ]
+        },
+        {
+          "id": "INSIDE-3",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Explain which observations distinguish a shallow copy from independent nested data",
+          "trap": "Different records cannot share any data",
+          "requires": [
+            "INSIDE-2"
+          ]
+        }
+      ],
+      "sources": [
+        "ch3--ch3-5--L232",
+        "ch3--ch3-5--L279",
+        "ch3--ch3-5--L333",
+        "ch3--ch3-5--L901"
+      ],
+      "unit": "ROWS"
+    },
+    {
+      "id": "CRITERION",
+      "chapter": 3,
+      "title": "Who decides what best means?",
+      "type": "plan",
+      "object": "Swappable record comparison · 17.4",
+      "recap": [
+        "BUILD-3"
+      ],
+      "objectives": [
+        {
+          "id": "CRITERION-1",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Name the criterion separately from the scan",
+          "trap": "Best always means largest number",
+          "requires": [
+            "BEST-3",
+            "ROWS-3",
+            "BEHAV-4"
+          ]
+        },
+        {
+          "id": "CRITERION-2",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Identify the candidate and challenger passed to a comparator",
+          "trap": "The argument order is immaterial",
+          "requires": [
+            "CRITERION-1"
+          ]
+        },
+        {
+          "id": "CRITERION-3",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace two different criteria and their tie behavior over the same records",
+          "trap": "Alphabetical order uses numeric greater-than",
+          "requires": [
+            "CRITERION-2"
+          ]
+        },
+        {
+          "id": "CRITERION-4",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Choose records that expose a hard-coded criterion",
+          "trap": "One winner is enough to test a comparator",
+          "requires": [
+            "CRITERION-3"
+          ]
+        },
+        {
+          "id": "CRITERION-5",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Implement a reusable best-record traversal and supply independent criteria",
+          "trap": "The caller must rewrite the search",
+          "requires": [
+            "CRITERION-4",
+            "BEST-5",
+            "BEHAV-6",
+            "ROWS-4"
+          ]
+        }
+      ],
+      "sources": [
+        "ch3--ch3-5--L415",
+        "ch3--ch3-5--L507",
+        "ch3--ch3-5--L622",
+        "ch3--ch3-5--L667"
+      ],
+      "boundary": "Include record-specific ForEach, Filter and Fold as transfer once their implementation is known. Supply string.Compare for alphabetical criteria.",
+      "unit": "ROWS"
+    },
+    {
+      "id": "NEST",
+      "chapter": 3,
+      "title": "Compare groups by their contents",
+      "type": "composition",
+      "object": "Nested record summaries · 10.4",
+      "recap": [
+        "PIPE-2"
+      ],
+      "objectives": [
+        {
+          "id": "NEST-1",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Separate the inner summary from the outer choice and state both domains",
+          "trap": "A nonempty outer collection guarantees inner data",
+          "requires": [
+            "CRITERION-3",
+            "INSIDE-3",
+            "MEAN-2"
+          ]
+        },
+        {
+          "id": "NEST-2",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Use an inner method to compare two records with array fields",
+          "trap": "Compare the references to compare the summaries",
+          "requires": [
+            "NEST-1",
+            "CRITERION-5"
+          ]
+        },
+        {
+          "id": "NEST-3",
+          "level": "Create",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Design a nested selection with explicit empty-group and tie behavior",
+          "trap": "Choosing before summarizing preserves the winner",
+          "requires": [
+            "NEST-2",
+            "MEAN-3"
+          ]
+        }
+      ],
+      "sources": [
+        "ch3--ch3-5--L749",
+        "ch3--ch3-5--L926"
+      ],
+      "unit": "ROWS"
+    },
+    {
+      "id": "CLASS",
+      "chapter": 4,
+      "title": "Make an object with an identity",
+      "type": "construct",
+      "object": "Class, new and constructor · 14.2",
+      "recap": [
+        "INSIDE-2"
+      ],
+      "objectives": [
+        {
+          "id": "CLASS-1",
+          "level": "Recognize",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Distinguish a class declaration, a constructor and a construction expression",
+          "trap": "Declaring a variable constructs an object",
+          "requires": [
+            "ARR-9",
+            "STRUCT-4",
+            "CALL-4"
+          ]
+        },
+        {
+          "id": "CLASS-2",
+          "level": "Translate",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Read new, constructor arguments and this-qualified assignments in order",
+          "trap": "A constructor has a return type",
+          "requires": [
+            "CLASS-1"
+          ]
+        },
+        {
+          "id": "CLASS-3",
+          "level": "Model",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Bind constructor parameters and fields to the new instance",
+          "trap": "Equal names denote one slot",
+          "requires": [
+            "CLASS-2"
+          ]
+        },
+        {
+          "id": "CLASS-4",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace two creations, an alias and an update against a struct copy",
+          "trap": "Equal fields imply shared identity",
+          "requires": [
+            "CLASS-3"
+          ]
+        },
+        {
+          "id": "CLASS-5",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Explain what the constructor guarantees about each instance",
+          "trap": "Every alias reruns the constructor",
+          "requires": [
+            "CLASS-4"
+          ]
+        },
+        {
+          "id": "CLASS-6",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "block",
+          "act": "Define a class with a constructor that establishes its starting state",
+          "trap": "Assigning a parameter to itself initializes a field",
+          "requires": [
+            "CLASS-5",
+            "STRUCT-6",
+            "CALL-6"
+          ]
+        }
+      ],
+      "sources": [
+        "ch4--ch4-1--L1",
+        "ch4--ch4-1--L6",
+        "ch4--ch4-1--L19",
+        "ch4--ch4-1--L50",
+        "ch4--ch4-1--L115",
+        "ch4--ch4-1--L225",
+        "ch4--ch4-1--L396",
+        "ch4--ch4-1--L845",
+        "ch4--ch4-1--L849",
+        "ch4--ch4-1--L865",
+        "ch4--ch4-1--L890",
+        "ch4--ch4-1--L935",
+        "ch4--index--L1",
+        "ch4--index--L7",
+        "ch4--index--L13"
+      ],
+      "boundary": "Require array aliasing and value copies. Constructor parameters are familiar. No sorting, scanning or callbacks are required.",
+      "unit": "CLASS"
+    },
+    {
+      "id": "THIS",
+      "chapter": 4,
+      "title": "Which object receives this call?",
+      "type": "model",
+      "object": "Instance methods and interactions · 14.5",
+      "recap": [],
+      "objectives": [
+        {
+          "id": "THIS-1",
+          "level": "Model",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Bind the implicit receiver separately from explicit arguments",
+          "trap": "The first argument is always this",
+          "requires": [
+            "CLASS-4",
+            "EFFECT-4"
+          ]
+        },
+        {
+          "id": "THIS-2",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace a query and a mutator involving two receivers or an alias",
+          "trap": "The current receiver never changes",
+          "requires": [
+            "THIS-1"
+          ]
+        },
+        {
+          "id": "THIS-3",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Identify whose state a nested call can read and change",
+          "trap": "An instance method can only modify its receiver",
+          "requires": [
+            "THIS-2"
+          ]
+        },
+        {
+          "id": "THIS-4",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Move an operation onto an appropriate receiver and preserve caller-visible behavior",
+          "trap": "All inputs must remain explicit parameters",
+          "requires": [
+            "THIS-3",
+            "CLASS-6",
+            "EFFECT-6"
+          ]
+        }
+      ],
+      "sources": [
+        "ch4--ch4-2--L1",
+        "ch4--ch4-2--L6",
+        "ch4--ch4-2--L37",
+        "ch4--ch4-2--L124",
+        "ch4--ch4-2--L217",
+        "ch4--ch4-2--L417",
+        "ch4--ch4-2--L553",
+        "ch4--ch4-2--L784",
+        "ch4--ch4-2--L788",
+        "ch4--ch4-2--L798",
+        "ch4--ch4-2--L816",
+        "ch4--ch4-2--L826"
+      ],
+      "unit": "CLASS"
+    },
+    {
+      "id": "HIDE",
+      "chapter": 4,
+      "title": "Who is allowed to make a change?",
+      "type": "construct",
+      "object": "Private storage and public properties · 14.6",
+      "recap": [
+        "MEASURE-1"
+      ],
+      "objectives": [
+        {
+          "id": "HIDE-1",
+          "level": "Recognize",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Identify legal private access, public calls and getter access",
+          "trap": "A getter permits direct writes",
+          "requires": [
+            "THIS-3",
+            "CASE-3"
+          ]
+        },
+        {
+          "id": "HIDE-2",
+          "level": "Translate",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Translate a read-only property and a guarded mutation",
+          "trap": "Dot notation always reads a field",
+          "requires": [
+            "HIDE-1"
+          ]
+        },
+        {
+          "id": "HIDE-3",
+          "level": "Model",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Represent the invariant and the permitted entry points",
+          "trap": "Private state cannot be changed",
+          "requires": [
+            "HIDE-2"
+          ]
+        },
+        {
+          "id": "HIDE-4",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace a rejected update through the public interface",
+          "trap": "Rejected changes partly apply",
+          "requires": [
+            "HIDE-3"
+          ]
+        },
+        {
+          "id": "HIDE-5",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "State the guarantee the class can maintain for its clients",
+          "trap": "Hiding the name enforces the rule",
+          "requires": [
+            "HIDE-4"
+          ]
+        },
+        {
+          "id": "HIDE-6",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "block",
+          "act": "Define a protected field with a query and guarded update",
+          "trap": "Returning internal state always protects it",
+          "requires": [
+            "HIDE-5",
+            "THIS-4",
+            "CASE-5"
+          ]
+        }
+      ],
+      "sources": [
+        "ch4--ch4-1--L307",
+        "ch4--ch4-1--L939",
+        "ch4--ch4-2--L601",
+        "ch4--ch4-2--L883",
+        "ch4--ch4-2--L897"
+      ],
+      "unit": "CLASS"
+    },
+    {
+      "id": "NODE",
+      "chapter": 4,
+      "title": "Where does the chain end?",
+      "type": "model",
+      "object": "Nullable next links and reachability; chain traversal · 15.1",
+      "recap": [
+        "ARR-5",
+        "VISIT-3",
+        "AGG-3"
+      ],
+      "objectives": [
+        {
+          "id": "NODE-1",
+          "level": "Model",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Draw a node with a value and a nullable next reference",
+          "trap": "A node contains a complete second node",
+          "requires": [
+            "CLASS-4",
+            "ARR-9"
+          ]
+        },
+        {
+          "id": "NODE-2",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace changes to aliases, shared tails and null-terminated chains",
+          "trap": "Changing a cursor changes the link",
+          "requires": [
+            "NODE-1"
+          ]
+        },
+        {
+          "id": "NODE-3",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Distinguish a cycle, equal values and a shared node using identity",
+          "trap": "Seeing a repeated value proves a cycle",
+          "requires": [
+            "NODE-2"
+          ]
+        },
+        {
+          "id": "NODE-4",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "block",
+          "act": "Construct and link a finite chain and identify its reachable nodes",
+          "trap": "Allocating nodes connects them automatically",
+          "requires": [
+            "NODE-3",
+            "CLASS-6"
+          ]
+        },
+        {
+          "id": "NODE-5",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Identify how the walk summarizes the reachable chain",
+          "trap": "The head contains the entire result",
+          "requires": [
+            "NODE-3",
+            "WHILE-4",
+            "CALL-4"
+          ]
+        },
+        {
+          "id": "NODE-6",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Separate the starting reference, moving cursor and accumulated state",
+          "trap": "The cursor must be the head field",
+          "requires": [
+            "NODE-5"
+          ]
+        },
+        {
+          "id": "NODE-7",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace empty, singleton and longer walks to the first null",
+          "trap": "Stop before visiting the final node",
+          "requires": [
+            "NODE-6"
+          ]
+        },
+        {
+          "id": "NODE-8",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Give a chain exposing a skipped last node or a missing advance",
+          "trap": "One successful read proves progress",
+          "requires": [
+            "NODE-7"
+          ]
+        },
+        {
+          "id": "NODE-9",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Write an iterative chain summary that leaves all links intact",
+          "trap": "Traversal requires rewiring",
+          "requires": [
+            "NODE-8",
+            "WHILE-6",
+            "CALL-6",
+            "DIV-6"
+          ]
+        }
+      ],
+      "sources": [
+        "ch4--ch4-1--L414",
+        "ch4--ch4-1--L482",
+        "ch4--ch4-1--L588",
+        "ch4--ch4-1--L750",
+        "ch4--ch4-1--L832",
+        "ch4--ch4-1--L902",
+        "ch4--ch4-1--L917",
+        "ch4--ch4-1--L963",
+        "ch4--ch4-2--L743",
+        "ch4--ch4-3--L1",
+        "ch4--ch4-3--L6",
+        "ch4--ch4-3--L17",
+        "ch4--ch4-3--L138"
+      ],
+      "unit": "NODE",
+      "woven": {
+        "merged": "WALK",
+        "title": "Advance without losing the head",
+        "reason": "Tight cycle: each idea is defined in terms of the other (weaving decision, 16 Dec 2026)"
+      }
+    },
+    {
+      "id": "WRAP",
+      "chapter": 4,
+      "title": "Give the list a public boundary",
+      "type": "composition",
+      "object": "List wrapper and query methods",
+      "recap": [
+        "FIND-4"
+      ],
+      "objectives": [
+        {
+          "id": "WRAP-1",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Distinguish a valid empty list object from a missing first node",
+          "trap": "An empty list is a null wrapper",
+          "requires": [
+            "HIDE-4",
+            "NODE-7"
+          ]
+        },
+        {
+          "id": "WRAP-2",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Implement public traversal queries with a private head and supplied construction",
+          "trap": "Clients must be handed the head",
+          "requires": [
+            "WRAP-1",
+            "NODE-9",
+            "HIDE-6"
+          ]
+        },
+        {
+          "id": "WRAP-3",
+          "level": "Create",
+          "direction": "writing",
+          "scale": "program",
+          "act": "Design a small public list interface supporting display, counting and membership without exposing links",
+          "trap": "A public node getter is always read-only",
+          "requires": [
+            "WRAP-2"
+          ]
+        }
+      ],
+      "sources": [
+        "ch4--ch4-3--L300",
+        "ch4--ch4-3--L430",
+        "ch4--ch4-3--L582",
+        "ch4--ch4-3--L793",
+        "ch4--ch4-3--L1234",
+        "ch4--ch4-3--L1238",
+        "ch4--ch4-3--L1252",
+        "ch4--ch4-3--L1274",
+        "ch4--ch4-3--L1375"
+      ],
+      "boundary": "Supply construction of a nonempty chain. Add writers after clients can reason about the private representation.",
+      "unit": "NODE"
+    },
+    {
+      "id": "FAIL",
+      "chapter": 4,
+      "title": "What if there is no maximum?",
+      "type": "construct",
+      "object": "Throwing for invalid state · 14.4",
+      "recap": [
+        "PARSE-4"
+      ],
+      "objectives": [
+        {
+          "id": "FAIL-1",
+          "level": "Recognize",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Identify the normal result and an explicit throw path",
+          "trap": "An exception is the smallest integer",
+          "requires": [
+            "WRAP-2",
+            "BEST-3"
+          ]
+        },
+        {
+          "id": "FAIL-2",
+          "level": "Translate",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Translate a guard that throws before a read",
+          "trap": "Throw supplies a normal return",
+          "requires": [
+            "FAIL-1"
+          ]
+        },
+        {
+          "id": "FAIL-3",
+          "level": "Model",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Locate where normal control ceases on an invalid request",
+          "trap": "The following statement still runs",
+          "requires": [
+            "FAIL-2"
+          ]
+        },
+        {
+          "id": "FAIL-4",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace an empty, singleton and all-negative maximum",
+          "trap": "The minimum integer safely encodes absence",
+          "requires": [
+            "FAIL-3"
+          ]
+        },
+        {
+          "id": "FAIL-5",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Distinguish a natural identity from an undefined result",
+          "trap": "Every empty query needs the same policy",
+          "requires": [
+            "FAIL-4"
+          ]
+        },
+        {
+          "id": "FAIL-6",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Write a public extremum query with an explicit failure contract",
+          "trap": "A helper sentinel is the public answer",
+          "requires": [
+            "FAIL-5",
+            "BEST-5"
+          ]
+        }
+      ],
+      "sources": [
+        "ch4--ch4-3--L508"
+      ],
+      "unit": "NODE"
+    },
+    {
+      "id": "HEAD",
+      "chapter": 4,
+      "title": "Change the first link",
+      "type": "plan",
+      "object": "Head insertion and removal · 15.2, 15.3",
+      "recap": [
+        "ARR-8"
+      ],
+      "objectives": [
+        {
+          "id": "HEAD-1",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "State the required new head and surviving suffix",
+          "trap": "Removing a node must destroy the object",
+          "requires": [
+            "NODE-2",
+            "WRAP-2"
+          ]
+        },
+        {
+          "id": "HEAD-2",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Identify which reference must be preserved before updating head",
+          "trap": "The suffix can be recovered after overwriting it",
+          "requires": [
+            "HEAD-1"
+          ]
+        },
+        {
+          "id": "HEAD-3",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace prepend and removal on empty and singleton lists",
+          "trap": "A singleton has a successor node",
+          "requires": [
+            "HEAD-2"
+          ]
+        },
+        {
+          "id": "HEAD-4",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Identify a write order that creates a cycle or loses the suffix",
+          "trap": "Assignment order is irrelevant",
+          "requires": [
+            "HEAD-3"
+          ]
+        },
+        {
+          "id": "HEAD-5",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Implement front edits including an explicit empty policy",
+          "trap": "Moving a local cursor updates the head",
+          "requires": [
+            "HEAD-4",
+            "NODE-4"
+          ]
+        }
+      ],
+      "sources": [
+        "ch4--ch4-3--L335",
+        "ch4--ch4-3--L737",
+        "ch4--ch4-3--L1288",
+        "ch4--ch4-3--L1309"
+      ],
+      "unit": "HEAD"
+    },
+    {
+      "id": "SPLICE",
+      "chapter": 4,
+      "title": "Edit through the predecessor",
+      "type": "plan",
+      "object": "Tail and indexed list changes · 15.2, 15.3",
+      "recap": [
+        "FAIL-4",
+        "INSERT-2"
+      ],
+      "objectives": [
+        {
+          "id": "SPLICE-1",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Distinguish a position between nodes from the node to remove",
+          "trap": "Insertion and removal allow the same upper bound",
+          "requires": [
+            "HEAD-3",
+            "NODE-7",
+            "COUNT-4"
+          ]
+        },
+        {
+          "id": "SPLICE-2",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Identify the predecessor, successor and special head case",
+          "trap": "The target alone always permits deletion",
+          "requires": [
+            "SPLICE-1"
+          ]
+        },
+        {
+          "id": "SPLICE-3",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace append, insertion and removal at both ends and in the middle",
+          "trap": "The predecessor of the head is the head",
+          "requires": [
+            "SPLICE-2"
+          ]
+        },
+        {
+          "id": "SPLICE-4",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Catch negative, one-past-end and partial-update failures",
+          "trap": "All invalid positions behave like zero",
+          "requires": [
+            "SPLICE-3"
+          ]
+        },
+        {
+          "id": "SPLICE-5",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Implement indexed edits and end operations retaining the unaffected links",
+          "trap": "Walking past the required predecessor is harmless",
+          "requires": [
+            "SPLICE-4",
+            "HEAD-5",
+            "NODE-9",
+            "COUNT-6",
+            "IF-6"
+          ]
+        }
+      ],
+      "sources": [
+        "ch4--ch4-3--L642",
+        "ch4--ch4-3--L813",
+        "ch4--ch4-3--L899",
+        "ch4--ch4-3--L984",
+        "ch4--ch4-3--L1041",
+        "ch4--ch4-3--L1323"
+      ],
+      "boundary": "Require insertion at zero through length and removal below length, both with a lower bound of zero. Reject invalid requests without changing links.",
+      "unit": "HEAD"
+    },
+    {
+      "id": "REST",
+      "chapter": 4,
+      "title": "Solve the same question on the tail",
+      "type": "plan",
+      "object": "Recursive list traversal · 15.7",
+      "recap": [
+        "REDUCE-3",
+        "FAIL-4"
+      ],
+      "objectives": [
+        {
+          "id": "REST-1",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Identify the result for an empty chain and the contribution of one node",
+          "trap": "The first node is the base case",
+          "requires": [
+            "RECUR-3",
+            "NODE-7",
+            "WRAP-2"
+          ]
+        },
+        {
+          "id": "REST-2",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Separate the public entry point from a private helper that advances",
+          "trap": "Recursing on the wrapper always shortens the list",
+          "requires": [
+            "REST-1"
+          ]
+        },
+        {
+          "id": "REST-3",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace the descent and pending combinations across distinct node frames",
+          "trap": "Every frame reads the head",
+          "requires": [
+            "REST-2"
+          ]
+        },
+        {
+          "id": "REST-4",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Expose a helper that accidentally changes the public empty-input promise",
+          "trap": "An internal base value must be a valid public result",
+          "requires": [
+            "REST-3"
+          ]
+        },
+        {
+          "id": "REST-5",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Implement a recursive query over a suffix with a supplied wrapper",
+          "trap": "Recursion requires mutating the head",
+          "requires": [
+            "REST-4",
+            "RECUR-4",
+            "NODE-9"
+          ]
+        }
+      ],
+      "sources": [
+        "ch4--ch4-4--L1",
+        "ch4--ch4-4--L6",
+        "ch4--ch4-4--L15",
+        "ch4--ch4-4--L757",
+        "ch4--ch4-4--L761",
+        "ch4--ch4-4--L778",
+        "ch4--ch4-4--L806"
+      ],
+      "shared": [
+        "ch4--ch4-3--L508"
+      ],
+      "boundary": "Start with a differently named private helper. Recover compact overloads in SHORT so recursive reasoning has one new demand.",
+      "unit": "REST"
+    },
+    {
+      "id": "SHORT",
+      "chapter": 4,
+      "title": "How much can the notation hide?",
+      "type": "style",
+      "object": "Overloads, expression bodies and null patterns",
+      "recap": [],
+      "objectives": [
+        {
+          "id": "SHORT-1",
+          "level": "Style",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Compare a block body with a concise recursive definition for visible base and step cases",
+          "trap": "Shorter automatically means clearer",
+          "requires": [
+            "REST-3",
+            "RANGE-4",
+            "CALL-4"
+          ]
+        },
+        {
+          "id": "SHORT-2",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Check overload resolution, null handling and the result of each arm before accepting a rewrite",
+          "trap": "Matching names mean the same method runs",
+          "requires": [
+            "SHORT-1"
+          ]
+        },
+        {
+          "id": "SHORT-3",
+          "level": "Style",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Rewrite the public entry and private overload in equivalent concise form and defend a readability choice",
+          "trap": "A preferred style establishes correctness",
+          "requires": [
+            "SHORT-2",
+            "REST-5",
+            "RANGE-6"
+          ]
+        }
+      ],
+      "sources": [],
+      "shared": [
+        "ch4--ch4-4--L15"
+      ],
+      "boundary": "Give the expanded equivalents of each shorthand. Read and translate the overloads, expression bodies and null patterns before rewriting. All other lessons can use full bodies and named helpers.",
+      "unit": "REST"
+    },
+    {
+      "id": "LCOPY",
+      "chapter": 4,
+      "title": "Produce a list in encounter order",
+      "type": "plan",
+      "object": "List actions, Map and Filter · 15.6",
+      "recap": [
+        "BUILD-4",
+        "SPLICE-3"
+      ],
+      "objectives": [
+        {
+          "id": "LCOPY-1",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Distinguish a traversal effect from a new ordered chain",
+          "trap": "Every operation returns the same receiver",
+          "requires": [
+            "WRAP-2",
+            "BEHAV-4",
+            "USE-2"
+          ]
+        },
+        {
+          "id": "LCOPY-2",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Identify the callback, cursor and append site in a result builder",
+          "trap": "Prepending retains order",
+          "requires": [
+            "LCOPY-1"
+          ]
+        },
+        {
+          "id": "LCOPY-3",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace source and destination identities across accepted and rejected nodes",
+          "trap": "A new wrapper guarantees new nodes",
+          "requires": [
+            "LCOPY-2"
+          ]
+        },
+        {
+          "id": "LCOPY-4",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Choose input that reveals order reversal, node reuse or ignored transform results",
+          "trap": "Equal values test the order",
+          "requires": [
+            "LCOPY-3"
+          ]
+        },
+        {
+          "id": "LCOPY-5",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Implement ForEach, Map and Filter with a supplied append operation and explicit source preservation",
+          "trap": "Using append requires redesigning it",
+          "requires": [
+            "LCOPY-4",
+            "BEHAV-6",
+            "NODE-9"
+          ]
+        }
+      ],
+      "sources": [
+        "ch4--ch4-4--L154",
+        "ch4--ch4-4--L276",
+        "ch4--ch4-4--L362",
+        "ch4--ch4-4--L832"
+      ],
+      "shared": [
+        "ch4--ch4-3--L642"
+      ],
+      "boundary": "Supply Append. If students must implement it first, add SPLICE as a prerequisite. Repeated append can require repeated traversal.",
+      "unit": "LCOPY"
+    },
+    {
+      "id": "LFOLD",
+      "chapter": 4,
+      "title": "Carry an answer along a chain",
+      "type": "plan",
+      "object": "Accumulator-passing recursion · 15.7",
+      "recap": [
+        "SHORT-2",
+        "REDUCE-3"
+      ],
+      "objectives": [
+        {
+          "id": "LFOLD-1",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Describe the result carried into each recursive call",
+          "trap": "The final result is always assembled on return",
+          "requires": [
+            "REST-3",
+            "FOLD-3"
+          ]
+        },
+        {
+          "id": "LFOLD-2",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Locate the combine operation relative to the recursive call",
+          "trap": "All recursion is tail recursion",
+          "requires": [
+            "LFOLD-1"
+          ]
+        },
+        {
+          "id": "LFOLD-3",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace accumulator order and remaining nodes for unequal operands",
+          "trap": "Reversing traversal preserves the result",
+          "requires": [
+            "LFOLD-2"
+          ]
+        },
+        {
+          "id": "LFOLD-4",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Assess whether any computation remains pending without promising stack optimization",
+          "trap": "Tail position guarantees constant stack space",
+          "requires": [
+            "LFOLD-3"
+          ]
+        },
+        {
+          "id": "LFOLD-5",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Write recursive and iterative folds that preserve combine order",
+          "trap": "Calling the combiner on return is equivalent",
+          "requires": [
+            "LFOLD-4",
+            "REST-5",
+            "FOLD-5"
+          ]
+        }
+      ],
+      "sources": [
+        "ch4--ch4-4--L462",
+        "ch4--ch4-4--L826"
+      ],
+      "boundary": "Separate the absence of pending work from any promise about runtime stack space.",
+      "unit": "LCOPY"
+    },
+    {
+      "id": "CHAIN",
+      "chapter": 4,
+      "title": "Which list receives the next call?",
+      "type": "composition",
+      "object": "Chaining list operations · 17.2",
+      "recap": [
+        "PIPE-1"
+      ],
+      "objectives": [
+        {
+          "id": "CHAIN-1",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Identify the receiver and result at each point in a chain",
+          "trap": "Each call uses the original list",
+          "requires": [
+            "LCOPY-3",
+            "LFOLD-3",
+            "THIS-2"
+          ]
+        },
+        {
+          "id": "CHAIN-2",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Select and compose supplied actions, transforms, filters and folds",
+          "trap": "A void action can feed another traversal",
+          "requires": [
+            "CHAIN-1",
+            "USE-2"
+          ]
+        },
+        {
+          "id": "CHAIN-3",
+          "level": "Create",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Design and justify a pipeline preserving order and the original list",
+          "trap": "A logically equivalent predicate permits any reorder",
+          "requires": [
+            "CHAIN-2"
+          ]
+        }
+      ],
+      "sources": [
+        "ch4--ch4-4--L665",
+        "ch4--ch4-4--L867"
+      ],
+      "unit": "LCOPY"
+    },
+    {
+      "id": "GEN",
+      "chapter": 4,
+      "title": "Change the element type once",
+      "type": "construct",
+      "object": "Generic node and list types · 17.6",
+      "recap": [
+        "HEAD-3"
+      ],
+      "objectives": [
+        {
+          "id": "GEN-1",
+          "level": "Recognize",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Locate a type parameter declaration and concrete type arguments",
+          "trap": "T is a variable holding an element",
+          "requires": [
+            "WRAP-2",
+            "NODE-3"
+          ]
+        },
+        {
+          "id": "GEN-2",
+          "level": "Translate",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Read a closed node and list type after substitution",
+          "trap": "A node of T is T",
+          "requires": [
+            "GEN-1"
+          ]
+        },
+        {
+          "id": "GEN-3",
+          "level": "Model",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Propagate a chosen element type through fields, next links and signatures",
+          "trap": "A type argument only changes the head",
+          "requires": [
+            "GEN-2"
+          ]
+        },
+        {
+          "id": "GEN-4",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace a generic list operation under two substitutions",
+          "trap": "Each element picks a new T",
+          "requires": [
+            "GEN-3"
+          ]
+        },
+        {
+          "id": "GEN-5",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "State which operations require only storage and traversal",
+          "trap": "Every element supports arithmetic",
+          "requires": [
+            "GEN-4"
+          ]
+        },
+        {
+          "id": "GEN-6",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "block",
+          "act": "Define a generic node and list with traversal and front insertion",
+          "trap": "An internal node may still hard-code int",
+          "requires": [
+            "GEN-5",
+            "HEAD-5",
+            "CLASS-6"
+          ]
+        }
+      ],
+      "sources": [
+        "ch4--ch4-5--L1",
+        "ch4--ch4-5--L6",
+        "ch4--ch4-5--L49",
+        "ch4--ch4-5--L126",
+        "ch4--ch4-5--L763",
+        "ch4--ch4-5--L767",
+        "ch4--ch4-5--L777",
+        "ch4--ch4-5--L795"
+      ],
+      "shared": [
+        "ch4--ch4-1--L482"
+      ],
+      "boundary": "Use nodes and a private head. Equality and callbacks enter when operations inspect an element. Generalize front insertion here.",
+      "unit": "GEN"
+    },
+    {
+      "id": "EQUAL",
+      "chapter": 4,
+      "title": "What counts as the same element?",
+      "type": "model",
+      "object": "Generic membership and equality · 17.7",
+      "recap": [
+        "ARR-9"
+      ],
+      "objectives": [
+        {
+          "id": "EQUAL-1",
+          "level": "Model",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Represent two references to one instance and two distinct comparable instances",
+          "trap": "Equal fields imply identical objects",
+          "requires": [
+            "GEN-4",
+            "THIS-3",
+            "ARR-9"
+          ]
+        },
+        {
+          "id": "EQUAL-2",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace membership under a specified equality and null policy",
+          "trap": "A null receiver can always compare itself",
+          "requires": [
+            "EQUAL-1"
+          ]
+        },
+        {
+          "id": "EQUAL-3",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Choose a witness separating identity from value equality for a stated element type",
+          "trap": "One equality rule fits every class",
+          "requires": [
+            "EQUAL-2"
+          ]
+        }
+      ],
+      "sources": [
+        "ch4--ch4-5--L228"
+      ],
+      "boundary": "Fix the element domain and equality rule. Include aliases and independent equal-looking objects.",
+      "unit": "GEN"
+    },
+    {
+      "id": "SAME",
+      "chapter": 4,
+      "title": "Keep the element type fixed",
+      "type": "composition",
+      "object": "Generic actions, predicates and Contains",
+      "recap": [
+        "BEHAV-3"
+      ],
+      "objectives": [
+        {
+          "id": "SAME-1",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Identify every occurrence of the element type across a generic traversal and its callback",
+          "trap": "The predicate must return the element type",
+          "requires": [
+            "GEN-4",
+            "EQUAL-3",
+            "LCOPY-3"
+          ]
+        },
+        {
+          "id": "SAME-2",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Generalize membership, an action and a stable filter under an explicit equality policy",
+          "trap": "Filtering changes the element type",
+          "requires": [
+            "SAME-1",
+            "GEN-6",
+            "LCOPY-5",
+            "BEHAV-6"
+          ]
+        },
+        {
+          "id": "SAME-3",
+          "level": "Create",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Design a reusable query over a new element type with behavior supplied by the caller",
+          "trap": "The list must know every element field",
+          "requires": [
+            "SAME-2"
+          ]
+        }
+      ],
+      "sources": [
+        "ch4--ch4-5--L304"
+      ],
+      "shared": [
+        "ch4--ch4-5--L228"
+      ],
+      "unit": "GEN"
+    },
+    {
+      "id": "OUT",
+      "chapter": 4,
+      "title": "Let the result have another type",
+      "type": "construct",
+      "object": "Method type parameter on Map and Fold · 17.5",
+      "recap": [
+        "SAME-2"
+      ],
+      "objectives": [
+        {
+          "id": "OUT-1",
+          "level": "Recognize",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Identify class-level input and method-level result parameters",
+          "trap": "The enclosing type fixes every result",
+          "requires": [
+            "GEN-4",
+            "LCOPY-3",
+            "LFOLD-3"
+          ]
+        },
+        {
+          "id": "OUT-2",
+          "level": "Translate",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Translate a transform and a combiner from their input and output types",
+          "trap": "Map and Fold both return lists",
+          "requires": [
+            "OUT-1"
+          ]
+        },
+        {
+          "id": "OUT-3",
+          "level": "Model",
+          "direction": "reading",
+          "scale": "line",
+          "act": "Propagate the result type through allocation, initial value and return",
+          "trap": "A fold seed must have the element type",
+          "requires": [
+            "OUT-2"
+          ]
+        },
+        {
+          "id": "OUT-4",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Trace a type-changing map and a fold with a different accumulator type",
+          "trap": "The combiner receives two elements",
+          "requires": [
+            "OUT-3"
+          ]
+        },
+        {
+          "id": "OUT-5",
+          "level": "Summarize",
+          "direction": "reading",
+          "scale": "block",
+          "act": "Explain which parts of the implementation depend on the result type",
+          "trap": "Changing only the return annotation suffices",
+          "requires": [
+            "OUT-4"
+          ]
+        },
+        {
+          "id": "OUT-6",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Implement type-changing Map and Fold with the correct storage and accumulator types",
+          "trap": "Passing a callback automatically converts old storage",
+          "requires": [
+            "OUT-5",
+            "GEN-6",
+            "LCOPY-5",
+            "LFOLD-5"
+          ]
+        }
+      ],
+      "sources": [
+        "ch4--ch4-5--L412",
+        "ch4--ch4-5--L500"
+      ],
+      "unit": "GEN"
+    },
+    {
+      "id": "INFER",
+      "chapter": 4,
+      "title": "Read the types through a whole program",
+      "type": "composition",
+      "object": "Type inference and composition across generic calls",
+      "recap": [
+        "EQUAL-3",
+        "REPORT-1"
+      ],
+      "objectives": [
+        {
+          "id": "INFER-1",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Infer the receiver, lambda parameters and result at each call and identify insufficient information",
+          "trap": "The assignment target supplies every missing type argument",
+          "requires": [
+            "OUT-4",
+            "SAME-1",
+            "CHAIN-1"
+          ]
+        },
+        {
+          "id": "INFER-2",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "method",
+          "act": "Write equivalent explicit and inferred calls and preserve the required result and effects",
+          "trap": "The original element type persists through Map",
+          "requires": [
+            "INFER-1",
+            "OUT-6",
+            "SAME-2"
+          ]
+        },
+        {
+          "id": "INFER-3",
+          "level": "Create",
+          "direction": "writing",
+          "scale": "program",
+          "act": "Design a typed pipeline over a custom list and justify each change of representation",
+          "trap": "A sequence of plausible calls must compose",
+          "requires": [
+            "INFER-2",
+            "CHAIN-3"
+          ]
+        }
+      ],
+      "sources": [
+        "ch4--ch4-5--L607",
+        "ch4--ch4-5--L684",
+        "ch4--ch4-5--L811",
+        "ch4--ch4-5--L817",
+        "ch4--ch4-5--L827"
+      ],
+      "shared": [
+        "ch4--ch4-5--L412",
+        "ch4--ch4-5--L500"
+      ],
+      "boundary": "Use one consistent Balance type across examples. Supply ToString. Standard collections and LINQ are closing connections. No replacement implementation is required.",
+      "unit": "GEN"
+    }
+  ]
+}

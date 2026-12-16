@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Question formats by learning level</title>
+<meta name="claude:search" content="A matrix that maps programming practice question formats against learning-taxonomy levels, from Recognize and Recall through Analyze, Evaluate and Create, plus metacognition and fluency. Readers filter rows by level, lesson stage, source or response type, open any row for details, and pick up to four rows to compare side by side. A lesson-placement section maps formats onto guided example, pre-quiz, mini checks, full quiz and exercises, with sample run sheets. Ruled table with black and red dots on a stone background, like a coverage grid or a test blueprint.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#111,#ece8e2);--mut:light-dark(#57534d,#a39d94);--pan:light-dark(#fff,#211e1b);--rule:light-dark(#cfcac2,#3a3531);--red:light-dark(#c8371e,#ff6a4d);--hl:light-dark(#f6e3dd,#3a201a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800;margin:0 0 14px;max-width:20ch}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 12px;font-weight:800}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+.lede{font-size:18px;max-width:62ch}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+a{color:var(--red)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+.figs{display:flex;flex-wrap:wrap;gap:8px 28px;margin:18px 0 0;padding:14px 0 0;border-top:2px solid var(--ink)}
+.figs div{font-size:14px;color:var(--mut)}.figs b{display:block;font-size:30px;line-height:1.1;color:var(--ink)}
+.bars{background:var(--pan);padding:18px 18px 10px;border:1px solid var(--rule)}
+.bar{display:grid;grid-template-columns:7.2em minmax(0,1fr) 3.5em;gap:10px;align-items:center;padding:4px 0;font-size:14px;border:0;background:none;color:inherit;font-family:inherit;width:100%;text-align:left;cursor:pointer;min-height:30px}
+.bar:hover .tr,.bar:focus-visible .tr{outline:2px solid var(--red);outline-offset:2px}
+.bar:focus-visible{outline:none}
+.tr{display:flex;height:16px;background:var(--bg)}
+.tr i{display:block;height:100%}.tr .k{background:var(--ink)}.tr .r{background:var(--red)}.tr .s{background:repeating-linear-gradient(90deg,var(--mut) 0 2px,transparent 2px 5px);opacity:.6}
+.bar .n{text-align:right;font-variant-numeric:tabular-nums}
+.bar.add{border-top:1px dashed var(--rule);margin-top:4px;padding-top:8px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mut);margin:10px 0 4px}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.nav{display:flex;gap:6px 22px;flex-wrap:wrap;font-size:15px;margin-top:22px}
+.nav a{color:var(--ink);font-weight:500}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg button{font:inherit;font-size:15px;background:transparent;color:var(--ink);border:0;padding:0 14px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+select,input[type=search]{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:1px solid var(--ink);background:var(--pan);color:var(--ink);border-radius:0}
+input[type=search]{width:14em}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.chip{font:inherit;font-size:14px;background:var(--red);color:#fff;border:0;min-height:44px;padding:0 14px;cursor:pointer}
+.chip[hidden]{display:none}
+.scroll{overflow-x:auto;background:var(--pan);border:1px solid var(--rule)}
+table{border-collapse:collapse;width:100%}
+#mx{font-size:14px;min-width:1060px}
+#mx th,#mx td{border-bottom:1px solid var(--rule);padding:6px 8px;text-align:left;vertical-align:middle}
+#mx thead th{position:sticky;top:0;background:var(--pan);z-index:2;border-bottom:2px solid var(--ink);vertical-align:bottom;font-weight:700}
+#mx th.lv{width:30px;padding:6px 0;text-align:center;cursor:pointer}
+#mx th.lv span{writing-mode:vertical-rl;transform:rotate(180deg);display:inline-block;font-size:13px;font-weight:500;padding:2px 0}
+#mx th.lv.on{background:var(--hl)}#mx th.lv.on span{color:var(--red);font-weight:800}
+#mx th.lv.ad span{color:var(--mut)}
+#mx td.c{text-align:center;padding:6px 0;width:30px}
+#mx td.c.on{background:var(--hl)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.R .dot{background:var(--red)}
+.ring{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid var(--mut)}
+#mx td.nm{font-weight:500;min-width:13em}
+#mx td.nm button{font:inherit;color:inherit;background:none;border:0;padding:4px 0;text-align:left;cursor:pointer;min-height:32px}
+#mx td.nm button:hover{color:var(--red)}
+#mx td.id{color:var(--mut);font-variant-numeric:tabular-nums;width:3em}
+#mx td.pk{width:36px;text-align:center}
+#mx td.pk input{width:20px;height:20px;accent-color:var(--red);cursor:pointer}
+#mx tr.grp td{background:var(--bg);font-weight:800;font-size:14px;padding:8px}
+#mx tr.det td{background:var(--hl);font-size:15px;padding:12px 14px}
+.det b{font-weight:700}
+.st{font-size:13px;color:var(--mut);white-space:nowrap}
+.st.f{color:var(--red)}
+.tag{font-size:12px;padding:1px 6px;border:1px solid var(--rule);white-space:nowrap}
+.lvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+@media(max-width:400px){.lvgrid{grid-template-columns:minmax(0,1fr)}}
+.lvc{background:var(--pan);border:1px solid var(--rule);padding:18px}
+.lvc h3{font-size:20px}.lvc .ax{color:var(--red);font-weight:700;margin:0 0 8px;font-size:15px}
+.lvc p{font-size:15px}
+.lad{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.lad li{font-size:13px;padding:3px 8px;background:var(--bg);border-left:3px solid var(--ink)}
+.lad li.R{border-left-color:var(--red)}.lad li.M{border-left-color:var(--mut);border-left-style:dashed}
+.fd{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px 28px}
+.fd div{border-top:2px solid var(--ink);padding-top:10px}
+.fd h3{font-size:19px;line-height:1.2}
+.fd p{font-size:15px}
+.big{font-size:40px;font-weight:800;line-height:1;color:var(--red);display:block;margin-bottom:6px}
+#mods td,#mods th{border-bottom:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top;font-size:15px}
+#mods th{border-bottom:2px solid var(--ink)}
+#cmp{position:fixed;inset:0;background:rgb(0 0 0/.45);display:none;align-items:flex-start;justify-content:center;padding:40px 16px;z-index:9;overflow:auto}
+#cmp.open{display:flex}
+#cmp .box{background:var(--pan);max-width:1100px;width:100%;padding:20px;border:2px solid var(--ink)}
+#ct th,#ct td{border-bottom:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top;font-size:15px}
+#ct th[scope=row]{color:var(--mut);font-weight:500;width:9em}
+#ct thead th{font-size:16px;border-bottom:2px solid var(--ink)}
+.diff{background:var(--hl)}
+.x{float:right;font:inherit;background:var(--ink);color:var(--bg);border:0;min-height:44px;padding:0 16px;cursor:pointer}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:24px}
+.stp{background:var(--pan);border:1px solid var(--rule);border-top:4px solid var(--ink);padding:16px}
+.stp.v{border-top-color:var(--mut);border-top-style:dashed}
+.stp h3{font-size:19px}.stp .pu{font-weight:700;color:var(--red);font-size:15px}
+.stp p{font-size:15px}.stp .av{font-size:14px;color:var(--mut)}
+.stp button{font:inherit;font-size:14px;background:transparent;border:1px solid var(--ink);color:var(--ink);min-height:44px;padding:0 12px;cursor:pointer}
+#sg{font-size:14px;min-width:760px;background:var(--pan)}
+#sg th,#sg td{border-bottom:1px solid var(--rule);padding:6px;text-align:center}
+#sg th:first-child,#sg td:first-child{text-align:left}
+#sg thead th{font-weight:500;font-size:13px}
+#sg td.h{font-variant-numeric:tabular-nums;font-weight:700}
+#sg button{font:inherit;font-weight:700;background:none;border:0;color:inherit;cursor:pointer;min-height:36px;padding:0;text-align:left}
+#sg button:hover{color:var(--red)}
+#ck td,#ck th{border-bottom:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top;font-size:15px;background:var(--pan)}
+#ck th{border-bottom:2px solid var(--ink)}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--ink)}
+.tl li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 16px;padding:8px 0 8px 16px;position:relative}
+.tl li::before{content:"";position:absolute;left:-7px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.tl li.first{border-top:1px solid var(--rule);margin-top:6px}
+.tl .sn{font-size:13px;color:var(--mut)}.tl .it{font-weight:700}.tl .wy{grid-column:2;font-size:15px;margin-top:-4px}
+@media(max-width:600px){.tl li{grid-template-columns:minmax(0,1fr)}.tl .wy{grid-column:1}}
+.stg{font-size:12px;padding:1px 5px;background:var(--bg);margin:1px;display:inline-block;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<header class="band"><div class="in top">
+<div>
+<h1>Analyze holds 14 of 50 kinds, and nothing yet tests what students know they know</h1>
+<p class="lede">Every FunCS problem kind and every format from the other-fields research, placed on the learning taxonomy. A filled dot is the level an item's check actually verifies; a ring is a level it also exercises.</p>
+<div class="figs"><div><b>50</b>problem kinds</div><div><b>29</b>researched question formats</div><div><b>9</b>modifiers and schedulers</div><div><b>11 + 2</b>taxonomy levels, two added</div></div>
+<nav class="nav" aria-label="Sections"><a href="#findings">Findings</a><a href="#lesson">Lesson placement</a><a href="#matrix">Matrix</a><a href="#levels">How formats differ</a><a href="#modifiers">Modifiers</a><a href="#method">Method</a></nav>
+</div>
+<div class="bars" aria-label="Items per level">
+<h3>Items whose main target is each level</h3>
+<div class="key"><span style="--c:var(--ink)">existing kinds</span><span style="--c:var(--red)">researched formats</span><span style="--c:var(--mut)">also exercised</span></div>
+<div id="bars"></div>
+<p class="small mut" style="margin:8px 0 0">Click a level to filter the matrix to it.</p>
+</div>
+</div></header>
+
+<section class="band" id="findings" style="background:var(--pan)"><div class="in">
+<h2>What the matrix shows</h2>
+<div class="fd">
+<div><span class="big">14</span><h3>Analyze is crowded; Recall, Recognize and Model are thin</h3><p>Analyze has 14 kinds and the research adds 6 more. Recognize and Recall have one kind each, and Model has two with nothing added. When you review kinds 24 to 36, the six Analyze groups below are a natural way to keep one or two per group.</p></div>
+<div><span class="big">0</span><h3>No kind targets metacognition or fluency</h3><p>Both sit outside Bloom's process levels. The research fills them with modifiers rather than new kinds: certainty-based marking adds metacognition to any choice, typed or input item, and a timer turns recognition into a fluency check. No new primitive is needed.</p></div>
+<div><span class="big">6 of 12</span><h3>Half the writing kinds are flagged or off-site</h3><p>Kinds 4, 21, 22, 44, 49 and 50 are held for review. The research adds 7 writing formats that the site can check: modify one token, key word transformation, paired Parsons, glance and rebuild, dictogloss, example generation and open-middle puzzles.</p></div>
+<div><span class="big">+5</span><h3>Evaluate gains the most</h3><p>All six Evaluate kinds are still proposals. The research adds five, including the only two that grade judgement where no single answer is right: script concordance and rank the options. Reviewing kinds 37 to 42 alongside them makes sense.</p></div>
+<div><span class="big">9</span><h3>The question sets the level, not the control</h3><p>Choice (P1) appears at 9 of the 13 levels, and code selection (P5) at 7. A primitive tells you how a student answers; the matrix tells you what the answer proves. Tag items by level, not by primitive.</p></div>
+<div><span class="big">2</span><h3>Create has two cheap new entries</h3><p>Example generation and open-middle puzzles are Create items checked by precomputed runs, so they work on the site with no student code. The four existing Create kinds include one flagged for review.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="lesson"><div class="in">
+<h2>Where each format goes in a lesson</h2>
+<p class="lede">The levels climb across a lesson. The guided example and pre-quiz sit at the bottom of the taxonomy, mini checks follow the rung each chunk teaches, the full quiz reaches Analyze and Evaluate, and exercises carry Apply and Create.</p>
+<h3 style="margin-top:18px">Formats placed at each stage, by main level</h3>
+<div class="scroll"><table id="sg"></table></div>
+<p class="small mut" style="margin-top:8px">A format can sit at more than one stage, so rows overlap. Click a stage name to filter the matrix to it.</p>
+<div class="steps" id="steps"></div>
+<h3 style="margin-top:28px">Mini checks follow the chunk they close</h3>
+<p>The lesson text teaches each construct in the taxonomy's order: syntax, translation, model, trace. Each chunk ends in a check of that rung, so the check type is chosen by the chunk, not by variety.</p>
+<div class="scroll"><table id="ck" class="stack"><thead><tr><th>Chunk type</th><th>What it teaches</th><th>Mini checks that fit</th></tr></thead><tbody></tbody></table></div>
+<h3 style="margin-top:28px">Four lesson scenarios, start to finish</h3>
+<p>Sample run sheets for four kinds of lesson. Each emphasizes different levels, so the same stage holds different formats.</p>
+<div class="seg" role="tablist" aria-label="Scenario" id="scb"></div>
+<div id="sc" style="margin-top:16px"></div>
+</div></section>
+
+<section class="band" id="matrix"><div class="in">
+<h2>The matrix</h2>
+<p>Rows are grouped by main level. Click a level header to show every item that touches it, click a name for its details, and tick up to four rows to compare.</p>
+<div class="ctl">
+<div class="seg" role="group" aria-label="Source"><button id="s-all" aria-pressed="true">All</button><button id="s-K" aria-pressed="false">Existing kinds</button><button id="s-R" aria-pressed="false">Researched</button></div>
+<label class="small" for="fm">Response</label><select id="fm"><option value="">Any</option><option>Select</option><option>Locate</option><option>Produce</option><option>Arrange</option><option>Rate</option><option>Self-check</option></select>
+<label class="small" for="fs">Lesson stage</label><select id="fs"><option value="">Any</option><option value="g">Guided example</option><option value="p">Pre-quiz</option><option value="t">Mini checks</option><option value="q">Full quiz</option><option value="x">Exercises</option><option value="v">Between lessons</option></select>
+<label class="small" for="fd">Direction</label><select id="fd"><option value="">Any</option><option value="R">Reading</option><option value="W">Writing</option><option value="B">Both</option></select>
+<input type="search" id="q" placeholder="Search formats" aria-label="Search formats">
+<button class="chip" id="clr" hidden>Clear level filter</button>
+<button class="chip" id="go" hidden>Compare 0</button>
+</div>
+<p class="small mut" id="cnt"></p>
+<div class="scroll"><table id="mx"><thead></thead><tbody></tbody></table></div>
+<p class="small mut" style="margin-top:10px">Response: Select picks from what is shown; Locate clicks lines or tokens; Produce types or picks an input; Arrange orders or places given pieces; Rate gives a judgement or preference. View follows Schulte's Block Model: Text, Execution, Purpose, or All three. Scale: Atom (a token or line), Block, Relations between blocks, Macro (whole program).</p>
+</div></section>
+
+<section class="band" id="levels" style="background:var(--pan)"><div class="in">
+<h2>How formats at each level differ</h2>
+<p>For each level, the one axis that separates its formats, and the formats laid out along it. Black edges are existing kinds, red are researched formats, dashed are modifiers.</p>
+<div class="lvgrid" id="lv"></div>
+</div></section>
+
+<section class="band" id="modifiers"><div class="in">
+<h2>Modifiers and schedulers attach to items; they are not items</h2>
+<p>These came out of the research but change how any item is submitted or when it comes back, so they have no row in the matrix. Most of them add metacognition or fluency to an item that already targets another level.</p>
+<div class="scroll"><table id="mods" class="stack"><thead><tr><th>Modifier</th><th>Field</th><th>Status</th><th>Adds</th><th>Attaches to</th><th>Lesson stage</th><th>What it does</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" id="method" style="background:var(--pan)"><div class="in">
+<h2>How the levels were assigned</h2>
+<p>The main level is the one the item's check verifies. Where the taxonomy doc places a kind, that placement is kept: reverse trace is Analyze, faded solutions are Apply. A ring marks a level the item also exercises, such as Recognize for "pick the output", whose options make it recognition of a trace.</p>
+<p>Two columns are added after Style. Metacognition is Anderson and Krathwohl's metacognitive knowledge, which their revision puts on the knowledge dimension rather than the process levels. Fluency follows Ellis's split between timed and untimed judgements. Both carry researched formats only, which is the point of showing them.</p>
+<p>The mapping is a first draft from the taxonomy, problem kinds, mockups and research docs. Every placement is open to your correction, especially the secondary rings and the Block Model view.</p>
+<p class="small mut">Sources: <a href="https://claude.ai/artifact/TdrJaZ7Sf8JVuvUqaaMQtX">question taxonomy</a> · <a href="https://claude.ai/artifact/TeW3ruVJHZNAgWN4riXXuG">problem kinds and primitives</a> · <a href="https://claude.ai/artifact/78BbnYR9FDLiDWosS2E2r4">primitive mockups</a> · <a href="https://claude.ai/artifact/QMwr8aV58dRkBVe98fLXyy">formats from other fields</a> · <a href="https://claude.ai/artifact/WNgfHGUhbY8dSSvcAefskG">integrated framework</a></p>
+</div></section>
+
+<div id="cmp" role="dialog" aria-modal="true" aria-labelledby="cmph"><div class="box"><button class="x" id="cx">Close</button><h2 id="cmph">Side by side</h2><p class="small mut">Shaded rows are where the picked items differ.</p><div class="scroll"><table id="ct"></table></div></div></div>
+<script>
+const K=[
+[1,"Recognize","Agreed","rg","","Select","R","T","Atom","F","P1","Term and candidates → pick or match","The entry point. Both ends of the edge are shown, so it proves the edge exists, not that the student can find it."],
+[2,"Recall","Agreed","rc","","Produce","R","T","Atom","F","P2, P3","Term only → keyword, value or name","The only kind whose main job is recall. Use it once recognition is reliable."],
+[3,"Code to book language","Agreed","tl","rc","Arrange","R","T","Atom","C","P4, P2","One line → its canonical reading","Reading direction. Near-deterministic, so a token bank can check it."],
+[4,"Book language to code","Open · Flagged","tl","ap","Arrange","W","T","Atom","P","P4","Canonical reading → the line of code","Writing direction of 3. The first place writing appears in the ladder."],
+[5,"Evaluation step","Proposed","md","tr","Locate + Produce","R","E","Atom","P","P5, P2","Expression → next subexpression, then each result","Tests the evaluation model on one expression. Precedence and integer division live here."],
+[6,"Memory diagram","Proposed","md","an","Locate","R","E","Block","C","P7","Diagram and a line → boxes that change, same object, arrow","Tests the memory model. The only kind before Analyze that sees references."],
+[7,"Prediction checkpoint","Proposed","tr","","Produce","R","E","Block","P","P2","Paused walkthrough → a variable's value","Smallest trace. Lives inside worked examples, so it keeps attention during reading."],
+[8,"Full trace table","Agreed","tr","md","Produce","R","E","Macro","P","P6","Small program → every row and column","Small-step trace of global state. Early, on small programs."],
+[9,"Before/after chunk","Agreed","tr","an","Produce","R","E","Block","P","P6","State before a chunk → state after","Big-step trace of relative change. Carries loops, calls and out parameters."],
+[10,"Count executions","Proposed","tr","an","Produce","R","E","Block","P","P2","Code and input → how many times a line runs","Asks about control flow, not values. A step toward Growth (36)."],
+[11,"Predict the output","Proposed","tr","","Produce","R","E","Macro","P","P2","Code and input → printed output","Whole-run recall of the result. Hides how the student got there."],
+[12,"Pick the output","Proposed","tr","rg","Select","R","E","Macro","P","P1","Code and input → one of four outputs","Recognition version of 11. Cheaper, and each distractor names a misconception."],
+[13,"Pick the purpose","Agreed","su","","Select","R","P","Macro","C","P1","Code → its goal","Forest, not trees. Distractors are a narration, a vague label and an edge-case miss."],
+[14,"Pick the method name","Agreed","su","","Select","R","P","Macro","C","P1","Method body → best name","Same skill as 13, framed as naming. Feeds the style vocabulary."],
+[15,"Label chunks","Proposed","su","","Arrange","R","P","Block","C","P8","Code → bank labels on chunks","Purpose at block scale. Labels fade from bank to free text."],
+[16,"Select a subgoal's lines","Proposed","su","an","Locate","R","P","Rel","C","P5","Code and a subgoal → its lines","Reverse of 15: the label is given, the student finds where it lives."],
+[17,"Build the subgoal hierarchy","Agreed staging","su","cr","Arrange + Self-check","B","P","Rel","C","P9, P3","Goal and subgoals → ordered, nested tree","The only Summarize kind that works in both directions on the ladder."],
+[18,"Group and label","Agreed","su","tr","Produce + Self-check","R","A","Rel","C","P8, P6, P3","Code, goal, before/after → groups, labels, each one's states","Joins purpose and execution: the side practice before students build subgoals."],
+[19,"Faded solution","Agreed","ap","tr su","Produce","W","A","Macro","P","P13 + part","Solution with masked parts → the hidden parts","The Apply frame. The level of each blank depends on what is masked."],
+[20,"Parsons / code completion","Agreed","ap","","Arrange","W","T","Macro","P","P9, P4","Shuffled lines or tokens → working code","Writing without syntax recall. Lower load than writing from scratch."],
+[21,"Spec-given method","Agreed · Flagged","ap","cr","Produce","W","A","Macro","P","P14","Spec, signature, examples → a method","Off-site, open form. The live practice-site task."],
+[22,"Restriction or tool variant","Agreed · Flagged","ap","cr st","Produce","W","A","Macro","P","P14","Spec plus a restriction → a method under it","Same goal, different tool. Variation theory's contrast at program scale."],
+[23,"Reverse trace","Agreed","an","tr","Produce","R","E","Macro","P","P10, P6","Code and end state → a start state","Trace run backwards. Many answers can be right."],
+[24,"Property plus evidence","Proposed","an","ev","Select + Locate","R","A","Rel","C","P1, P5","Code and a property → yes/no, then the lines that prove it","A guessable yes/no made honest by the evidence step."],
+[25,"Resolve the name","Proposed","an","","Locate","R","T","Rel","C","P5","A use of a name → its declaration","Shadowing in one click. Deterministic."],
+[26,"Scope at a line","Proposed","an","md","Select","R","T","Rel","C","P1","Code and line N → every variable in scope","Static view of what tracing's three-state cells show dynamically."],
+[27,"Problem shape","Proposed","an","cr","Select","R","P","Macro","C","P1","Problem statement → its shape","The only Analyze kind that reads a problem, not code. The interleaving hook."],
+[28,"Plan lines and composition","Proposed","an","su","Locate","R","P","Rel","C","P5","Code → lines of a plan, or each line coloured by plan","Merged plans in one loop, such as sum and count."],
+[29,"Beacon","Proposed","an","","Locate","R","P","Atom","C","P5","Code → the line that gives the plan away","Expert reading shortcut: one line signals the whole plan."],
+[30,"Roles of variables","Proposed","an","su","Select","R","P","Block","C","P1","Code → a role per variable","Purpose of each variable, from Sajaniemi's fixed list."],
+[31,"Data dependency","Proposed","an","","Locate","R","E","Rel","C","P5","Code, variable, line → every line that affects it","Program slicing by hand. Backbone of debugging."],
+[32,"Reachability","Proposed","an","ev","Locate","R","E","Rel","C","P5, P10","Code → dead lines, or an input that reaches line N","Reasons over all paths, not one run."],
+[33,"Side effects and aliasing","Proposed","an","md","Locate + Select","R","E","Rel","C","P7, P1","A call → objects that changed; same object or not","Analyze on the memory model. Hidden behaviour no single line shows."],
+[34,"Change impact","Proposed","an","","Select","R","E","Rel","C","P1","Code and one edit → which outputs change","Thinks about a program next to its neighbour. Pairs with Modify one token."],
+[35,"Loop invariant","Proposed","an","ev","Select","R","E","Block","C","P1","Loop → statement true every iteration","The bridge from tracing runs to proving them."],
+[36,"Growth","Proposed","an","","Produce","R","E","Macro","C","P2","Code → extra runs when input doubles","Early complexity. Counting at scale, not for one input."],
+[37,"Which version is correct?","Proposed","ev","","Select","R","E","Macro","C","P11","Four versions → the correct one","Each wrong version fails one input class, so the choice is about edge cases."],
+[38,"Counterexample","Proposed","ev","an","Produce","R","E","Macro","P","P10","Code and spec → an input that breaks it","Judging by attack: the student proves code wrong."],
+[39,"Equivalence","Proposed","ev","an","Select + Produce","R","E","Macro","C","P11, P10","Two versions → same or not, and a telling input","Judges two programs against each other, not a spec."],
+[40,"Test adequacy","Proposed","ev","","Select","R","E","Macro","P","P12","Buggy variants and a test menu → tests that catch all","Judges the tests, not the code."],
+[41,"Diagnose on the ladder","Proposed","ev","an su","Select + Locate","R","A","Rel","P","P1, P13, P5","Failing code and subgoal tree → which rung broke, then where","The debugging script as a question. Spans every layer of the ladder."],
+[42,"Rule check","Proposed","ev","st","Locate","R","T","Block","F","P5, P11","Rule set and code → every line that breaks it","Judges against a book rule, not correctness."],
+[43,"Plan cards","Proposed","cr","an","Arrange","W","P","Macro","P","P9","New problem → plan cards chosen and ordered","Creates at plan level, without code."],
+[44,"Decompose","Proposed · Flagged","cr","su","Arrange + Self-check","W","P","Rel","P","P9, P3","New problem → subproblems in a goal tree","Writing down the ladder from the top rung."],
+[45,"Design tests","Proposed","cr","ev","Select","W","E","Macro","P","P12","Spec and code → tests that cover every branch","The writing twin of 40."],
+[46,"Design choice plus evidence","Proposed","cr","an ev","Select + Locate","W","P","Macro","C","P1, P5","Spec → a choice, then the spec lines that justify it","Design decisions made checkable by evidence."],
+[47,"Preference","Agreed","st","ev","Rate","R","T","Block","M","P11","Two styles → which the student prefers","Ungraded. Forms taste rather than testing it."],
+[48,"Style tournament","Agreed · Flagged","st","tr su me","Rate, then others","R","T","Macro","M","P11, then others","A/B choices → own-style programs, then trace and subgoal items","Tests preferences against comprehension. Students find out if their style reads well."],
+[49,"Restyle","Agreed · Flagged","st","cr","Produce","W","T","Macro","P","P14","Goal and subgoals → solutions under rule sets A and B","Same behaviour, two surfaces."],
+[50,"Constraint challenge","Agreed · Flagged","st","cr","Produce","W","A","Macro","P","P14","Familiar problem and a constraint → a solution","Gives abstraction a purpose on problems students know."]
+];
+const R=[
+["Confidence and reason tiers","Science, math","New","me","an","Select","R","E","Macro","M","P1","Answer → certainty → reason from a list → certainty","Separates a misconception (wrong and sure) from a gap (wrong and unsure). Reason options are the misconception tags."],
+["Discrete-option choice","Testing","Covered","rg","","Select","R","T","Atom","F","P1","Options one at a time → commit or skip","Recognition with less guessing, since options can't be compared."],
+["Elimination","Testing","New","tr","an","Select","R","E","Macro","P","P1","Code and outputs → cross out every impossible one","Credits partial knowledge. Trains pruning, which good tracers do."],
+["Probability allocation","Testing","New","me","tr","Rate","R","E","Macro","M","P1","Code and outputs → chips spread across options","The richest confidence signal and the slowest. Use rarely."],
+["Paired-distractor Parsons","Programming","Partly","ap","rg","Arrange + Select","W","T","Macro","P","P9","Lines with misconception twins → pick one per pair, then order","Adds discrimination to Parsons: < beside <=."],
+["Explain in plain English","Programming","Covered","su","","Select","R","P","Macro","C","P1","Code → purpose (SOLO-coded)","Kind 13. Relational answers name the purpose; multistructural ones narrate."],
+["Predict, then run","Programming","Partly","tr","me","Produce","R","E","Macro","P","P2, P6","Prediction → precomputed run beside it, first difference marked","Turns a trace answer into a self-correction moment."],
+["Modify one token","Programming","New","ap","an","Locate + Select","W","T","Atom","P","P5, P1","Code and a new spec → one token changed","The smallest writing task. A bridge from reading to writing."],
+["Vote, read, revote","Programming","New","ev","me","Select","R","A","Macro","C","P1","Answer → two student explanations → answer again","Judging other people's reasoning. The change between votes flags shaky knowledge."],
+["Glance and rebuild","Programming","New","an","rc fl","Arrange","W","P","Macro","C","P9, P4","Method shown 15 s, hidden → rebuild it","Tests whether plans have become chunks. Novices rebuild line by line."],
+["Read the compiler error","Programming","New","tl","an ap","Locate + Select","R","T","Atom","P","P5, P1","Error message and code → the token, then the fix","Translation from a third language: the compiler's."],
+["Timed compile judgement","Language","Partly","rg","fl","Select","R","T","Atom","F","P1","One line, a few seconds → compiles or not","Untimed checks the rule. Timed checks it no longer needs thinking about."],
+["Minimal-pair drills","Language","Partly","an","tr fl","Select + Produce","R","E","Atom","C","P11, P10","Two snippets differing by one token → same or different, then an input","Variation theory's contrast at token scale. Many quick items."],
+["C-test","Language","New","rc","su fl","Produce","R","T","Block","F","P13, P2","Method with half-words blanked → restored words","Recall in context. Fluent readers predict from the plan."],
+["Dictogloss","Language","New","su","ap","Arrange","W","P","Macro","C","P9","Narrated walkthrough, notes → rebuilt code","Rebuild from the ladder, not from a picture of the code."],
+["Key word transformation","Language","New","ap","tl st","Arrange","W","T","Block","P","P4","A line and a required token → same meaning, rewritten","Kind 22's restriction at line scale, checked automatically."],
+["Erroneous worked example","Math","Partly","ev","tr","Locate + Produce","R","E","Macro","P","P6","Filled trace with one wrong cell → find and fix it","Judges a process, not a result. The wrong cell is a tagged misconception."],
+["Diagnostic questions","Math","Covered","rg","tr me","Select","R","E","Macro","F","P1","Four options, one misconception each","Already the P1 rule. Add confidence."],
+["Always, sometimes, never","Math","New","an","ev","Select + Produce","R","E","Macro","C","P1, P10","A claim about code → always, sometimes or never, then a case","Reasons over all inputs, which single-input tracing misses."],
+["Example generation","Math","New","cr","an ev","Produce","W","E","Macro","C","P10","A target result → three inputs of different kinds","Creates inputs. Trains the case thinking behind held-back tests."],
+["Goal-free problem","Math","New","tr","md","Produce","R","E","Macro","P","P6","State table, no target → every cell you can work out","Lower load for novices. Use before full traces."],
+["Which one doesn't belong","Math","New","an","ev","Select","R","P","Macro","C","P11, P1","Four methods → the odd one and why","Several right answers. Builds the vocabulary for comparing code."],
+["Estimate, then count","Math","New","an","me tr","Select + Produce","R","E","Macro","C","P1, P2","Rough count, then the exact count","A sense of scale before arithmetic. Prefix for kinds 10 and 36."],
+["Card sort across views","Math","Partly","su","tl md tr","Select","R","A","Macro","C","P1","Code, trace, purpose, diagram → matched sets","Links the layers of the ladder in one item."],
+["Open-middle puzzle","Math","New","cr","an","Arrange","W","E","Macro","C","P9","Inputs to order → largest or smallest result","Creates under a goal; reasoning is about behaviour, not syntax."],
+["Script concordance","Medicine","New","ev","me","Rate","R","A","Macro","P","P1","Hypothesis plus new fact → less or more likely (−2 to +2)","Grades judgement with no single right answer, against a panel."],
+["Extended matching","Medicine","Partly","ev","an","Select","R","E","Block","C","P1","One long bug list, many snippets → a category each","Long list makes elimination useless, so it is close to recall."],
+["Rule induction","Puzzles","New","an","ev","Select","R","E","Macro","C","P1","Two sets of snippets → the rule that separates them","Students find the rule before the book states it."],
+["Rank the options","Job selection","New","ev","","Arrange","R","A","Macro","P","P9","Four bug fixes → ranked best to worst","Judges quality of fixes, not just correctness."]
+];
+const M=[
+["Certainty-based marking","Testing","New","me","Any P1, P2 or P10 item","Three submit buttons scored so honest confidence pays; a calibration report over time."],
+["Answer until correct","Testing","New","","Any P1 item","Retry after each misconception note. Turns a check into a feedback loop; same level as the host."],
+["Timer or hide step","Language, programming","New","fl","Recognize, Recall, Analyze items","Times the item or hides the code first. Moves the target from rule use to automatic use."],
+["Requeue confident errors","Memory research","New","me","Scheduler","Confident errors get fuller feedback and a seeded variant in a later session."],
+["Seeded variants","Programming","Covered","","Scheduler","A fresh version on a miss. Already a rule."],
+["Recognition to production","Language","Covered","","Sequencing","Bank to typed fading. Moves an item from Recognize to Recall over time."],
+["Self-rated spaced review","Language","Covered","me","Scheduler, P14","Got it, Hard, Not yet. Open question: should it drive scheduling?"],
+["Interleaving","Math","Covered","an","Sequencing","Mixed review, with kind 27 first. Makes problem-shape recognition part of every session."],
+["Rated puzzles","Chess","New","","Scheduler","Elo-style ratings for items and students; next item near the student's level."]
+];
+const LV=[
+["rg","Recognize","Recog","How much a guess can earn","All of these show both ends of the edge. Plain choice (1) lets the student compare options. Discrete-option choice removes the comparison. Diagnostic questions make a wrong guess tell you which misconception it came from. The timed compile judgement removes the time to reason, so only automatic knowledge survives.",[["1","Recognize"],["R","Diagnostic questions"],["R","Discrete-option choice"],["R","Timed compile judgement"]]],
+["rc","Recall","Recall","How strong the cue is","Only one kind targets recall directly. Kind 2 gives the full term as a cue; the C-test gives half-words in context; glance and rebuild gives the whole method, then takes it away. Most recall in FunCS happens as a response mode inside higher levels, such as typed values in tracing, which is honest recall of a different edge.",[["2","Recall"],["R","C-test"],["R","Glance and rebuild"]]],
+["tl","Translate","Transl","Which two languages","Kind 3 reads code into the book's language and kind 4 writes it back. Reading the compiler error adds a third language, the compiler's, and maps it onto a token. It is the only researched format that lands here.",[["3","Code to book language"],["4","Book language to code"],["R","Read the compiler error"]]],
+["md","Model","Model","Which model is tested","Kind 5 tests the evaluation model on one expression; kind 6 tests the memory model on references. No researched format targets models directly. Card sort across views and goal-free tables touch them as a secondary target.",[["5","Evaluation step"],["6","Memory diagram"]]],
+["tr","Trace","Trace","Grain, and what is asked","Grain runs from one value at a pause (7) to a chunk (9) to a whole run (8, 11). What is asked runs from a value, to a count (10), to full state, to output. The response runs from producing (8, 9, 11) to picking (12) to pruning (elimination). Goal-free tables remove the target for novices, and predict-then-run adds a check against reality.",[["7","Prediction checkpoint"],["10","Count executions"],["9","Before/after chunk"],["8","Full trace table"],["11","Predict the output"],["12","Pick the output"],["R","Elimination"],["R","Goal-free problem"],["R","Predict, then run"]]],
+["su","Summarize","Summ","Grain of purpose, and how open the label is","Kinds 13 and 14 name the purpose of a whole method from a list. Kind 15 labels chunks, and 16 does the reverse, finding the lines for a given label. Kinds 17 and 18 build the hierarchy and add each subgoal's before/after. Dictogloss rebuilds code from the ladder; card sort links purpose to trace, code and diagram.",[["13","Pick the purpose"],["14","Pick the method name"],["15","Label chunks"],["16","Select a subgoal's lines"],["17","Build the subgoal hierarchy"],["18","Group and label"],["R","Dictogloss"],["R","Card sort across views"]]],
+["ap","Apply","Apply","How much of the solution is hidden","Ordered from the smallest blank to the largest: one token (modify), one line (key word transformation), the order of given lines (Parsons, with or without paired distractors), chosen layers (faded solution), then everything (spec-given method and its restricted variant).",[["R","Modify one token"],["R","Key word transformation"],["20","Parsons / code completion"],["R","Paired-distractor Parsons"],["19","Faded solution"],["21","Spec-given method"],["22","Restriction or tool variant"]]],
+["an","Analyze","Analyze","Which kind of shape, at what scale","Analyze is the largest level by far. It splits into six groups: names and scope (25, 26); flow and dependency (31 to 34); plans and problem shapes (27 to 30, glance and rebuild); properties over all inputs (24, 35, 36, always/sometimes/never, estimate); running backwards (23); and contrast and induction (minimal pairs, which one doesn't belong, rule induction). Each group probably needs one or two kinds, not five.",[["25","Resolve the name"],["26","Scope at a line"],["31","Data dependency"],["32","Reachability"],["33","Side effects and aliasing"],["34","Change impact"],["27","Problem shape"],["28","Plan lines and composition"],["29","Beacon"],["30","Roles of variables"],["24","Property plus evidence"],["35","Loop invariant"],["36","Growth"],["R","Always, sometimes, never"],["23","Reverse trace"],["R","Minimal-pair drills"],["R","Which one doesn't belong"],["R","Rule induction"]]],
+["ev","Evaluate","Eval","The standard, and whether one answer is right","Against a spec: 37 and 38. Against another version: 39. Judging the tests: 40. Against a book rule: 42. Judging a process: 41 and the erroneous worked example. Judging other people's reasoning: vote, read, revote. Where no single answer is right: script concordance and rank the options, both scored against a model or panel.",[["37","Which version is correct?"],["38","Counterexample"],["39","Equivalence"],["40","Test adequacy"],["42","Rule check"],["41","Diagnose on the ladder"],["R","Erroneous worked example"],["R","Extended matching"],["R","Vote, read, revote"],["R","Script concordance"],["R","Rank the options"]]],
+["cr","Create","Create","What is generated","A plan (43), a goal tree (44), tests (45), a design choice (46), or inputs (example generation, open-middle puzzle). The two researched formats are the cheapest Create items on the list, because precomputed runs check them.",[["43","Plan cards"],["44","Decompose"],["45","Design tests"],["46","Design choice plus evidence"],["R","Example generation"],["R","Open-middle puzzle"]]],
+["st","Style","Style","Graded or not","Preference (47) is ungraded. The tournament (48) tests preferences against comprehension. Restyle (49) and constraint challenges (50) are open form, judged on outputs and self-check.",[["47","Preference"],["48","Style tournament"],["49","Restyle"],["50","Constraint challenge"]]],
+["me","Metacognition","Meta","Added: knowing what you know","Not a Bloom process level; Anderson and Krathwohl list metacognitive knowledge on their knowledge dimension. None of the 50 kinds targets it, apart from the practice site's difficulty rating. Confidence tiers and probability allocation target it directly, and certainty-based marking adds it to any choice, typed or input item.",[["R","Confidence and reason tiers"],["R","Probability allocation"],["M","Certainty-based marking"],["R","Predict, then run"],["R","Vote, read, revote"],["R","Script concordance"]]],
+["fl","Fluency","Fluency","Added: answering without working the rule","Not in Bloom either. Ellis found timed judgements group with implicit knowledge and untimed ones with explicit rules. No existing kind is timed. The timer or hide step can turn a Recognize, Recall or Analyze item into a fluency item.",[["R","Timed compile judgement"],["R","Minimal-pair drills"],["R","C-test"],["R","Glance and rebuild"],["M","Timer or hide step"]]]
+];
+const KS={1:"p t v",2:"p t v",3:"t q",4:"t x",5:"t",6:"t q",7:"g t",8:"g q",9:"t q",10:"t q",11:"p q",12:"p t q",13:"g t q",14:"q",15:"g t",16:"t q",17:"g q x",18:"g x",19:"x",20:"q x",21:"x",22:"x",23:"q",24:"q",25:"t q",26:"t",27:"p q v",28:"t q",29:"t",30:"t q",31:"q",32:"q",33:"t q",34:"q",35:"q",36:"q",37:"q",38:"q x",39:"q",40:"q",41:"q x",42:"q",43:"x",44:"x",45:"x",46:"x",47:"t",48:"v",49:"x",50:"x"};
+const RS={"Confidence and reason tiers":"p q","Discrete-option choice":"p q","Elimination":"t q","Probability allocation":"q","Paired-distractor Parsons":"x","Explain in plain English":"g q","Predict, then run":"g t","Modify one token":"t x","Vote, read, revote":"q","Glance and rebuild":"x v","Read the compiler error":"t q","Timed compile judgement":"p v","Minimal-pair drills":"t v","C-test":"p v","Dictogloss":"g x","Key word transformation":"t x","Erroneous worked example":"g t","Diagnostic questions":"p q","Always, sometimes, never":"p q","Example generation":"q x","Goal-free problem":"g t","Which one doesn't belong":"p q","Estimate, then count":"p t","Card sort across views":"q","Open-middle puzzle":"x","Script concordance":"q x","Extended matching":"q v","Rule induction":"p","Rank the options":"q x"};
+const MS={"Certainty-based marking":"p q","Answer until correct":"t","Timer or hide step":"p v","Requeue confident errors":"v","Seeded variants":"q v","Recognition to production":"t q v","Self-rated spaced review":"v","Interleaving":"q v","Rated puzzles":"v"};
+const STG=[
+["g","Guided example","Guided","Show the thinking; ask only to keep the reader predicting.","The student has not learned the idea yet, so questions here are prompts, not tests. Pause before each step and ask for the next value, reveal model subgoal labels at once, and end on one purpose question. Feedback is immediate and nothing is scored.","Anything that needs the full model, Evaluate items, typed recall of new terms."],
+["p","Pre-quiz","Pre-quiz","Surface what students already think, before the text corrects it.","Two halves, three to six items in all. First, retrieval of earlier lessons the new one builds on. Second, one or two predictions about the new idea, answered before it is taught: attempting an answer first improves later learning even when the attempt is wrong (the pretesting effect: Kornell, Hays and Bjork 2009; Richland, Kornell and Kao 2009). Use choice items whose wrong options are tagged misconceptions, with a confidence rating, so the lesson knows which misconceptions to meet and confident errors get flagged for hypercorrection. Show the right answer, and say the lesson will explain it.","Typed recall of things not taught yet, long items, anything that takes more than a minute."],
+["t","Mini checks","Mini check","One short item per chunk, gating the reveal of the next chunk.","Each check tests the rung the chunk just taught, so the check type follows the chunk type (table below). Under a minute, one misconception named in the feedback. Answer-until-correct suits this stage: the text only moves on once the student has the idea, and every wrong pick explains itself.","Whole-program traces, multi-step Evaluate items, anything that tests a later chunk."],
+["q","Full quiz","Full quiz","Mixed, recall-first, across the whole lesson and earlier ones.","Eight to fifteen items. Recall over recognition wherever the item claims recall. Cover trace, summarize and at least one Analyze or Evaluate item, mix the order instead of following the text, and include one or two items from earlier lessons (interleaving, with a problem-shape item first). Put confidence on every item, requeue confident errors as seeded variants, and use the higher-level formats here because the full model has now been taught.","Items that only repeat a mini check word for word; the open-ended writing tasks."],
+["x","Exercises","Exercises","Open-ended work that follows the fading sequence.","Start with small closed-form writing (modify one token, key word transformation), then the taxonomy's fading stages 1 to 4, Parsons, and finally the open-form spec-given method and its restriction variants. Create and Style items close the set. Closed-form writing such as example generation, plan cards and design tests can sit between the faded stages.","Pure recognition; it belongs earlier."],
+["v","Between lessons","Review","Added: spaced, timed and interleaved review after the lesson.","Not one of your five stages, but several formats belong nowhere else: timed speed rounds, contrast drills, C-tests, glance-and-rebuild on plans from earlier lessons, and the style tournament once enough code exists. Self-rated review and item ratings decide what comes back and when.","New material."]
+];
+const CHUNK=[
+["Syntax","The tokens and characters of a new construct","1 Recognize (\"which of these compiles?\") · Read the compiler error"],
+["Translation","The construct in the book's precise language","3 Code to book language · Key word transformation · 4 Book language to code (flagged)"],
+["Model","Evaluation or memory model for the construct","5 Evaluation step · 6 Memory diagram · Goal-free problem"],
+["Trace","Applying the model to code","7 Prediction checkpoint · 9 Before/after chunk · 12 Pick the output · Elimination · Estimate, then count · Minimal-pair drills"],
+["Plan or pattern","A reusable shape such as counting or searching","13 Pick the purpose · 15 Label chunks · 28 Plan lines · 29 Beacon · 30 Roles of variables"],
+["Names and scope","Where a name is visible and what it refers to","25 Resolve the name · 26 Scope at a line · 33 Side effects and aliasing"],
+["Worked example inside the text","A second example, after the first concept chunks","Erroneous worked example · Predict, then run · Modify one token"],
+["Style note","A naming or layout convention","47 Preference · 42 Rule check"]
+];
+const SCN=[
+["New construct","The while loop",[
+["g","7 Prediction checkpoint","A countdown loop walked through with subgoal labels, pausing for the value of n before each iteration."],
+["g","Predict, then run","At the end, predict the output, then see the precomputed run with the first difference marked."],
+["p","2 Recall","Prior lesson: what does the condition of an if evaluate to?"],
+["p","Rule induction","Four loops that stop and four that don't; which rule separates them? Answered before the text says."],
+["p","12 Pick the output + confidence","A short while loop, four outputs, each wrong one an off-by-one or never-runs misconception."],
+["t","1 Which of these compiles?","After the syntax chunk."],
+["t","3 Code to book language","After the translation chunk, with a token bank."],
+["t","Goal-free problem","After the model chunk: fill every cell of the state table you can work out."],
+["t","9 Before/after chunk","After the trace chunk: state before the loop, state after."],
+["t","Minimal-pair drills","< against <= in the condition; same result or different, then an input."],
+["q","8 Full trace table · 11 Predict the output","The core trace items, now the model is taught."],
+["q","10 Count executions · Always, sometimes, never","\"The body runs at least once.\" Then an input where it doesn't."],
+["q","23 Reverse trace · 35 Loop invariant","The Analyze end of the quiz."],
+["q","27 Problem shape (interleaved)","One item from an earlier lesson."],
+["x","Modify one token → 19 Faded solution → Paired-distractor Parsons → 21 Spec-given method","The fading sequence, smallest blank first."],
+["v","Timed compile judgement","Speed round on while syntax in the next session."]]],
+["New plan","Counting with a condition (CountPassing)",[
+["g","7 Prediction checkpoint · 13 Pick the purpose","Walk through CountPassing with subgoal labels, then name its goal."],
+["p","27 Problem shape","Is \"count the passing grades\" a filter, a fold, or a filter then a count?"],
+["p","Which one doesn't belong","Four loops from earlier lessons; the odd one out and why."],
+["t","28 Plan lines · 29 Beacon","After the plan chunk: click the lines of the counting plan, then the line that gives it away."],
+["t","30 Roles of variables","count is a gatherer, i a stepper."],
+["t","Erroneous worked example","Another student's trace with count++ outside the if."],
+["q","16 Select a subgoal's lines · 17 Build the subgoal hierarchy","Purpose items at full grain."],
+["q","37 Which version is correct?","Four versions; the wrong ones fail on empty, all-passing or the boundary score."],
+["q","Extended matching · Card sort across views","One bug list for five snippets; match code, trace, purpose and diagram."],
+["x","19 Faded solution stages 1 to 4","Same plan on new problems."],
+["x","Glance and rebuild · 43 Plan cards","Tests whether the plan has become a chunk."],
+["x","Example generation · 22 Restriction variant","Three inputs that return 0; then solve with foreach, or Filter then Count."],
+["x","Open-middle puzzle","Order five scores so a count-new-best method returns the most."]]],
+["New model idea","References and aliasing",[
+["g","6 Memory diagram · Predict, then run","Diagram walkthrough, predicting each arrow before it moves."],
+["p","Confidence and reason tiers","\"After b = a; b[0] = 9; what is a[0]?\" Answer, certainty, reason, certainty. Finds the misconception before the text."],
+["p","Diagnostic questions","One misconception per option: copy, share, error."],
+["t","6 Memory diagram","After the model chunk: which boxes change?"],
+["t","33 Side effects and aliasing · 26 Scope at a line","After the names-and-scope chunk."],
+["t","Minimal-pair drills","== on strings against == on other objects."],
+["q","24 Property plus evidence","\"Does this method change its argument?\" Then click the lines that prove it."],
+["q","34 Change impact · Vote, read, revote","Which outputs change if one line copies instead of shares; re-answer after two explanations."],
+["q","Probability allocation","One hard aliasing item as a bet, to show the cost of overconfidence."],
+["x","19 Faded solution with types masked · 46 Design choice plus evidence","Copy or share, justified from the spec."]]],
+["Testing and debugging","Edge cases and the diagnosis ladder",[
+["g","41 Diagnose on the ladder (shown)","A worked diagnosis: which rung broke, then where."],
+["p","Always, sometimes, never · Estimate, then count","Reasoning over all inputs before any testing vocabulary is taught."],
+["t","38 Counterexample","After the spec chunk: an input that breaks this code."],
+["t","Erroneous worked example","A trace with one wrong cell, from a tagged misconception."],
+["q","40 Test adequacy · 39 Equivalence","Judge tests, then judge two versions."],
+["q","Script concordance · Rank the options","Graded judgement: how evidence shifts a hypothesis; rank four fixes."],
+["q","41 Diagnose on the ladder · Extended matching","The full ladder item, then the bug-category list."],
+["x","45 Design tests · Example generation","Tests that kill every variant; inputs of different kinds."],
+["x","21 Spec-given method with held-back cases","The practice site's open form, now with the vocabulary for why held-back cases exist."]]]
+];
+{
+const L=LV.map(x=>x[0]);
+const NAME=Object.fromEntries(LV.map(x=>[x[0],x[1]]));
+const SH=Object.fromEntries(LV.map(x=>[x[0],x[2]]));
+const DIR={R:"Reading",W:"Writing",B:"Both"},VW={T:"Text",E:"Execution",P:"Purpose",A:"All three"},KN={F:"Factual",C:"Conceptual",P:"Procedural",M:"Metacognitive"};
+const SN=Object.fromEntries(STG.map(s=>[s[0],s[2]])),SNL=Object.fromEntries(STG.map(s=>[s[0],s[1]]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rows=[...K.map(x=>({id:"k"+x[0],n:String(x[0]),name:x[1],src:"K",st:x[2],p:x[3],s:x[4].split(" ").filter(Boolean),m:x[5],d:x[6],v:x[7],sc:x[8],k:x[9],pr:x[10],g:x[11],u:x[12],f:"FunCS kinds",sg:KS[x[0]].split(" ")})),
+...R.map((x,i)=>({id:"r"+i,n:"R",name:x[0],src:"R",st:x[2],f:x[1],p:x[3],s:x[4].split(" ").filter(Boolean),m:x[5],d:x[6],v:x[7],sc:x[8],k:x[9],pr:x[10],g:x[11],u:x[12],sg:RS[x[0]].split(" ")}))];
+const S={src:"all",lv:"",m:"",d:"",sg:"",q:"",open:new Set(),pick:[]};
+try{const v=JSON.parse(localStorage.getItem("fmx")||"{}");if(v.src)S.src=v.src}catch(e){}
+const $=id=>document.getElementById(id);
+/* bars */
+const cnt={};L.forEach(l=>cnt[l]={k:0,r:0,s:0});
+rows.forEach(r=>{cnt[r.p][r.src=="K"?"k":"r"]++;r.s.forEach(s=>cnt[s].s++)});
+const mx=Math.max(...L.map(l=>cnt[l].k+cnt[l].r+cnt[l].s));
+$("bars").innerHTML=L.map(l=>{const c=cnt[l];return `<button class="bar${l=="me"?" add":""}" data-lv="${l}" aria-label="Filter to ${NAME[l]}"><span>${NAME[l]}</span><span class="tr"><i class="k" style="width:${c.k/mx*100}%"></i><i class="r" style="width:${c.r/mx*100}%"></i><i class="s" style="width:${c.s/mx*100}%"></i></span><span class="n">${c.k} + ${c.r}</span></button>`}).join("");
+/* header */
+$("mx").tHead.innerHTML=`<tr><th class="pk"><span class="small">Pick</span></th><th>#</th><th>Format</th>${L.map(l=>`<th class="lv${l=="me"||l=="fl"?" ad":""}" data-lv="${l}" title="${NAME[l]}" tabindex="0" role="button" aria-label="Filter to ${NAME[l]}"><span>${SH[l]}</span></th>`).join("")}<th>Response</th><th>Dir.</th><th>View</th><th>Scale</th><th>Lesson</th><th>Primitives</th><th>Status</th></tr>`;
+const order=Object.fromEntries(L.map((l,i)=>[l,i]));
+function keep(r){
+ if(S.src!="all"&&r.src!=S.src)return false;
+ if(S.lv&&r.p!=S.lv&&!r.s.includes(S.lv))return false;
+ if(S.m&&!r.m.includes(S.m))return false;
+ if(S.d&&r.d!=S.d)return false;
+ if(S.sg&&!r.sg.includes(S.sg))return false;
+ if(S.q&&!(r.name+" "+r.g+" "+r.u+" "+r.f).toLowerCase().includes(S.q))return false;
+ return true}
+function draw(){
+ const vis=rows.filter(keep).sort((a,b)=>order[a.p]-order[b.p]||(a.src<b.src?-1:a.src>b.src?1:0)||(+a.n||0)-(+b.n||0));
+ let h="",cur="";
+ for(const r of vis){
+  if(r.p!=cur){cur=r.p;h+=`<tr class="grp"><td colspan="${L.length+10}">${NAME[cur]}</td></tr>`}
+  const on=S.pick.includes(r.id);
+  h+=`<tr class="${r.src}"><td class="pk"><input type="checkbox" data-pick="${r.id}" ${on?"checked":""} aria-label="Compare ${esc(r.name)}"></td><td class="id">${r.src=="K"?r.n:'<span class="tag">'+esc(r.f)+'</span>'}</td><td class="nm"><button data-open="${r.id}" aria-expanded="${S.open.has(r.id)}">${esc(r.name)}</button></td>${L.map(l=>`<td class="c${l==S.lv?" on":""}">${l==r.p?'<span class="dot" title="Main target: '+NAME[l]+'"></span>':r.s.includes(l)?'<span class="ring" title="Also: '+NAME[l]+'"></span>':""}</td>`).join("")}<td>${esc(r.m)}</td><td>${DIR[r.d]}</td><td>${VW[r.v]}</td><td>${esc(r.sc)}</td><td>${r.sg.map(s=>`<span class="stg">${SN[s]}</span>`).join("")}</td><td>${esc(r.pr)}</td><td class="st${/Flag/.test(r.st)?" f":""}">${esc(r.st)}</td></tr>`;
+  if(S.open.has(r.id))h+=`<tr class="det"><td></td><td colspan="${L.length+9}"><b>Given → produces:</b> ${esc(r.g)}<br><b>What sets it apart:</b> ${esc(r.u)}<br><span class="mut">Knowledge type: ${KN[r.k]} · Main level: ${NAME[r.p]}${r.s.length?" · Also: "+r.s.map(s=>NAME[s]).join(", "):""}${r.src=="R"?" · Field: "+esc(r.f):""}</span></td></tr>`;
+ }
+ if(!vis.length)h=`<tr><td colspan="${L.length+10}" class="mut" style="padding:20px">No formats match these filters.</td></tr>`;
+ $("mx").tBodies[0].innerHTML=h;
+ $("cnt").textContent=`Showing ${vis.length} of ${rows.length}`+(S.lv?` · items that touch ${NAME[S.lv]}`:"")+(S.sg?` · placed at ${SNL[S.sg]}`:"");
+ document.querySelectorAll("#mx th.lv").forEach(t=>t.classList.toggle("on",t.dataset.lv==S.lv));
+ $("clr").hidden=!S.lv;
+ $("go").hidden=S.pick.length<2;$("go").textContent=`Compare ${S.pick.length}`;
+ ["all","K","R"].forEach(s=>$("s-"+s).setAttribute("aria-pressed",S.src==s));
+}
+function setLv(l){S.lv=S.lv==l?"":l;draw();if(S.lv)$("matrix").scrollIntoView({behavior:"smooth"})}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-lv]");if(b){setLv(b.dataset.lv);return}
+ const o=e.target.closest("[data-open]");if(o){const id=o.dataset.open;S.open.has(id)?S.open.delete(id):S.open.add(id);draw();return}
+});
+document.addEventListener("keydown",e=>{const t=e.target.closest?.("th.lv");if(t&&(e.key=="Enter"||e.key==" ")){e.preventDefault();setLv(t.dataset.lv)}if(e.key=="Escape")$("cmp").classList.remove("open")});
+$("mx").addEventListener("change",e=>{const id=e.target.dataset.pick;if(!id)return;
+ if(e.target.checked){if(S.pick.length>=4){e.target.checked=false;return}S.pick.push(id)}else S.pick=S.pick.filter(x=>x!=id);draw()});
+["all","K","R"].forEach(s=>$("s-"+s).onclick=()=>{S.src=s;try{localStorage.setItem("fmx",JSON.stringify({src:s}))}catch(e){}draw()});
+$("fm").onchange=e=>{S.m=e.target.value;draw()};
+$("fs").onchange=e=>{S.sg=e.target.value;draw()};
+$("fd").onchange=e=>{S.d=e.target.value;draw()};
+$("q").oninput=e=>{S.q=e.target.value.trim().toLowerCase();draw()};
+$("clr").onclick=()=>{S.lv="";draw()};
+function setSg(s){S.sg=s;$("fs").value=s;draw();$("matrix").scrollIntoView({behavior:"smooth"})}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-sg]");if(b)setSg(b.dataset.sg)});
+$("go").onclick=()=>{
+ const p=S.pick.map(id=>rows.find(r=>r.id==id));
+ const F=[["Source",r=>r.src=="K"?"Kind "+r.n:"Researched ("+r.f+")"],["Main level",r=>NAME[r.p]],["Also",r=>r.s.map(s=>NAME[s]).join(", ")||"None"],["Given → produces",r=>r.g],["Response",r=>r.m],["Direction",r=>DIR[r.d]],["View",r=>VW[r.v]],["Scale",r=>r.sc],["Knowledge",r=>KN[r.k]],["Primitives",r=>r.pr],["Status",r=>r.st],["What sets it apart",r=>r.u]];
+ $("ct").innerHTML=`<thead><tr><th></th>${p.map(r=>`<th scope="col">${esc(r.name)}</th>`).join("")}</tr></thead><tbody>${F.map(([n,f])=>{const v=p.map(f);const d=new Set(v).size>1&&!["Given → produces","What sets it apart","Source"].includes(n);return `<tr class="${d?"diff":""}"><th scope="row">${n}</th>${v.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`}).join("")}</tbody>`;
+ $("cmp").classList.add("open");$("cx").focus()};
+$("cx").onclick=()=>$("cmp").classList.remove("open");
+$("cmp").onclick=e=>{if(e.target.id=="cmp")$("cmp").classList.remove("open")};
+/* level cards */
+$("lv").innerHTML=LV.map(([l,n,sh,ax,tx,lad])=>`<div class="lvc"><h3>${n}</h3><p class="ax">${esc(ax)}</p><p>${esc(tx)}</p><ol class="lad">${lad.map(([s,nm])=>`<li class="${s=="R"?"R":s=="M"?"M":""}">${s!="R"&&s!="M"?s+" · ":""}${esc(nm)}</li>`).join("")}</ol></div>`).join("");
+/* modifiers */
+$("mods").tBodies[0].innerHTML=M.map(x=>`<tr><td><b>${esc(x[0])}</b></td><td>${esc(x[1])}</td><td>${esc(x[2])}</td><td>${x[3]?NAME[x[3]]:"Feedback or pacing"}</td><td>${esc(x[4])}</td><td>${(MS[x[0]]||"").split(" ").filter(Boolean).map(s=>SNL[s]).join(", ")}</td><td>${esc(x[5])}</td></tr>`).join("");
+/* lesson */
+const sgc={};STG.forEach(([s])=>{sgc[s]={};L.forEach(l=>sgc[s][l]=0)});
+rows.forEach(r=>r.sg.forEach(s=>sgc[s][r.p]++));
+const smx=Math.max(...STG.flatMap(([s])=>L.map(l=>sgc[s][l])));
+$("sg").innerHTML=`<thead><tr><th>Stage</th>${L.map(l=>`<th>${SH[l]}</th>`).join("")}<th>All</th></tr></thead><tbody>${STG.map(([s,n])=>{const t=L.reduce((a,l)=>a+sgc[s][l],0);return `<tr><td><button data-sg="${s}">${n}</button></td>${L.map(l=>{const c=sgc[s][l];return `<td class="h" style="background:${c?`color-mix(in srgb,var(--red) ${Math.round(12+c/smx*70)}%,var(--pan))`:"transparent"};color:${c/smx>.55?"#fff":"inherit"}">${c||""}</td>`}).join("")}<td class="h">${t}</td></tr>`}).join("")}</tbody>`;
+$("steps").innerHTML=STG.map(([s,n,sh,pu,ru,av])=>{const c=rows.filter(r=>r.sg.includes(s)).length;return `<div class="stp ${s}"><h3>${n}</h3><p class="pu">${esc(pu)}</p><p>${esc(ru)}</p><p class="av">Keep out: ${esc(av)}</p><button data-sg="${s}">Show ${c} formats in the matrix</button></div>`}).join("");
+$("ck").tBodies[0].innerHTML=CHUNK.map(c=>`<tr><td><b>${esc(c[0])}</b></td><td>${esc(c[1])}</td><td>${esc(c[2])}</td></tr>`).join("");
+let sci=0;
+function scn(){
+ $("scb").innerHTML=SCN.map((s,i)=>`<button role="tab" aria-selected="${i==sci}" aria-pressed="${i==sci}" data-sc="${i}">${esc(s[0])}</button>`).join("");
+ const [n,topic,steps]=SCN[sci];let last="";
+ $("sc").innerHTML=`<h3>${esc(n)}: ${esc(topic)}</h3><ol class="tl">${steps.map(([s,it,wy])=>{const f=s!=last;last=s;return `<li class="${f?"first":""}"><span class="sn">${f?SNL[s]:""}</span><span class="it">${esc(it)}</span><span class="wy">${esc(wy)}</span></li>`}).join("")}</ol>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-sc]");if(b){sci=+b.dataset.sc;scn()}});
+scn();
+draw();
+}
+</script></body></html>
