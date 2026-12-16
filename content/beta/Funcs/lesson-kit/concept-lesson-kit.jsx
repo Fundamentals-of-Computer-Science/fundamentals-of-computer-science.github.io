@@ -86,9 +86,9 @@ const FUNCS_EXERCISE_BLOCK_TYPES = {
 };
 
 const FUNCS_LESSON_KIT_DOC_BREADCRUMBS = {
-  componentReference: 'doc-21',
-  authoringContract: 'doc-22',
-  prototypeGuide: 'doc-23',
+  componentReference: 'beta/Funcs/lesson-kit/concept-lesson-kit.jsx',
+  authoringContract: 'beta/Funcs/lesson-kit/FLOW_AUTHORING.md',
+  prototypeGuide: 'beta/Funcs/lesson-book/BASELINE.md',
   evaluationPolicy: 'Base-only opening; one immediate result upward per action; substitution across on the following action.',
   mainLessonLanguageSupport: 'Optional act definitions, displayed code translations, and unscored post-check recall cards use the shared Main Lesson renderer.',
 };

@@ -1,6 +1,6 @@
 /* flow-lesson-template.jsx — copy this, rename it, fill it in.
    A lesson is one JSON-compatible object; the flow kit draws every screen.
-   Read FLOW_AUTHORING.md and Backlog doc-22 alongside this template.
+   Read FLOW_AUTHORING.md alongside this template.
    Run flowValidateLesson(LESSON) after flow-lesson-stages.jsx loads. */
 
 const TEMPLATE_GOALS = {

@@ -1,0 +1,851 @@
+{
+  "trunks": [
+    {
+      "index": 0,
+      "name": "One value in",
+      "color": "#2D5BD7"
+    },
+    {
+      "index": 1,
+      "name": "One array in",
+      "color": "#A34A0E"
+    },
+    {
+      "index": 2,
+      "name": "Several arrays, or a grid",
+      "color": "#24764A"
+    },
+    {
+      "index": 3,
+      "name": "Text",
+      "color": "#8C6D00"
+    },
+    {
+      "index": 4,
+      "name": "Objects and links",
+      "color": "#B02F5E"
+    },
+    {
+      "index": 5,
+      "name": "Console programs and simulations",
+      "color": "#17727F"
+    },
+    {
+      "index": 6,
+      "name": "Methods as values",
+      "color": "#7442B0"
+    }
+  ],
+  "branches": [
+    {
+      "num": 1,
+      "trunk": 0,
+      "name": "Value → value",
+      "signature": "x → y",
+      "firstSection": "2.3",
+      "leaves": [
+        {
+          "code": "1.0",
+          "name": "Boolean expressions",
+          "section": "1.3"
+        },
+        {
+          "code": "1.1",
+          "name": "Formula",
+          "section": "2.2"
+        },
+        {
+          "code": "1.2a",
+          "name": "Cases over ranges",
+          "section": "2.3"
+        },
+        {
+          "code": "1.2b",
+          "name": "Decision table",
+          "section": "2.3"
+        },
+        {
+          "code": "1.3a",
+          "name": "Accumulate over a range",
+          "section": "2.3"
+        },
+        {
+          "code": "1.3b",
+          "name": "Quantifier over a range",
+          "section": "2.3"
+        },
+        {
+          "code": "1.3c",
+          "name": "Count over a range",
+          "section": "2.3"
+        },
+        {
+          "code": "1.4a",
+          "name": "Digits",
+          "section": "2.3"
+        },
+        {
+          "code": "1.4b",
+          "name": "Mixed units",
+          "section": "2.2"
+        },
+        {
+          "code": "1.5",
+          "name": "Condition-driven loop",
+          "section": "2.3"
+        },
+        {
+          "code": "1.6",
+          "name": "Recursive definition",
+          "section": "2.4"
+        }
+      ]
+    },
+    {
+      "num": 12,
+      "trunk": 0,
+      "name": "Value → array",
+      "signature": "n → [a b c]",
+      "firstSection": "3.3",
+      "leaves": [
+        {
+          "code": "12.1",
+          "name": "Range or sequence",
+          "section": "3.3"
+        },
+        {
+          "code": "12.2",
+          "name": "Generate and filter",
+          "section": "3.3"
+        }
+      ]
+    },
+    {
+      "num": 2,
+      "trunk": 1,
+      "name": "Array → one value",
+      "signature": "[a b c] → x",
+      "firstSection": "3.2",
+      "leaves": [
+        {
+          "code": "2.1",
+          "name": "Accumulate",
+          "section": "3.2"
+        },
+        {
+          "code": "2.2",
+          "name": "Select-best",
+          "section": "3.2"
+        },
+        {
+          "code": "2.3",
+          "name": "Quantify",
+          "section": "3.3"
+        },
+        {
+          "code": "2.4",
+          "name": "Search",
+          "section": "3.3"
+        },
+        {
+          "code": "2.5",
+          "name": "Neighbor comparison",
+          "section": "3.3"
+        },
+        {
+          "code": "2.6",
+          "name": "Run tracking",
+          "section": "3.3"
+        },
+        {
+          "code": "2.7",
+          "name": "Average and derived",
+          "section": "3.2"
+        }
+      ]
+    },
+    {
+      "num": 3,
+      "trunk": 1,
+      "name": "Array → same length",
+      "signature": "[a b c] → [a′ b′ c′]",
+      "firstSection": "3.2",
+      "leaves": [
+        {
+          "code": "3.1",
+          "name": "Elementwise",
+          "section": "3.2"
+        },
+        {
+          "code": "3.2",
+          "name": "Position-aware",
+          "section": "3.2"
+        },
+        {
+          "code": "3.3",
+          "name": "Neighbor-aware",
+          "section": "3.3"
+        },
+        {
+          "code": "3.4",
+          "name": "Running total",
+          "section": "3.3"
+        }
+      ]
+    },
+    {
+      "num": 4,
+      "trunk": 1,
+      "name": "Array → some of it",
+      "signature": "[a b c] → [a c]",
+      "firstSection": "3.3",
+      "leaves": [
+        {
+          "code": "4.1",
+          "name": "Filter by value",
+          "section": "3.3"
+        },
+        {
+          "code": "4.2",
+          "name": "Filter by position",
+          "section": "3.3"
+        },
+        {
+          "code": "4.3",
+          "name": "Prefix or suffix",
+          "section": "3.3"
+        },
+        {
+          "code": "4.4",
+          "name": "Dedupe",
+          "section": "3.3"
+        },
+        {
+          "code": "4.5",
+          "name": "Count, then fill",
+          "section": "3.3"
+        }
+      ]
+    },
+    {
+      "num": 5,
+      "trunk": 1,
+      "name": "Array → rearranged",
+      "signature": "[a b c] → [c a b]",
+      "firstSection": "3.3",
+      "leaves": [
+        {
+          "code": "5.1",
+          "name": "Reverse or rotate",
+          "section": "3.3"
+        },
+        {
+          "code": "5.2",
+          "name": "Partition",
+          "section": "3.3"
+        },
+        {
+          "code": "5.3",
+          "name": "Sort",
+          "section": "3.3"
+        },
+        {
+          "code": "5.4",
+          "name": "Chunk or flatten",
+          "section": "3.5"
+        },
+        {
+          "code": "5.5",
+          "name": "Insert or remove at a position",
+          "section": "3.4"
+        }
+      ]
+    },
+    {
+      "num": 7,
+      "trunk": 1,
+      "name": "Array → tallies",
+      "signature": "[a b b] → counts",
+      "firstSection": "3.3",
+      "leaves": [
+        {
+          "code": "7.1",
+          "name": "Frequency",
+          "section": "3.3"
+        },
+        {
+          "code": "7.2",
+          "name": "Group by key",
+          "section": "3.5"
+        },
+        {
+          "code": "7.3",
+          "name": "Index or invert",
+          "section": "3.5"
+        }
+      ]
+    },
+    {
+      "num": 11,
+      "trunk": 1,
+      "name": "Array changed in place",
+      "signature": "[a b c] ⟲ void",
+      "firstSection": "3.4",
+      "leaves": [
+        {
+          "code": "11.1",
+          "name": "Swap, fill, shift",
+          "section": "3.4"
+        },
+        {
+          "code": "11.2",
+          "name": "In-place map or rearrange",
+          "section": "3.4"
+        }
+      ]
+    },
+    {
+      "num": 6,
+      "trunk": 2,
+      "name": "Several arrays in",
+      "signature": "[a b] [c d] → …",
+      "firstSection": "3.3",
+      "leaves": [
+        {
+          "code": "6.1",
+          "name": "Lockstep (zip)",
+          "section": "3.3"
+        },
+        {
+          "code": "6.2",
+          "name": "Merge",
+          "section": "3.3"
+        },
+        {
+          "code": "6.3",
+          "name": "Set operations",
+          "section": "3.3"
+        },
+        {
+          "code": "6.4",
+          "name": "All pairs",
+          "section": "3.3"
+        }
+      ]
+    },
+    {
+      "num": 8,
+      "trunk": 2,
+      "name": "Grid (2D array)",
+      "signature": "[[a b] [c d]] → …",
+      "firstSection": "3.5",
+      "leaves": [
+        {
+          "code": "8.1",
+          "name": "Row or column reductions",
+          "section": "3.5"
+        },
+        {
+          "code": "8.2",
+          "name": "Diagonals and regions",
+          "section": "3.5"
+        },
+        {
+          "code": "8.3",
+          "name": "Grid neighbors",
+          "section": "3.5"
+        }
+      ]
+    },
+    {
+      "num": 9,
+      "trunk": 3,
+      "name": "Strings",
+      "signature": "\"abc\" → …",
+      "firstSection": "3.5",
+      "leaves": [
+        {
+          "code": "9.1",
+          "name": "Character classification",
+          "section": "3.5"
+        },
+        {
+          "code": "9.2",
+          "name": "Tokenize or parse",
+          "section": "3.5"
+        },
+        {
+          "code": "9.3",
+          "name": "Build output",
+          "section": "3.5"
+        }
+      ]
+    },
+    {
+      "num": 10,
+      "trunk": 4,
+      "name": "Records",
+      "signature": "{ name, age } → …",
+      "firstSection": "2.5",
+      "leaves": [
+        {
+          "code": "10.1",
+          "name": "Fields and derived values",
+          "section": "2.5"
+        },
+        {
+          "code": "10.2",
+          "name": "Switch over kinds",
+          "section": "2.5"
+        },
+        {
+          "code": "10.3",
+          "name": "Arrays of records",
+          "section": "3.5"
+        },
+        {
+          "code": "10.4",
+          "name": "Nested data",
+          "section": "3.5"
+        }
+      ]
+    },
+    {
+      "num": 14,
+      "trunk": 4,
+      "name": "Object state",
+      "signature": "obj.Do() ⇒ new state",
+      "firstSection": "4.2",
+      "leaves": [
+        {
+          "code": "14.1",
+          "name": "Mutator with a guard",
+          "section": "4.1"
+        },
+        {
+          "code": "14.2",
+          "name": "Constructor invariant",
+          "section": "4.1"
+        },
+        {
+          "code": "14.3",
+          "name": "State machine",
+          "section": "4.2"
+        },
+        {
+          "code": "14.4",
+          "name": "Signal failure",
+          "section": "4.2"
+        },
+        {
+          "code": "14.5",
+          "name": "Two objects interact",
+          "section": "4.2"
+        },
+        {
+          "code": "14.6",
+          "name": "Encapsulate a field",
+          "section": "4.1"
+        }
+      ]
+    },
+    {
+      "num": 15,
+      "trunk": 4,
+      "name": "Linked lists",
+      "signature": "a → b → c → null",
+      "firstSection": "4.3",
+      "leaves": [
+        {
+          "code": "15.1",
+          "name": "Traverse and fold",
+          "section": "4.2"
+        },
+        {
+          "code": "15.2",
+          "name": "Insert",
+          "section": "4.2"
+        },
+        {
+          "code": "15.3",
+          "name": "Remove",
+          "section": "4.3"
+        },
+        {
+          "code": "15.4",
+          "name": "Restructure in place",
+          "section": "4.3"
+        },
+        {
+          "code": "15.5",
+          "name": "Stack or queue on top",
+          "section": "4.3"
+        },
+        {
+          "code": "15.6",
+          "name": "Build in order",
+          "section": "4.3"
+        },
+        {
+          "code": "15.7",
+          "name": "Recursive traversal",
+          "section": "4.3"
+        }
+      ]
+    },
+    {
+      "num": 13,
+      "trunk": 5,
+      "name": "Console I/O",
+      "signature": "prompt ⇄ reply",
+      "firstSection": "2.4",
+      "leaves": [
+        {
+          "code": "13.1",
+          "name": "Read and parse",
+          "section": "2.4"
+        },
+        {
+          "code": "13.2",
+          "name": "Validation loop",
+          "section": "2.4"
+        },
+        {
+          "code": "13.3",
+          "name": "Sentinel loop",
+          "section": "2.4"
+        },
+        {
+          "code": "13.4",
+          "name": "Menu loop",
+          "section": "2.4"
+        },
+        {
+          "code": "13.5",
+          "name": "Pattern output",
+          "section": "2.3"
+        }
+      ]
+    },
+    {
+      "num": 16,
+      "trunk": 5,
+      "name": "Simulation",
+      "signature": "repeat until done",
+      "firstSection": "4.3",
+      "leaves": [
+        {
+          "code": "16.1",
+          "name": "Turn-based loop",
+          "section": "4.3"
+        },
+        {
+          "code": "16.2",
+          "name": "Seeded randomness",
+          "section": "4.3"
+        }
+      ]
+    },
+    {
+      "num": 17,
+      "trunk": 6,
+      "name": "Higher-order methods",
+      "signature": "Map(x => …)",
+      "firstSection": "4.4",
+      "leaves": [
+        {
+          "code": "17.1",
+          "name": "Supply a behavior",
+          "section": "4.4"
+        },
+        {
+          "code": "17.2",
+          "name": "Chain calls",
+          "section": "4.4"
+        },
+        {
+          "code": "17.3",
+          "name": "Generalize a loop",
+          "section": "4.4"
+        },
+        {
+          "code": "17.4",
+          "name": "Swappable comparison",
+          "section": "4.4"
+        },
+        {
+          "code": "17.5",
+          "name": "Fold to another type",
+          "section": "4.4"
+        },
+        {
+          "code": "17.6",
+          "name": "Generic type",
+          "section": "4.5"
+        },
+        {
+          "code": "17.7",
+          "name": "Value vs. reference equality",
+          "section": "4.5"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "num": "1.1",
+      "name": "Booleans",
+      "url": "/ch1/ch1-1.html"
+    },
+    {
+      "num": "1.2",
+      "name": "Computation",
+      "url": "/ch1/ch1-2.html"
+    },
+    {
+      "num": "1.3",
+      "name": "Control Flow",
+      "url": "/ch1/ch1-3.html"
+    },
+    {
+      "num": "1.4",
+      "name": "Methods",
+      "url": "/ch1/ch1-4.html"
+    },
+    {
+      "num": "1.5",
+      "name": "Custom Types",
+      "url": "/ch1/ch1-5.html"
+    },
+    {
+      "num": "2.1",
+      "name": "Data and Memory",
+      "url": "/ch2/ch2-1.html"
+    },
+    {
+      "num": "2.2",
+      "name": "Computation",
+      "url": "/ch2/ch2-2.html"
+    },
+    {
+      "num": "2.3",
+      "name": "Control Flow",
+      "url": "/ch2/ch2-3.html"
+    },
+    {
+      "num": "2.4",
+      "name": "Methods",
+      "url": "/ch2/ch2-4.html"
+    },
+    {
+      "num": "2.5",
+      "name": "Custom Types",
+      "url": "/ch2/ch2-5.html"
+    },
+    {
+      "num": "3.1",
+      "name": "Data and Memory",
+      "url": "/ch3/ch3-1.html"
+    },
+    {
+      "num": "3.2",
+      "name": "Basic Computation",
+      "url": "/ch3/ch3-2.html"
+    },
+    {
+      "num": "3.3",
+      "name": "Control Flow and Advanced Array Problems",
+      "url": "/ch3/ch3-3.html"
+    },
+    {
+      "num": "3.4",
+      "name": "Methods on Arrays",
+      "url": "/ch3/ch3-4.html"
+    },
+    {
+      "num": "3.5",
+      "name": "Complex Data with Arrays",
+      "url": "/ch3/ch3-5.html"
+    },
+    {
+      "num": "4.1",
+      "name": "Data and Memory",
+      "url": "/ch4/ch4-1.html"
+    },
+    {
+      "num": "4.2",
+      "name": "Basic Computation",
+      "url": "/ch4/ch4-2.html"
+    },
+    {
+      "num": "4.3",
+      "name": "Problem Solving with Linked Lists",
+      "url": "/ch4/ch4-3.html"
+    },
+    {
+      "num": "4.4",
+      "name": "Higher-Order Methods",
+      "url": "/ch4/ch4-4.html"
+    },
+    {
+      "num": "4.5",
+      "name": "Generics",
+      "url": "/ch4/ch4-5.html"
+    }
+  ],
+  "chapters": [
+    {
+      "num": "1",
+      "name": "Ch 1 · Booleans"
+    },
+    {
+      "num": "2",
+      "name": "Ch 2 · Integers and Doubles"
+    },
+    {
+      "num": "3",
+      "name": "Ch 3 · Arrays"
+    },
+    {
+      "num": "4",
+      "name": "Ch 4 · Classes and Linked Lists"
+    }
+  ],
+  "leafOrder": [
+    "1.0",
+    "1.1",
+    "1.2a",
+    "1.2b",
+    "1.3a",
+    "1.3b",
+    "1.3c",
+    "1.4a",
+    "1.4b",
+    "1.5",
+    "1.6",
+    "12.1",
+    "12.2",
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.4",
+    "2.5",
+    "2.6",
+    "2.7",
+    "3.1",
+    "3.2",
+    "3.3",
+    "3.4",
+    "4.1",
+    "4.2",
+    "4.3",
+    "4.4",
+    "4.5",
+    "5.1",
+    "5.2",
+    "5.3",
+    "5.4",
+    "5.5",
+    "7.1",
+    "7.2",
+    "7.3",
+    "11.1",
+    "11.2",
+    "6.1",
+    "6.2",
+    "6.3",
+    "6.4",
+    "8.1",
+    "8.2",
+    "8.3",
+    "9.1",
+    "9.2",
+    "9.3",
+    "10.1",
+    "10.2",
+    "10.3",
+    "10.4",
+    "14.1",
+    "14.2",
+    "14.3",
+    "14.4",
+    "14.5",
+    "14.6",
+    "15.1",
+    "15.2",
+    "15.3",
+    "15.4",
+    "15.5",
+    "15.6",
+    "15.7",
+    "13.1",
+    "13.2",
+    "13.3",
+    "13.4",
+    "13.5",
+    "16.1",
+    "16.2",
+    "17.1",
+    "17.2",
+    "17.3",
+    "17.4",
+    "17.5",
+    "17.6",
+    "17.7"
+  ],
+  "csharpRefs": {
+    "mod": {
+      "label": "% operator",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/arithmetic-operators"
+    },
+    "loops": {
+      "label": "for, while, foreach",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/iteration-statements"
+    },
+    "logic": {
+      "label": "&& and ||",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/boolean-logical-operators"
+    },
+    "readline": {
+      "label": "Console.ReadLine",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/system.console.readline"
+    },
+    "arrays": {
+      "label": "Arrays",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/arrays"
+    },
+    "sort": {
+      "label": "Array.Sort",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/system.array.sort"
+    },
+    "clone": {
+      "label": "Array.Clone",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/system.array.clone"
+    },
+    "props": {
+      "label": "Properties",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/properties"
+    },
+    "lambda": {
+      "label": "Lambda expressions",
+      "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/lambda-expressions"
+    },
+    "minval": {
+      "label": "int.MinValue",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/system.int32.minvalue"
+    },
+    "tryparse": {
+      "label": "int.TryParse",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/system.int32.tryparse"
+    }
+  },
+  "reviewIntervalsDays": [
+    0,
+    1,
+    3,
+    7,
+    14,
+    30
+  ],
+  "_mapping": "Review links point to verified Primary book sections. Plan-to-section assignments are provisional."
+}

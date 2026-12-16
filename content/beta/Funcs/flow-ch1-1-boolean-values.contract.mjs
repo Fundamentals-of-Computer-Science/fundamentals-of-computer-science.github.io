@@ -65,18 +65,45 @@ assert.deepEqual(
   ['fullExample', 'preQuiz', 'mainLesson', 'rigorousQuiz', 'exercises'],
 );
 
+const blocksOfType = (act, type) => act.reading.filter(block => block.type === type);
+const inlineDefinitions = (act) => blocksOfType(act, 'paragraph').flatMap(block => block.definition ? [block.definition] : []);
+const readingText = (act) => act.reading.flatMap(block => [
+  block.text,
+  block.after,
+  block.term,
+  typeof block.definition === 'string' ? block.definition : null,
+  block.definition?.lead,
+  block.definition?.term,
+  block.definition?.text,
+  block.code,
+  ...(block.lines || []),
+]).filter(value => typeof value === 'string' && value.length > 0);
+const readingCode = (act) => blocksOfType(act, 'code').flatMap(block => block.lines);
+
 for (const [actIndex, act] of lesson.mainLesson.acts.entries()) {
-  assert.ok(act.definitions.length >= 1, `Main Lesson act ${actIndex + 1} needs at least one definition callout.`);
-  assert.ok(act.definitions.every(definition => definition.term && definition.definition), `Main Lesson act ${actIndex + 1} definitions need a bold term and definition.`);
-  assert.ok(act.translations.length >= 1, `Main Lesson act ${actIndex + 1} needs at least one displayed translation.`);
-  assert.ok(act.translations.every(translation => translation.code && translation.text), `Main Lesson act ${actIndex + 1} translations need code and English text.`);
+  assert.ok(act.reading.length >= 1, `Main Lesson act ${actIndex + 1} needs an ordered reading sequence.`);
+  assert.equal(['body', 'definitions', 'code', 'translations'].some(field => Object.hasOwn(act, field)), false, `Main Lesson act ${actIndex + 1} must not duplicate the ordered reading as a summary.`);
+  const definitions = inlineDefinitions(act);
+  const translations = blocksOfType(act, 'translation');
+  assert.ok(definitions.length >= 1, `Main Lesson act ${actIndex + 1} needs at least one definition inside its explanatory prose.`);
+  assert.equal(blocksOfType(act, 'definition').length, 0, `Main Lesson act ${actIndex + 1} must not interrupt the reading with standalone definition blocks.`);
+  assert.ok(definitions.every(definition => definition.term && definition.text), `Main Lesson act ${actIndex + 1} inline definitions need a term and explanatory text.`);
+  assert.ok(translations.length >= 1, `Main Lesson act ${actIndex + 1} needs at least one displayed translation.`);
+  for (const [blockIndex, block] of act.reading.entries()) {
+    if (block.type === 'translation') {
+      const source = act.reading[blockIndex - 1];
+      assert.equal(source?.type, 'code', `Main Lesson act ${actIndex + 1} translations must immediately follow source code.`);
+      assert.ok(source.lines.some(line => line.includes(block.code)), `Main Lesson act ${actIndex + 1} translation source must appear in the adjacent code block.`);
+    }
+  }
   assert.ok(act.recall.cards.length >= 1 && act.recall.cards.length <= 2, `Main Lesson act ${actIndex + 1} needs one or two recall cards.`);
   assert.ok(act.recall.cards.every(card => card.prompt && card.answer), `Main Lesson act ${actIndex + 1} recall cards need prompts and answers.`);
 }
 const lessonWithoutLanguageSupport = JSON.parse(JSON.stringify(lesson));
 for (const act of lessonWithoutLanguageSupport.mainLesson.acts) {
-  delete act.definitions;
-  delete act.translations;
+  act.body = blocksOfType(act, 'paragraph').map(block => block.text);
+  act.code = readingCode(act);
+  delete act.reading;
   delete act.recall;
 }
 assert.equal(
@@ -84,11 +111,29 @@ assert.equal(
   true,
   'Definition, translation, and recall fields must remain optional for lessons that do not use them.',
 );
+const legacyGroupedLesson = JSON.parse(JSON.stringify(lesson));
+for (const act of legacyGroupedLesson.mainLesson.acts) {
+  act.body = blocksOfType(act, 'paragraph').map(block => [block.text, block.after].filter(Boolean).join(' '));
+  act.definitions = inlineDefinitions(act).map(definition => ({
+    term: definition.term,
+    definition: definition.text,
+  }));
+  act.code = readingCode(act);
+  act.translations = blocksOfType(act, 'translation').map(block => ({ code: block.code, text: block.text }));
+  delete act.reading;
+  delete act.recall;
+}
+assert.equal(
+  sandbox.window.flowValidateLesson(legacyGroupedLesson).valid,
+  true,
+  'The older grouped body, definitions, code, and translations fields must remain valid.',
+);
 const malformedLanguageSupport = JSON.parse(JSON.stringify(lesson));
-delete malformedLanguageSupport.mainLesson.acts[0].definitions[0].term;
+const malformedDefinitionIndex = malformedLanguageSupport.mainLesson.acts[0].reading.findIndex(block => block.definition);
+delete malformedLanguageSupport.mainLesson.acts[0].reading[malformedDefinitionIndex].definition.term;
 assert.ok(
-  sandbox.window.flowValidateLesson(malformedLanguageSupport).missing.includes('mainLesson.acts[0].definitions[0].term'),
-  'The shared validator must identify an incomplete definition callout.',
+  sandbox.window.flowValidateLesson(malformedLanguageSupport).missing.includes(`mainLesson.acts[0].reading[${malformedDefinitionIndex}].definition.term`),
+  'The shared validator must identify an incomplete inline definition.',
 );
 
 assert.deepEqual(
@@ -191,9 +236,7 @@ assert.deepEqual(
 );
 const mainLessonText = [
   lesson.mainLesson.intro,
-  ...lesson.mainLesson.acts.flatMap(act => act.body),
-  ...lesson.mainLesson.acts.flatMap(act => act.definitions.flatMap(definition => [definition.term, definition.definition])),
-  ...lesson.mainLesson.acts.flatMap(act => act.translations.flatMap(translation => [translation.code, translation.text])),
+  ...lesson.mainLesson.acts.flatMap(readingText),
   ...lesson.mainLesson.acts.flatMap(act => act.recall.cards.flatMap(card => [card.prompt, card.answer])),
 ].join(' ');
 for (const term of ['variable', 'binding', 'state', 'initializes', 'Rebinding', 'value type', 'expression', 'unary', 'binary', 'equality', 'inequality']) {
@@ -226,7 +269,7 @@ assert.match(lesson.flow.exercises.problems[1].statement, /A\.a.*B\.a/);
 const authoredCode = [
   ...openingLines.map(line => line.text),
   ...lesson.rigorousQuiz.transferCode.lines.map(line => line.text),
-  ...lesson.mainLesson.acts.flatMap(act => act.code || []),
+  ...lesson.mainLesson.acts.flatMap(readingCode),
   ...lesson.flow.exercises.problems.flatMap(problem => [...(problem.given || []), ...(problem.model || [])]),
 ].join('\n');
 assert.doesNotMatch(authoredCode, /\|\||\bif\s*\(|\bwhile\s*\(|Console\.ReadLine|\bstatic\s+\w+/, 'Keep C1.1 inside its approved syntax boundary.');
@@ -245,7 +288,11 @@ assert.match(stagesSource, /contextCode/);
 assert.match(stagesSource, /state\.evalDetail/);
 assert.match(stagesSource, /FuncsStackedEvaluationDetail/);
 assert.match(stagesSource, /FlowDefinitionCallout/);
+assert.match(stagesSource, /FlowInlineDefinition/);
+assert.match(stagesSource, /FlowMainLessonParagraph/);
 assert.match(stagesSource, /FlowTranslationCallout/);
+assert.match(stagesSource, /FlowMainLessonReading/);
+assert.match(stagesSource, /adjacentCode/);
 assert.match(stagesSource, /FlowLessonRecall/);
 assert.match(stagesSource, /checkDoneFor\(i\).*<FlowLessonRecall/s, 'Recall must appear only after the act attention check is answered.');
 assert.match(stagesSource, /!checkDoneFor\(i\) \|\| !recallDoneFor\(i\)/, 'The next act must remain locked until both the attention check and recall reveal are complete.');
@@ -274,13 +321,19 @@ assert.match(
   /tb-ch1-v1-sequence\.jsx\?v=task-72-3-4/,
   'The roadmap must cache-bust its updated lesson-map fixture.',
 );
-assert.match(pageSource, /candidate-shell flow-authoring-canonical/);
+assert.match(pageSource, /LessonBookSequence lesson=\{window\.CH1_BOOLEAN_VALUES_LESSON\}/, 'The active entry renders its existing fixture through the lesson book.');
+assert.match(pageSource, /<div id="root"><p role="status">Loading lesson…<\/p><\/div>/, 'The standalone entry retains its document mount with initial loading feedback.');
+assert.doesNotMatch(pageSource, /candidate-shell|candidate-frame|<window\.FlowLessonSequence/, 'Historical flow wrappers are not the active lesson shell.');
 for (const asset of [
-  'lesson-kit/flow-lesson.css',
+  'lesson-book/theme.css',
+  'lesson-book/book.css',
+  'lesson-book/visualizers.css',
+  'lesson-book/book-visualizers.jsx',
+  'lesson-book/fixture-adapter.js',
+  'lesson-book/lesson-book.jsx',
   'lesson-kit/concept-lesson-kit.jsx',
   'lesson-kit/flow-lesson-stages.jsx',
   'flow-ch1-1-boolean-values.jsx',
-  'lesson-kit/chapter-overview.css',
   'chapter-overview-fixtures.jsx',
   'lesson-kit/chapter-overview-kit.jsx',
   'tb-ch1-sequence.jsx',
@@ -288,23 +341,60 @@ for (const asset of [
 ]) {
   assert.ok(pageSource.includes(`${asset}?v=${releaseManifest.buildStamp}`), `${asset} uses the shared beta release stamp.`);
 }
-assert.match(pageSource, /className="funcs-edition-page"/);
-assert.match(pageSource, /Reading: <strong>Beta<\/strong>/);
-assert.match(pageSource, /href="\/ch1\/ch1-1\.html">Switch to Primary<\/a>/);
-assert.match(
-  presentationSource,
-  /\.flow-authoring-canonical\s*\{[\s\S]*?padding:\s*0\s*!important;/,
-  'Canonical standalone lessons must fill the viewport without an inset shell.',
-);
-assert.match(
-  presentationSource,
-  /\.funcs-edition-page\s*\{[\s\S]*?height:\s*100dvh;[\s\S]*?grid-template-rows:\s*auto minmax\(0, 1fr\);[\s\S]*?overflow:\s*hidden;/,
-  'The edition bar and canonical lesson must share one full viewport without page overflow.',
-);
-assert.match(
-  presentationSource,
-  /\.flow-authoring-canonical \.candidate-frame\s*\{[\s\S]*?width:\s*100%\s*!important;[\s\S]*?border:\s*0\s*!important;[\s\S]*?border-radius:\s*0;[\s\S]*?box-shadow:\s*none\s*!important;/,
-  'Canonical standalone lesson frames must not render as floating windows.',
-);
+assert.match(pageSource, new RegExp(`<meta name="funcs-beta-build" content="${releaseManifest.buildStamp}"`), 'The entry and local assets share the manifest stamp.');
+const bookPath = path.join(here, 'lesson-book', 'lesson-book.jsx');
+const bookSource = fs.readFileSync(bookPath, 'utf8');
+assert.match(bookSource, /Primary edition/, 'The shared Tool Map retains edition navigation.');
+assert.match(bookSource, /stableUrl/, 'Primary counterparts come from existing lesson metadata.');
+const adapterPath = path.join(here, 'lesson-book', 'fixture-adapter.js');
+const releaseSourcePath = path.join(here, 'beta-release-state.js');
+Object.assign(sandbox, {
+  React: {
+    createElement: (type, props, ...children) => ({ type, props: { ...props, children } }),
+    useState: initial => [typeof initial === 'function' ? initial() : initial, () => {}],
+    useEffect: () => {},
+    useMemo: compute => compute(),
+    useRef: value => ({ current: value }),
+  },
+  localStorage: { getItem: () => null },
+  matchMedia: () => ({ matches: false }),
+});
+vm.runInContext(fs.readFileSync(releaseSourcePath, 'utf8'), context, { filename: releaseSourcePath });
+vm.runInContext(fs.readFileSync(adapterPath, 'utf8'), context, { filename: adapterPath });
+evaluateJsx(bookPath, context);
+const fixtureBeforeAdaptation = JSON.stringify(lesson);
+const adapted = sandbox.window.lessonBookAdapt(lesson);
+assert.equal(adapted.source, lesson, 'Adaptation preserves the authored fixture as its source.');
+assert.equal(adapted.stableUrl, lesson.stableUrl, 'The existing Primary counterpart survives adaptation.');
+assert.equal(adapted.acts, lesson.mainLesson.acts, 'Ordered readings and recall remain authored data.');
+assert.equal(JSON.stringify(lesson), fixtureBeforeAdaptation, 'Adaptation must not rewrite the fixture.');
+assert.deepEqual(Array.from(adapted.sequence, page => page.kind), ['fullExample', 'preQuiz', 'mainLesson', 'rigorousQuiz', 'exercises']);
+const releaseChapter = sandbox.window.funcsBetaReleaseChapter('ch1');
+const releaseLesson = sandbox.window.funcsBetaReleaseLesson('ch1', 'c1-1');
+assert.equal(releaseChapter.releaseStatus, 'coming-soon');
+assert.equal(releaseLesson.releaseStatus, 'coming-soon');
+assert.equal(sandbox.window.funcsBetaReleaseAllows({ ...releaseChapter, releaseStatus: 'released' }, releaseLesson), false, 'A released chapter cannot release an unfinished lesson.');
+const gatedEntry = sandbox.window.LessonBookSequence({ lesson });
+assert.equal(gatedEntry.type, sandbox.window.LessonBookGate, 'The migrated entry still gates unreleased content at render time.');
+assert.equal(gatedEntry.props.chapterId, 'ch1');
+const initialHookValues = [];
+sandbox.React.useState = initial => {
+  const value = typeof initial === 'function' ? initial() : initial;
+  initialHookValues.push(value);
+  return [value, () => {}];
+};
+sandbox.matchMedia = query => ({ matches: query.includes('prefers-color-scheme:light') });
+evaluateJsx(bookPath, context);
+sandbox.window.LessonBookSequence({ lesson });
+assert.equal(initialHookValues.at(-1), 'light', 'An unsaved theme follows the system light preference.');
+initialHookValues.length = 0;
+sandbox.localStorage.getItem = key => key === 'funcs.theme' ? 'dark' : null;
+sandbox.window.LessonBookSequence({ lesson });
+assert.equal(initialHookValues.at(-1), 'dark', 'An explicit stored choice takes precedence over the system preference.');
+const bookCssSource = fs.readFileSync(path.join(here, 'lesson-book', 'book.css'), 'utf8');
+assert.match(bookCssSource, /\.lesson-book\s*\{[\s\S]*?min-height:\s*100dvh;/, 'The lesson book fills the document viewport.');
+assert.match(bookCssSource, /\.lesson-book\[data-mode="check"\]/, 'Mode presentation stays scoped to the lesson book.');
+assert.match(bookCssSource, /\.lesson-book :focus-visible/, 'The new shell retains visible keyboard focus.');
+assert.match(presentationSource, /\.flow-authoring-canonical \.flow-inline-definition strong/);
 
 console.log('C1.1 Boolean values fixture contract passed.');

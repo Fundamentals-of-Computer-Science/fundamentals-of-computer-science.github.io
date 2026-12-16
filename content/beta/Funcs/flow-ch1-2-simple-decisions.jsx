@@ -366,35 +366,21 @@ const CH1_SIMPLE_DECISIONS_LESSON = {
   mainLesson: {
     title: 'From Console Text to a Selected Scope',
     label: 'Main Lesson',
-    intro: 'A program can respond to console input by retrieving text, producing a Boolean value from that text, and using the value as a condition. Keeping those jobs visible first makes the later, denser forms easier to judge.',
+    intro: 'Console.ReadLine() supplies text. A comparison turns that text into a Boolean condition, and an if statement uses the condition to choose which scope runs. Keeping the input in a variable makes each step easier to inspect.',
     comparisonForms: CH1_SIMPLE_DECISION_FORMS,
     acts: [
       {
         n: 1,
         title: 'Retrieve text and create the branching value.',
-        body: [
-          'When someone types at a keyboard, the input arrives as text. The declaration string answer = Console.ReadLine(); stores the text returned by the console under the name answer.',
-          'Console.WriteLine(message) displays its argument. Console.ReadLine() accepts no arguments, waits for one line of input, and produces that text as a string. Display the prompt before calling ReadLine so the user knows what response the program expects.',
-          'For an input of yes, line 2 binds the string "yes" to answer. The comparison on line 3 produces true and binds that result to isReady. We call this result the branching value because the condition will use it; branching value is a code-purpose label, not a new C# term.',
-        ],
-        definitions: [
-          { term: 'String', definition: 'A sequence of text characters. String literals appear inside quotation marks.' },
-          { term: 'Branching value', definition: 'A lesson label for the Boolean value that a condition will use to choose a path.' },
-        ],
-        code: [
-          'Console.WriteLine("Ready? (yes/no)");',
-          'string answer = Console.ReadLine();',
-          'bool isReady = answer == "yes";',
-        ],
-        translations: [
-          {
-            code: 'string answer = Console.ReadLine();',
-            text: 'Call ReadLine with no arguments, then create a string variable named answer and bind the returned text to it.',
-          },
-          {
-            code: 'bool isReady = answer == "yes";',
-            text: 'Compare answer with the string "yes", then create isReady and bind the Boolean result to it.',
-          },
+        reading: [
+          { type: 'paragraph', text: 'When someone types at a keyboard, the input arrives as text.', definition: { lead: 'A ', term: 'string', text: 'is a sequence of text characters.' }, after: 'String literals appear inside quotation marks.' },
+          { type: 'paragraph', text: 'Console.WriteLine(message) displays its argument. Display the prompt before reading input so the user knows what response the program expects. Console.ReadLine() accepts no arguments, waits for one line, and supplies that text as a string.' },
+          { type: 'code', lines: ['Console.WriteLine("Ready? (yes/no)");', 'string answer = Console.ReadLine();'] },
+          { type: 'translation', code: 'string answer = Console.ReadLine();', text: 'Call ReadLine with no arguments, then create a string variable named answer and bind the returned text to it.' },
+          { type: 'paragraph', text: 'If the input is yes, answer stores the string "yes". The next line compares that stored text with "yes" and produces true.' },
+          { type: 'code', lines: ['bool isReady = answer == "yes";'] },
+          { type: 'translation', code: 'bool isReady = answer == "yes";', text: 'Compare answer with the string "yes", then create isReady and bind the Boolean result to it.' },
+          { type: 'paragraph', text: 'The condition in the next part will use isReady to choose a path.', definition: { lead: 'In this lesson, a ', term: 'branching value', text: 'is a Boolean value created for that job.' }, after: 'This is a code-purpose label, not a new C# term.' },
         ],
         recall: {
           cards: [
@@ -406,38 +392,18 @@ const CH1_SIMPLE_DECISIONS_LESSON = {
       {
         n: 2,
         title: 'Use the condition to choose a scope.',
-        body: [
-          'An if statement uses one Boolean condition to choose whether its scope executes.',
-          'For a one-way if, a false condition skips the scope. Both paths continue with the code after the if statement.',
-          'An else supplies a second scope. Exactly one scope executes. With isReady equal to true, the first scope displays Ready and the else scope is skipped.',
-          'Braces, not indentation, define the scope. A variable declared inside a scope cannot be used after that scope ends. If later code needs the value, declare and initialize its variable before the if, then replace its value inside a selected scope.',
-        ],
-        definitions: [
-          { term: 'Control flow', definition: 'The path execution takes through a program.' },
-          { term: 'Condition', definition: 'A Boolean expression that determines whether a scope executes.' },
-          { term: 'If statement', definition: 'A control structure that executes its scope only when its condition evaluates to true.' },
-          { term: 'Scope', definition: 'A region of code bounded by { and }.' },
-        ],
-        code: [
-          'if (isReady)',
-          '{ // first scope',
-          '    Console.WriteLine("Ready");',
-          '} // end first scope',
-          'else',
-          '{ // second scope',
-          '    Console.WriteLine("Not ready");',
-          '} // end second scope',
-          'Console.WriteLine("Checked");',
-        ],
-        translations: [
-          {
-            code: 'if (isReady) { ... }',
-            text: 'If isReady evaluates to true, execute the scope. Otherwise, skip the scope.',
-          },
-          {
-            code: 'if (isReady) { ... } else { ... }',
-            text: 'If isReady evaluates to true, execute the first scope. Otherwise, execute the second scope.',
-          },
+        reading: [
+          { type: 'paragraph', text: 'The program has stored isReady. It can now use that Boolean value to change which lines execute.', definition: { term: 'Control flow', text: 'is the path execution takes through a program.' } },
+          { type: 'paragraph', text: 'Inside an if statement, one Boolean expression controls whether the following code runs.', definition: { lead: 'A ', term: 'condition', text: 'is a Boolean expression that determines whether a scope executes.' } },
+          { type: 'paragraph', text: 'The if keyword attaches that condition to the code it controls.', definition: { lead: 'An ', term: 'if statement', text: 'is a control structure that executes its scope only when its condition evaluates to true.' } },
+          { type: 'code', lines: ['if (isReady)', '{', '    Console.WriteLine("Ready");', '}'] },
+          { type: 'translation', code: 'if (isReady)', text: 'If isReady evaluates to true, execute the scope. Otherwise, skip the scope.' },
+          { type: 'paragraph', text: 'When isReady is false, this one-way if skips the lines inside the braces. Either path continues with the code after the if statement.' },
+          { type: 'paragraph', text: 'Adding else supplies a second scope. Exactly one scope executes.' },
+          { type: 'code', lines: ['if (isReady) { ... } else { ... }'] },
+          { type: 'translation', code: 'if (isReady) { ... } else { ... }', text: 'If isReady evaluates to true, execute the first scope. Otherwise, execute the second scope.' },
+          { type: 'paragraph', text: 'Braces, not indentation, mark each region controlled by the decision.', definition: { lead: 'A ', term: 'scope', text: 'is a region of code bounded by { and }.' } },
+          { type: 'paragraph', text: 'A variable declared inside a scope cannot be used after that scope ends. If later code needs the value, declare and initialize its variable before the if, then replace its value inside the selected scope.' },
         ],
         recall: {
           cards: [
@@ -449,50 +415,19 @@ const CH1_SIMPLE_DECISIONS_LESSON = {
       {
         n: 3,
         title: 'Compare three behavior-equivalent forms.',
-        body: [
-          'The fully explicit form gives each code job its own important line: retrieve console input, create a branching value, and choose which scope executes. This form is useful while learning, tracing state, or debugging because answer and isReady can both be inspected.',
-          'After those jobs are understood, the recommended middle form keeps answer in program state but places answer == "yes" directly in the if condition. Its two labels are Retrieve console input and Choose which scope executes from an input comparison. At a glance, if (answer == "yes") states both the test and the decision it controls.',
-          'The final form, if (Console.ReadLine() == "yes"), is legal and behaves the same for this program, but it is over-compressed. A truthful label for that condition line becomes Retrieve console input, create a branching value, and choose which scope executes. The label is unwieldy because the line now performs three code jobs and the entered text is no longer available under a name.',
-          'Each form displays the prompt, calls ReadLine exactly once, compares the returned text with "yes", and produces the same two possible outputs. Fewer lines make a form denser; they do not automatically make it clearer. Prefer the middle form here because its condition reads naturally while the retrieved input remains inspectable.',
-        ],
-        definitions: [
-          { term: 'Behavior-equivalent forms', definition: 'Different code forms that produce the same observable behavior for the same inputs.' },
-          { term: 'Inspectable state', definition: 'Stored values that remain available under variable names while the program runs.' },
-        ],
-        code: [
-          '// Run each of these three forms as a separate program.',
-          '// Form 1 - three visible subgoals',
-          'Console.WriteLine("Ready? (yes/no)");    // Explicit form prompt.',
-          'string answer = Console.ReadLine();       // Retrieve input explicitly.',
-          'bool isReady = answer == "yes";          // Create a branching value.',
-          'if (isReady) { Console.WriteLine("Ready"); } // Choose which scope executes.',
-          'else { Console.WriteLine("Not ready"); } // Explicit alternative.',
-          '// End form 1.',
-          '// Form 2 - recommended balance',
-          'Console.WriteLine("Ready? (yes/no)");    // Balanced form prompt.',
-          'string answer = Console.ReadLine();       // Keep input inspectable.',
-          'if (answer == "yes") { Console.WriteLine("Ready"); } // Choose which scope executes from an input comparison.',
-          'else { Console.WriteLine("Not ready"); } // Balanced alternative.',
-          '// End form 2.',
-          '// Form 3 - legal but over-compressed',
-          'Console.WriteLine("Ready? (yes/no)");    // Compressed form prompt.',
-          '// Retrieve console input, create a branching value, and choose which scope executes.',
-          'if (Console.ReadLine() == "yes") { Console.WriteLine("Ready"); }',
-          'else { Console.WriteLine("Not ready"); } // Compressed alternative.',
-        ],
-        translations: [
-          {
-            code: 'if (isReady)',
-            text: 'If the Boolean value stored in isReady is true, execute the scope.',
-          },
-          {
-            code: 'if (answer == "yes")',
-            text: 'If answer equals the string "yes", execute the scope.',
-          },
-          {
-            code: 'if (Console.ReadLine() == "yes")',
-            text: 'If the text returned by ReadLine equals the string "yes", execute the scope.',
-          },
+        reading: [
+          { type: 'paragraph', text: 'For any input, each program reads one line and selects the same output after comparing it with "yes".', definition: { term: 'Behavior-equivalent forms', text: 'produce the same observable behavior for the same inputs.' } },
+          { type: 'paragraph', text: 'The fully explicit form gives each code job its own important line. answer stores the input, isReady stores the comparison result, and the if statement reads that Boolean value.' },
+          { type: 'code', lines: ['Console.WriteLine("Ready? (yes/no)");', 'string answer = Console.ReadLine();', 'bool isReady = answer == "yes";', 'if (isReady) { Console.WriteLine("Ready"); }', 'else { Console.WriteLine("Not ready"); }'] },
+          { type: 'translation', code: 'if (isReady)', text: 'If the Boolean value stored in isReady is true, execute the scope.' },
+          { type: 'paragraph', text: 'Both answer and isReady remain available under variable names while this program runs.', definition: { term: 'Inspectable state', text: 'consists of stored values that remain available under variable names.' }, after: 'This helps during tracing and debugging.' },
+          { type: 'paragraph', text: 'The middle form keeps answer in program state but places the comparison directly in the condition. Its two code-job labels are Retrieve console input and Choose which scope executes from an input comparison. The input remains inspectable, and the condition states both the test and the decision it controls.' },
+          { type: 'code', lines: ['Console.WriteLine("Ready? (yes/no)");', 'string answer = Console.ReadLine();', 'if (answer == "yes") { Console.WriteLine("Ready"); }', 'else { Console.WriteLine("Not ready"); }'] },
+          { type: 'translation', code: 'if (answer == "yes")', text: 'If answer equals the string "yes", execute the scope.' },
+          { type: 'paragraph', text: 'The final form is legal, but one condition line now performs three jobs: Retrieve console input, create a branching value, and choose which scope executes. The entered text is no longer available under a name.' },
+          { type: 'code', lines: ['Console.WriteLine("Ready? (yes/no)");', 'if (Console.ReadLine() == "yes") { Console.WriteLine("Ready"); }', 'else { Console.WriteLine("Not ready"); }'] },
+          { type: 'translation', code: 'if (Console.ReadLine() == "yes")', text: 'If the text returned by ReadLine equals the string "yes", execute the scope.' },
+          { type: 'paragraph', text: 'Fewer lines make a form denser; they do not automatically make it clearer. Prefer the middle form here because its condition reads naturally while the retrieved input remains inspectable.' },
         ],
         recall: {
           cards: [

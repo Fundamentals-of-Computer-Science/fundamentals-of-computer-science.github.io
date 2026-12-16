@@ -190,7 +190,7 @@ function stampedEntry(source) {
     /((?:href|src)=")((?!https?:|\/\/|#)[^"?]+\.(?:css|js|jsx))(?:\?[^"<]*)?("(?:\s*\/>|\s*>))/g
   let next = source.replace(localAsset, `$1$2?v=${stamp}$3`)
   const buildMeta = `<meta name="funcs-beta-build" content="${stamp}"/>`
-  const stateScript = `<script src="beta-release-state.js?v=${stamp}"></script>`
+  const stateScript = `<script type="text/funcs-jsx" data-exports="FUNCS_BETA_RELEASE funcsBetaReleaseAllows" src="beta-release-state.js?v=${stamp}"></script>`
 
   if (/<meta name="funcs-beta-build"/.test(next)) {
     next = next.replace(/<meta name="funcs-beta-build" content="[^"]+"\/>/, buildMeta)
@@ -201,10 +201,13 @@ function stampedEntry(source) {
     )
   }
 
-  if (/<script src="beta-release-state\.js/.test(next)) {
-    next = next.replace(/<script src="beta-release-state\.js[^"]*"><\/script>/, stateScript)
+  if (/<script[^>]*src="beta-release-state\.js/.test(next)) {
+    next = next.replace(
+      /<script[^>]*src="beta-release-state\.js[^"]*"[^>]*><\/script>/,
+      stateScript,
+    )
   } else {
-    next = next.replace(/(<script type="text\/babel")/, `${stateScript}\n$1`)
+    next = next.replace(/(<script type="text\/funcs-jsx")/, `${stateScript}\n$1`)
   }
 
   return next

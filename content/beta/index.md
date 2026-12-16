@@ -2,8 +2,8 @@
 title: Interactive Beta Book
 ---
 
-<!-- Generated from beta-release-manifest.json · beta-80.8-20260830 -->
-<link rel="stylesheet" href="/beta/beta-home.css?v=beta-80.8-20260830">
+<!-- Generated from beta-release-manifest.json · beta-84.11-startup-responsive-20261030 -->
+<link rel="stylesheet" href="/beta/beta-home.css?v=beta-84.11-startup-responsive-20261030">
 
 <section class="beta-home-hero" aria-labelledby="beta-start-title">
   <p class="beta-home-eyebrow">Start here · Chapter 0</p>
@@ -40,7 +40,7 @@ Hello, Ada!</code></pre>
       <p>Learn the structure of an interactive lesson, work with the console, and trace a program from input to output.</p>
       <div class="beta-home-lesson-directory">
         <span>Lesson directory</span>
-        <p>01 · Programs, Input, and Output Tour</p>
+        <p>01 · Interact with a Program Using the Console</p>
       </div>
       <a href="/beta/Funcs/Ch0-1-Programs-Input-Output-Tour.html">Open Chapter 0 <span aria-hidden="true">→</span></a>
     </article>

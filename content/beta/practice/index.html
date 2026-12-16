@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Build a C# practice set or browse the FunCS problem bank." />
+    <title>Practice mode | FunCS Beta</title>
+    <script src="./theme.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="./practice.css" />
+    <script type="module" src="./practice.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#practice-app">Skip to practice</a>
+    <header class="site-header">
+      <nav class="site-nav" aria-label="FunCS navigation">
+        <a class="brand" href="../">FunCS <span>Beta</span></a>
+        <span class="current-page" aria-current="page">Practice mode</span>
+        <div class="site-actions">
+          <a href="../../">Course book</a>
+          <a href="../">New book (beta)</a>
+          <button type="button" class="theme-toggle" id="practice-theme" hidden></button>
+        </div>
+      </nav>
+    </header>
+    <main id="practice-app" class="page" tabindex="-1">
+      <p id="practice-status" role="status">Loading practice problems…</p>
+      <noscript>Practice mode needs JavaScript to load the problem bank.</noscript>
+    </main>
+
+    <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <g id="ghost-body">
+          <path
+            fill="currentColor"
+            d="M4 0h4v1h2v1h1v6h1v1h-2v2h2v1h-2v-1H6V9H5v1H2V9H1V2h1V1h2z"
+          />
+        </g>
+        <symbol id="ghost-waiting" viewBox="0 0 12 12">
+          <use href="#ghost-body" />
+          <path fill="var(--bg)" d="M3 4h1v2H3zm5 0h1v2H8z" />
+        </symbol>
+        <symbol id="ghost-solved" viewBox="0 0 12 12">
+          <use href="#ghost-body" />
+          <path
+            fill="white"
+            d="M3 4h1v1H3zm-1 1h1v1H2zm2 0h1v1H4zm4-1h1v1H8zm-1 1h1v1H7zm2 0h1v1H9zM5 7h2v1H5z"
+          />
+        </symbol>
+        <symbol id="ghost-hard" viewBox="0 0 12 12">
+          <use href="#ghost-body" />
+          <path fill="white" d="M3 3h1v1H3zm5 0h1v1H8zM3 5h1v2H3zm5 0h1v2H8zM5 8h2v1H5z" />
+          <path fill="#7cc6f2" d="M10 4h1v2h-1z" />
+        </symbol>
+        <symbol id="ghost-not-yet" viewBox="0 0 12 12">
+          <use href="#ghost-body" />
+          <path fill="white" d="M2 4h1v1H2zm7 0h1v1H9zM3 5h1v1H3zm5 0h1v1H8zM5 8h2v1H5z" />
+          <path fill="#7cc6f2" d="M3 7h1v2H3zm5 0h1v2H8z" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <template id="practice-view">
+      <sc-if value="{{isStart}}">
+        <div class="page-intro" data-view="{{viewMode}}">
+          <div class="intro-text">
+            <h1 data-view-heading tabindex="-1">{{startTitle}}</h1>
+            <sc-if value="{{isSetMode}}"
+              ><p>Pick what to review, then solve each problem in your own C# editor.</p></sc-if
+            >
+            <sc-if value="{{isBrowse}}"
+              ><p>
+                Open a problem to see what it asks, examples, and versions with extra rules (like
+                “use recursion”).
+              </p></sc-if
+            >
+          </div>
+          <sc-if value="{{isBrowse}}">
+            <button
+              type="button"
+              class="text-button"
+              data-focus-key="mode-set"
+              data-action-click="{{showSet}}"
+            >
+              Back to my set
+            </button>
+          </sc-if>
+        </div>
+        <sc-if value="{{isSetMode}}">
+          <div class="setup" data-advanced="{{advancedOpen}}">
+            <sc-if value="{{hasShared}}">
+              <div class="notice shared-notice">
+                <span role="status">{{sharedLine}}</span>
+                <button
+                  type="button"
+                  class="text-button"
+                  data-focus-key="reset-preset"
+                  data-action-click="{{useOwn}}"
+                >
+                  Pick my own instead
+                </button>
+              </div>
+            </sc-if>
+            <section class="quick-options panel" aria-label="Practice set options">
+              <div class="picker-sliders">
+                <div class="picker-slider">
+                  <label for="review-through">Review up to</label>
+                  <output id="review-through-label" for="review-through" aria-hidden="true"
+                    >{{reviewThroughLabel}}</output
+                  >
+                  <input
+                    type="range"
+                    id="review-through"
+                    data-focus-key="review-through"
+                    min="0"
+                    max="{{reviewThroughMax}}"
+                    step="1"
+                    value="{{reviewThroughIndex}}"
+                    aria-valuetext="{{reviewThroughAria}}"
+                    aria-describedby="scope-detail"
+                    data-action-input="{{previewReviewThrough}}"
+                    data-action-change="{{setReviewThrough}}"
+                  />
+                </div>
+                <div class="picker-slider">
+                  <label for="problem-count">Problems in this set</label>
+                  <output id="problem-count-label" for="problem-count" aria-hidden="true"
+                    >{{countLabel}}</output
+                  >
+                  <input
+                    type="range"
+                    id="problem-count"
+                    data-focus-key="problem-count"
+                    min="1"
+                    max="16"
+                    step="1"
+                    value="{{count}}"
+                    aria-valuetext="{{countLabel}}"
+                    data-action-input="{{previewCount}}"
+                    data-action-change="{{setCount}}"
+                  />
+                </div>
+                <sc-if value="{{customTopics}}"
+                  ><button
+                    type="button"
+                    class="text-button align-start"
+                    data-action-click="{{pickCovered}}"
+                  >
+                    Reset to book sections
+                  </button></sc-if
+                >
+                <small id="scope-detail">{{scopeDetail}}</small>
+              </div>
+              <div class="set-actions">
+                <p id="set-summary" class="set-count" role="status">{{startLine}}</p>
+                <button
+                  type="button"
+                  class="primary-button"
+                  data-focus-key="start"
+                  data-action-click="{{start}}"
+                  disabled="{{noProblems}}"
+                  aria-describedby="set-summary"
+                >
+                  Start practice
+                </button>
+              </div>
+            </section>
+
+            <div class="setup-utilities">
+              <button
+                type="button"
+                class="disclosure"
+                data-focus-key="advanced"
+                data-action-click="{{toggleAdvanced}}"
+                aria-expanded="{{advancedOpen}}"
+                aria-controls="advanced-settings"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  aria-hidden="true"
+                >
+                  <path d="m6 3 5 5-5 5" />
+                </svg>
+                Choose topics and C# features
+              </button>
+              <button
+                type="button"
+                class="text-button"
+                data-focus-key="mode-browse"
+                data-action-click="{{showBrowse}}"
+              >
+                Browse all problems
+              </button>
+              <button
+                type="button"
+                class="text-button"
+                data-focus-key="progress"
+                data-action-click="{{toggleProgress}}"
+                aria-expanded="{{progressOpen}}"
+                aria-controls="practice-progress"
+              >
+                Save or load progress
+              </button>
+              <button
+                type="button"
+                class="text-button"
+                data-focus-key="share"
+                data-action-click="{{share}}"
+              >
+                Share this set
+              </button>
+            </div>
+            <div id="practice-progress" data-open="{{progressOpen}}">
+              <sc-if value="{{progressOpen}}">
+                <section
+                  class="panel detail-panel progress-panel"
+                  aria-label="Save or load progress"
+                >
+                  <p>Your progress saves in this browser after each set.</p>
+                  <sc-if value="{{hasProgress}}"
+                    ><p>{{progressLine}}</p>
+                    <sc-use template="progress-code"></sc-use
+                  ></sc-if>
+                  <sc-if value="{{noProgress}}"
+                    ><p>No sets yet. Finish a set and your progress code appears here.</p></sc-if
+                  >
+                  <div class="picker-field">
+                    <label for="progress-input">Continue on this device</label>
+                    <div class="input-row">
+                      <input
+                        id="progress-input"
+                        type="text"
+                        data-focus-key="progress-input"
+                        value="{{codeIn}}"
+                        data-action-input="{{setCodeIn}}"
+                        placeholder="Paste your progress code"
+                        autocomplete="off"
+                        spellcheck="false"
+                      />
+                      <button
+                        type="button"
+                        data-focus-key="load-code"
+                        data-action-click="{{loadCode}}"
+                      >
+                        Load progress
+                      </button>
+                    </div>
+                  </div>
+                  <sc-if value="{{hasCodeMsg}}"><p role="status">{{codeMsg}}</p></sc-if>
+                </section>
+              </sc-if>
+            </div>
+            <sc-if value="{{hasShareUrl}}"><sc-use template="share-url"></sc-use></sc-if>
+
+            <div id="advanced-settings" class="advanced-settings">
+              <sc-if value="{{advancedOpen}}">
+                <section class="section-stack" aria-labelledby="topics-title">
+                  <div class="section-head">
+                    <div>
+                      <h2 id="topics-title">Topics</h2>
+                      <p>
+                        Check a box to include a topic. Click the dots to see a topic’s plans. Use
+                        the chapter, section and row headers to include many at once.
+                      </p>
+                      <p>
+                        A problem shape describes what goes in and what comes out. A plan is a
+                        reusable way to solve a kind of problem, like counting the items that match.
+                      </p>
+                    </div>
+                    <div class="button-group">
+                      <button
+                        type="button"
+                        data-action-click="{{pickCovered}}"
+                        data-focus-key="covered"
+                      >
+                        Select all covered
+                      </button>
+                      <button
+                        type="button"
+                        class="text-button"
+                        data-action-click="{{clearTopics}}"
+                        data-focus-key="clear-topics"
+                      >
+                        Clear all
+                      </button>
+                    </div>
+                  </div>
+                  <div class="topic-legend muted">
+                    <span><i class="plan-dot" data-picked="true"></i> Plan included</span
+                    ><span><i class="plan-dot"></i> Plan not included</span
+                    ><span><i class="uncovered-key"></i> Not covered in class yet</span>
+                  </div>
+                  <div
+                    class="topic-scroll"
+                    tabindex="0"
+                    role="region"
+                    aria-label="Topics. Scroll horizontally to see all sections."
+                    data-focus-key="topic-scroll"
+                  >
+                    <div
+                      class="topic-grid"
+                      style="{{gridStyle}}"
+                      data-action-pointerdown="{{gridDown}}"
+                      data-action-pointermove="{{gridMove}}"
+                      data-action-pointerup="{{gridUp}}"
+                      data-action-pointercancel="{{gridCancel}}"
+                    >
+                      <div class="topic-row">
+                        <span class="topic-corner">Problem shape ↓</span>
+                        <sc-for list="{{chaps}}" as="chapter">
+                          <button
+                            type="button"
+                            class="topic-chapter"
+                            data-chap="{{chapter.index}}"
+                            data-focus-key="chapter-{{chapter.index}}"
+                            data-action-click="{{chapter.pick}}"
+                            aria-label="{{chapter.label}}"
+                            aria-pressed="{{chapter.on}}"
+                            title="{{chapter.label}}"
+                            style="{{chapter.style}}"
+                          >
+                            {{chapter.name}}
+                          </button>
+                        </sc-for>
+                      </div>
+                      <div class="topic-row">
+                        <span class="topic-corner">Book section →</span>
+                        <sc-for list="{{cols}}" as="col">
+                          <button
+                            type="button"
+                            class="topic-section"
+                            data-col="{{col.index}}"
+                            data-covered="{{col.covered}}"
+                            data-focus-key="section-{{col.index}}"
+                            data-action-click="{{col.pick}}"
+                            aria-pressed="{{col.on}}"
+                            aria-label="{{col.aria}}"
+                            title="{{col.aria}}"
+                          >
+                            {{col.num}}
+                          </button>
+                        </sc-for>
+                      </div>
+                      <sc-for list="{{mrows}}" as="row">
+                        <div class="topic-row" style="{{row.style}}">
+                          <sc-if value="{{row.trunk}}">
+                            <button
+                              type="button"
+                              class="topic-group"
+                              data-trunk="{{row.index}}"
+                              data-focus-key="group-{{row.index}}"
+                              data-action-click="{{row.pick}}"
+                              aria-pressed="{{row.on}}"
+                            >
+                              <span class="group-mark" aria-hidden="true"></span>{{row.name}}
+                            </button>
+                          </sc-if>
+                          <sc-if value="{{row.cells}}">
+                            <button
+                              type="button"
+                              class="topic-branch"
+                              data-row="{{row.index}}"
+                              data-focus-key="row-{{row.index}}"
+                              data-action-click="{{row.pick}}"
+                              aria-pressed="{{row.on}}"
+                            >
+                              <span>{{row.name}}</span><small>{{row.signature}}</small>
+                            </button>
+                            <sc-for list="{{row.cells}}" as="cell">
+                              <sc-if value="{{cell.active}}">
+                                <div
+                                  class="topic-cell"
+                                  data-covered="{{cell.covered}}"
+                                  data-focused="{{cell.focused}}"
+                                >
+                                  <button
+                                    type="button"
+                                    class="topic-check"
+                                    role="checkbox"
+                                    aria-checked="{{cell.on}}"
+                                    aria-label="Include {{cell.aria}}"
+                                    data-cell="{{cell.key}}"
+                                    data-focus-key="cell-{{cell.key}}"
+                                    data-action-click="{{cell.pick}}"
+                                  >
+                                    <span aria-hidden="true"></span>
+                                  </button>
+                                  <button
+                                    type="button"
+                                    class="topic-open"
+                                    aria-label="See plans for {{cell.aria}}"
+                                    title="{{cell.aria}}"
+                                    aria-expanded="{{cell.focused}}"
+                                    data-focus-key="inspect-{{cell.key}}"
+                                    data-action-click="{{cell.inspect}}"
+                                  >
+                                    <sc-for list="{{cell.dots}}" as="dot"
+                                      ><span
+                                        class="plan-dot"
+                                        data-picked="{{dot.picked}}"
+                                        aria-hidden="true"
+                                      ></span
+                                    ></sc-for>
+                                  </button>
+                                </div>
+                              </sc-if>
+                              <sc-if value="{{cell.empty}}"
+                                ><span
+                                  class="empty-cell"
+                                  data-covered="{{cell.covered}}"
+                                  aria-hidden="true"
+                                ></span
+                              ></sc-if>
+                            </sc-for>
+                          </sc-if>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </div>
+                  <sc-if value="{{hasFocus}}">
+                    <div class="panel detail-panel">
+                      <div class="split">
+                        <h3 tabindex="-1" id="topic-detail">{{focusTitle}}</h3>
+                        <a href="{{focusUrl}}" target="_blank" rel="noopener"
+                          >Read section {{focusSection}} ↗</a
+                        >
+                      </div>
+                      <h4 id="plans-title">Plans in this topic</h4>
+                      <div class="button-group" role="group" aria-labelledby="plans-title">
+                        <sc-for list="{{focusLeaves}}" as="plan">
+                          <button
+                            type="button"
+                            class="chip"
+                            data-action-click="{{plan.pick}}"
+                            data-focus-key="plan-{{plan.code}}"
+                            aria-pressed="{{plan.on}}"
+                          >
+                            {{plan.name}}
+                          </button>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-if>
+                </section>
+
+                <sc-use template="tool-picker"></sc-use>
+
+                <label class="panel check-option">
+                  <input
+                    type="checkbox"
+                    data-focus-key="harder"
+                    checked="{{combine}}"
+                    data-action-change="{{toggleCombine}}"
+                  />
+                  <span
+                    ><strong>Include mixed problems</strong
+                    ><small
+                      >These combine steps and often use two or more of your plans.</small
+                    ></span
+                  >
+                </label>
+
+                <sc-if value="{{hasReviewHistory}}">
+                  <label class="panel check-option">
+                    <input
+                      type="checkbox"
+                      data-focus-key="review"
+                      checked="{{review}}"
+                      data-action-change="{{toggleReview}}"
+                    />
+                    <span
+                      ><strong>Review plans when they’re due</strong
+                      ><small
+                        >Your set favors plans you’re due to review. Marking a problem Hard or
+                        Not yet brings its plans back sooner.</small
+                      ></span
+                    >
+                  </label>
+                </sc-if>
+              </sc-if>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isBrowse}}">
+          <div class="browse">
+            <label class="picker-field"
+              >Search problems<input
+                type="search"
+                data-focus-key="search"
+                value="{{query}}"
+                data-action-input="{{search}}"
+                placeholder="Search by name, plan, section or prompt"
+            /></label>
+            <sc-use template="tool-picker"></sc-use>
+            <p class="notice browse-count" role="status">{{browseLine}}</p>
+            <sc-for list="{{browse}}" as="group">
+              <section class="browse-group" style="{{group.style}}">
+                <h2><span class="group-mark" aria-hidden="true"></span>{{group.name}}</h2>
+                <sc-for list="{{group.branches}}" as="branch">
+                  <div class="browse-branch">
+                    <h3>{{branch.name}} <small class="mono">{{branch.sig}}</small></h3>
+                    <ul class="browse-list panel">
+                      <sc-for list="{{branch.items}}" as="problem">
+                        <li>
+                          <button
+                            class="problem-toggle"
+                            type="button"
+                            data-focus-key="problem-{{problem.index}}"
+                            data-action-click="{{problem.toggle}}"
+                            aria-expanded="{{problem.open}}"
+                          >
+                            <span class="problem-name">{{problem.name}}</span>
+                            <span class="problem-plan">{{problem.plans}}</span>
+                            <span class="mono">Section {{problem.sec}}</span>
+                            <svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 12 12"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              aria-hidden="true"
+                            >
+                              <path d="{{problem.caret}}" />
+                            </svg>
+                          </button>
+                          <sc-if value="{{problem.open}}">
+                            <div class="problem-body">
+                              <sc-if value="{{problem.hasVersions}}">
+                                <div
+                                  class="button-group restrictions"
+                                  role="group"
+                                  aria-label="Version"
+                                >
+                                  <span>Version</span
+                                  ><sc-for list="{{problem.versions}}" as="version">
+                                    <button
+                                      type="button"
+                                      class="chip"
+                                      data-focus-key="version-{{version.index}}"
+                                      aria-pressed="{{version.on}}"
+                                      data-action-click="{{version.pick}}"
+                                    >
+                                      {{version.name}}
+                                    </button>
+                                  </sc-for>
+                                </div>
+                              </sc-if>
+                              <sc-use template="problem-prompt" value="{{problem}}"></sc-use>
+                              <sc-if value="{{problem.hasMoreCases}}">
+                                <details>
+                                  <summary>More cases to check once yours works</summary>
+                                  <pre>{{problem.more}}</pre>
+                                </details>
+                              </sc-if>
+                              <sc-use template="references" value="{{problem}}"></sc-use>
+                            </div>
+                          </sc-if>
+                        </li>
+                      </sc-for>
+                    </ul>
+                  </div>
+                </sc-for>
+              </section>
+            </sc-for>
+          </div>
+        </sc-if>
+      </sc-if>
+
+      <sc-if value="{{isSession}}">
+        <div class="session">
+          <div class="session-bar">
+            <div class="queue" aria-hidden="true">
+              <sc-for list="{{doneFigs}}" as="ghost"
+                ><sc-use template="ghost" value="{{ghost}}"></sc-use
+              ></sc-for>
+              <sc-for list="{{waitFigs}}" as="ghost">
+                <svg viewBox="0 0 12 12" class="ghost" style="{{ghost}}" aria-hidden="true">
+                  <use href="#ghost-waiting" />
+                </svg>
+              </sc-for>
+              <sc-if value="{{hasMoreWaiting}}"><span class="mono">{{moreWaiting}}</span></sc-if>
+            </div>
+            <span class="step-line mono" id="problem-step" role="status">{{stepLine}}</span>
+            <button
+              type="button"
+              class="text-button"
+              data-focus-key="quit"
+              data-action-click="{{quit}}"
+            >
+              End set
+            </button>
+            <dialog
+              id="end-set"
+              class="panel detail-panel"
+              aria-labelledby="end-title"
+              aria-describedby="end-description"
+            >
+              <h2 id="end-title">End this set?</h2>
+              <p id="end-description">{{endDescription}}</p>
+              <form method="dialog" class="button-group">
+                <button type="submit" autofocus>Keep going</button
+                ><button type="button" data-action-click="{{confirmEnd}}">End set</button>
+              </form>
+            </dialog>
+          </div>
+          <article class="panel problem-card">
+            <sc-if value="{{showMixNote}}"
+              ><p class="muted">
+                Topics are mixed on purpose, so you practice choosing the right plan, like on an
+                exam.
+              </p></sc-if
+            >
+            <h1 class="method-title" aria-describedby="problem-step" data-view-heading tabindex="-1">{{p.name}}</h1>
+            <sc-if value="{{hasToolNote}}"><p class="tool-note">{{toolNote}}</p></sc-if>
+            <sc-if value="{{canToggleHeader}}"><button class="text-button align-start" type="button" data-action-click="{{toggleHeader}}">{{headerLabel}}</button></sc-if>
+            <sc-if value="{{signature}}"
+              ><div class="starter">
+                <span>Method to write</span><code>{{signature}}</code
+                ><button
+                  type="button"
+                  data-focus-key="copy-method"
+                  data-action-click="{{copyMethod}}"
+                >
+                  {{methodLabel}}
+                </button>
+              </div></sc-if
+            >
+            <sc-use template="problem-prompt" value="{{p}}"></sc-use>
+            <sc-if value="{{hasAddNote}}"><p class="notice" role="status">{{addNote}}</p></sc-if>
+          </article>
+          <sc-if value="{{isSolve}}">
+            <div class="section-stack">
+              <sc-if value="{{hasSolveHint}}"><p class="notice">{{solveHint}}</p></sc-if>
+              <div class="answer-actions">
+                <button
+                  type="button"
+                  class="primary-button"
+                  data-stage-heading
+                  data-action-click="{{gotIt}}"
+                >
+                  Got it
+                </button>
+                <button type="button" data-action-click="{{notYet}}">Not yet</button>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{isRate}}">
+            <section class="panel detail-panel">
+              <h2 data-stage-heading tabindex="-1">How hard was it?</h2>
+              <sc-if value="{{hasMore}}">
+                <p>Does your solution also handle these cases?</p>
+                <pre>{{moreEx}}</pre>
+                <button
+                  type="button"
+                  class="text-button align-start"
+                  data-action-click="{{moreFails}}"
+                >
+                  One of these fails. Mark it Not yet.
+                </button>
+              </sc-if>
+              <div class="answer-actions three">
+                <button type="button" data-action-click="{{rateEasy}}">Easy</button>
+                <button type="button" data-action-click="{{rateOk}}">OK</button>
+                <button type="button" data-action-click="{{rateHard}}">Hard</button>
+              </div>
+              <button
+                type="button"
+                class="text-button align-start"
+                data-action-click="{{backToSolve}}"
+              >
+                Back
+              </button>
+            </section>
+          </sc-if>
+          <sc-if value="{{isWhy}}">
+            <section class="panel detail-panel">
+              <h2 data-stage-heading tabindex="-1">{{whyQ}}</h2>
+              <div class="answer-actions">
+                <sc-for list="{{whys}}" as="why"
+                  ><button type="button" data-action-click="{{why.pick}}">
+                    {{why.label}}
+                  </button></sc-for
+                >
+              </div>
+              <button
+                type="button"
+                class="text-button align-start"
+                data-action-click="{{backToSolve}}"
+              >
+                Back
+              </button>
+            </section>
+          </sc-if>
+          <sc-if value="{{isRead}}">
+            <section class="panel detail-panel review-card">
+              <h2 data-stage-heading tabindex="-1">Review, then try again</h2>
+              <p>{{readLine}}</p>
+              <sc-use template="references" value="{{read}}"></sc-use>
+              <div class="answer-actions">
+                <button type="button" class="primary-button" data-action-click="{{retry}}">
+                  Try again
+                </button>
+                <button type="button" data-action-click="{{advance}}">{{advanceLabel}}</button>
+              </div>
+            </section>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{isDone}}">
+        <div class="session">
+          <h1 data-view-heading tabindex="-1">{{summaryTitle}}</h1>
+          <div class="crowd" role="img" aria-label="{{crowdLabel}}">
+            <sc-for list="{{crowd}}" as="ghost"
+              ><sc-use template="ghost" value="{{ghost}}"></sc-use
+            ></sc-for>
+            <sc-for list="{{pastCrowd}}" as="ghost"
+              ><sc-use template="ghost" value="{{ghost}}"></sc-use
+            ></sc-for>
+          </div>
+          <div class="summary-counts">
+            <div class="panel"><strong>{{gotCount}}</strong><span>Got it</span></div>
+            <div class="panel"><strong>{{notCount}}</strong><span>Not yet</span></div>
+            <div class="panel"><strong>{{addedCount}}</strong><span>{{addedLabel}}</span></div>
+            <div class="panel"><strong>{{untried}}</strong><span>Not tried</span></div>
+          </div>
+
+          <ul class="results">
+            <sc-for list="{{rows}}" as="result">
+              <li class="panel detail-panel" style="{{result.style}}">
+                <div class="split">
+                  <strong class="problem-name">{{result.name}}</strong
+                  ><span class="rating" data-rating="{{result.rating}}">{{result.out}}</span>
+                </div>
+                <p>{{result.plan}}</p>
+                <sc-use template="references" value="{{result}}"></sc-use>
+              </li>
+            </sc-for>
+          </ul>
+          <section class="panel detail-panel">
+            <sc-if value="{{hasProgress}}"><sc-use template="progress-code"></sc-use></sc-if>
+            <sc-if value="{{noProgress}}"><p>Try a problem to start saving progress.</p></sc-if>
+            <button
+              type="button"
+              class="text-button"
+              data-focus-key="share"
+              data-action-click="{{share}}"
+            >
+              Share this set
+            </button>
+            <sc-if value="{{hasShareUrl}}"><sc-use template="share-url"></sc-use></sc-if>
+          </section>
+          <button
+            type="button"
+            class="primary-button align-start"
+            data-action-click="{{repeatSet}}"
+          >
+            Practice these again</button
+          ><button type="button" class="text-button align-start" data-action-click="{{again}}">
+            Build another set
+          </button>
+        </div>
+      </sc-if>
+    </template>
+
+    <template id="progress-code">
+      <h2>Your progress code</h2>
+      <p>Paste it on another device to continue.</p>
+      <textarea
+        readonly
+        data-focus-key="progress-output"
+        data-action-focus="{{selectAll}}"
+        aria-label="Progress code"
+        rows="3"
+      >
+{{code}}</textarea
+      >
+      <button
+        type="button"
+        class="align-start"
+        data-focus-key="copy-code"
+        data-action-click="{{copyCode}}"
+      >
+        {{copyLabel}}
+      </button>
+    </template>
+    <template id="tool-picker">
+      <section class="section-stack" aria-labelledby="tools-title">
+        <div class="section-head">
+          <div>
+            <div class="button-group">
+              <h2 id="tools-title">C# features to practice</h2>
+              <small>Optional</small>
+            </div>
+            <p>
+              Pick features to get problems that can use at least one of them. If a problem requires
+              specific features, include those too.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="text-button"
+            data-focus-key="any-tools"
+            data-action-click="{{clearTools}}"
+          >
+            Clear features
+          </button>
+        </div>
+        <div class="tool-grid">
+          <sc-for list="{{toolGroups}}" as="group">
+            <div class="tool-group panel">
+              <h3>{{group.name}}</h3>
+              <div class="button-group">
+                <sc-for list="{{group.tools}}" as="tool">
+                  <button
+                    type="button"
+                    class="chip tool"
+                    data-action-click="{{tool.pick}}"
+                    data-focus-key="tool-{{tool.key}}"
+                    aria-pressed="{{tool.on}}"
+                    title="{{tool.title}}"
+                  >
+                    {{tool.name}}
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <p class="muted" role="status">{{toolLine}}</p>
+      </section>
+    </template>
+
+    <template id="problem-prompt">
+      <sc-for list="{{view.blocks}}" as="block">
+        <sc-if value="{{block.parts}}"
+          ><p><sc-use template="inline-text" value="{{block.parts}}"></sc-use></p
+        ></sc-if>
+        <sc-if value="{{block.list}}">
+          <ul class="prompt-list">
+            <sc-for list="{{block.list}}" as="item"
+              ><li><sc-use template="inline-text" value="{{item.parts}}"></sc-use></li
+            ></sc-for>
+          </ul>
+        </sc-if>
+        <sc-if value="{{block.code}}">
+          <pre><code>{{block.code}}</code></pre>
+        </sc-if>
+        <sc-if value="{{block.math}}">
+          <div class="math" role="math" aria-label="{{block.math.aria}}">
+            <sc-use template="math-terms" value="{{block.math.lhs}}"></sc-use>
+            <sc-if value="{{block.math.isCases}}">
+              <span aria-hidden="true">=</span>
+              <div class="math-cases" aria-hidden="true">
+                <sc-for list="{{block.math.rows}}" as="row">
+                  <span><sc-use template="math-terms" value="{{row.val}}"></sc-use></span>
+                  <small><sc-use template="math-terms" value="{{row.cond}}"></sc-use></small>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+        </sc-if>
+      </sc-for>
+      <div class="examples">
+        <h3>Examples</h3>
+        <pre><code>{{view.ex}}</code></pre>
+      </div>
+    </template>
+
+    <template id="inline-text">
+      <sc-for list="{{view}}" as="part"
+        ><span data-code="{{part.code}}">{{part.text}}</span></sc-for
+      >
+    </template>
+
+    <template id="math-terms">
+      <sc-for list="{{view}}" as="term">
+        <sc-if value="{{term.isText}}"><span>{{term.t}}</span></sc-if>
+        <sc-if value="{{term.isBinom}}"
+          ><span class="binomial"
+            ><span>(</span><span><span>{{term.top}}</span><span>{{term.bot}}</span></span
+            ><span>)</span></span
+          ></sc-if
+        >
+      </sc-for>
+    </template>
+
+    <template id="references">
+      <div class="references">
+        <a href="{{view.bookUrl}}" target="_blank" rel="noopener">Read {{view.bookName}} ↗</a>
+        <sc-for list="{{view.refs}}" as="ref"
+          ><a href="{{ref.url}}" target="_blank" rel="noopener"
+            >C# reference · {{ref.label}} ↗</a
+          ></sc-for
+        >
+      </div>
+    </template>
+
+    <template id="share-url">
+      <div class="share-url">
+        <input
+          type="text"
+          readonly
+          value="{{shareUrl}}"
+          data-focus-key="share-url"
+          data-action-focus="{{selectAll}}"
+          aria-label="Link to this practice set"
+        />
+        <button type="button" data-focus-key="copy-link" data-action-click="{{copyLink}}">
+          Copy link
+        </button>
+        <p role="status">{{shareMsg}}</p>
+      </div>
+    </template>
+
+    <template id="ghost">
+      <svg viewBox="0 0 12 12" class="ghost" style="{{view.style}}" aria-hidden="true">
+        <use href="{{view.face}}" />
+      </svg>
+    </template>
+  </body>
+</html>

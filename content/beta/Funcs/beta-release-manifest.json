@@ -1,5 +1,5 @@
 {
-  "buildStamp": "beta-80.8-20260830",
+  "buildStamp": "beta-84.11-startup-responsive-20261030",
   "chapters": [
     {
       "n": 0,
@@ -14,9 +14,15 @@
         {
           "id": "c0-1",
           "number": 1,
-          "title": "Programs, Input, and Output Tour",
+          "title": "Interact with a Program Using the Console",
           "betaRoute": "/beta/Funcs/Ch0-1-Programs-Input-Output-Tour.html",
-          "releaseStatus": "released"
+          "releaseStatus": "released",
+          "tools": [
+            "Write",
+            "ReadLine",
+            "WriteLine",
+            "Length"
+          ]
         }
       ]
     },
