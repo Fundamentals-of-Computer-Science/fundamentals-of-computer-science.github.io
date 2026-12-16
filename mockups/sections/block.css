@@ -1,0 +1,368 @@
+/* The review toolbar changes only the arrangement of these three elements. */
+.s-chain-break {
+  display: none;
+}
+@scope (.lesson-book[data-study="combined"] .s-reading) {
+  :scope {
+    --goal-bg: var(--goal-fill);
+    --pad: clamp(15px, 2.5cqi, 20px);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 22px;
+    font-family: var(--type-body);
+  }
+  .s-source {
+    min-width: 0;
+    display: grid;
+    align-items: center;
+    padding: 17px 12px;
+  }
+  .s-source .lb-book-code {
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    width: 100%;
+    font-size: clamp(15px, 2.6cqi, 18px);
+    --lb-source-row-height: 32px;
+  }
+  .s-source .lb-source-scroll {
+    padding: 0;
+    outline-offset: -2px;
+  }
+  .s-source .lb-source-row {
+    grid-template-columns: 25px minmax(0, 1fr);
+    gap: 12px;
+    padding: 4px 8px 4px 0;
+    border-radius: 6px;
+    min-height: 40px;
+  }
+  .s-source .lb-source-row.active {
+    box-shadow: inset 3px 0 var(--accent);
+    background-color: var(--wash);
+  }
+  .s-source .lb-source-row:only-child {
+    background: transparent;
+    box-shadow: none;
+  }
+  .s-source .lb-source-number {
+    font: 500 13px var(--type-code);
+    padding-top: 0;
+  }
+  .s-source .active .lb-source-number {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .s-source .lb-source-action {
+    font: inherit;
+    padding: 0;
+    min-height: var(--lb-source-row-height);
+    cursor: pointer;
+  }
+  .s-source .lb-source-action:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -1px;
+  }
+  .s-source .lb-source-row:not(.active):has(button:hover, button:focus-visible) {
+    background-color: var(--panel2);
+    box-shadow: inset 2px 0 var(--lime-55);
+  }
+  .s-meanings {
+    min-width: 0;
+    display: grid;
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .s-literal,
+  .s-purpose {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding: 14px var(--pad) 16px;
+    background: var(--wash);
+  }
+  .s-reading-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px 10px;
+  }
+  :scope h3 {
+    color: var(--accent);
+    font: 690 15px/1.4 var(--type-body);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  :scope p {
+    font: 435 16px/1.48 var(--type-body);
+    color: var(--body);
+    text-wrap: pretty;
+    margin: 0;
+  }
+  .s-literal code {
+    display: inline-block;
+    max-width: 100%;
+    font: 600 1em var(--type-code);
+    white-space: pre-wrap;
+  }
+  .s-literal span[title] {
+    font-weight: 560;
+  }
+  .s-purpose {
+    background: var(--goal-bg);
+  }
+  .s-purpose p {
+    font: 610 18px/1.33 var(--type-body);
+    letter-spacing: -0.016em;
+    color: var(--text);
+  }
+  .s-match {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1.5px;
+  }
+  .s-line-picker {
+    color: var(--body);
+    font: 580 13px/1.2 var(--type-body);
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    margin-block: -5px;
+    white-space: nowrap;
+  }
+  .s-line-picker button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    color: var(--accent);
+  }
+  .s-line-picker button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  .s-line-picker button:not(:disabled):hover {
+    background: var(--paper);
+  }
+  /* Keep the code on paper above the translation. */
+  :scope:is([data-flow="single"], [data-wide]) {
+    --fade: linear-gradient(to bottom, transparent calc(100% - 8px), var(--wash));
+    background: var(--wash);
+  }
+  :scope:is([data-flow="single"], [data-wide]) .s-source {
+    background: var(--fade), var(--paper);
+    padding-block: 9px;
+  }
+  :scope[data-flow="single"]:not([data-wide]) .s-literal {
+    padding-top: 9px;
+  }
+  :scope:is([data-flow="single"], [data-wide]) .s-purpose {
+    background: linear-gradient(to bottom, var(--wash), var(--goal-bg) 10px);
+  }
+  @container (min-width: 704px) {
+    :scope[data-block="adaptive"] {
+      --can-split: 1;
+    }
+    :scope[data-flow="single"]:not([data-wide]) {
+      --bend: 6cqi;
+      grid-template-columns: minmax(0, 57%) minmax(0, 1fr);
+    }
+    :scope[data-flow="single"]:not([data-wide]) .s-source {
+      /* Extend the paper behind the curve without widening the code. */
+      margin-right: calc(-1 * var(--bend));
+      padding-inline: 6px var(--bend);
+      background: var(--fade),
+        linear-gradient(
+          to right,
+          var(--paper) calc(100% - 2.5 * var(--bend)),
+          var(--wash) calc(100% - 0.3 * var(--bend))
+        );
+    }
+    :scope[data-flow="single"]:not([data-wide]) .lb-book-code {
+      font-size: clamp(16px, 2.16cqi, 17px);
+    }
+    :scope[data-flow="single"]:not([data-wide]) .s-meanings {
+      display: contents;
+    }
+    :scope[data-flow="single"]:not([data-wide]) .s-literal {
+      padding-right: var(--bend);
+    }
+    :scope[data-flow="single"]:not([data-wide]) .s-purpose {
+      grid-column: 2;
+      grid-row: 1 / 3;
+    }
+  }
+  /* When code needs the full width, carry the same curve between the two
+     explanations below it. Keep their headings aligned as the line changes. */
+  :scope[data-wide] .lb-book-code {
+    font-size: clamp(15px, 2.1cqi, 17px);
+  }
+  :scope[data-wide] .lb-source-line-content {
+    text-wrap: balance;
+  }
+  :scope[data-wide] .s-chain-break {
+    display: inline;
+  }
+  :scope[data-wide] .lb-source-line-content .lb-token-value {
+    display: inline-block;
+    max-width: 100%;
+    text-indent: 0;
+    vertical-align: top;
+  }
+  :scope[data-wide][data-flow="multi"] .s-source {
+    padding-block: 14px 20px;
+  }
+  @container (min-width: 540px) {
+    :scope[data-wide] .s-meanings {
+      --bend: 4cqi;
+      grid-template-columns: minmax(0, 60%) minmax(0, 1fr);
+    }
+    :scope[data-wide] .s-meanings section {
+      padding-block: 12px 18px;
+      justify-content: flex-start;
+    }
+    :scope[data-wide] .s-literal {
+      padding-right: var(--bend);
+    }
+  }
+  @container (min-width: 704px) {
+    :scope:is([data-wide], [data-flow="single"]) .s-purpose {
+      /* Both halves of the curve meet at the same shade. */
+      --mid: color-mix(in srgb, var(--wash), var(--goal-bg));
+      background: linear-gradient(to right, var(--mid), var(--goal-bg) var(--bend));
+      position: relative;
+      border-top-left-radius: var(--bend) 50%;
+    }
+    :scope:is([data-wide], [data-flow="single"]) .s-purpose::before {
+      content: "";
+      position: absolute;
+      inset: 50% 100% 0 auto;
+      width: var(--bend);
+      background: linear-gradient(to right, var(--wash), var(--mid));
+      mask: radial-gradient(
+        ellipse 100% 100% at top left,
+        transparent calc(100% - 1px),
+        black 100%
+      );
+    }
+  }
+  /* With multiple lines, join the active row to both readings as in Example. */
+  @container (width < 704px) {
+    :scope[data-flow="multi"]:not([data-wide]) :is(.s-literal, .s-purpose) {
+      box-shadow: inset 3px 0 var(--accent);
+    }
+  }
+  @container (min-width: 704px) {
+    :scope[data-flow="multi"]:not([data-wide]) {
+      --bridge: clamp(35px, 5.6cqi, 48px);
+      grid-template-columns: minmax(0, 51.5%) minmax(0, 1fr);
+      column-gap: var(--bridge);
+    }
+    :scope[data-flow="multi"]:not([data-wide]) .s-source {
+      padding-inline: 10px 0;
+    }
+    :scope[data-flow="multi"]:not([data-wide]) .s-source .lb-source-row {
+      column-gap: 10px;
+      padding-right: 4px;
+    }
+    :scope[data-flow="multi"]:not([data-wide]) .s-source .lb-source-row.active {
+      background: var(--wash);
+      box-shadow: inset 3px 0 var(--accent);
+      border-radius: 6px 0 0 6px;
+    }
+    /* Keep the controls and divider still while the text changes under hover. */
+    :scope[data-flow="multi"]:not([data-wide]) .s-meanings {
+      grid-template-rows: 3fr 2fr;
+    }
+    :scope[data-flow="multi"]:not([data-wide]) .s-literal p {
+      min-height: 3lh;
+    }
+    :scope[data-flow="multi"]:not([data-wide]) .x-flow {
+      display: block;
+      height: 100%;
+      width: calc(var(--bridge) + 2px);
+      top: 0;
+      position: absolute;
+      right: calc(100% - 1px);
+      pointer-events: none;
+    }
+    :scope[data-flow="multi"]:not([data-wide]) .lb-book-code {
+      font-size: clamp(15px, 2.1cqi, 17px);
+    }
+  }
+  /* Caption keeps the original code + goal spread and adds a full-width gloss. */
+  :scope[data-block="caption"] .s-meanings {
+    display: contents;
+  }
+  :scope[data-block="caption"] .s-literal {
+    grid-column: 1/-1;
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+    padding-block: 15px 17px;
+  }
+  :scope[data-block="caption"] .s-purpose {
+    grid-row: 2;
+    background: var(--wash);
+  }
+  @container (min-width: 680px) {
+    :scope[data-block="caption"] {
+      grid-template-columns: minmax(0, 56%) minmax(0, 1fr);
+    }
+    :scope[data-block="caption"] .s-purpose {
+      grid-column: 2;
+      grid-row: 1;
+      padding-block: 20px;
+    }
+    :scope[data-block="caption"] .lb-book-code {
+      font-size: clamp(15px, 2.27cqi, 18px);
+    }
+  }
+  /* Columns gives long code the full measure, with two aligned answers below. */
+  @container (min-width: 540px) {
+    :scope[data-block="columns"] .s-meanings {
+      grid-template-columns: minmax(0, 57%) minmax(0, 1fr);
+    }
+    :scope[data-block="columns"] .s-meanings section {
+      justify-content: flex-start;
+      padding-block: 17px 19px;
+    }
+  }
+  @container (width < 540px) {
+    .s-source {
+      padding: 10px 7px;
+    }
+    .s-source .lb-source-row {
+      grid-template-columns: 17px minmax(0, 1fr);
+      gap: 8px;
+      padding-right: 3px;
+    }
+    .s-source .lb-book-code {
+      --lb-source-row-height: 28px;
+    }
+    .s-purpose p {
+      font-size: 17px;
+    }
+    .s-literal,
+    .s-purpose {
+      padding-block: 12px 14px;
+    }
+    .s-line-picker button {
+      width: 30px;
+    }
+  }
+}

@@ -1,0 +1,945 @@
+/* Leave the rest of the book intact. Match the header used by Example and Quiz. */
+@scope (.lesson-book[data-study]:not([data-study=current]):has(.lb-read,.s-work)) {
+  :scope[data-study] {
+    --forest: var(--palette-console);
+    --mint: color-mix(in srgb, var(--palette-console) 7%, var(--paper));
+    --m-bg: var(--paper);
+    --m-soft: var(--wash);
+    --m-acc: var(--accent);
+    --rd-acc: var(--accent);
+    --pr-acc: var(--forest);
+    --gap: clamp(30px, 5vw, 70px);
+    --gutter: clamp(18px, 4vw, 42px);
+    --wide: 1080px;
+    padding-top: 60px;
+  }
+  :scope:has(.s-work) {
+    --m-acc: var(--forest);
+  }
+  :scope:is([data-theme="dark"] *) {
+    --forest: #a2d6c8;
+    --mint: #233632;
+  }
+  .lb-head {
+    height: 60px;
+    padding: 0 max(22px, calc((100% - 1120px) / 2));
+    background: var(--panel);
+  }
+  .lb-mode {
+    display: none;
+  }
+  .s-sample-nav button,
+  .s-sample-nav select {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent);
+    background: transparent;
+    font: 625 14px var(--bk-sans);
+    border: 0;
+    padding: 6px 0;
+    min-height: 40px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .s-sample-nav select {
+    width: 144px;
+    min-width: 0;
+  }
+  .s-sample-nav button:hover,
+  .s-sample-nav select:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .s-samples .lb-act {
+    scroll-margin-top: 60px;
+  }
+  .s-samples .s-lead .s-art {
+    width: 96px;
+    margin-top: 0;
+  }
+  .lb-crumb {
+    border: 0;
+    padding-left: 0;
+    font: 500 15px var(--bk-sans);
+  }
+  .lb-parts button {
+    width: clamp(78px, 8vw, 104px);
+    font: 550 14px var(--bk-sans);
+  }
+  .lb-parts button:hover,
+  .lb-mobile-part {
+    color: var(--m-acc);
+  }
+  .lb-read,
+  .s-work {
+    width: min(calc(100% - 2 * var(--gutter)), var(--wide));
+    margin: auto;
+    padding: clamp(32px, 5vh, 60px) 0 80px;
+    overflow-wrap: anywhere;
+  }
+  .lb-read {
+    max-width: 718px;
+    gap: 30px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .s-lead,
+  .s-task-head {
+    position: relative;
+  }
+  .s-kicker,
+  .s-count,
+  .lb-check .lb-label,
+  .s-index .lb-work-location .open-stack {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font: 650 14px/1.4 var(--bk-sans);
+    color: var(--m-acc);
+    letter-spacing: 0.01em;
+    text-transform: none;
+  }
+  .s-kicker span {
+    font-weight: 470;
+    color: var(--body);
+    border-left: 1px solid var(--line);
+    padding-left: 12px;
+  }
+  .s-kicker span::first-letter {
+    text-transform: uppercase;
+  }
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+  .s-lead h1,
+  .s-sheet h1 {
+    font: 610 clamp(32px, 3.25vw, 45px) / 1.13 var(--type-heading);
+    letter-spacing: -0.037em;
+    margin: 12px 0 0;
+  }
+  .s-lead p,
+  .s-explanation > p,
+  .s-task > p {
+    font: 425 19px/1.6 var(--type-body);
+    text-wrap: pretty;
+  }
+  .s-lead p {
+    margin-top: 18px;
+  }
+  .s-lead strong,
+  .s-explanation strong {
+    color: var(--text);
+    font-weight: 620;
+  }
+  .lb-act {
+    gap: 16px;
+    padding-top: 25px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .s-act-head h2 {
+    font-size: clamp(24px, 2.25vw, 31px);
+    font-weight: 610;
+    letter-spacing: -0.025em;
+    margin-top: 6px;
+  }
+  .s-explanation > p code {
+    font-size: 0.97em;
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+  .s-explanation > p .lb-token-call {
+    color: var(--tok-call);
+  }
+  .s-note code {
+    white-space: pre-wrap;
+  }
+  .s-explanation {
+    min-width: 0;
+  }
+  .s-pair,
+  .s-task > .lb-code {
+    margin-top: 22px;
+  }
+  .lb-book-code {
+    background: var(--paper);
+    font-size: 18px;
+    border-radius: 9px;
+    padding: 13px 14px;
+  }
+  .lb-source-row {
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 14px;
+    padding: 0;
+  }
+  .s-pair > .lb-book-code {
+    border-radius: 10px 10px 0 0;
+  }
+  .s-note {
+    display: block;
+    background: var(--wash);
+    padding: 15px 20px;
+    border-radius: 0 0 10px 10px;
+    color: var(--accent);
+  }
+  .s-note h3,
+  .s-list h3,
+  label.s-note {
+    font: 670 15px/1.4 var(--type-body);
+    letter-spacing: 0;
+  }
+  .s-note p {
+    font-size: 16px;
+    line-height: 1.45;
+    margin-top: 4px;
+  }
+  .s-list h3 {
+    color: var(--forest);
+  }
+  .lb-check {
+    margin-top: 12px;
+    padding: 20px 0;
+    gap: 10px;
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+  }
+  .lb-check .lb-label::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border: 2px solid;
+    border-radius: 50%;
+  }
+  .lb-check .lb-q {
+    gap: 14px;
+  }
+  .lb-check .lb-q h2 {
+    font: 600 21px/1.35 var(--bk-sans);
+  }
+  .lb-options {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .lb-option {
+    border-width: 1px;
+    min-height: 50px;
+    font-size: 16px !important;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: var(--panel);
+  }
+  .lb-option:not(:disabled):hover {
+    border-color: var(--accent);
+  }
+  .lb-option.correct {
+    background: var(--mint);
+    border-color: var(--forest);
+  }
+  .lb-option.wrong {
+    background: var(--wash);
+    border-color: var(--accent);
+  }
+  .lb-callout {
+    border: none;
+    padding: 0;
+    background: none;
+    font-size: 15px;
+  }
+  .lb-btn {
+    font: 600 15px var(--type-body) !important;
+  }
+  .s-work {
+    display: grid;
+    grid-template-columns: 274px minmax(0, 1fr);
+    gap: var(--gap);
+    align-items: start;
+  }
+  .s-index .s-kicker {
+    font-size: 16px;
+    margin-bottom: 18px;
+  }
+  .s-menu {
+    display: grid;
+    gap: 4px;
+    margin-inline: -10px;
+  }
+  .s-index select,
+  .s-where {
+    display: none;
+  }
+  .s-menu button {
+    font: 520 16px/1.4 var(--type-body);
+    text-align: left;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    border: 0;
+    background: none;
+    border-radius: 8px;
+    min-height: 48px;
+    padding: 14px 12px;
+  }
+  .s-menu button:hover {
+    background: var(--bg);
+  }
+  .s-menu button b {
+    color: var(--mute);
+    font: 400 15px/1 var(--bk-mono);
+  }
+  .s-menu button[aria-current] {
+    color: var(--forest);
+    background: var(--mint);
+    font-weight: 680;
+    box-shadow: inset 3px 0 var(--forest);
+  }
+  .s-menu button[aria-current] b {
+    color: inherit;
+    font-weight: 700;
+  }
+  .s-index .lb-work-location,
+  .s-where {
+    font: 430 15px/1.55 var(--type-body);
+    color: var(--body);
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+    margin-top: 22px;
+  }
+  .s-index .lb-work-location .open-stack {
+    background: none;
+    color: var(--forest);
+    padding: 0;
+    justify-content: start;
+    margin: 3px 0 0;
+  }
+  .s-index .open-stack:hover {
+    text-decoration: underline;
+  }
+  .s-index .open-stack svg {
+    flex-shrink: 0;
+  }
+  .s-sheet,
+  .s-index,
+  .s-task {
+    min-width: 0;
+  }
+  .s-sheet .s-task-head {
+    display: flow-root;
+  }
+  .s-task-head .s-where {
+    font-size: 14px;
+    padding-top: 8px;
+    border: none;
+    margin: 0;
+    color: var(--body);
+  }
+  :scope:is([data-study="handoff"], [data-study="margin"]) .lb-work-location > span {
+    display: none;
+  }
+  .lb-check .lb-q h2 {
+    text-wrap: pretty;
+  }
+  .s-sheet h1 {
+    font: 640 clamp(30px, 3.1vw, 42px) / 1.15 var(--type-body);
+    letter-spacing: -0.032em;
+  }
+  .s-sheet h1:focus {
+    outline: none;
+  }
+  .s-sheet .lb-exdoc {
+    display: block;
+    max-width: none;
+    padding: 0;
+    margin-top: 16px;
+  }
+  .s-task {
+    margin-bottom: 24px;
+  }
+  .s-task .lb-book-code {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    padding: 16px;
+  }
+  .s-list {
+    margin-top: 23px;
+  }
+  .s-list ol {
+    padding: 0 0 0 24px;
+    margin-top: 9px;
+  }
+  .s-list li {
+    color: var(--body);
+    font: 440 17px/1.6 var(--type-body);
+    padding-left: 5px;
+    margin-top: 5px;
+  }
+  .s-list li::marker {
+    font: 700 15px var(--bk-mono);
+    color: var(--forest);
+  }
+  .s-sheet details {
+    padding: 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+  }
+  .s-sheet details:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .s-sheet details[open] {
+    padding-bottom: 20px;
+  }
+  .s-sheet details h3 {
+    font-size: 19px;
+  }
+  .s-sheet details p {
+    font-size: 16px;
+    margin-top: 12px;
+  }
+  .s-sheet summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font: 575 16px var(--bk-sans);
+    min-height: 54px;
+    color: var(--forest);
+  }
+  .s-sheet summary::-webkit-details-marker {
+    display: none;
+  }
+  .s-sheet summary::after {
+    content: "+";
+    margin-left: auto;
+    font: 400 23px var(--type-body);
+  }
+  .s-sheet details[open] > summary::after {
+    content: "−";
+  }
+  .s-sheet summary:hover,
+  .s-paging :is(button, a):hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .s-paging {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .s-paging button,
+  .s-paging a {
+    font: 600 15px var(--bk-sans);
+    border: 0;
+    background: none;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--forest);
+  }
+  .s-paging :last-child {
+    background: var(--palette-accent);
+    color: var(--on-accent);
+    padding: 10px 16px;
+    border-radius: 9px;
+  }
+
+  /* A. A warm, bound reading page gives way to a white exercise sheet. */
+  :scope:is([data-study="book"], [data-study="combined"]):has(.lb-read) {
+    --m-bg: var(--panel2);
+  }
+  :scope:is([data-study="book"], [data-study="combined"]) .s-lead {
+    display: flow-root;
+  }
+  .s-art {
+    width: clamp(104px, 11vw, 146px);
+    color: var(--accent);
+    float: right;
+    margin: 6px 0 6px 20px;
+  }
+  .s-task-head .s-art {
+    width: 100px;
+    color: var(--forest);
+    margin-top: -4px;
+  }
+  :scope:is([data-study="book"], [data-study="combined"]) .s-lead h1 {
+    font-size: clamp(31px, 3vw, 41px);
+  }
+  :scope:is([data-study="book"], [data-study="combined"]) .s-lead p {
+    clear: both;
+    font-size: 18px;
+  }
+  :scope:is([data-study="book"], [data-study="combined"]) .s-explanation > p {
+    font: 405 19px/1.73 var(--type-heading);
+  }
+  :scope:is([data-study="book"], [data-study="combined"]) .s-act-head {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+  }
+  :scope:is([data-study="book"], [data-study="combined"]) .s-act-head h2 {
+    margin: 0;
+  }
+  :scope:is([data-study="book"], [data-study="combined"]) .s-count {
+    white-space: nowrap;
+    color: var(--accent);
+    font: 600 15px var(--type-heading);
+    border-right: 1px solid var(--lime-55);
+    padding-right: 18px;
+  }
+  :scope[data-study="book"] .s-note {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+  :scope[data-study="book"] .s-note p {
+    margin: 0;
+  }
+  :scope:is([data-study="book"], [data-study="combined"]) .s-list li {
+    border-bottom: 1px solid var(--line);
+    padding-block: 5px;
+    margin: 0;
+  }
+  :scope:is([data-study="book"], [data-study="combined"]) .s-list li:last-child {
+    border-bottom: 0;
+  }
+  :scope:is([data-study="book"], [data-study="combined"]) .s-task > p {
+    clear: both;
+  }
+
+  /* B. Read the margin for the explanation, then use it for your own checks. */
+  :scope[data-study="margin"] .lb-read {
+    max-width: var(--wide);
+  }
+  :scope[data-study="margin"] .lb-read,
+  :scope[data-study="margin"] .lb-act,
+  :scope[data-study="margin"] .s-task {
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 29%);
+    column-gap: var(--gap);
+    display: grid;
+  }
+  :scope[data-study="margin"] .lb-read > *,
+  :scope[data-study="margin"] .lb-act > *,
+  :scope[data-study="margin"] .s-task > * {
+    grid-column: 1;
+  }
+  :scope[data-study="margin"] .lb-act,
+  :scope[data-study="margin"] .s-explanation,
+  :scope[data-study="margin"] .s-lead {
+    grid-column: 1/-1;
+  }
+  :scope[data-study="margin"] .s-lead,
+  :scope[data-study="margin"] .s-explanation,
+  :scope[data-study="margin"] .s-pair {
+    display: grid;
+    grid-template-columns: subgrid;
+  }
+  :scope[data-study="margin"] .s-lead .s-kicker,
+  :scope[data-study="margin"] .s-lead h1,
+  :scope[data-study="margin"] .s-explanation > p {
+    grid-column: 1;
+  }
+  :scope[data-study="margin"] .s-lead p,
+  :scope[data-study="margin"] .s-note,
+  :scope[data-study="margin"] .s-task .s-list {
+    grid-column: 2;
+    grid-row: 1/3;
+    align-self: center;
+    font: 460 17px/1.58 var(--type-body);
+    margin: 0;
+    padding: 4px 0 4px 24px;
+    border-left: 2px solid var(--lime-55);
+    border-radius: 0;
+    background: none;
+  }
+  :scope[data-study="margin"] .s-pair {
+    grid-column: 1/-1;
+    align-items: center;
+  }
+  :scope[data-study="margin"] .s-pair .lb-book-code {
+    border: 0;
+    border-radius: 8px;
+    background: var(--wash);
+  }
+  :scope[data-study="margin"] .s-note {
+    grid-row: 1;
+    position: relative;
+    border-left: 0;
+    padding-left: 0;
+  }
+  :scope[data-study="margin"] .s-note::before {
+    content: "";
+    width: calc(var(--gap) - 23px);
+    height: 1px;
+    background: var(--lime-55);
+    position: absolute;
+    right: calc(100% + 14px);
+    top: 50%;
+  }
+  :scope[data-study="margin"] .s-task .s-list {
+    align-self: start;
+    border-left-color: var(--forest);
+  }
+  :scope[data-study="margin"] .s-list ol {
+    padding: 0;
+    list-style: none;
+  }
+  :scope[data-study="margin"] .s-list li {
+    padding: 0;
+    font-size: 16px;
+    line-height: 1.45;
+    margin: 0;
+  }
+  :scope[data-study="margin"] .s-list label {
+    display: flex;
+    gap: 11px;
+    align-items: baseline;
+    padding: 8px 0;
+    cursor: pointer;
+  }
+  :scope[data-study="margin"] .s-list input {
+    accent-color: var(--forest);
+    width: 17px;
+    height: 17px;
+    flex: none;
+    align-self: flex-start;
+    margin-top: 3px;
+  }
+  :scope[data-study="margin"] .s-task-head,
+  :scope[data-study="margin"] .s-sheet details,
+  :scope[data-study="margin"] .s-paging {
+    width: calc(71% - var(--gap));
+  }
+  :scope[data-study="margin"] .s-sheet h1 {
+    font-family: var(--type-heading);
+    font-weight: 620;
+    letter-spacing: -0.035em;
+  }
+
+  /* C. Keep the code still and give its companion space to the student. */
+  :scope[data-study="handoff"] .lb-read,
+  :scope[data-study="handoff"] .s-work {
+    max-width: 940px;
+  }
+  :scope[data-study="handoff"] .s-lead,
+  :scope[data-study="handoff"] .s-explanation > p,
+  :scope[data-study="handoff"] .s-task > p {
+    max-width: 740px;
+  }
+  :scope:is([data-study="handoff"], [data-study="combined"]) .s-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--paper);
+    border: 1px solid var(--line);
+  }
+  :scope:is([data-study="handoff"], [data-study="combined"]) .s-pair .lb-book-code {
+    border-radius: 0;
+    border: 0;
+    background: none;
+    padding: 22px 16px;
+    align-self: center;
+  }
+  :scope:is([data-study="handoff"], [data-study="combined"]) .s-note {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 0;
+    padding: 22px;
+  }
+  :scope:is([data-study="handoff"], [data-study="combined"]) label.s-note {
+    color: var(--forest);
+    background: var(--mint);
+  }
+  :scope:is([data-study="handoff"], [data-study="combined"]) label.s-note:only-child {
+    grid-column: 1/-1;
+  }
+  .s-note textarea {
+    width: 100%;
+    border: none;
+    outline-offset: 4px;
+    background: repeating-linear-gradient(
+      transparent 0 28px,
+      color-mix(in srgb, var(--forest) 22%, transparent) 28px 29px
+    );
+    color: var(--text);
+    font: 17px/29px var(--bk-mono);
+    resize: vertical;
+    min-height: 87px;
+    padding: 0;
+  }
+  .s-note textarea::placeholder {
+    color: var(--body);
+    opacity: 0.8;
+  }
+
+  /* The same spread appears in the reading column and beside the workbook index.
+     Reflow from the available space beside the code, independent of viewport width. */
+  :scope[data-study="combined"] {
+    --wide: 1120px;
+    --gap: clamp(32px, 4.5vw, 58px);
+  }
+  :scope[data-study="combined"] .lb-read {
+    max-width: 788px;
+  }
+  :scope[data-study="combined"] .s-explanation > p,
+  :scope[data-study="combined"] .s-lead p {
+    max-width: 718px;
+  }
+  :scope[data-study="combined"] :is(.s-task, .s-explanation) {
+    container-type: inline-size;
+  }
+  :scope[data-study="combined"] .s-pair {
+    grid-template-columns: minmax(0, 56%) minmax(0, 1fr);
+    border-radius: 10px;
+  }
+  :scope[data-study="combined"] .s-pair .lb-book-code {
+    padding: 16px 12px;
+    font-size: clamp(16px, 2.33cqi, 18px);
+  }
+  :scope[data-study="combined"] .s-pair .s-note {
+    padding: 18px 20px;
+    min-width: 0;
+  }
+  :scope[data-study="combined"] :is(.s-note h3, .s-note-title) {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+  }
+  .s-note-title small {
+    font: 450 13px var(--type-body);
+    color: var(--body);
+    margin-left: auto;
+  }
+  :scope[data-study="combined"] .s-note p {
+    margin-top: 0;
+  }
+  :scope[data-study="combined"] .s-note textarea::placeholder {
+    font: 430 15px/29px var(--type-body);
+    color: var(--body);
+    opacity: 0.85;
+  }
+  :scope[data-study="combined"] label.s-note:focus-within {
+    box-shadow: inset 0 0 0 2px var(--forest);
+  }
+  :scope[data-study="combined"] .s-note textarea:focus-visible {
+    outline: none;
+  }
+  @container (width < 694px) {
+    :scope[data-study="combined"] .s-pair {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    :scope[data-study="combined"] .s-pair .s-note {
+      padding: 14px 16px;
+    }
+  }
+
+  /* Compact navigation for Margins and Handoff. All options share the phone picker. */
+  :scope:is([data-study="handoff"], [data-study="margin"]) .s-work {
+    display: block;
+    padding-top: 22px;
+  }
+  :scope:is([data-study="handoff"], [data-study="margin"]) .s-index {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 26px;
+  }
+  :scope:is([data-study="handoff"], [data-study="margin"]) .s-index .s-kicker {
+    margin: 0;
+  }
+  :scope:is([data-study="handoff"], [data-study="margin"]) .s-menu {
+    display: flex;
+    gap: 4px;
+    margin: 0;
+  }
+  :scope:is([data-study="handoff"], [data-study="margin"]) .s-menu button {
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    min-width: 42px;
+    min-height: 42px;
+    box-shadow: none;
+  }
+  :scope:is([data-study="handoff"], [data-study="margin"]) .s-menu button[aria-current] {
+    background: var(--forest);
+    color: var(--paper);
+  }
+  :scope:is([data-study="handoff"], [data-study="margin"]) .s-menu button span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  :scope:is([data-study="handoff"], [data-study="margin"]) .s-index .lb-work-location {
+    font-size: 0;
+    border: none;
+    padding: 0;
+    margin: 0 0 0 auto;
+  }
+  :scope:is([data-study="handoff"], [data-study="margin"]) .s-index .open-stack {
+    margin: 0;
+  }
+  :scope:is([data-study="handoff"], [data-study="margin"]) .s-where {
+    display: block;
+  }
+  @media (max-width: 890px) {
+    :scope[data-study="margin"] :is(.lb-read, .lb-act, .s-lead, .s-explanation, .s-pair, .s-task) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    :scope[data-study="margin"] :is(.s-lead p, .s-note, .s-task .s-list) {
+      grid-column: 1;
+      grid-row: auto;
+      margin-top: 16px;
+      border-left: 2px solid var(--lime-55);
+      padding-left: 18px;
+    }
+    :scope[data-study="margin"] .s-note::before {
+      display: none;
+    }
+    :scope[data-study="margin"] :is(.s-task-head, .s-sheet details, .s-paging) {
+      width: auto;
+    }
+    :scope[data-study="handoff"] .s-pair {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    :scope .s-work {
+      display: block;
+      padding-top: 16px;
+    }
+    :scope[data-study] .s-index {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    :scope[data-study] .s-index .s-kicker {
+      margin: 0;
+    }
+    :scope[data-study] .s-menu {
+      display: none;
+    }
+    .s-index select {
+      display: block;
+      max-width: 100%;
+      min-width: 0;
+      flex: 1;
+      background: var(--paper);
+      color: var(--text);
+      border: 1px solid var(--line);
+      font: 540 15px var(--type-body);
+      padding: 8px;
+      border-radius: 7px;
+      min-height: 44px;
+    }
+    .s-index .lb-work-location {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      font-size: 0;
+    }
+    .s-where {
+      display: block;
+    }
+    .lb-work-location > span {
+      display: none;
+    }
+  }
+  @media (max-width: 760px) {
+    :scope[data-study] {
+      padding-top: 52px;
+    }
+    .lb-crumb-copy > span {
+      max-width: 100%;
+    }
+    .lb-head {
+      height: 52px;
+      padding: 0 12px;
+    }
+    .lb-read {
+      gap: 22px;
+    }
+    .lb-act {
+      gap: 13px;
+    }
+    .s-art,
+    .s-task-head .s-art {
+      width: 78px;
+      margin: 0 0 2px 8px;
+    }
+    .s-lead p,
+    .s-explanation > p,
+    .s-task > p,
+    :scope:is([data-study="book"], [data-study="combined"]) .s-explanation > p {
+      font-size: 17px;
+    }
+    .s-kicker,
+    .s-kicker span {
+      font-size: 13px;
+    }
+    :scope:is([data-study="book"], [data-study="combined"]) .s-act-head {
+      display: block;
+    }
+    :scope:is([data-study="book"], [data-study="combined"]) .s-act-head h2 {
+      margin-top: 7px;
+    }
+    :scope:is([data-study="book"], [data-study="combined"]) .s-count {
+      border: none;
+    }
+    .s-sheet .lb-book-code,
+    .lb-book-code,
+    :scope:is([data-study="handoff"], [data-study="combined"]) .s-pair .lb-book-code {
+      font-size: 15px;
+      padding: 12px 8px;
+      --lb-source-row-height: 26px;
+    }
+    .lb-source-row {
+      grid-template-columns: 14px minmax(0, 1fr);
+      gap: 9px;
+    }
+    .s-index .lb-work-location .open-stack {
+      font-size: 0;
+      gap: 0;
+      min-width: 40px;
+      justify-content: center;
+    }
+    .s-index .lb-work-location .open-stack svg {
+      width: 22px;
+      height: 22px;
+    }
+    .s-index .s-kicker {
+      display: none;
+    }
+    .s-paging :is(a, button) {
+      font-size: 14px;
+    }
+    .s-paging :last-child {
+      padding-inline: 12px;
+    }
+    .s-task-head .s-kicker {
+      flex-wrap: wrap;
+      row-gap: 4px;
+    }
+    .s-task-head .s-art {
+      width: 62px;
+    }
+    .s-task-head h1 {
+      font-size: clamp(25px, 6.8vw, 30px);
+    }
+    .s-list li {
+      font-size: 16px;
+    }
+  }
+}
