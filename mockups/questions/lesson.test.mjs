@@ -3,6 +3,7 @@ import { test } from "node:test"
 import { fileURLToPath } from "node:url"
 import { runInNewContext } from "node:vm"
 import { buildSync } from "esbuild"
+import { JSDOM } from "jsdom"
 import * as React from "preact/compat"
 import render from "preact-render-to-string"
 import { bank, formats } from "./bank.mjs"
@@ -89,9 +90,11 @@ test("edits invalidate saved feedback before the new prompt appears", () => {
 
 test("each order step owns one row, separate from the response wrapper", () => {
   const q = bank.pre.at(-1)
-  const html = page(q, "pre", {})
-  assert.equal(html.match(/class="q-order"/g)?.length, q.parts[0].words.length)
-  assert.match(html, /class="q-part" data-kind="order"/)
+  const fragment = JSDOM.fragment(page(q, "pre", {}))
+  const wrapper = fragment.querySelector('.q-part[data-kind="order"]')
+  assert.ok(wrapper)
+  assert.ok(!wrapper.classList.contains("q-order"))
+  assert.equal(wrapper.querySelectorAll(".q-order").length, q.parts[0].words.length)
 })
 
 test("author keys reveal masks and edit controls only in Edit mode", () => {

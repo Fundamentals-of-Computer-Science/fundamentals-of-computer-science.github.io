@@ -149,7 +149,7 @@ test("course review opens every proposed lesson and keeps alternative teaching o
     }
     assert.deepEqual(path("WHILE"), path("CALL"))
     assert.deepEqual(path("USE"), path("BUILD"))
-    assert.ok(path("CLASS").includes("ALIAS"))
+    assert.ok(path("CLASS").includes("ARR"))
     assert.ok(!path("CLASS").includes("VISIT"))
     assert.ok(!path("COUNT").includes("REAL"))
     assert.ok(!path("ARR").includes("RECUR"))
@@ -245,11 +245,11 @@ test("graph preserves every hard prerequisite when simplified and can restore di
       new Set(nodes()),
       new Set([...needs.get("CLASS"), ...ids.filter((k) => needs.get(k).has("CLASS"))]),
     )
-    await open('.net-card[data-node="ALIAS"]')
+    await open('.net-card[data-node="ARR"]')
     await open(".net-card[data-id]")
-    assert.equal(get("#pick").value, "ALIAS")
+    assert.equal(get("#pick").value, "ARR")
     await open('nav [data-page="graph"]')
-    assert.equal(w.location.hash, "#graph-ALIAS-near")
+    assert.equal(w.location.hash, "#graph-ARR-near")
     await open('[data-chapter="1"]')
     assert.deepEqual(
       nodes(),
