@@ -1,0 +1,197 @@
+{
+  "roles": [
+    [
+      "repeat",
+      "Repeat",
+      "Do the same step many times"
+    ],
+    [
+      "choose",
+      "Choose",
+      "Take one path or another depending on a value"
+    ],
+    [
+      "many",
+      "Many values",
+      "Keep a sequence of values: an array, a list or a string"
+    ],
+    [
+      "digits",
+      "Digits",
+      "Take a number apart into digits, or build one from them"
+    ],
+    [
+      "console",
+      "Console input and output",
+      "Read what the user types, or print to the screen"
+    ],
+    [
+      "objects",
+      "Objects",
+      "Define a type with its own fields and methods"
+    ],
+    [
+      "behavior",
+      "Behavior",
+      "Pass a computation around as a value"
+    ]
+  ],
+  "tools": [
+    [
+      "if",
+      "if / else",
+      [
+        "choose"
+      ],
+      "The usual way to choose"
+    ],
+    [
+      "switch",
+      "switch",
+      [
+        "choose"
+      ],
+      "One case per value, or a switch expression"
+    ],
+    [
+      "ternary",
+      "?:",
+      [
+        "choose"
+      ],
+      "Chooses between two values inside an expression"
+    ],
+    [
+      "logic",
+      "&& and ||",
+      [
+        "choose"
+      ],
+      "Short-circuiting skips the right side, so a condition can guard a step"
+    ],
+    [
+      "for",
+      "for",
+      [
+        "repeat",
+        "choose"
+      ],
+      "A loop that runs at most once acts as an if"
+    ],
+    [
+      "while",
+      "while",
+      [
+        "repeat",
+        "choose"
+      ],
+      "`while (c) { ...; break; }` acts as an if"
+    ],
+    [
+      "dowhile",
+      "do-while",
+      [
+        "repeat"
+      ],
+      "Runs the body before the first check"
+    ],
+    [
+      "foreach",
+      "foreach",
+      [
+        "repeat"
+      ],
+      "Walks every value, with no index"
+    ],
+    [
+      "recursion",
+      "Recursion",
+      [
+        "repeat"
+      ],
+      "A method that calls itself; its base case still needs a way to choose"
+    ],
+    [
+      "map",
+      "Map",
+      [
+        "repeat"
+      ],
+      "One result per value"
+    ],
+    [
+      "filter",
+      "Filter",
+      [
+        "repeat",
+        "choose"
+      ],
+      "Keeps the values that pass a test"
+    ],
+    [
+      "fold",
+      "Fold",
+      [
+        "repeat"
+      ],
+      "Combines every value into one result"
+    ],
+    [
+      "lambda",
+      "Lambdas",
+      [
+        "behavior"
+      ],
+      "A function written where it's used"
+    ],
+    [
+      "array",
+      "Arrays",
+      [
+        "many"
+      ],
+      "Fixed size, indexed"
+    ],
+    [
+      "list",
+      "Linked lists",
+      [
+        "many"
+      ],
+      "Nodes walked from the head"
+    ],
+    [
+      "string",
+      "Strings",
+      [
+        "many",
+        "digits"
+      ],
+      "`n.ToString()` turns a number into its digits as characters"
+    ],
+    [
+      "divmod",
+      "% and /",
+      [
+        "digits"
+      ],
+      "`n % 10` is the last digit, and `n / 10` drops it"
+    ],
+    [
+      "console",
+      "Console input and output",
+      [
+        "console"
+      ],
+      "`Console.ReadLine` and `Console.WriteLine`"
+    ],
+    [
+      "class",
+      "Classes and structs",
+      [
+        "objects"
+      ],
+      "Fields, constructors, properties and methods"
+    ]
+  ]
+}

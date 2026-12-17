@@ -1,5 +1,7 @@
-const standaloneBetaRoot = "/beta/Funcs"
+const standaloneBetaRoots = ["/beta/Funcs", "/beta/practice"]
 
 export function requiresFullDocumentNavigation(url: URL): boolean {
-  return url.pathname === standaloneBetaRoot || url.pathname.startsWith(`${standaloneBetaRoot}/`)
+  return standaloneBetaRoots.some(
+    (root) => url.pathname === root || url.pathname.startsWith(`${root}/`),
+  )
 }

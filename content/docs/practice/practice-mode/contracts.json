@@ -1,0 +1,1698 @@
+{
+  "1.0-A": {
+    "constraints": {
+      "requireAny": [
+        [
+          "logic"
+        ]
+      ],
+      "inspect": "the body is a single `return` statement that uses only `&&`, `||` and `!`, with no `if`.",
+      "forbid": [
+        "if"
+      ]
+    }
+  },
+  "1.0-C": {
+    "checks": [
+      {
+        "input": "CanRent(30, false, true)",
+        "expected": "false"
+      }
+    ]
+  },
+  "1.2a-A": {
+    "checks": [
+      {
+        "input": "TicketPrice(12)",
+        "expected": "8"
+      },
+      {
+        "input": "TicketPrice(64)",
+        "expected": "15"
+      }
+    ]
+  },
+  "1.2a-B": {
+    "checks": [
+      {
+        "input": "ShippingCost(1)",
+        "expected": "5"
+      }
+    ]
+  },
+  "1.2b-B": {
+    "checks": [
+      {
+        "input": "Winner(\"paper\", \"rock\")",
+        "expected": "\"A\""
+      }
+    ]
+  },
+  "1.2b-C": {
+    "checks": [
+      {
+        "input": "Quadrant(3, -4)",
+        "expected": "4"
+      },
+      {
+        "input": "Quadrant(2, 0)",
+        "expected": "0"
+      }
+    ]
+  },
+  "1.3a-B": {
+    "checks": [
+      {
+        "input": "SumOddsBetween(-3, 1)",
+        "expected": "-3"
+      }
+    ]
+  },
+  "1.3b-A": {
+    "checks": [
+      {
+        "input": "IsPrime(0)",
+        "expected": "false"
+      },
+      {
+        "input": "IsPrime(-7)",
+        "expected": "false"
+      }
+    ]
+  },
+  "1.4a-C": {
+    "requires": [
+      "1.4a-B"
+    ],
+    "constraints": {
+      "structure": "use `ReverseNumber`."
+    }
+  },
+  "1.6-A": {
+    "constraints": {
+      "requireAny": [
+        [
+          "recursion"
+        ]
+      ],
+      "inspect": "use recursion."
+    }
+  },
+  "1.6-B": {
+    "constraints": {
+      "requireAny": [
+        [
+          "recursion"
+        ]
+      ],
+      "inspect": "use recursion."
+    }
+  },
+  "1.6-C": {
+    "constraints": {
+      "requireAny": [
+        [
+          "recursion"
+        ]
+      ],
+      "inspect": "use recursion."
+    }
+  },
+  "K1": {
+    "requires": [
+      "1.2a-A"
+    ],
+    "constraints": {
+      "structure": "use `TicketPrice`."
+    }
+  },
+  "K3": {
+    "requires": [
+      "1.3b-A"
+    ],
+    "constraints": {
+      "structure": "use `IsPrime`."
+    }
+  },
+  "K4": {
+    "requires": [
+      "1.3b-A"
+    ],
+    "constraints": {
+      "structure": "use `IsPrime`."
+    }
+  },
+  "K5": {
+    "constraints": {
+      "structure": "put the digit sum in a helper method `DigitSum` that takes an integer and returns an integer."
+    }
+  },
+  "2.1-A": {
+    "checks": [
+      {
+        "input": "{0, 0}",
+        "expected": "0"
+      },
+      {
+        "input": "{9}",
+        "expected": "9"
+      }
+    ]
+  },
+  "2.1-B": {
+    "checks": [
+      {
+        "input": "{0}",
+        "expected": "1"
+      },
+      {
+        "input": "{59, 59}",
+        "expected": "2"
+      }
+    ]
+  },
+  "2.1-C": {
+    "checks": [
+      {
+        "input": "{7}",
+        "expected": "7"
+      }
+    ]
+  },
+  "2.2-A": {
+    "checks": [
+      {
+        "input": "{0, -1, 0}",
+        "expected": "-1"
+      }
+    ]
+  },
+  "2.2-B": {
+    "checks": [
+      {
+        "input": "{-5, -2}",
+        "expected": "1"
+      }
+    ]
+  },
+  "2.2-C": {
+    "checks": [
+      {
+        "input": "{3, 9}, 6",
+        "expected": "3"
+      }
+    ]
+  },
+  "2.3-A": {
+    "checks": [
+      {
+        "input": "{-1}",
+        "expected": "true"
+      }
+    ]
+  },
+  "2.3-B": {
+    "checks": [
+      {
+        "input": "{9, 3}, 3, 9",
+        "expected": "true"
+      }
+    ]
+  },
+  "2.3-C": {
+    "checks": [
+      {
+        "input": "{-6}, 3",
+        "expected": "false"
+      }
+    ]
+  },
+  "2.4-A": {
+    "checks": [
+      {
+        "input": "{4, 8}, 4",
+        "expected": "0"
+      }
+    ]
+  },
+  "2.4-B": {
+    "checks": [
+      {
+        "input": "{4}, 4",
+        "expected": "-1"
+      },
+      {
+        "input": "{}, 4",
+        "expected": "-1"
+      }
+    ]
+  },
+  "2.4-C": {
+    "checks": [
+      {
+        "input": "{1, 2, 3, 1}",
+        "expected": "3"
+      }
+    ]
+  },
+  "2.5-B": {
+    "checks": [
+      {
+        "input": "{}",
+        "expected": "0"
+      }
+    ]
+  },
+  "2.5-C": {
+    "checks": [
+      {
+        "input": "{9}",
+        "expected": "false"
+      }
+    ]
+  },
+  "2.6-B": {
+    "checks": [
+      {
+        "input": "{5, 5, 5}",
+        "expected": "3"
+      }
+    ]
+  },
+  "2.7-B": {
+    "checks": [
+      {
+        "input": "{0, 0}",
+        "expected": "0"
+      }
+    ]
+  },
+  "C3": {
+    "requires": [
+      "2.6-C"
+    ]
+  },
+  "C6": {
+    "requires": [
+      "C1"
+    ],
+    "constraints": {
+      "requireAny": [
+        [
+          "fold"
+        ],
+        [
+          "filter"
+        ]
+      ],
+      "forbid": [
+        "for",
+        "while",
+        "dowhile",
+        "foreach"
+      ],
+      "inspect": "Use Fold, Filter and Count."
+    }
+  },
+  "3.1-B": {
+    "checks": [
+      {
+        "input": "{-7, 7}",
+        "expected": "{7, 7}",
+        "effect": "The input stays {-7, 7}."
+      }
+    ]
+  },
+  "3.1-C": {
+    "constraints": {
+      "structure": "put the rule for one value in a helper method `Clamp` that takes three integers and returns an integer."
+    }
+  },
+  "4.1-C": {
+    "checks": [
+      {
+        "input": "Without({}, 2)",
+        "expected": "{}"
+      }
+    ]
+  },
+  "4.2-C": {
+    "requires": [
+      "4.2-B"
+    ],
+    "constraints": {
+      "structure": "use `Slice`."
+    }
+  },
+  "4.5-B": {
+    "checks": [
+      {
+        "input": "PrimesUpTo(0)",
+        "expected": "{}"
+      },
+      {
+        "input": "PrimesUpTo(-3)",
+        "expected": "{}"
+      }
+    ],
+    "constraints": {
+      "structure": "test each number with a helper method `IsPrime` that takes an integer and returns true or false."
+    }
+  },
+  "5.2-A": {
+    "checks": [
+      {
+        "input": "{-3, -2}",
+        "expected": "{-2, -3}",
+        "effect": "The input stays {-3, -2}."
+      }
+    ]
+  },
+  "5.3-A": {
+    "constraints": {
+      "requireAny": [],
+      "inspect": "use selection sort.",
+      "algorithm": "selection sort"
+    }
+  },
+  "5.3-B": {
+    "constraints": {
+      "requireAny": [],
+      "inspect": "use insertion sort.",
+      "algorithm": "insertion sort"
+    }
+  },
+  "5.5-C": {
+    "checks": [
+      {
+        "input": "{1, 2, 0}, 2, 9",
+        "expected": "3",
+        "effect": "The array now holds {1, 2, 9}."
+      }
+    ]
+  },
+  "N6": {
+    "checks": [
+      {
+        "input": "{}",
+        "expected": "void",
+        "effect": "The array stays empty."
+      }
+    ]
+  },
+  "6.1-B": {
+    "checks": [
+      {
+        "inspect": "the inputs are unchanged after the call"
+      }
+    ]
+  },
+  "6.2-C": {
+    "constraints": {
+      "requireAny": [],
+      "inspect": "make one pass over each array, with no nested loops."
+    }
+  },
+  "6.3-A": {
+    "constraints": {
+      "structure": "use a helper method `Contains` that takes an array of integers and an integer and returns true or false."
+    }
+  },
+  "6.3-B": {
+    "requires": [
+      "6.3-A"
+    ],
+    "constraints": {
+      "structure": "use `Contains`."
+    }
+  },
+  "6.3-C": {
+    "requires": [
+      "6.3-A"
+    ],
+    "constraints": {
+      "structure": "use `Contains`."
+    }
+  },
+  "7.3-C": {
+    "checks": [
+      {
+        "input": "{-1, 0}",
+        "expected": "false",
+        "effect": "The input stays {-1, 0}."
+      }
+    ]
+  },
+  "10.1-C": {
+    "requires": [
+      "1.2a-C"
+    ],
+    "constraints": {
+      "structure": "use `IsLeapYear`."
+    }
+  },
+  "10.2-C": {
+    "checks": [
+      {
+        "inspect": "after ApplyMove(q, new Move(\"E\", 1)), q is unchanged"
+      }
+    ]
+  },
+  "10.3-B": {
+    "requires": [
+      "10.1-A"
+    ],
+    "constraints": {
+      "structure": "use your `Product` struct and `LineTotal` method for the price times the quantity."
+    }
+  },
+  "10.4-A": {
+    "constraints": {
+      "structure": "compute each average with a helper method `Average` that takes an array of integers and returns a double."
+    }
+  },
+  "11.2-A": {
+    "requires": [
+      "3.1-C"
+    ],
+    "constraints": {
+      "structure": "use `Clamp`."
+    }
+  },
+  "11.2-B": {
+    "requires": [
+      "3.4-A"
+    ]
+  },
+  "Q1": {
+    "requires": [
+      "7.1-C",
+      "6.1-C"
+    ],
+    "constraints": {
+      "structure": "use `LetterCounts` and `ArraysEqual`."
+    }
+  },
+  "Q4": {
+    "requires": [
+      "10.3-C"
+    ],
+    "checks": [
+      {
+        "inspect": "roster is in its original order after the call"
+      }
+    ]
+  },
+  "Q6": {
+    "requires": [
+      "7.2-B"
+    ],
+    "checks": [
+      {
+        "inspect": "a category with no amounts prints a total of 0, last"
+      }
+    ],
+    "constraints": {
+      "structure": "compute the totals with `SumByCategory`."
+    }
+  },
+  "8.3-A": {
+    "constraints": {
+      "structure": "check each neighbor with a helper method `InBounds` that takes four integers (the number of rows, the number of columns, a row and a column) and returns true if that cell is in the grid."
+    }
+  },
+  "8.3-B": {
+    "requires": [
+      "8.3-A"
+    ],
+    "checks": [
+      {
+        "inspect": "the 2 × 2 block inside a 4 × 4 grid stays the same"
+      }
+    ],
+    "constraints": {
+      "structure": "use `CountNeighbors`."
+    }
+  },
+  "8.3-C": {
+    "requires": [
+      "8.3-A"
+    ],
+    "constraints": {
+      "structure": "use `InBounds`."
+    }
+  },
+  "9.1-A": {
+    "constraints": {
+      "structure": "put the vowel test in a helper method `IsVowel` that takes a character and returns true or false."
+    }
+  },
+  "9.1-B": {
+    "checks": [
+      {
+        "input": "\"_x\"",
+        "expected": "true"
+      }
+    ]
+  },
+  "9.2-A": {
+    "constraints": {
+      "requireAny": [],
+      "inspect": "don't use `Split`."
+    }
+  },
+  "9.2-C": {
+    "constraints": {
+      "requireAny": [],
+      "inspect": "don't use `Split` or `int.Parse`."
+    }
+  },
+  "12.2-A": {
+    "requires": [
+      "4.5-B"
+    ],
+    "constraints": {
+      "structure": "test each candidate with `IsPrime`."
+    }
+  },
+  "12.2-B": {
+    "requires": [
+      "K2"
+    ],
+    "checks": [
+      {
+        "input": "PerfectNumbersUpTo(0)",
+        "expected": "{}"
+      }
+    ],
+    "constraints": {
+      "structure": "test each number with `IsPerfect`."
+    }
+  },
+  "12.2-C": {
+    "requires": [
+      "1.5-A"
+    ],
+    "constraints": {
+      "structure": "size the array with `CollatzSteps`."
+    }
+  },
+  "16.2-A": {
+    "checks": [
+      {
+        "inspect": "Check that each roll uses the supplied generator and can produce every integer from 1 through 6. A particular run need not contain all six faces."
+      }
+    ]
+  },
+  "R2": {
+    "constraints": {
+      "requireAny": [],
+      "inspect": "don't use `Split`."
+    }
+  },
+  "R3": {
+    "requires": [
+      "8.3-B"
+    ],
+    "constraints": {
+      "structure": "use `LifeStep`."
+    }
+  },
+  "R6": {
+    "requires": [
+      "8.3-A"
+    ],
+    "constraints": {
+      "requireAny": [],
+      "inspect": "fill each group with a recursive helper method.",
+      "structure": "use `InBounds`."
+    }
+  },
+  "13.1-C": {
+    "requires": [
+      "1.1-A"
+    ],
+    "constraints": {
+      "structure": "do the conversion with `CelsiusToFahrenheit`."
+    }
+  },
+  "13.2-A": {
+    "constraints": {
+      "structure": "put the range check in a helper method `IsInRange` that takes three integers and returns `true` or `false`."
+    }
+  },
+  "13.3-A": {
+    "constraints": {
+      "structure": "put the skip test in a helper method `IsValidReading` that takes an integer and returns `true` or `false`."
+    }
+  },
+  "13.4-B": {
+    "requires": [
+      "13.2-A"
+    ],
+    "constraints": {
+      "structure": "read the choice with `ReadIntInRange`."
+    }
+  },
+  "13.5-A": {
+    "constraints": {
+      "structure": "build each row with a helper method `Row` that takes an integer and returns a string of that many stars."
+    }
+  },
+  "13.5-B": {
+    "constraints": {
+      "structure": "build each row with a helper method `TableRow` that takes two integers, the row number and `n`, and returns the row as a string."
+    }
+  },
+  "13.5-C": {
+    "constraints": {
+      "structure": "build each row with a helper method `BoxRow` that takes three integers (the row number, `width` and `height`) and returns the row as a string."
+    }
+  },
+  "14.2-A": {
+    "requires": [
+      "1.5-B"
+    ],
+    "constraints": {
+      "structure": "reduce with `Gcd`."
+    }
+  },
+  "14.4-A": {
+    "requires": [
+      "14.1-A"
+    ]
+  },
+  "14.4-B": {
+    "checks": [
+      {
+        "input": "\"ab:cd\", out minutes",
+        "expected": "false",
+        "effect": "minutes is 0."
+      }
+    ]
+  },
+  "14.4-C": {
+    "requires": [
+      "15.5-A"
+    ]
+  },
+  "14.5-A": {
+    "requires": [
+      "14.1-A"
+    ],
+    "constraints": {
+      "structure": "use this account's `Withdraw` and the other account's `Deposit`."
+    }
+  },
+  "14.5-C": {
+    "requires": [
+      "14.2-A"
+    ],
+    "constraints": {
+      "structure": "build the result with `Fraction`'s constructor, so it reduces the sum for you."
+    }
+  },
+  "14.6-C": {
+    "constraints": {
+      "structure": "store only one temperature value. Compute the other."
+    }
+  },
+  "P1": {
+    "requires": [
+      "13.2-A"
+    ],
+    "constraints": {
+      "structure": "read each score with `ReadIntInRange`, and put the letter rule in a helper method `LetterFor` that takes an integer and returns a string."
+    }
+  },
+  "P2": {
+    "requires": [
+      "13.2-A"
+    ],
+    "constraints": {
+      "structure": "read each guess with `ReadIntInRange`."
+    }
+  },
+  "P3": {
+    "requires": [
+      "14.1-A"
+    ]
+  },
+  "P5": {
+    "requires": [
+      "14.1-B"
+    ],
+    "constraints": {
+      "structure": "use `Roster`. You may add members to it."
+    }
+  },
+  "17.1-A": {
+    "constraints": {
+      "requireAny": [
+        [
+          "map"
+        ]
+      ],
+      "inspect": "use `Map`, with no loop.",
+      "forbid": [
+        "for",
+        "while",
+        "dowhile",
+        "foreach"
+      ]
+    }
+  },
+  "17.1-B": {
+    "constraints": {
+      "requireAny": [
+        [
+          "filter"
+        ]
+      ],
+      "inspect": "use `Filter`, with no loop.",
+      "forbid": [
+        "for",
+        "while",
+        "dowhile",
+        "foreach"
+      ]
+    }
+  },
+  "17.1-C": {
+    "constraints": {
+      "requireAny": [
+        [
+          "lambda"
+        ]
+      ],
+      "inspect": "use `ForEach`, with no loop.",
+      "forbid": [
+        "for",
+        "while",
+        "dowhile",
+        "foreach"
+      ]
+    }
+  },
+  "17.2-A": {
+    "constraints": {
+      "requireAny": [
+        [
+          "filter"
+        ],
+        [
+          "fold"
+        ]
+      ],
+      "inspect": "use `Filter` and `Fold`, with no loop.",
+      "forbid": [
+        "for",
+        "while",
+        "dowhile",
+        "foreach"
+      ]
+    }
+  },
+  "17.2-B": {
+    "constraints": {
+      "requireAny": [
+        [
+          "map"
+        ],
+        [
+          "filter"
+        ]
+      ],
+      "inspect": "use `Filter` and `Map`, with no loop.",
+      "forbid": [
+        "for",
+        "while",
+        "dowhile",
+        "foreach"
+      ]
+    }
+  },
+  "17.2-C": {
+    "constraints": {
+      "requireAny": [
+        [
+          "fold"
+        ]
+      ],
+      "inspect": "use the list's higher-order methods, with no loop.",
+      "forbid": [
+        "for",
+        "while",
+        "dowhile",
+        "foreach"
+      ]
+    }
+  },
+  "17.3-A": {
+    "checks": [
+      {
+        "input": "Sum({1, 2})",
+        "expected": "3"
+      },
+      {
+        "input": "Product({})",
+        "expected": "1"
+      }
+    ]
+  },
+  "17.4-A": {
+    "constraints": {
+      "requireAny": [],
+      "inspect": "each method's body is a single call to `Best`, with no loop.",
+      "forbid": [
+        "for",
+        "while",
+        "dowhile",
+        "foreach"
+      ]
+    }
+  },
+  "17.4-B": {
+    "checks": [
+      {
+        "input": "BestIndex({}, (a, b) => a > b)",
+        "expected": "-1"
+      }
+    ]
+  },
+  "17.4-C": {
+    "requires": [
+      "17.4-A"
+    ],
+    "constraints": {
+      "requireAny": [],
+      "inspect": "the body is a single call to `Best`, with no loop.",
+      "forbid": [
+        "for",
+        "while",
+        "dowhile",
+        "foreach"
+      ],
+      "structure": "use `Athlete` and `Best`."
+    }
+  },
+  "17.5-A": {
+    "constraints": {
+      "requireAny": [
+        [
+          "fold"
+        ]
+      ],
+      "inspect": "use one `Fold`, with no loop.",
+      "forbid": [
+        "for",
+        "while",
+        "dowhile",
+        "foreach"
+      ]
+    }
+  },
+  "17.5-B": {
+    "constraints": {
+      "requireAny": [
+        [
+          "fold"
+        ]
+      ],
+      "inspect": "use one `Fold`, with no loop.",
+      "forbid": [
+        "for",
+        "while",
+        "dowhile",
+        "foreach"
+      ]
+    }
+  },
+  "17.5-C": {
+    "constraints": {
+      "requireAny": [
+        [
+          "fold"
+        ]
+      ],
+      "inspect": "use one `Fold`, with no loop.",
+      "forbid": [
+        "for",
+        "while",
+        "dowhile",
+        "foreach"
+      ]
+    }
+  },
+  "17.6-B": {
+    "requires": [
+      "15.5-A"
+    ],
+    "constraints": {
+      "structure": "start from `IntStack`, and store the values in a private `LinkedList<T>`."
+    }
+  },
+  "M1": {
+    "constraints": {
+      "requireAny": [
+        [
+          "map"
+        ],
+        [
+          "filter"
+        ]
+      ],
+      "inspect": "use `Filter` and `Map`, with no loop in the method itself.",
+      "forbid": [
+        "for",
+        "while",
+        "dowhile",
+        "foreach"
+      ]
+    }
+  },
+  "M2": {
+    "checks": [
+      {
+        "inspect": "calling it twice returns the same counts both times"
+      }
+    ],
+    "constraints": {
+      "requireAny": [
+        [
+          "fold"
+        ]
+      ],
+      "inspect": "use one `Fold`, with no loop.",
+      "forbid": [
+        "for",
+        "while",
+        "dowhile",
+        "foreach"
+      ]
+    }
+  },
+  "M3": {
+    "constraints": {
+      "requireAny": [
+        [
+          "fold"
+        ]
+      ],
+      "inspect": "use one `Fold` whose accumulator is a `TopTwo`, with no loop.",
+      "forbid": [
+        "for",
+        "while",
+        "dowhile",
+        "foreach"
+      ]
+    }
+  },
+  "M6": {
+    "constraints": {
+      "requireAny": [
+        [
+          "recursion"
+        ]
+      ],
+      "inspect": "use recursion, not a loop. The public method calls a private helper method that takes a node.",
+      "forbid": [
+        "for",
+        "while",
+        "dowhile",
+        "foreach"
+      ]
+    }
+  },
+  "15.1-A": {
+    "checks": [
+      {
+        "input": "[2, 2]",
+        "expected": "2"
+      }
+    ]
+  },
+  "15.1-C": {
+    "checks": [
+      {
+        "input": "[4, 8].IndexOf(4)",
+        "expected": "0"
+      }
+    ]
+  },
+  "15.2-B": {
+    "checks": [
+      {
+        "input": "[2, 2].InsertSorted(2)",
+        "expected": "[2, 2, 2]"
+      }
+    ]
+  },
+  "15.4-A": {
+    "constraints": {
+      "requireAny": [],
+      "inspect": "rearrange the existing nodes. Don't create new nodes or change any node's Value."
+    }
+  },
+  "15.4-B": {
+    "constraints": {
+      "requireAny": [],
+      "inspect": "rearrange the existing nodes. Don't create new nodes or change any node's Value."
+    },
+    "checks": [
+      {
+        "inspect": "Keep references to both nodes before the call. The nodes must exchange positions and retain their original values."
+      }
+    ]
+  },
+  "15.4-C": {
+    "constraints": {
+      "requireAny": [],
+      "inspect": "don't create new nodes. The returned list reuses the nodes after the cut."
+    }
+  },
+  "15.5-A": {
+    "checks": [
+      {
+        "input": "IsEmpty on a new stack",
+        "expected": "true"
+      }
+    ]
+  },
+  "15.6-B": {
+    "checks": [
+      {
+        "input": "[4, 2]",
+        "expected": "[4, 2]"
+      }
+    ]
+  },
+  "15.7-A": {
+    "constraints": {
+      "requireAny": [
+        [
+          "recursion"
+        ]
+      ],
+      "inspect": "use recursion, not a loop. The public method calls a private helper method that takes a node.",
+      "forbid": [
+        "for",
+        "while",
+        "dowhile",
+        "foreach"
+      ]
+    }
+  },
+  "15.7-B": {
+    "constraints": {
+      "requireAny": [
+        [
+          "recursion"
+        ]
+      ],
+      "inspect": "use recursion, not a loop. The public method calls a private helper method that takes a node.",
+      "forbid": [
+        "for",
+        "while",
+        "dowhile",
+        "foreach"
+      ]
+    }
+  },
+  "15.7-C": {
+    "constraints": {
+      "requireAny": [
+        [
+          "recursion"
+        ]
+      ],
+      "inspect": "use recursion, not a loop. The public method calls a private helper method that takes a node.",
+      "forbid": [
+        "for",
+        "while",
+        "dowhile",
+        "foreach"
+      ]
+    }
+  },
+  "L1": {
+    "checks": [
+      {
+        "input": "[5, 5]",
+        "expected": "2"
+      }
+    ]
+  },
+  "L5": {
+    "constraints": {
+      "requireAny": [],
+      "inspect": "move the node itself. Don't create new nodes or change any node's Value."
+    }
+  },
+  "1.3a-A/rec": {
+    "checks": [
+      {
+        "input": "SumOfSquaresTo(10)",
+        "expected": "385"
+      }
+    ],
+    "constraints": {
+      "requireAny": [
+        [
+          "recursion"
+        ]
+      ],
+      "inspect": "use recursion, not a loop.",
+      "forbid": [
+        "for",
+        "while",
+        "dowhile",
+        "foreach"
+      ]
+    }
+  },
+  "1.4a-A/rec": {
+    "constraints": {
+      "requireAny": [
+        [
+          "recursion"
+        ]
+      ],
+      "inspect": "use recursion, not a loop.",
+      "forbid": [
+        "for",
+        "while",
+        "dowhile",
+        "foreach"
+      ]
+    }
+  },
+  "1.3b-A/rec": {
+    "checks": [
+      {
+        "input": "IsPrime(4)",
+        "expected": "false"
+      }
+    ],
+    "constraints": {
+      "requireAny": [
+        [
+          "recursion"
+        ]
+      ],
+      "inspect": "use recursion, not a loop. The public method calls a private helper method that takes `n` and the next divisor to try.",
+      "forbid": [
+        "for",
+        "while",
+        "dowhile",
+        "foreach"
+      ]
+    }
+  },
+  "2.1-B/rec": {
+    "checks": [
+      {
+        "input": "{0}",
+        "expected": "1"
+      },
+      {
+        "input": "{59, 59}",
+        "expected": "2"
+      }
+    ],
+    "constraints": {
+      "requireAny": [
+        [
+          "recursion"
+        ]
+      ],
+      "inspect": "use recursion, not a loop. The public method calls a private helper method that takes the array and an index.",
+      "forbid": [
+        "for",
+        "while",
+        "dowhile",
+        "foreach"
+      ]
+    }
+  },
+  "2.2-A/rec": {
+    "checks": [
+      {
+        "input": "{4, 9}",
+        "expected": "4"
+      }
+    ],
+    "constraints": {
+      "requireAny": [
+        [
+          "recursion"
+        ]
+      ],
+      "inspect": "use recursion, not a loop. The public method calls a private helper method that takes the array and an index.",
+      "forbid": [
+        "for",
+        "while",
+        "dowhile",
+        "foreach"
+      ]
+    }
+  },
+  "2.3-B/rec": {
+    "checks": [
+      {
+        "input": "{2}, 3, 9",
+        "expected": "false"
+      }
+    ],
+    "constraints": {
+      "requireAny": [
+        [
+          "recursion"
+        ]
+      ],
+      "inspect": "use recursion, not a loop. The public method calls a private helper method that takes the array, `lo`, `hi` and an index.",
+      "forbid": [
+        "for",
+        "while",
+        "dowhile",
+        "foreach"
+      ]
+    }
+  },
+  "2.4-A/rec": {
+    "checks": [
+      {
+        "input": "{8, 8}, 8",
+        "expected": "0"
+      }
+    ],
+    "constraints": {
+      "requireAny": [
+        [
+          "recursion"
+        ]
+      ],
+      "inspect": "use recursion, not a loop. The public method calls a private helper method that takes the array, `target` and an index.",
+      "forbid": [
+        "for",
+        "while",
+        "dowhile",
+        "foreach"
+      ]
+    }
+  },
+  "2.5-A/rec": {
+    "checks": [
+      {
+        "input": "{1, 3, 2}",
+        "expected": "false"
+      }
+    ],
+    "constraints": {
+      "requireAny": [
+        [
+          "recursion"
+        ]
+      ],
+      "inspect": "use recursion, not a loop. The public method calls a private helper method that takes the array and an index.",
+      "forbid": [
+        "for",
+        "while",
+        "dowhile",
+        "foreach"
+      ]
+    }
+  },
+  "15.1-A/rec": {
+    "checks": [
+      {
+        "input": "[2, 2]",
+        "expected": "2"
+      }
+    ],
+    "constraints": {
+      "requireAny": [
+        [
+          "recursion"
+        ]
+      ],
+      "inspect": "use recursion, not a loop. The public method calls a private helper method that takes a node.",
+      "forbid": [
+        "for",
+        "while",
+        "dowhile",
+        "foreach"
+      ]
+    }
+  },
+  "15.1-B/rec": {
+    "constraints": {
+      "requireAny": [
+        [
+          "recursion"
+        ]
+      ],
+      "inspect": "use recursion, not a loop. The public method calls a private helper method that takes a node.",
+      "forbid": [
+        "for",
+        "while",
+        "dowhile",
+        "foreach"
+      ]
+    }
+  },
+  "15.1-C/rec": {
+    "checks": [
+      {
+        "input": "[4, 8].IndexOf(4)",
+        "expected": "0"
+      }
+    ],
+    "constraints": {
+      "requireAny": [
+        [
+          "recursion"
+        ]
+      ],
+      "inspect": "use recursion, not a loop. The public method calls a private helper method that takes a node and that node's position.",
+      "forbid": [
+        "for",
+        "while",
+        "dowhile",
+        "foreach"
+      ]
+    }
+  },
+  "15.6-B/rec": {
+    "checks": [
+      {
+        "input": "[4, 2]",
+        "expected": "[4, 2]"
+      }
+    ],
+    "constraints": {
+      "requireAny": [
+        [
+          "recursion"
+        ]
+      ],
+      "inspect": "use recursion, not a loop. The public method calls a private helper method that takes a node.",
+      "forbid": [
+        "for",
+        "while",
+        "dowhile",
+        "foreach"
+      ]
+    }
+  },
+  "15.7-A/loop": {
+    "constraints": {
+      "requireAny": [
+        [
+          "for",
+          "while",
+          "dowhile",
+          "foreach"
+        ]
+      ],
+      "inspect": "use a loop, not recursion.",
+      "forbid": [
+        "recursion"
+      ]
+    }
+  },
+  "15.7-B/loop": {
+    "constraints": {
+      "requireAny": [
+        [
+          "for",
+          "while",
+          "dowhile",
+          "foreach"
+        ]
+      ],
+      "inspect": "use a loop, not recursion.",
+      "forbid": [
+        "recursion"
+      ]
+    }
+  },
+  "15.7-C/loop": {
+    "constraints": {
+      "requireAny": [
+        [
+          "for",
+          "while",
+          "dowhile",
+          "foreach"
+        ]
+      ],
+      "inspect": "use a loop, not recursion.",
+      "forbid": [
+        "recursion"
+      ]
+    }
+  },
+  "2.4-A/foreach": {
+    "checks": [
+      {
+        "input": "{8, 8}, 8",
+        "expected": "0"
+      }
+    ],
+    "constraints": {
+      "requireAny": [
+        [
+          "foreach"
+        ]
+      ],
+      "inspect": "use a `foreach` loop."
+    }
+  },
+  "2.2-B/foreach": {
+    "checks": [
+      {
+        "input": "{3, 3}",
+        "expected": "0"
+      }
+    ],
+    "constraints": {
+      "requireAny": [
+        [
+          "foreach"
+        ]
+      ],
+      "inspect": "use a `foreach` loop."
+    }
+  },
+  "1.3b-A/while": {
+    "checks": [
+      {
+        "input": "IsPrime(4)",
+        "expected": "false"
+      }
+    ],
+    "constraints": {
+      "requireAny": [
+        [
+          "while"
+        ]
+      ],
+      "inspect": "use a `while` loop, with no `return` or `break` inside it."
+    }
+  },
+  "2.3-A/while": {
+    "checks": [
+      {
+        "input": "{0}",
+        "expected": "false"
+      }
+    ],
+    "constraints": {
+      "requireAny": [
+        [
+          "while"
+        ]
+      ],
+      "inspect": "use a `while` loop, with no `return` or `break` inside it."
+    }
+  },
+  "13.2-A/dowhile": {
+    "constraints": {
+      "requireAny": [
+        [
+          "dowhile"
+        ]
+      ],
+      "inspect": "use a `do`-`while` loop, with only one call to `Console.ReadLine` in the method.",
+      "structure": "put the range check in a helper method `IsInRange` that takes three integers and returns `true` or `false`."
+    }
+  },
+  "5.1-B/inplace": {
+    "constraints": {
+      "requireAny": [],
+      "inspect": "don't create a second array."
+    }
+  },
+  "5.1-A/new": {
+    "checks": [
+      {
+        "input": "{1, 2}",
+        "expected": "{2, 1}",
+        "effect": "The input stays {1, 2}."
+      }
+    ]
+  },
+  "5.3-A/new": {
+    "checks": [
+      {
+        "input": "{1, 2}",
+        "expected": "{2, 1}",
+        "effect": "The input stays {1, 2}."
+      }
+    ],
+    "constraints": {
+      "requireAny": [],
+      "inspect": "use selection sort.",
+      "algorithm": "selection sort"
+    }
+  },
+  "15.1-A/hof": {
+    "checks": [
+      {
+        "input": "[2, 2]",
+        "expected": "2"
+      }
+    ],
+    "constraints": {
+      "requireAny": [
+        [
+          "fold"
+        ]
+      ],
+      "inspect": "use `Fold`, with no loop.",
+      "forbid": [
+        "for",
+        "while",
+        "dowhile",
+        "foreach"
+      ]
+    }
+  },
+  "15.6-B/hof": {
+    "constraints": {
+      "requireAny": [
+        [
+          "filter"
+        ]
+      ],
+      "inspect": "use `Filter`, with no loop.",
+      "forbid": [
+        "for",
+        "while",
+        "dowhile",
+        "foreach"
+      ]
+    },
+    "checks": [
+      {
+        "input": "[4, 2]",
+        "expected": "[4, 2]"
+      }
+    ]
+  },
+  "15.7-A/hof": {
+    "constraints": {
+      "requireAny": [
+        [
+          "filter"
+        ],
+        [
+          "fold"
+        ]
+      ],
+      "inspect": "use `Filter` and `Fold`, with no loop.",
+      "forbid": [
+        "for",
+        "while",
+        "dowhile",
+        "foreach"
+      ]
+    }
+  },
+  "17.1-A/loop": {
+    "constraints": {
+      "requireAny": [
+        [
+          "for",
+          "while",
+          "dowhile",
+          "foreach"
+        ]
+      ],
+      "inspect": "walk the nodes with a loop, and don't call `Map`."
+    }
+  },
+  "17.2-A/loop": {
+    "constraints": {
+      "requireAny": [
+        [
+          "for",
+          "while",
+          "dowhile",
+          "foreach"
+        ]
+      ],
+      "inspect": "walk the nodes with a loop, and don't call `Filter` or `Fold`."
+    }
+  },
+  "17.2-B/loop": {
+    "constraints": {
+      "requireAny": [
+        [
+          "for",
+          "while",
+          "dowhile",
+          "foreach"
+        ]
+      ],
+      "inspect": "walk the nodes with a loop, and don't call `Filter` or `Map`."
+    }
+  },
+  "3.1-A": {
+    "checks": [
+      {
+        "input": "{-2, 0, -2}",
+        "expected": "{-4, 0, -4}",
+        "effect": "The input stays {-2, 0, -2}. The result is a separate array."
+      }
+    ]
+  },
+  "N3": {
+    "checks": [
+      {
+        "input": "{4, 1, 2}",
+        "expected": "2.0",
+        "effect": "The input stays {4, 1, 2}."
+      }
+    ]
+  },
+  "15.6-B/inplace": {
+    "checks": [
+      {
+        "input": "[4, 3, 2].KeepEvens()",
+        "expected": "void",
+        "effect": "The original list contains [4, 2] in that order."
+      }
+    ]
+  },
+  "3.1-B/inplace": {
+    "checks": [
+      {
+        "input": "{-7}",
+        "expected": "void",
+        "effect": "The original array contains {7}."
+      }
+    ]
+  }
+}

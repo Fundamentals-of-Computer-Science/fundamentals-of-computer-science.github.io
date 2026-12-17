@@ -89,6 +89,8 @@ assert.ok(
 for (const scriptUrl of localScriptUrls) {
   const relativePath = scriptUrl.split('?')[0];
   const scriptPath = path.join(funcsDir, relativePath);
+  // Startup's DOM/download/recovery behavior is exercised by startup.contract.mjs.
+  if (relativePath === 'lesson-book/startup.js') continue;
   const source = read(scriptPath);
   const executable = relativePath.endsWith('.jsx')
     ? transformSync(source, {

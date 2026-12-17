@@ -7,13 +7,13 @@ const FLOW_MONO = "'JetBrains Mono', monospace";
 const FLOW_LABEL = { fontSize: 9.5, fontWeight: 800, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.08em' };
 
 const FUNCS_FLOW_LESSON_KIT_DOC_BREADCRUMBS = {
-  componentReference: 'doc-21',
-  authoringContract: 'doc-22',
-  prototypeWorkflow: 'doc-23',
+  componentReference: 'beta/Funcs/lesson-kit/flow-lesson-kit.jsx',
+  authoringContract: 'beta/Funcs/lesson-kit/FLOW_AUTHORING.md',
+  prototypeWorkflow: 'beta/Funcs/lesson-book/BASELINE.md',
   authoringGuide: 'beta/Funcs/lesson-kit/FLOW_AUTHORING.md',
   canonicalStylesheet: 'beta/Funcs/lesson-kit/flow-lesson.css',
   designExperiment: 'beta/Funcs/Lesson Flow Design Skill Comparison.html',
-  note: 'This is the canonical beta lesson flow. Keep its contract, authoring guide, and verification notes synchronized with doc-21, doc-22, and doc-23.',
+  note: 'This is the canonical beta lesson flow. Keep the local authoring and baseline guides current.',
 };
 
 const FLOW_RESPONSIVE_STYLES = `

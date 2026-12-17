@@ -1,22 +1,29 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
 .beta-home-hero,
 .beta-home-contents {
-  --beta-ink: #1f2937;
-  --beta-muted: #5f6b7a;
-  --beta-line: #d9dee7;
-  --beta-paper: #fbfaf7;
-  --beta-blue: #1d4ed8;
-  --beta-blue-dark: #183b78;
-  --beta-blue-soft: #e8f0ff;
+  --beta-ink: #13161b;
+  --beta-muted: #5f6875;
+  --beta-line: #d9dde4;
+  --beta-paper: #ffffff;
+  --beta-blue: #4a7a0c;
+  --beta-blue-dark: #4a7a0c;
+  --beta-blue-soft: rgba(132, 204, 22, 0.16);
+  --beta-bg: #f5f6f8;
+  --beta-panel2: #eceef2;
+  --beta-well: #ebedf1;
+  --beta-cyan: #0b6f88;
   color: var(--beta-ink);
+  font-family: "Instrument Sans", sans-serif;
 }
 
 .beta-home-hero {
   margin: 0 0 3.5rem;
   padding: clamp(1.4rem, 4vw, 3.4rem);
-  border: 1px solid #ccd8ea;
+  border: 1px solid var(--beta-line);
   border-radius: 1rem;
-  background: linear-gradient(135deg, #f8fbff 0%, #edf4ff 60%, #f8fafc 100%);
-  box-shadow: 0 1.1rem 3rem rgba(30, 64, 175, 0.09);
+  background: var(--beta-bg);
+  box-shadow: none;
 }
 
 .beta-home-eyebrow,
@@ -41,7 +48,7 @@
 .beta-home-chapter h3 {
   margin: 0;
   color: var(--beta-ink);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Instrument Sans", sans-serif;
   font-weight: 650;
   letter-spacing: -0.035em;
   line-height: 1.02;
@@ -70,24 +77,24 @@
   padding: 0.65rem 1rem;
   border-radius: 0.45rem;
   background: var(--beta-blue-dark);
-  color: #fff;
-  font-weight: 800;
+  color: var(--beta-bg);
+  font-weight: 600;
   text-decoration: none;
 }
 
 .beta-home-start:hover,
 .beta-home-chapter--released > a:hover {
-  background: #102e62;
+  filter: brightness(1.1);
 }
 
 .beta-home-console {
   width: min(100%, 32rem);
   overflow: hidden;
-  border: 1px solid #27364a;
+  border: 1px solid var(--beta-line);
   border-radius: 0.7rem;
-  background: #111827;
-  box-shadow: 0 1.2rem 2.8rem rgba(15, 23, 42, 0.2);
-  color: #e5e7eb;
+  background: var(--beta-well);
+  box-shadow: none;
+  color: var(--beta-ink);
 }
 
 .beta-home-console-bar {
@@ -95,20 +102,20 @@
   align-items: center;
   gap: 0.35rem;
   padding: 0.55rem 0.7rem;
-  border-bottom: 1px solid #334155;
-  background: #1e293b;
+  border-bottom: 1px solid var(--beta-line);
+  background: var(--beta-panel2);
 }
 
 .beta-home-console-bar span {
   width: 0.55rem;
   height: 0.55rem;
   border-radius: 50%;
-  background: #64748b;
+  background: var(--beta-muted);
 }
 
 .beta-home-console-bar strong {
   margin-left: auto;
-  color: #94a3b8;
+  color: var(--beta-muted);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.66rem;
   letter-spacing: 0.08em;
@@ -119,7 +126,7 @@
   margin: 0;
   padding: 1.1rem;
   background: transparent;
-  color: #f8fafc;
+  color: var(--beta-ink);
   font-size: 0.9rem;
   line-height: 1.7;
 }
@@ -127,8 +134,8 @@
 .beta-home-console > p {
   margin: 0;
   padding: 0.65rem 1.1rem;
-  border-top: 1px solid #263548;
-  color: #93c5fd;
+  border-top: 1px solid var(--beta-line);
+  color: var(--beta-cyan);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.72rem;
   letter-spacing: 0.05em;
@@ -169,8 +176,8 @@
   grid-row: span 2;
   display: flex;
   flex-direction: column;
-  border-color: #b9c9e3;
-  background: #fff;
+  border-color: var(--beta-blue);
+  background: var(--beta-paper);
 }
 
 .beta-home-chapter-heading {
@@ -189,8 +196,8 @@
 .beta-home-chapter-heading strong {
   padding: 0.2rem 0.5rem;
   border-radius: 999px;
-  background: #e7f4ec;
-  color: #286346;
+  background: var(--beta-blue-soft);
+  color: var(--beta-blue);
   font-size: 0.68rem;
   letter-spacing: 0.04em;
 }
@@ -240,12 +247,12 @@
   place-content: center;
   gap: 0.35rem;
   padding: 1.5rem;
-  background: rgba(241, 245, 249, 0.58);
+  background: color-mix(in srgb, var(--beta-bg) 65%, transparent);
   text-align: center;
 }
 
 .beta-home-coming-soon strong {
-  color: #475569;
+  color: var(--beta-muted);
   font-size: 1rem;
   font-weight: 900;
   letter-spacing: 0.08em;
@@ -254,7 +261,7 @@
 
 .beta-home-coming-soon span {
   max-width: 28ch;
-  color: #64748b;
+  color: var(--beta-muted);
   font-size: 0.82rem;
   line-height: 1.4;
 }
@@ -266,5 +273,67 @@
 
   .beta-home-chapter--released {
     grid-row: auto;
+  }
+}
+
+:root[saved-theme="dark"] :is(.beta-home-hero, .beta-home-contents) {
+  --beta-ink: #e7eaee;
+  --beta-muted: #8791a0;
+  --beta-line: #262e3a;
+  --beta-paper: #141922;
+  --beta-blue: #c8f25a;
+  --beta-blue-dark: #c8f25a;
+  --beta-blue-soft: rgba(200, 242, 90, 0.1);
+  --beta-bg: #0d1015;
+  --beta-panel2: #1a212b;
+  --beta-well: #07090c;
+  --beta-cyan: #6fd3ea;
+}
+.beta-home-eyebrow,
+.beta-home-lesson-directory > span,
+.beta-home-start,
+.beta-home-chapter--released > a {
+  font-family: "JetBrains Mono", monospace;
+}
+.beta-home-start:focus-visible,
+.beta-home-chapter--released > a:focus-visible {
+  outline: 2px solid var(--beta-blue);
+  outline-offset: 3px;
+}
+
+/* This stylesheet can survive Quartz navigation. Scope shell changes to the
+   beta entry content so Primary pages keep their original layout and controls. */
+body:has(.beta-home-hero) #quartz-body {
+  display: block;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 24px;
+}
+body:has(.beta-home-hero)
+  #quartz-body
+  :is(.sidebar.left, .sidebar.right, .breadcrumb-container, .content-meta) {
+  display: none;
+}
+body:has(.beta-home-hero) #quartz-body .page-header {
+  margin-top: 0;
+}
+.beta-home-hero {
+  padding: clamp(20px, 3vw, 32px);
+  margin-bottom: 32px;
+}
+.beta-home-hero h2 {
+  max-width: 22ch;
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: 1.12;
+}
+@media (min-width: 800px) {
+  .beta-home-hero-grid {
+    grid-template-columns: minmax(0, 1.5fr) minmax(240px, 1fr);
+    gap: 28px;
+  }
+}
+@media (max-width: 760px) {
+  body:has(.beta-home-hero) #quartz-body {
+    padding: 16px;
   }
 }

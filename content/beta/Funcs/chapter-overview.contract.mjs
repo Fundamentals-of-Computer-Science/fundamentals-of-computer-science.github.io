@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { transformSync } from 'esbuild';
 
 const funcsDir = path.dirname(fileURLToPath(import.meta.url));
 const contentDir = path.resolve(funcsDir, '..', '..');
@@ -37,6 +38,9 @@ const cycleSource = read(cyclePath);
 const primaryChapterSource = read(primaryChapterPath);
 const betaIndexSource = read(betaIndexPath);
 const manifest = JSON.parse(read(manifestPath));
+const bookPath = path.join(funcsDir, 'lesson-book', 'lesson-book.jsx');
+const bookSource = read(bookPath);
+const bookCssSource = read(path.join(funcsDir, 'lesson-book', 'book.css'));
 
 const context = { window: {} };
 vm.runInNewContext(read(statePath), context, { filename: statePath });
@@ -89,7 +93,10 @@ assert.match(kitSource, /className="chapter-release-gate"/, 'The unreleased chap
 assert.match(kitSource, /\{\.\.\.\(!released \? \{ inert: '', 'aria-hidden': 'true' \} : \{\}\)\}/, 'The gated overview is non-interactive.');
 
 assert.match(htmlSource, /Chapter 1: Booleans - FunCS Beta/, 'The page has a production title.');
-assert.match(htmlSource, /FuncsChapterOverview/, 'The production page renders the canonical component.');
+assert.match(htmlSource, /LessonBookGate chapterId="ch1"/, 'The unreleased overview renders the shared lesson-book gate.');
+const standaloneMount = /<div id="root"><p role="status">Loading lesson…<\/p><\/div>/;
+assert.match(htmlSource, standaloneMount, 'The overview mount announces the loading state.');
+assert.doesNotMatch(htmlSource, /<window\.FuncsChapterOverview|candidate-shell/, 'The active overview does not mount its superseded shell.');
 assert.doesNotMatch(htmlSource, /prototype/i, 'The production page does not expose prototype framing.');
 assert.match(cssSource, /\.chapter-overview-main--index/, 'The selected academic index styles are present.');
 assert.match(cssSource, /\.chapter-lesson-clickover/, 'The in-lesson directory styles are present.');
@@ -98,23 +105,60 @@ assert.match(cssSource, /\.chapter-clickover-row--available:focus-visible/, 'Ava
 assert.match(cssSource, /\.chapter-overview-shell\[data-release-status="coming-soon"\]/, 'Coming-soon overview styles lock the hidden page behind the gate.');
 assert.match(cssSource, /\.chapter-release-gate/, 'The overview gate has explicit overlay styles.');
 assert.match(cssSource, /prefers-reduced-motion/, 'Motion has a reduced-motion path.');
-assert.match(htmlSource, new RegExp(`chapter-overview\\.css\\?v=${manifest.buildStamp}`), 'The production overview uses the shared build stamp for styles.');
+for (const asset of ['lesson-book/theme.css', 'lesson-book/book.css', 'lesson-book/visualizers.css', 'lesson-book/book-visualizers.jsx', 'lesson-book/fixture-adapter.js', 'lesson-book/lesson-book.jsx', 'beta-release-state.js', 'chapter-overview-fixtures.jsx']) {
+  assert.ok(htmlSource.includes(`${asset}?v=${manifest.buildStamp}`), `The overview loads stamped ${asset}.`);
+}
+assert.match(htmlSource, new RegExp(`<meta name="funcs-beta-build" content="${manifest.buildStamp}"`), 'The overview and runtime share one manifest stamp.');
+assert.match(bookCssSource, /\.lesson-book\s*\{[\s\S]*?min-height:\s*100dvh;/, 'The active overview uses the full-viewport lesson-book surface.');
 assert.match(htmlSource, new RegExp(`chapter-overview-kit\\.jsx\\?v=${manifest.buildStamp}`), 'The production overview uses the shared build stamp for its component.');
 
 for (const { label, primaryRoute, source } of lessonHtmlSources) {
-  assert.match(source, new RegExp(`chapter-overview\\.css\\?v=${manifest.buildStamp}`), `${label} loads the shared chapter styles.`);
+  for (const asset of ['lesson-book/theme.css', 'lesson-book/book.css', 'lesson-book/visualizers.css', 'lesson-book/book-visualizers.jsx', 'lesson-book/fixture-adapter.js', 'lesson-book/lesson-book.jsx', 'beta-release-state.js']) {
+    assert.ok(source.includes(`${asset}?v=${manifest.buildStamp}`), `${label} loads stamped ${asset}.`);
+  }
+  assert.match(source, /LessonBookSequence lesson=\{window\.CH1_/, `${label} renders its authored lesson through the new baseline.`);
   assert.match(source, new RegExp(`chapter-overview-fixtures\\.jsx\\?v=${manifest.buildStamp}`), `${label} loads the shared chapter model.`);
   assert.match(source, new RegExp(`chapter-overview-kit\\.jsx\\?v=${manifest.buildStamp}`), `${label} loads the shared chapter renderer.`);
   assert.match(source, new RegExp(`tb-ch1-sequence\\.jsx\\?v=${manifest.buildStamp}`), `${label} loads the canonical Chapter 1 selector data.`);
-  assert.match(source, /className="funcs-edition-page"/, `${label} uses the edition shell.`);
-  assert.match(source, /Reading: <strong>Beta<\/strong>/, `${label} identifies the Beta edition.`);
-  assert.ok(source.includes(`href="${primaryRoute}">Switch to Primary</a>`), `${label} links to its Primary counterpart.`);
+  assert.match(source, standaloneMount, `${label} uses the standalone mount with loading status.`);
+  assert.match(bookSource, /Primary edition/, 'The shared Tool Map supplies the edition action.');
+  assert.match(bookSource, /model\.stableUrl/, 'Existing per-lesson Primary metadata supplies the destination.');
+  const fixtureAsset = source.match(/src="(flow-ch1-[^"]+\.jsx)\?/)[1];
+  const fixtureExport = source.match(/LessonBookSequence lesson=\{window\.([A-Z0-9_]+)\}/)[1];
+  const lessonFixturePath = path.join(funcsDir, fixtureAsset);
+  vm.runInNewContext(transformSync(read(lessonFixturePath), { loader: 'jsx', format: 'iife', target: 'es2020' }).code, context, { filename: lessonFixturePath });
+  assert.equal(context.window[fixtureExport].stableUrl, primaryRoute, `${label} retains its exact Primary counterpart in the rendered fixture.`);
 }
 assert.match(conceptKitSource, /FuncsAcademicChapterOverviewPanel/, 'The lesson kit delegates to the academic clickover when available.');
 assert.match(cycleSource, /tbHandleLessonDirectoryKeyDown/, 'The shared lesson shell owns the directory keyboard interaction.');
 assert.match(cycleSource, /aria-modal="true"/, 'The shared lesson shell exposes modal directory semantics.');
 assert.match(cycleSource, />\s*Close\s*</, 'The shared lesson shell gives the directory a visible close action.');
 assert.match(cycleSource, /triggerRef\?\.current\?\.focus\(\)/, 'Closing restores focus to the supplied chapter trigger.');
+
+
+// Evaluate the actual gate with the authored registry: hidden lessons never render.
+Object.assign(context, {
+  React: {
+    createElement: (type, props, ...children) => ({ type, props: { ...props, children } }),
+    useState: initial => [typeof initial === 'function' ? initial() : initial, () => {}],
+    useEffect: () => {},
+    useMemo: compute => compute(),
+    useRef: value => ({ current: value }),
+  },
+});
+vm.runInNewContext(transformSync(bookSource, { loader: 'jsx', format: 'iife', target: 'es2020' }).code, context, { filename: bookPath });
+const gate = context.window.LessonBookGate({ chapterId: 'ch1' });
+const gateText = node => typeof node === 'string' ? node : Array.isArray(node) ? node.map(gateText).join(' ') : node?.props ? gateText(node.props.children) : '';
+assert.equal(gate.props.className, 'lesson-book');
+assert.match(gateText(gate), /Coming soon/);
+assert.match(gateText(gate), /Return to the beta/);
+assert.equal(context.window.funcsBetaReleaseAllows(chapter, chapter.lessons[0]), false, 'The migrated overview cannot publish Chapter 1.');
+assert.equal(context.window.funcsBetaReleaseAllows({ ...chapter, releaseStatus: 'released' }, chapter.lessons[0]), false, 'An unreleased lesson stays gated even in a released chapter.');
+// Public Tool Map modal semantics and navigation callbacks are exercised by
+// lesson-book/stage-interactions.contract.mjs.
+
+assert.match(bookSource, /aria-label="Close contents"/, 'Contents provides an accessible close action.');
+assert.match(bookSource, /crumb\.current\?\.focus\(/, 'Closing the map restores crumb focus.');
 
 assert.doesNotMatch(primaryChapterSource, /betaUrl:/, 'Primary Chapter 1 does not claim an unreleased Beta counterpart.');
 assert.doesNotMatch(betaIndexSource, /\/beta\/Funcs\/Ch1-Chapter-Overview\.html/, 'The public Beta home does not link to the unreleased overview.');

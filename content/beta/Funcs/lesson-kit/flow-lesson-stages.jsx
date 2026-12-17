@@ -493,6 +493,69 @@ function FlowTranslationCallout({ translations }) {
   );
 }
 
+function FlowMainLessonCode({ lines }) {
+  const { FLOW_MONO } = window;
+  if (!Array.isArray(lines) || lines.length === 0) return null;
+
+  return (
+    <div className="flow-main-lesson-code" style={{ border: '1px solid #e2e8f0', borderRadius: 8, background: '#f8fafc', padding: '9px 12px', display: 'grid', gap: 5 }}>
+      {lines.map((line, index) => <code key={`${index}:${line}`} style={{ fontFamily: FLOW_MONO, fontSize: 12.2, color: '#1e293b' }}>{line}</code>)}
+    </div>
+  );
+}
+
+function FlowInlineDefinition({ definition }) {
+  if (!definition?.term || !definition?.text) return null;
+
+  return (
+    <span className="flow-inline-definition">
+      {definition.lead || ''}<strong>{definition.term}</strong>{' '}{definition.text}
+    </span>
+  );
+}
+
+function FlowMainLessonParagraph({ block }) {
+  const hasDefinition = Boolean(block.definition?.term && block.definition?.text);
+
+  return (
+    <p>
+      {block.text}
+      {hasDefinition && <React.Fragment>{block.text ? ' ' : null}<FlowInlineDefinition definition={block.definition} /></React.Fragment>}
+      {block.after && <React.Fragment>{block.text || hasDefinition ? ' ' : null}{block.after}</React.Fragment>}
+    </p>
+  );
+}
+
+function FlowMainLessonReading({ act }) {
+  if (!Array.isArray(act.reading)) {
+    return (
+      <React.Fragment>
+        <div style={{ display: 'grid', gap: 7 }}>
+          {act.body.map(p => <p key={p} style={{ margin: 0, fontSize: 14, lineHeight: 1.58, color: '#334155' }}>{p}</p>)}
+        </div>
+        <FlowDefinitionCallout definitions={act.definitions} />
+        <FlowMainLessonCode lines={act.code} />
+        <FlowTranslationCallout translations={act.translations} />
+      </React.Fragment>
+    );
+  }
+
+  return (
+    <div className="flow-main-lesson-reading">
+      {act.reading.map((block, index) => {
+        const key = block.id || `${block.type}:${index}`;
+        if (block.type === 'paragraph') return <FlowMainLessonParagraph key={key} block={block} />;
+        if (block.type === 'definition') {
+          return <p className="flow-inline-definition-paragraph" key={key}><FlowInlineDefinition definition={{ term: block.term, text: block.definition }} /></p>;
+        }
+        if (block.type === 'code') return <FlowMainLessonCode key={key} lines={block.lines} />;
+        if (block.type === 'translation') return <FlowTranslationCallout key={key} translations={[block]} />;
+        return null;
+      })}
+    </div>
+  );
+}
+
 function FlowLessonRecall({ recall, actIndex, revealed, onReveal }) {
   const cards = Array.isArray(recall?.cards) ? recall.cards : [];
   if (cards.length === 0) return null;
@@ -540,7 +603,7 @@ function FlowLessonRecall({ recall, actIndex, revealed, onReveal }) {
 }
 
 function FlowMainLessonStage({ lesson, chrome, sequence, navigation }) {
-  const { FlowStageFrame, FLOW_MONO, flowQuestionDone } = window;
+  const { FlowStageFrame, flowQuestionDone } = window;
   const main = lesson.mainLesson;
   const flow = flowBlock(lesson, 'mainLesson');
   const acts = main.acts;
@@ -582,16 +645,7 @@ function FlowMainLessonStage({ lesson, chrome, sequence, navigation }) {
                   <span style={{ fontFamily: FLOW_MONO, fontSize: 10, fontWeight: 800, color: '#64748b', background: '#f1f5f9', borderRadius: 4, padding: '2px 7px' }}>part {act.n} of {acts.length}</span>
                   <h4 style={{ margin: '7px 0 0', fontSize: 17, lineHeight: 1.2, color: '#1e293b' }}>{act.title}</h4>
                 </div>
-                <div style={{ display: 'grid', gap: 7 }}>
-                  {act.body.map(p => <p key={p} style={{ margin: 0, fontSize: 14, lineHeight: 1.58, color: '#334155' }}>{p}</p>)}
-                </div>
-                <FlowDefinitionCallout definitions={act.definitions} />
-                {act.code && (
-                  <div className="flow-main-lesson-code" style={{ border: '1px solid #e2e8f0', borderRadius: 8, background: '#f8fafc', padding: '9px 12px', display: 'grid', gap: 5 }}>
-                    {act.code.map(line => <code key={line} style={{ fontFamily: FLOW_MONO, fontSize: 12.2, color: '#1e293b' }}>{line}</code>)}
-                  </div>
-                )}
-                <FlowTranslationCallout translations={act.translations} />
+                <FlowMainLessonReading act={act} />
               </section>
               {check && !locked && (
                 <FlowLessonCheck check={check} index={i} answer={given[i]} onAnswer={(v) => setGiven(prev => ({ ...prev, [i]: v }))} />
@@ -895,6 +949,51 @@ function flowValidateLesson(lesson) {
   const checks = flow.mainLesson?.checks || [];
   (lesson.mainLesson?.acts || []).forEach((act, i) => {
     if (!act.check && !checks[i]) missing.push(`flow.mainLesson.checks[${i}]`);
+    if (act.reading != null) {
+      if (!Array.isArray(act.reading) || act.reading.length === 0) {
+        missing.push(`mainLesson.acts[${i}].reading[]`);
+      } else {
+        const legacyFields = ['body', 'definitions', 'code', 'translations'].filter(field => act[field] != null);
+        if (legacyFields.length > 0) missing.push(`mainLesson.acts[${i}].reading-only`);
+        act.reading.forEach((block, blockIndex) => {
+          const blockPath = `mainLesson.acts[${i}].reading[${blockIndex}]`;
+          if (!['paragraph', 'definition', 'code', 'translation'].includes(block?.type)) {
+            missing.push(`${blockPath}.type`);
+            return;
+          }
+          if (block.type === 'paragraph') {
+            if (!block.text) missing.push(`${blockPath}.text`);
+            if (block.definition != null) {
+              if (typeof block.definition !== 'object') {
+                missing.push(`${blockPath}.definition{}`);
+              } else {
+                if (!block.definition.term) missing.push(`${blockPath}.definition.term`);
+                if (!block.definition.text) missing.push(`${blockPath}.definition.text`);
+                if (block.definition.lead != null && typeof block.definition.lead !== 'string') {
+                  missing.push(`${blockPath}.definition.lead`);
+                }
+              }
+            }
+            if (block.after != null && typeof block.after !== 'string') missing.push(`${blockPath}.after`);
+          }
+          if (block.type === 'definition') {
+            if (!block.term) missing.push(`${blockPath}.term`);
+            if (!block.definition) missing.push(`${blockPath}.definition`);
+          }
+          if (block.type === 'code' && (!Array.isArray(block.lines) || block.lines.length === 0)) {
+            missing.push(`${blockPath}.lines[]`);
+          }
+          if (block.type === 'translation') {
+            if (!block.code) missing.push(`${blockPath}.code`);
+            if (!block.text) missing.push(`${blockPath}.text`);
+            const previous = act.reading[blockIndex - 1];
+            if (previous?.type !== 'code' || !previous.lines?.some(line => line.includes(block.code))) {
+              missing.push(`${blockPath}.adjacentCode`);
+            }
+          }
+        });
+      }
+    }
     if (act.definitions != null) {
       if (!Array.isArray(act.definitions) || act.definitions.length === 0) {
         missing.push(`mainLesson.acts[${i}].definitions[]`);
