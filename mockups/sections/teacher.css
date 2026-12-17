@@ -1,0 +1,163 @@
+/* The little chalkboard sits on the card edge, outside the code and its controls. */
+@scope (.lesson-book[data-study="combined"] .s-explanation:has(> .s-teacher)) {
+  :scope {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    column-gap: 18px;
+  }
+  :scope > p {
+    margin: 0 0 20px;
+    align-self: center;
+    text-wrap: balance;
+  }
+  :scope > .s-reading {
+    margin-top: 0;
+    grid-column: 1 / -1;
+  }
+  .s-teacher {
+    width: 160px;
+    padding: 0;
+    margin: 0 14px -1px 0;
+    background: none;
+    border: 0;
+    border-radius: 5px;
+    display: block;
+    cursor: pointer;
+    color: inherit;
+  }
+  :scope > button.s-teacher:disabled {
+    cursor: default;
+    opacity: 1;
+  }
+  .s-teacher:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+  .s-teacher svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .s-wand {
+    transform: rotate(-10deg);
+    transform-origin: 34px 28px;
+  }
+  .s-eyes {
+    transform-origin: 21px 23px;
+  }
+  .s-twinkle {
+    opacity: 0;
+  }
+  @container (width < 610px) {
+    .s-teacher {
+      width: 120px;
+      margin-right: 6px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-playing="intro"] .s-adjust {
+      animation: tutor-adjust 2s step-end;
+    }
+    [data-playing="intro"] .s-specs {
+      animation: tutor-specs 2s step-end;
+    }
+    [data-playing="intro"] .s-eyes {
+      animation: tutor-blink 2s step-end;
+    }
+    [data-playing] .s-wand {
+      animation: tutor-tap 2s step-end;
+    }
+    [data-playing] .s-twinkle {
+      animation: tutor-spark 2s step-end;
+    }
+    /* Start just before the pointer's windup, skipping the glasses adjustment. */
+    [data-playing="tap"] :is(.s-wand, .s-twinkle) {
+      animation-duration: 900ms;
+      animation-delay: -420ms;
+    }
+  }
+}
+
+/* On phones, sit beside the section title so prose keeps the full measure. */
+@media (max-width: 560px) {
+  .lb-act:has(.s-teacher) .s-act-head {
+    padding-right: 111px;
+    min-height: 58px;
+  }
+  .lesson-book[data-study="combined"] .s-explanation:has(.s-teacher) {
+    position: relative;
+    display: block;
+  }
+  .lesson-book .s-explanation .s-teacher {
+    position: absolute;
+    inset: auto 0 calc(100% + 13px) auto;
+    width: 104px;
+    margin: 0;
+  }
+}
+
+@keyframes tutor-adjust {
+  0%,
+  42% {
+    transform: translate(0, 0);
+  }
+  10%,
+  37% {
+    transform: translate(1px, -2px);
+  }
+  15%,
+  32% {
+    transform: translate(1px, -4px);
+  }
+  19% {
+    transform: translate(1px, -5px);
+  }
+}
+@keyframes tutor-specs {
+  19% {
+    transform: translateY(-1px);
+  }
+  32% {
+    transform: translateY(0);
+  }
+}
+@keyframes tutor-blink {
+  16% {
+    transform: scaleY(0.32);
+  }
+  23% {
+    transform: scaleY(1);
+  }
+}
+@keyframes tutor-tap {
+  0%,
+  46%,
+  92% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(-17deg);
+  }
+  58% {
+    transform: rotate(-12deg);
+  }
+  62%,
+  85% {
+    transform: rotate(-5deg);
+  }
+  66% {
+    transform: rotate(0);
+  }
+}
+@keyframes tutor-spark {
+  66% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 0.5;
+  }
+  77% {
+    opacity: 0;
+  }
+}

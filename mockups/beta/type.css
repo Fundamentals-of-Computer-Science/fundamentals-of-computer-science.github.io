@@ -1,0 +1,31 @@
+/* Heading, body and code */
+:root {
+  --type-heading: "Bitter", Georgia, serif;
+  --type-body: "DM Sans", system-ui, sans-serif;
+  --type-code: "Courier Prime", ui-monospace, monospace;
+}
+:root,
+:root body {
+  font-family: var(--type-body);
+}
+:root :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--type-heading);
+}
+:root :is(code, pre, kbd, samp) {
+  font-family: var(--type-code);
+}
+:root {
+  --bk-sans: var(--type-body);
+  --bk-mono: var(--type-code);
+  --mono: var(--type-code);
+}
+:root .lesson-book .x-heading h1,
+:root .cover h1 {
+  font-family: var(--type-heading);
+}
+:root .x-example .x-file h2 {
+  font-family: var(--type-code);
+}
+:root .x-example .x-evidence h3 {
+  font-family: var(--type-body);
+}
