@@ -14,7 +14,7 @@ Only behavioral tests may be shared across equivalent implementations automatica
 
 ## Derive and review
 
-1. Select a problem and solution. Pick a recipe to turn the solution into one or more response parts. A kind is a recipe, with no fixed limit of two parts. Use a mask for fading. Change only one source of difficulty at a time.
+1. Select a problem and solution. Pick a recipe to turn the solution into one or more response parts. A problem-kind is a recipe, with no fixed limit of two parts. Use a mask for fading. Change only one source of difficulty at a time.
 2. For header writing, choose derive. For early practice, supply the signature or show a partial header. Reveal the complete model after commitment. Include all required types, helpers and definitions when assigning an exercise on its own.
 3. Choose a checker independently for each part. Output preserves case, spaces and newlines. Make “no output” and “no lines” deliberate answers. State numeric tolerances. Use precedence constraints for independent steps, or explicitly accept alternative orders. Specify whether evidence requires every cause, a sufficient witness or a particular execution. A minimum test suite must satisfy every target with the smallest possible number of tests.
 4. State the input domain. A counterexample disproves a universal claim. A sample without one supports only “these inputs agree”. Exhaustive claims require the entire stated finite domain or independent justification. For growth, specify the starting size and the input family. For call outlines, use a tree only for trees. Shared callees and recursion require call edges or an explicitly bounded execution tree.

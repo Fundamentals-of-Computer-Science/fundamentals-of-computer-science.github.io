@@ -2,19 +2,19 @@
 
 Dec 15, 2026 · @Mark Holcomb
 
-None of the 37 formats found here needs a new primitive. They fit P1 to P13 as they stand, plus two small modifiers that any primitive could take: a confidence-rated submit, and a timer or hide step. 23 of the formats are new to FunCS, 7 extend a planned kind, and 7 are already covered, including the one-at-a-time format in P1b.
+None of the 37 formats found here needs a new primitive. They fit P1 to P13 as they stand, plus two small modifiers that any primitive could take: a confidence-rated submit, and a timer or hide step. 23 of the formats are new to FunCS, 7 extend a planned problem-kind, and 7 are already covered, including the one-at-a-time format in P1b.
 
 ## Summary
 
 Five ideas are worth adopting first, in this order:
 
 1. **Confidence-rated submit.** Certainty-based marking puts three submit buttons (unsure, fairly sure, sure) on P1, P2 and P10, scored so that honest confidence pays. Pair it with a calibration report, and send confident errors back as seeded variants later, since those are the errors most worth correcting and most likely to return.
-2. **Script concordance for debugging.** "You suspect X; you learn Y; X becomes less or more likely." Scored against a small expert panel, it grades judgement where no single answer is right, which is what the diagnosis ladder (kind 41) needs.
+2. **Script concordance for debugging.** "You suspect X; you learn Y; X becomes less or more likely." Scored against a small expert panel, it grades judgement where no single answer is right, which is what the diagnosis ladder (problem-kind 41) needs.
 3. **Contrast drills and timed judgements.** From language learning: many quick items on one C# contrast (`=` and `==`, `<` and `<=`, integer division), and speed rounds of "compiles or not". Untimed items check the rule; timed ones check it has become automatic.
 4. **Reasoning over all inputs.** From math: always, sometimes or never; and "give three inputs of different kinds". Both reuse the input picker (P10) and train the case thinking behind the held-back cases rule.
 5. **Find the wrong step.** An erroneous worked example as a trace table with one wrong cell, built from a tagged misconception.
 
-Three new problem kinds come out of this: **modify one token** (PRIMM's Modify step), **read the compiler error**, and **glance and rebuild**. The table at the end lists every format with its status and the primitives it would use.
+Three new problem-kinds come out of this: **modify one token** (PRIMM's Modify step), **read the compiler error**, and **glance and rebuild**. The table at the end lists every format with its status and the primitives it would use.
 
 ## Confidence calibration formats
 
@@ -26,7 +26,7 @@ The strongest idea for FunCS is a confidence rating attached to the answer itsel
 
 **Confidence tier and four-tier diagnostics.** Science education uses two-, three- and four-tier items: an answer, how sure you are, the reason (picked from a list), and how sure you are of the reason. Crossing the tiers separates a misconception (wrong and sure) from a gap (wrong and unsure), a lucky guess (right and unsure) and a right answer for the wrong reason. Eedi collected a five-emoji confidence rating after each four-option maths question; across 7,302 students and about 220,000 answers, students were fairly well calibrated, and confidence said more about the student than the item ([Educational Studies in Mathematics, 2021](https://link.springer.com/article/10.1007/s10649-021-10084-7)).
 
-- *FunCS use:* kinds 24 and 46 already pair a choice with evidence lines. A reason tier is the cheaper sibling: pick the output, then pick why from a list whose options are the misconception tags you already author.
+- *FunCS use:* problem-kinds 24 and 46 already pair a choice with evidence lines. A reason tier is the cheaper sibling: pick the output, then pick why from a list whose options are the misconception tags you already author.
 
 **Discrete-option multiple choice (DOMC). Already covered** by P1b C and D. Two findings worth adopting: the item is scored wrong if any distractor is committed or the key is skipped, and later key positions make items harder, so balance where the key falls. Real systems sometimes show one more option after the key, so a student can't infer that the sequence ended because they were right ([Bolt et al. 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6906389)).
 
@@ -54,12 +54,12 @@ The FunCS list already covers most of what computing education research uses: Pa
 
 - *FunCS use:* pair each line with its misconception twin, such as `i < scores.Length` beside `i <= scores.Length`, and `>=` beside `>`. The pair carries the misconception tag, so feedback works as in P1.
 
-**Explain in plain English. Covered** as kind 13. Research codes free answers with the SOLO taxonomy: relational answers state the purpose (the forest), multistructural ones narrate line by line (the trees) ([Clear et al. 2008](https://opus.lib.uts.edu.au/bitstream/10453/12626/1/2008001537.pdf)). Your distractor design (a narration, a vague label, an edge-case near miss) already encodes this.
+**Explain in plain English. Covered** as problem-kind 13. Research codes free answers with the SOLO taxonomy: relational answers state the purpose (the forest), multistructural ones narrate line by line (the trees) ([Clear et al. 2008](https://opus.lib.uts.edu.au/bitstream/10453/12626/1/2008001537.pdf)). Your distractor design (a narration, a vague label, an edge-case near miss) already encodes this.
 
-**Predict, then run (PRIMM). Partly covered.** PRIMM runs Predict, Run, Investigate, Modify, Make; students commit a prediction before they see the code run ([Raspberry Pi Foundation summary](https://static.raspberrypi.org/files/curriculum/quickreads/11-Pedagogy_Summary_PRIMM_V4_2023.pdf)). Kinds 7 and 11 cover Predict. Run and Modify have no kind yet.
+**Predict, then run (PRIMM). Partly covered.** PRIMM runs Predict, Run, Investigate, Modify, Make; students commit a prediction before they see the code run ([Raspberry Pi Foundation summary](https://static.raspberrypi.org/files/curriculum/quickreads/11-Pedagogy_Summary_PRIMM_V4_2023.pdf)). Problem-kinds 7 and 11 cover Predict. Run and Modify have no problem-kind yet.
 
 - *FunCS use (Run):* after a prediction, show the precomputed run beside it with the first line where they differ highlighted.
-- *FunCS use (Modify), new kind:* "Change one token so CountPassing counts failing scores." The student clicks a token in P5 and picks a replacement from a dropdown; precomputed runs of each allowed edit check it.
+- *FunCS use (Modify), new problem-kind:* "Change one token so CountPassing counts failing scores." The student clicks a token in P5 and picks a replacement from a dropdown; precomputed runs of each allowed edit check it.
 
 **Vote, discuss, revote (peer instruction). New for a book.** In class, students vote on a concept question, discuss with neighbours, and vote again ([Zingaro and Porter, ICER 2011](https://danielzingaro.com/icer11.pdf)).
 
@@ -69,7 +69,7 @@ The FunCS list already covers most of what computing education research uses: Pa
 
 - *FunCS use:* show a method for 15 seconds, hide it, and have the student rebuild it with P9 or P4. A plan-shaped method should be easy to rebuild, so this tests whether the plans have become chunks.
 
-**Read the compiler error. New kind.** Given a C# error message and code, click the token the compiler is complaining about, then pick the fix. It uses P5 and P1, and teaches a skill novices find hard.
+**Read the compiler error. New problem-kind.** Given a C# error message and code, click the token the compiler is complaining about, then pick the fix. It uses P5 and P1, and teaches a skill novices find hard.
 
 **Seeded variants and mastery. Covered** by "seeded retries". PrairieLearn generates a fresh random variant per attempt and is the best large reference for item generators ([PrairieLearn homework](https://www.prairielearn.com/catalog/assessments/homework)).
 
@@ -77,11 +77,11 @@ The FunCS list already covers most of what computing education research uses: Pa
 
 Language teaching treats code reading as a fluency problem, and FunCS can borrow that. Its two best ideas are timed judgements, which test whether recognition has become automatic, and drills on minimal contrasts, which train the eye on the one token that matters.
 
-**Timed grammaticality judgement. Partly covered** (kind 1 has "which of these compiles?" untimed). Ellis found timed judgements group with implicit knowledge (oral imitation, narration) and untimed ones with explicit, rule-based knowledge ([Ellis 2005, SSLA](https://www.cambridge.org/core/product/0708428E45AEA716C06E47ED37785D4E)).
+**Timed grammaticality judgement. Partly covered** (problem-kind 1 has "which of these compiles?" untimed). Ellis found timed judgements group with implicit knowledge (oral imitation, narration) and untimed ones with explicit, rule-based knowledge ([Ellis 2005, SSLA](https://www.cambridge.org/core/product/0708428E45AEA716C06E47ED37785D4E)).
 
 - *FunCS use:* a speed round. One line at a time, "compiles" or "doesn't", a few seconds each. Untimed items check the rule; timed rounds check that the student no longer needs it. Follow a wrong "compiles" with a P5 click on the offending token.
 
-**Minimal pairs with high variability. Partly covered** (kind 39 compares two versions). Pronunciation training contrasts two sounds that differ in one feature, across many speakers and words, so the learner tunes to the feature and not to one example ([review](https://pmc.ncbi.nlm.nih.gov/articles/PMC5452958)).
+**Minimal pairs with high variability. Partly covered** (problem-kind 39 compares two versions). Pronunciation training contrasts two sounds that differ in one feature, across many speakers and words, so the learner tunes to the feature and not to one example ([review](https://pmc.ncbi.nlm.nih.gov/articles/PMC5452958)).
 
 - *FunCS use:* contrast drills on C#'s classic pairs: `=` and `==`, `<` and `<=`, `i++` and `++i` in an expression, `/` on `int` and on `double`, `==` on strings and on other objects. Each item shows two snippets that differ in one token; the student says "same result" or "different", then picks an input that shows the difference (P10). Vary the surrounding code a lot so the contrast is what generalizes.
 
@@ -95,7 +95,7 @@ Language teaching treats code reading as a fluency problem, and FunCS can borrow
 
 **Key word transformation. New at line scale.** Cambridge exams give a sentence and a required word, and the learner rewrites the sentence so it means the same.
 
-- *FunCS use:* "Rewrite this `for` loop using `foreach`" or "Rewrite this `if` using `&&`" with a token bank (P4). It is kind 22's restriction idea at a size that can be checked automatically.
+- *FunCS use:* "Rewrite this `for` loop using `foreach`" or "Rewrite this `if` using `&&`" with a token bank (P4). It is problem-kind 22's restriction idea at a size that can be checked automatically.
 
 **Recognition to production ladder. Covered.** Duolingo-style apps move from tapping pairs, to a word bank, to typing. FunCS already fades from bank to free text, and token banks work both ways.
 
@@ -105,7 +105,7 @@ Language teaching treats code reading as a fluency problem, and FunCS can borrow
 
 Math education offers the richest set of new formats for FunCS. Most are cheap to build on primitives you already have, because they change the question, not the control.
 
-**Erroneous worked examples. Partly covered** (kind 41 diagnoses failing code). Here the student gets a worked solution with one wrong step, finds it and fixes it. McLaren's group found erroneous decimal examples led to better learning than problem solving on a delayed test ([AdaptErrEx project](https://www.cs.cmu.edu/~bmclaren/projects/AdaptErrEx/teachers/index.html)).
+**Erroneous worked examples. Partly covered** (problem-kind 41 diagnoses failing code). Here the student gets a worked solution with one wrong step, finds it and fixes it. McLaren's group found erroneous decimal examples led to better learning than problem solving on a delayed test ([AdaptErrEx project](https://www.cs.cmu.edu/~bmclaren/projects/AdaptErrEx/teachers/index.html)).
 
 - *FunCS use:* a filled trace table (P6) with one wrong cell, labelled as another student's work. Click the first wrong cell, then correct it. The wrong cell comes from a tagged misconception, so feedback names it.
 
@@ -115,7 +115,7 @@ Math education offers the richest set of new formats for FunCS. Most are cheap t
 
 - *FunCS use:* "The loop body runs at least once." Always, sometimes or never? If sometimes, pick an input where it doesn't (P10). It tests reasoning across all inputs, which single-input tracing misses.
 
-**Example generation. New** (kind 23 asks for one input). Watson and Mason ask learners for an example, then another, then one nobody else would think of, which pushes them to the edges of their example space ([Watson and Mason](https://www.taylorfrancis.com/chapters/mono/10.4324/9781410613714-9/pedagogical-tools-developing-example-spaces-anne-watson-john-mason)).
+**Example generation. New** (problem-kind 23 asks for one input). Watson and Mason ask learners for an example, then another, then one nobody else would think of, which pushes them to the edges of their example space ([Watson and Mason](https://www.taylorfrancis.com/chapters/mono/10.4324/9781410613714-9/pedagogical-tools-developing-example-spaces-anne-watson-john-mason)).
 
 - *FunCS use:* "Give three inputs where CountPassing returns 0, each different in kind." Check each with precomputed runs, then show which input classes (empty, all below, boundary) they covered. This trains the test-case thinking behind the held-back cases rule.
 
@@ -129,7 +129,7 @@ Math education offers the richest set of new formats for FunCS. Most are cheap t
 
 **Estimate, then count. New step.** A quick estimate before the exact answer builds a sense of scale.
 
-- *FunCS use:* on kinds 10 and 36, ask for a rough count first (a few, about n, about n squared), then the exact count.
+- *FunCS use:* on problem-kinds 10 and 36, ask for a rough count first (a few, about n, about n squared), then the exact count.
 
 **Card sort across representations. Partly covered** (P1 matching). Malcolm Swan's sorts ask students to match several views of one idea, such as an equation, a graph, a table and words.
 
@@ -139,7 +139,7 @@ Math education offers the richest set of new formats for FunCS. Most are cheap t
 
 - *FunCS use:* "Order these five scores so a method that counts new best scores returns the largest number, then the smallest." Order matters here, unlike in CountPassing, so the student has to reason about the running best. It uses P4 and precomputed runs, and the reasoning is about the code's behaviour, not syntax.
 
-**Interleaving. Covered** by kind 27 (problem shape). Mixed practice, where the student must first identify the problem type, beats blocked practice in math. Treat it as a sequencing rule for review sessions.
+**Interleaving. Covered** by problem-kind 27 (problem shape). Mixed practice, where the student must first identify the problem type, beats blocked practice in math. Treat it as a sequencing rule for review sessions.
 
 ## Formats from other fields
 
@@ -147,7 +147,7 @@ Medicine has the most to lend, because its tests are built around reasoning unde
 
 **Script concordance test (medicine). New.** Each item says: if you were thinking of this hypothesis, and then you found this new information, the hypothesis becomes much less likely (−2) through much more likely (+2). Answers are scored against a panel of experts: an answer earns the share of panellists who chose it, relative to the most popular answer, so partial credit follows expert disagreement ([Fournier, Demeester and Charlin 2008](https://pmc.ncbi.nlm.nih.gov/articles/PMC2427021/)).
 
-- *FunCS use:* debugging hypotheses. "You suspect the loop bound is wrong. You learn the method fails only on an empty array. Your suspicion becomes…" on a −2 to +2 scale. The panel can be you plus a few experienced C# programmers. It is the only format here that grades judgement where there is no single right answer, which fits kind 41's diagnosis ladder.
+- *FunCS use:* debugging hypotheses. "You suspect the loop bound is wrong. You learn the method fails only on an empty array. Your suspicion becomes…" on a −2 to +2 scale. The panel can be you plus a few experienced C# programmers. It is the only format here that grades judgement where there is no single right answer, which fits problem-kind 41's diagnosis ladder.
 
 **Extended matching items (medicine). Partly covered** (P1 matching). One theme, a long shared option list (at least eight), and several short scenarios that each take one best answer from the list ([overview](https://en.wikipedia.org/wiki/Extended_matching_items)). The long list makes guessing by elimination impractical.
 
@@ -181,7 +181,7 @@ Of 37 formats, 23 are new to FunCS, 7 extend something already planned, and 7 ar
 | Probability allocation | Testing | New | Bet chips across possible outputs | P1 |
 | Requeue confident errors | Memory research | New | Fuller feedback, then a seeded variant later | Scheduling |
 | Paired-distractor Parsons | Programming | Partly covered | Each line beside its misconception twin | P9 |
-| Explain in plain English | Programming | Covered | Kind 13 with SOLO-style distractors | P1 |
+| Explain in plain English | Programming | Covered | Problem-kind 13 with SOLO-style distractors | P1 |
 | Predict, then run | Programming | Partly covered | Prediction beside the precomputed run, first difference marked | P2, P6 |
 | Modify one token | Programming | New | Change one token to meet a new spec | P5, P1 |
 | Vote, read, revote | Programming | New | Re-answer after two student explanations | P1 |
@@ -204,7 +204,7 @@ Of 37 formats, 23 are new to FunCS, 7 extend something already planned, and 7 ar
 | Estimate, then count | Math | New | Rough count before the exact count | P1, P2 |
 | Card sort across views | Math | Partly covered | Match code, trace, purpose and diagram | P1 |
 | Open-middle puzzle | Math | New | Order inputs to maximize a result | P9 |
-| Interleaving | Math | Covered | Mixed review with kind 27 first | Scheduling |
+| Interleaving | Math | Covered | Mixed review with problem-kind 27 first | Scheduling |
 | Script concordance | Medicine | New | Rate how evidence shifts a bug hypothesis | P1 |
 | Extended matching | Medicine | Partly covered | One bug-category list for many snippets | P1 |
 | Rule induction | Puzzles | New | Find the rule separating two sets of snippets | P1 |

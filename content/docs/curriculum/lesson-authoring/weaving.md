@@ -18,7 +18,7 @@ Four ways to weave the v1 plan's 73 lessons together all pass its dependency gra
 | C. Use it, then build it | Calling a supplied tool and implementing it, in one lesson | Abstraction, and a reason to build the tool | Longer lessons in the behaviour-passing and list units | Use for 2 pairs |
 | D. Units as lessons | All lessons in a unit share one example, pre-quiz, quiz and exercise set | Fewer, richer cycles: 24 to 28 quizzes instead of 73 | A unit that needs two guided examples splits | Use as the frame |
 
-Plan file read: `content/docs/curriculum/course-graph/plan.json`, version 1, 15 Dec 2026. The tight-cycle merges, the two moves and the unit splits are now applied in version 2 of that file (16 Dec 2026): 70 lessons in 27 units, with the same 339 objectives. The joint, return and style objectives are not written in yet.
+Plan file read: `content/docs/curriculum/course-graph/plan.json`, version 1, 15 Dec 2026. The tight-cycle merges, the two moves and the unit splits are now applied in version 2 of that file (16 Dec 2026): 70 lessons in 27 units, with the same 339 objectives. The [updated sequence](../course-graph/sequence.md) now includes 12 joint decisions, 12 returns and 15 style objectives across 14 acts. Two style objectives already belonged to SHORT. The [pilot](keep-a-result.md) uses the resulting order. Counts below describe the original review.
 
 ## How each weave was judged
 

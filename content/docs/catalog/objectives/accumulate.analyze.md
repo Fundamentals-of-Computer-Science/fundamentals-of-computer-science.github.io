@@ -2,6 +2,8 @@
 id: "accumulate.analyze"
 record: "objective"
 lesson: "[[Which value survives the scan?]]"
+graph_id: "AGG-2"
+object: "2.1"
 strand: "plan"
 level: "analyze"
 direction: "reading"

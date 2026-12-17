@@ -7,6 +7,8 @@ draft: true
 
 Snapshot exported 16 Dec 2026 from the live doc: https://claude.ai/artifact/1NvLFhshK9U4he4xzjHjkf . The course database section keeps this repo’s Studio workflow notes, with the catalog as the source of truth. Elsewhere, when the two disagree, the live doc wins. Companion docs: [Teaching programming as math and language](math-and-language.md) and [Weaving the v1 course plan into connected lessons](weaving.md).
 
+[Construct list](construct-list.md) · [Keep a result, full lesson spec](keep-a-result.md) · [Woven objectives](../course-graph/sequence.md#woven-objectives)
+
 ## Overview
 
 A lesson is defined by its learning objectives, and everything else is derived from them. Each objective names one object (a construct, a plan, a problem shape, a definition or a translation) at one taxonomy level. That pins down which problem-kinds can prove it, where in the lesson those problem-kinds may sit, and which earlier objectives it needs. The prerequisites of every objective, collected across lessons, form the course's dependency graph.
@@ -67,7 +69,7 @@ This is the contrast move from variation theory: an idea is easier to see next t
 
 ### Style as a strand
 
-Style is mostly missing because the style lessons are not written yet, and a separate style lesson can only arrive late. Style can instead run as a strand through the existing lessons. Any lesson with a real choice between equivalent forms gets one Style objective and a short style note as its last chunk. Examples are `for` against `while`, early return against a single exit, or naming a method. Its items are a preference question (problem-kind 47) and a rule check (problem-kind 42), and its exercise asks for a restyle. The later style tournament draws on these choices.
+The course plan now carries unscored style choices across 14 acts, starting with CALL. Style can instead run as a strand through the existing lessons. Any lesson with a real choice between equivalent forms gets one Style objective and a short style note as its last chunk. Examples are `for` against `while`, early return against a single exit, or naming a method. Its items are a preference question (problem-kind 47) and a rule check (problem-kind 42), and its exercise asks for a restyle. The later style tournament draws on these choices.
 
 ### Math and language strands
 
@@ -292,7 +294,7 @@ The lesson below runs the pipeline end to end on the v1 course plan’s array ac
 - **Features:** the accumulator pattern, shown as a template with slots: `type result = seed; for (each element) { result = result op element; } return result;`. It introduces no new syntax; `for`, `+=`, `a[i]` and `if` are used from earlier lessons.
 - **Translations:** `int total = 0;` is “Create an integer variable named total and bind 0 to it.” `total += scores[i];` is “Evaluate total plus the element at index i of scores, and bind the result to total.” `return total;` is “Evaluate total and return the result.” The subgoal labels for the same lines, “Start total at 0”, “Add each score to total” and “Return total”, say what each line is for. They are shown as comments and are not translations.
 - **Terms:** accumulator, seed, gatherer, stepper. Uses identity value from *Turn a range into one answer*.
-- **Definitions:** a seed is the value a reduction returns for an empty array. For the method to be right on every array, the seed must be the operation’s identity value: 0 for a sum or a count, 1 for a product.
+- **Definitions:** a seed is the starting state before the updates. These loops return it unchanged on empty input. Use 0 for a sum or count and 1 for a product.
 - **Code guarantees:** running total, “after k passes, total holds the sum of the first k elements”; empty result, “on an empty array, the method returns its seed”.
 - **Register pairs:** the goal “the sum of the scores” and the summing loop; the goal “how many scores are negative” and the counting loop; an English request and the method header. A register pair links a goal to the code that meets it, with the translation as one more register beside them.
 
@@ -436,9 +438,48 @@ Obsidian Bases provides an optional index over the catalog and over the Markdown
 
 The 51 problem-kinds, 14 primitives and 80 plan leaves are written once from the reference package and rarely change. Lessons start as a migration of the 39 groupings in `planning-data.json`, each with `status: planned`.
 
-![Record types and their link fields](images/course-database-records.png)
+All 14 record types appear below. Follow each arrow from the note that stores the link to the note it names. The two views share Lesson, Objective, Tool and Plan. A register pair belongs in the ledger of examples.
 
-Objectives sit in the middle. Lesson prerequisites come from objective `requires` links, and the coverage grid comes from item `objective` links. Items also link to their lesson, and misconceptions to the tool or plan they belong to; those two links are left out of the drawing.
+**Order and evidence**
+
+```mermaid
+flowchart TD
+  Path -->|ordered| Lesson
+  Item --> Lesson
+  Item --> Objective
+  Objective --> Lesson
+  Objective -->|requires| Objective
+  Item --> K["Problem-kind"]
+  K --> Primitive
+  Item --> Misconception
+  Objective --> Misconception
+  Misconception --> Tool
+  Misconception --> Plan
+  Objective -->|object| Tool
+  Objective -->|object| Plan
+  Plan -->|parent| Plan
+```
+
+**Examples and the language and math ledger**
+
+```mermaid
+flowchart TD
+  Objective --> Feature
+  Objective --> Term
+  Objective --> Definition
+  Objective --> Guarantee
+  Feature --> Tool
+  Term --> Definition
+  Definition --> Term
+  Definition -->|bound to| Definition
+  Guarantee --> Term
+  Guarantee --> Example
+  Example --> Lesson
+  Example --> Plan
+  Example --> Tool
+```
+
+The prerequisite graph follows objective `requires` links. The coverage grid counts the items linked to each objective, grouped by lesson and stage.
 
 ### Three records, filled in
 
@@ -536,7 +577,7 @@ The question Studio works from the catalog (added 16 Dec 2026; details in the [S
 
 For the Obsidian index, see [the starter index](../../question-design/studio-index/) and the [Studio commands](../../../../mockups/questions/README.md). The publisher writes **Questions by skill** and **Problems and solutions** into a new folder. Place one generated index in the vault. Re-export from the draft after an edit. The current workflow requires no commit hook, note templates or installed Obsidian client.
 
-A pilot on the grouping Build a result across a numeric range would cover about 6 objectives, 25 items, 10 tools and 5 misconceptions. The Keep a result page that the weaving review pilots (Which value survives the scan?, Keep a value or its position? and What is the denominator?) is the natural second step. Together they test the views, the gates and the cost of keeping records current before migrating the rest.
+The first page pilot is [Keep a result](keep-a-result.md). It uses the earlier range total for retrieval and brings the three acts AGG, MEAN and BEST together.
 
 ## Fitting the beta lesson book
 
@@ -578,8 +619,6 @@ The beta already has most of the structure this framework needs. What it lacks i
 
 Three differences between the beta and this draft are settled by the two decisions above. The beta’s three fixed acts give way to as many chunks as the objectives need. The pre-quiz is flexible per lesson, so the beta’s subgoal ordering stays where it fits. Confidence ratings are added to every closed-choice item.
 
-## Open questions
+## Authoring references
 
-- [ ] **Construct list.** The object field needs a closed list of the book's constructs, alongside the solution-shape tree's plan leaves. Next step: build it in its own document.
-
-Once the construct list exists, the next step is the spec schema and a small checker script, tried on Which value survives the scan? and on one construct lesson.
+Use the [construct list](construct-list.md) for tools and the [solution-shape tree](../../question-design/background/solution-shape-tree/00-overview.md) for plans. [Keep a result](keep-a-result.md) is the first full page spec. The single-act example above illustrates the process for AGG in isolation. The page spec takes precedence for placement, coverage and assessment.

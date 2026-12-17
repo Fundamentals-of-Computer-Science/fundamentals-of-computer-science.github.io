@@ -101,7 +101,7 @@ The weaving doc’s pilot page covers running totals, best-so-far and averages t
 - **Features:** a variable declared before a loop and updated inside it; `+=`; a comparison inside the loop body; integer versus floating-point division.
 - **Translations:** `total += x;` is “Evaluate total plus x, and bind the result to total.” `if (x > best) best = x;` is “If x is greater than best, bind x to best.” Their subgoal labels, “Add the current value to total” and “Keep the larger value”, say what the lines are for and are not translations.
 - **Terms:** accumulator, starting value, identity value, empty input, loop invariant.
-- **Definitions:** identity value (0 for +, 1 for ×, none for max); mean (sum divided by count, defined only when count is at least 1).
+- **Definitions:** identity value (0 for +, 1 for ×, `int.MinValue` for max on `int` values, though an empty input still has no winning element); mean (sum divided by count, defined only when count is at least 1).
 - **Guarantees:** (1) after k passes, total is the sum of the first k values; (2) after k passes, best is at least every value seen so far, and equals one of them; (3) the sum of an empty list is 0, but its maximum and mean are undefined.
 - **Register pairs:** the goal “the sum of the scores” ↔ the summing loop; the goal “the largest score” ↔ the best-so-far loop; the goal “the sum divided by the count” ↔ two accumulators and a division.
 
@@ -119,7 +119,7 @@ The weaving doc’s pilot page covers running totals, best-so-far and averages t
 
 The order follows one rule: show it, then name it, then state what the code guarantees about it. Definitions arrive in the chunks after the example, never before, and guarantees are tested only after the terms they use are defined.
 
-Style joins naturally here. Starting best at the first element versus at a sentinel value is a real equivalent-forms choice, and the identity-value definition is what makes the choice explainable instead of a rule to memorize.
+For a value-only maximum on nonempty integers, the first member and an integer lower bound can give equivalent answers. A winning position additionally requires a real slot and a tie policy. The [full pilot](keep-a-result.md) treats that distinction as correctness and compares two equivalent traversal forms for style. It follows the plan order of sum, mean and first maximum.
 
 ## Changes to the framework and the database
 

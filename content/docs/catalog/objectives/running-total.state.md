@@ -2,6 +2,8 @@
 id: "running-total.state"
 record: "objective"
 lesson: "[[Which value survives the scan?]]"
+graph_id: "AGG-3"
+object: "running-total"
 strand: "math"
 level: "summarize"
 direction: "reading"

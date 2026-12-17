@@ -205,7 +205,11 @@
         "ch0--index--L154"
       ],
       "boundary": "Supply the console program, literals and call shapes. Preserve the five questions and the library analogy. Have students predict, run, compare and correct. No independent C# yet.",
-      "unit": "RUN"
+      "unit": "RUN",
+      "constructs": [
+        "execution",
+        "failure"
+      ]
     },
     {
       "id": "BIND",
@@ -367,7 +371,16 @@
         "merged": "NUM",
         "title": "What can this number represent?",
         "reason": "Tight cycle: each idea is defined in terms of the other (weaving decision, 16 Dec 2026)"
-      }
+      },
+      "constructs": [
+        "bool",
+        "int",
+        "double",
+        "variable",
+        "assign",
+        "numeric-bounds",
+        "value-copy"
+      ]
     },
     {
       "id": "INPUT",
@@ -453,7 +466,14 @@
         "ch1--ch1-3--L841"
       ],
       "boundary": "Take string equality as the first comparison. Leave case conversion and text algorithms outside this requirement.",
-      "unit": "BIND"
+      "unit": "BIND",
+      "constructs": [
+        "string",
+        "equality",
+        "write",
+        "read-line",
+        "string-length"
+      ]
     },
     {
       "id": "IF",
@@ -542,7 +562,11 @@
         "ch1--ch1-3--L881"
       ],
       "boundary": "A stored flag suffices. Add a text comparison only after INPUT. Priority and nesting belong to CASE.",
-      "unit": "BIND"
+      "unit": "BIND",
+      "constructs": [
+        "if",
+        "else"
+      ]
     },
     {
       "id": "LOGIC",
@@ -640,7 +664,12 @@
         "ch1--ch1-2--L612"
       ],
       "boundary": "Define Boolean equality and the input and output types for each operator here. Reuse the signature notation for headers. Add observable short-circuit effects only after EFFECT.",
-      "unit": "LOGIC"
+      "unit": "LOGIC",
+      "constructs": [
+        "not",
+        "and",
+        "or"
+      ]
     },
     {
       "id": "CASE",
@@ -706,6 +735,35 @@
             "CASE-4",
             "IF-6"
           ]
+        },
+        {
+          "id": "CASE-6",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "connections",
+          "act": "Express a priority rule with a compound guard and with ordered branches, then give an overlap input that exposes reversed priority",
+          "trap": "All matching branches run even in an else-if chain",
+          "requires": [
+            "LOGIC-6",
+            "CASE-5"
+          ],
+          "weave": "joint",
+          "focus": "First match wins"
+        },
+        {
+          "id": "CASE-7",
+          "level": "Style",
+          "direction": "writing",
+          "scale": "whole method",
+          "act": "Restyle nested decisions as ordered alternatives and explain which form exposes precedence on the overlap case",
+          "trap": "The order of overlapping guards never matters",
+          "requires": [
+            "CASE-5"
+          ],
+          "weave": "style",
+          "focus": "Branch order",
+          "rule": "Avoid tests whose outcome earlier branches already settled",
+          "assessed": false
         }
       ],
       "sources": [
@@ -722,7 +780,10 @@
       "shared": [
         "ch2--ch2-3--L762"
       ],
-      "unit": "LOGIC"
+      "unit": "LOGIC",
+      "constructs": [
+        "branch-chain"
+      ]
     },
     {
       "id": "SCOPE",
@@ -771,7 +832,11 @@
       "sources": [
         "ch1--ch1-3--L125"
       ],
-      "unit": "SCOPE"
+      "unit": "SCOPE",
+      "constructs": [
+        "block",
+        "definite-assignment"
+      ]
     },
     {
       "id": "CALL",
@@ -849,6 +914,21 @@
           "requires": [
             "CALL-5"
           ]
+        },
+        {
+          "id": "CALL-7",
+          "level": "Style",
+          "direction": "writing",
+          "scale": "whole method",
+          "act": "Rename a working method and its locals consistently at all uses and explain which names convey an action or a value",
+          "trap": "A change of spelling alone clarifies the job",
+          "requires": [
+            "CALL-6"
+          ],
+          "weave": "style",
+          "focus": "Naming",
+          "rule": "Start method names with a verb in PascalCase and use camelCase nouns for local values",
+          "assessed": false
         }
       ],
       "sources": [
@@ -867,7 +947,13 @@
         "ch2--ch2-3--L823"
       ],
       "boundary": "Use supplied top-level structure and a single return first. A call is a useful tool before a loop needs a helper.",
-      "unit": "SCOPE"
+      "unit": "SCOPE",
+      "constructs": [
+        "method",
+        "call",
+        "return",
+        "call-frame"
+      ]
     },
     {
       "id": "EFFECT",
@@ -946,13 +1032,49 @@
             "EFFECT-5",
             "CALL-6"
           ]
+        },
+        {
+          "id": "EFFECT-7",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "connections",
+          "act": "Mark what the caller receives and what appears on screen, then split a computing display helper into a query and an action that preserves the transcript",
+          "trap": "A returned value appears automatically and a printed result is available to the caller",
+          "requires": [
+            "CALL-6",
+            "EFFECT-6"
+          ],
+          "weave": "joint",
+          "focus": "Return or display?"
+        },
+        {
+          "id": "EFFECT-8",
+          "level": "Style",
+          "direction": "writing",
+          "scale": "whole method",
+          "act": "Compare a combined display helper with separate computation and output, preserve the transcript and explain a preference",
+          "trap": "A method that returns a result must be free of side effects",
+          "requires": [
+            "EFFECT-6"
+          ],
+          "weave": "style",
+          "focus": "Queries and actions",
+          "rule": "Keep console writes out of queries",
+          "assessed": false
         }
       ],
       "sources": [
         "ch1--ch1-4--L275"
       ],
       "boundary": "Include printing with labeled string concatenation. A query can be tested without a transcript.",
-      "unit": "SCOPE"
+      "unit": "SCOPE",
+      "constructs": [
+        "void",
+        "exit",
+        "concatenate",
+        "write-line",
+        "effect"
+      ]
     },
     {
       "id": "PROVE",
@@ -1103,7 +1225,10 @@
         "ch1--ch1-3--L1162",
         "ch1--ch1-3--L1304"
       ],
-      "unit": "WHILE"
+      "unit": "WHILE",
+      "constructs": [
+        "while"
+      ]
     },
     {
       "id": "RETRY",
@@ -1189,7 +1314,8 @@
       "type": "construct",
       "object": "Struct definition, fields and value copying",
       "recap": [
-        "CALL-3"
+        "CALL-3",
+        "BIND-4"
       ],
       "objectives": [
         {
@@ -1259,6 +1385,21 @@
             "STRUCT-5",
             "BIND-6"
           ]
+        },
+        {
+          "id": "STRUCT-7",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Replay a scalar assignment with a two-field struct, update the copy and predict both original fields",
+          "trap": "An assigned record keeps a live connection to the source",
+          "requires": [
+            "STRUCT-4"
+          ],
+          "weave": "return",
+          "focus": "Copy or share",
+          "from": "BIND-4",
+          "cue": "After b = a and b.Open = true, what is a.Open if it began false?"
         }
       ],
       "sources": [
@@ -1275,7 +1416,13 @@
         "ch1--ch1-5--L791",
         "ch1--ch1-5--L803"
       ],
-      "unit": "STRUCT"
+      "unit": "STRUCT",
+      "constructs": [
+        "struct",
+        "field",
+        "initialize",
+        "field-copy"
+      ]
     },
     {
       "id": "DOOR",
@@ -1430,7 +1577,13 @@
         "ch2--ch2-2--L630"
       ],
       "boundary": "Use comparisons on whole units here so a counting loop never requires floating-point precision.",
-      "unit": "DIV"
+      "unit": "DIV",
+      "constructs": [
+        "arithmetic",
+        "integer-division",
+        "comparison",
+        "grouping"
+      ]
     },
     {
       "id": "REAL",
@@ -1507,6 +1660,20 @@
           "requires": [
             "REAL-5"
           ]
+        },
+        {
+          "id": "REAL-7",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "connections",
+          "act": "Predict the first loss of a fraction in a mixed expression and move a conversion to the operand that preserves it through division",
+          "trap": "Casting the quotient recovers the lost fraction",
+          "requires": [
+            "DIV-4",
+            "REAL-6"
+          ],
+          "weave": "joint",
+          "focus": "Whole or fraction?"
         }
       ],
       "sources": [
@@ -1518,7 +1685,15 @@
         "ch2--ch2-2--L885"
       ],
       "boundary": "Supply Math.Sqrt and Math.PI with their input and result types. Ask which operation loses precision.",
-      "unit": "DIV"
+      "unit": "DIV",
+      "constructs": [
+        "cast",
+        "real-division",
+        "sqrt",
+        "pi",
+        "promotion",
+        "precision"
+      ]
     },
     {
       "id": "RANGE",
@@ -1597,6 +1772,21 @@
             "RANGE-5",
             "CASE-5"
           ]
+        },
+        {
+          "id": "RANGE-7",
+          "level": "Style",
+          "direction": "writing",
+          "scale": "whole method",
+          "act": "Rewrite a numeric if ladder as a switch expression with the same cutoffs and defend a choice of form",
+          "trap": "Shorter code automatically handles every boundary",
+          "requires": [
+            "RANGE-6"
+          ],
+          "weave": "style",
+          "focus": "Value selection",
+          "rule": "Use a switch expression for a mapping from one value to another",
+          "assessed": false
         }
       ],
       "sources": [
@@ -1611,7 +1801,10 @@
         "ch2--ch2-3--L1145"
       ],
       "boundary": "Separate switch expressions that produce values from branches that perform actions. Use integer cutoffs before fractional variants.",
-      "unit": "RANGE"
+      "unit": "RANGE",
+      "constructs": [
+        "switch-expression"
+      ]
     },
     {
       "id": "PARSE",
@@ -1685,7 +1878,10 @@
         "ch2--ch2-3--L335"
       ],
       "boundary": "Assume syntactically valid text in independent work. Distinguish malformed input from a parsed value outside the contract.",
-      "unit": "RANGE"
+      "unit": "RANGE",
+      "constructs": [
+        "parse-int"
+      ]
     },
     {
       "id": "COUNT",
@@ -1765,6 +1961,21 @@
             "WHILE-6",
             "DIV-6"
           ]
+        },
+        {
+          "id": "COUNT-7",
+          "level": "Style",
+          "direction": "writing",
+          "scale": "whole method",
+          "act": "Compare a counted while with its supplied for equivalent and move a separated update next to the counter logic without changing any visited value",
+          "trap": "Every counter should remain in scope after the loop",
+          "requires": [
+            "COUNT-6"
+          ],
+          "weave": "style",
+          "focus": "Loop form",
+          "rule": "For a counter used only inside the loop, prefer a for header",
+          "assessed": false
         }
       ],
       "sources": [
@@ -1772,7 +1983,12 @@
         "ch2--ch2-3--L538",
         "ch2--ch2-3--L1158"
       ],
-      "unit": "COUNT"
+      "unit": "COUNT",
+      "constructs": [
+        "increment",
+        "add-assign",
+        "compound-update"
+      ]
     },
     {
       "id": "FOR",
@@ -1849,12 +2065,30 @@
             "FOR-5",
             "COUNT-6"
           ]
+        },
+        {
+          "id": "FOR-7",
+          "level": "Style",
+          "direction": "writing",
+          "scale": "whole method",
+          "act": "Restyle a counted while as a for, preserving bound and step, and justify the counter’s scope",
+          "trap": "A moved step cannot change the last value visited",
+          "requires": [
+            "FOR-6"
+          ],
+          "weave": "style",
+          "focus": "Loop form",
+          "rule": "Use a for header for a counter needed only by that loop",
+          "assessed": false
         }
       ],
       "sources": [
         "ch3--ch3-4--L12"
       ],
-      "unit": "COUNT"
+      "unit": "COUNT",
+      "constructs": [
+        "for"
+      ]
     },
     {
       "id": "TOTAL",
@@ -2003,6 +2237,35 @@
             "COUNT-6",
             "LOGIC-6"
           ]
+        },
+        {
+          "id": "SEEK-6",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Choose accumulation or first-witness search for a range question and justify the earliest legal exit on a range with two matches",
+          "trap": "The first contribution settles a total and leaving a loop proves success",
+          "requires": [
+            "TOTAL-3",
+            "SEEK-3"
+          ],
+          "weave": "joint",
+          "focus": "Collect all or stop at first?"
+        },
+        {
+          "id": "SEEK-7",
+          "level": "Style",
+          "direction": "writing",
+          "scale": "whole method",
+          "act": "Rewrite a single-exit flag search for a range witness with an early return and defend a preference after checking the exhausted path",
+          "trap": "An early return belongs immediately after the first test",
+          "requires": [
+            "SEEK-5"
+          ],
+          "weave": "style",
+          "focus": "Exit style",
+          "rule": "Return as soon as the answer is known",
+          "assessed": false
         }
       ],
       "sources": [
@@ -2216,7 +2479,10 @@
         "ch2--ch2-4--L761",
         "ch2--ch2-4--L832"
       ],
-      "unit": "DIGIT"
+      "unit": "DIGIT",
+      "constructs": [
+        "recursion"
+      ]
     },
     {
       "id": "REDUCE",
@@ -2536,6 +2802,21 @@
           "requires": [
             "ARR-8"
           ]
+        },
+        {
+          "id": "ARR-10",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Replay the record copy with an array reference, distinguishing a write through the copy from assigning another array",
+          "trap": "An array assignment duplicates the slots",
+          "requires": [
+            "ARR-8"
+          ],
+          "weave": "return",
+          "focus": "Copy or share",
+          "from": "STRUCT-4",
+          "cue": "If a holds [6], what does a[0] show after b = a and b[0] = 2?"
         }
       ],
       "sources": [
@@ -2572,7 +2853,14 @@
         "merged": "ALIAS",
         "title": "Two variables, how many arrays?",
         "reason": "Tight cycle: each idea is defined in terms of the other (weaving decision, 16 Dec 2026)"
-      }
+      },
+      "constructs": [
+        "array",
+        "array-initializer",
+        "index",
+        "array-length",
+        "reference"
+      ]
     },
     {
       "id": "PARAM",
@@ -2630,6 +2918,20 @@
             "EFFECT-6",
             "ARR-6"
           ]
+        },
+        {
+          "id": "PARAM-5",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Trace a slot write and a parameter reassignment through a call with an array alias, then mark which slots and bindings the caller sees change",
+          "trap": "Reassigning a parameter redirects the caller’s variable",
+          "requires": [
+            "ARR-8",
+            "PARAM-2"
+          ],
+          "weave": "joint",
+          "focus": "Two names, one array"
         }
       ],
       "sources": [
@@ -2642,7 +2944,10 @@
       "shared": [
         "ch3--ch3-4--L424"
       ],
-      "unit": "ARR"
+      "unit": "ARR",
+      "constructs": [
+        "parameter-copy"
+      ]
     },
     {
       "id": "VISIT",
@@ -2710,6 +3015,21 @@
             "VISIT-4",
             "FOR-6"
           ]
+        },
+        {
+          "id": "VISIT-6",
+          "level": "Style",
+          "direction": "writing",
+          "scale": "whole method",
+          "act": "Restyle a forward read-only scan using the supplied foreach form and explain when the index remains essential",
+          "trap": "A foreach can replace every index loop",
+          "requires": [
+            "VISIT-5"
+          ],
+          "weave": "style",
+          "focus": "Traversal form",
+          "rule": "Use foreach when a forward scan needs only element values",
+          "assessed": false
         }
       ],
       "sources": [
@@ -2730,7 +3050,10 @@
         "ch3--ch3-2--L835"
       ],
       "boundary": "Use for as the default and supply the action. Array construction is a separate production claim.",
-      "unit": "VISIT"
+      "unit": "VISIT",
+      "constructs": [
+        "foreach"
+      ]
     },
     {
       "id": "WRITE",
@@ -2821,9 +3144,7 @@
       "title": "Build a result without touching the source",
       "type": "plan",
       "object": "Position-aware output and reversal · 3.2, 5.1",
-      "recap": [
-        "WRITE-3"
-      ],
+      "recap": [],
       "objectives": [
         {
           "id": "NEW-1",
@@ -2884,6 +3205,20 @@
             "CALL-6",
             "DIV-6"
           ]
+        },
+        {
+          "id": "NEW-6",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Choose an in-place edit, a fresh array or a single answer from a contract and show what a caller sees after a second write through an alias",
+          "trap": "Equal contents prove the result has independent storage",
+          "requires": [
+            "WRITE-3",
+            "NEW-3"
+          ],
+          "weave": "joint",
+          "focus": "Change it or copy it?"
         }
       ],
       "sources": [
@@ -2959,6 +3294,22 @@
             "VISIT-5",
             "CALL-6"
           ]
+        },
+        {
+          "id": "AGG-6",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "connections",
+          "act": "Rewrite a range sum over an array, identify how the next contribution is reached and keep the seed and final result rule",
+          "trap": "The index itself is the value to add",
+          "requires": [
+            "TOTAL-5",
+            "AGG-5"
+          ],
+          "weave": "return",
+          "focus": "Accumulate",
+          "from": "TOTAL-5",
+          "cue": "For [7, 2, 8], what replaces adding the range counter, and which two lines can stay?"
         }
       ],
       "sources": [
@@ -3099,6 +3450,20 @@
             "CALL-6",
             "IF-6"
           ]
+        },
+        {
+          "id": "BEST-6",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Choose an identity, a first member with a nonempty contract, or an explicit no-answer case for a sum or extremum and refute an alternative with a smallest failing input",
+          "trap": "Every scan can start at zero or read slot zero",
+          "requires": [
+            "AGG-4",
+            "BEST-4"
+          ],
+          "weave": "joint",
+          "focus": "Which seed?"
         }
       ],
       "sources": [
@@ -3109,7 +3474,10 @@
       "shared": [
         "ch3--ch3-3--L151"
       ],
-      "unit": "AGG"
+      "unit": "AGG",
+      "constructs": [
+        "math-max"
+      ]
     },
     {
       "id": "FIND",
@@ -3118,7 +3486,8 @@
       "type": "plan",
       "object": "Linear search · 2.4",
       "recap": [
-        "BEST-2"
+        "BEST-2",
+        "SEEK-3"
       ],
       "objectives": [
         {
@@ -3179,6 +3548,36 @@
             "VISIT-5",
             "CALL-6"
           ]
+        },
+        {
+          "id": "FIND-6",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Transfer the found and exhausted exits from a range to an array and trace both on a last-slot hit and a miss",
+          "trap": "Passing the last slot is evidence of a hit",
+          "requires": [
+            "FIND-3"
+          ],
+          "weave": "return",
+          "focus": "Search for a witness",
+          "from": "SEEK-3",
+          "cue": "For [8, 3], where do searches for 3 and 7 each end?"
+        },
+        {
+          "id": "FIND-7",
+          "level": "Style",
+          "direction": "writing",
+          "scale": "whole method",
+          "act": "Rewrite a single-exit flag search for a first matching index with an early return and defend a preference after checking the exhausted path",
+          "trap": "An early return belongs immediately after the first test",
+          "requires": [
+            "FIND-5"
+          ],
+          "weave": "style",
+          "focus": "Exit style",
+          "rule": "Return as soon as the answer is known",
+          "assessed": false
         }
       ],
       "sources": [
@@ -3255,6 +3654,21 @@
             "FIND-5",
             "LOGIC-6"
           ]
+        },
+        {
+          "id": "QUANT-6",
+          "level": "Style",
+          "direction": "writing",
+          "scale": "whole method",
+          "act": "Rewrite a single-exit flag search for a counterexample to an all claim with an early return and defend a preference after checking the exhausted path",
+          "trap": "An early return belongs immediately after the first test",
+          "requires": [
+            "QUANT-5"
+          ],
+          "weave": "style",
+          "focus": "Exit style",
+          "rule": "Return as soon as the answer is known",
+          "assessed": false
         }
       ],
       "sources": [
@@ -3328,6 +3742,21 @@
             "PAIR-4",
             "QUANT-5"
           ]
+        },
+        {
+          "id": "PAIR-6",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Given a claim, identify the element or adjacent pair that could settle it early and explain what must be exhausted for the other answer",
+          "trap": "One passing case proves all and the first failure proves absence",
+          "requires": [
+            "FIND-3",
+            "QUANT-3",
+            "PAIR-3"
+          ],
+          "weave": "joint",
+          "focus": "When can I stop?"
         }
       ],
       "sources": [
@@ -3564,6 +3993,20 @@
             "LOGIC-6",
             "FOR-6"
           ]
+        },
+        {
+          "id": "INSERT-6",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Use the starting array and a pass boundary to distinguish a selection prefix in final position from an insertion prefix sorted so far, allowing both when the evidence fits",
+          "trap": "A sorted prefix fixes the final positions of its contents",
+          "requires": [
+            "SELECT-3",
+            "INSERT-3"
+          ],
+          "weave": "joint",
+          "focus": "Two sorting invariants"
         }
       ],
       "sources": [
@@ -3703,6 +4146,21 @@
             "CALL-6",
             "EFFECT-6"
           ]
+        },
+        {
+          "id": "BEHAV-7",
+          "level": "Style",
+          "direction": "writing",
+          "scale": "whole method",
+          "act": "Express a callback as a named method and as a lambda, then decide which makes its one use easier to read",
+          "trap": "Every callback should be anonymous",
+          "requires": [
+            "BEHAV-6"
+          ],
+          "weave": "style",
+          "focus": "Behavior form",
+          "rule": "Prefer a lambda for a short expression used once",
+          "assessed": false
         }
       ],
       "sources": [
@@ -3714,7 +4172,14 @@
         "ch3--ch3-4--L1179"
       ],
       "boundary": "Supply a small consumer. Start with named methods, then lambda equivalents. Include case conversion and labeled text as supplied operations. Revisit Chapter 2 record operations here.",
-      "unit": "BEHAV"
+      "unit": "BEHAV",
+      "constructs": [
+        "lambda",
+        "action",
+        "func",
+        "case-conversion",
+        "callback"
+      ]
     },
     {
       "id": "USE",
@@ -3760,6 +4225,21 @@
             "USE-2",
             "CALL-6"
           ]
+        },
+        {
+          "id": "USE-4",
+          "level": "Style",
+          "direction": "writing",
+          "scale": "whole method",
+          "act": "Compare a loop with a pipeline that keeps the same results and action order, then separate selection from transformation and explain the tradeoff",
+          "trap": "Separate passes can reorder effects freely",
+          "requires": [
+            "USE-3"
+          ],
+          "weave": "style",
+          "focus": "Pipeline form",
+          "rule": "Give each pass in a pipeline one job",
+          "assessed": false
         }
       ],
       "sources": [
@@ -3847,6 +4327,20 @@
             "NEW-5",
             "KEEP-5"
           ]
+        },
+        {
+          "id": "BUILD-6",
+          "level": "Evaluate",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Given a client call and contract for Map, Filter or ForEach, predict its result or action order and pinpoint the implementation line that breaks that prediction",
+          "trap": "Calling the right callback guarantees the right number and order of calls",
+          "requires": [
+            "BEHAV-4",
+            "BUILD-3"
+          ],
+          "weave": "joint",
+          "focus": "Traversal client and implementation"
         }
       ],
       "sources": [
@@ -3928,6 +4422,20 @@
             "BEHAV-6",
             "CALL-6"
           ]
+        },
+        {
+          "id": "FOLD-6",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "connections",
+          "act": "Given a left fold and its client contract, write an order-sensitive combiner, implement the fold and compare intermediate accumulators on the same input and seed",
+          "trap": "Swapping the accumulator and element is harmless because addition still works",
+          "requires": [
+            "BEHAV-6",
+            "FOLD-5"
+          ],
+          "weave": "joint",
+          "focus": "Same combiner, same fold"
         }
       ],
       "sources": [
@@ -4076,7 +4584,7 @@
       "type": "model",
       "object": "Structs containing arrays",
       "recap": [
-        "ROWS-3"
+        "ARR-8"
       ],
       "objectives": [
         {
@@ -4112,6 +4620,35 @@
           "requires": [
             "INSIDE-2"
           ]
+        },
+        {
+          "id": "INSIDE-4",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Extract a struct from an array, change one scalar field and one slot through its array field, then predict both reads through the original record",
+          "trap": "Every field update on an extracted struct is visible in the original",
+          "requires": [
+            "ROWS-3",
+            "INSIDE-2"
+          ],
+          "weave": "joint",
+          "focus": "Copied record, shared inside"
+        },
+        {
+          "id": "INSIDE-5",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Replay the array alias trace inside a struct copy and mark which reference survives when the copy’s array field is rebound",
+          "trap": "Copying a reference field recursively copies its target",
+          "requires": [
+            "INSIDE-2"
+          ],
+          "weave": "return",
+          "focus": "Copy or share",
+          "from": "ARR-8",
+          "cue": "After b = a, b.X[0] = 4 and b.X = new int[1], which value can a.X[0] see?"
         }
       ],
       "sources": [
@@ -4129,7 +4666,8 @@
       "type": "plan",
       "object": "Swappable record comparison · 17.4",
       "recap": [
-        "BUILD-3"
+        "BUILD-3",
+        "BEST-3"
       ],
       "objectives": [
         {
@@ -4191,6 +4729,21 @@
             "BEHAV-6",
             "ROWS-4"
           ]
+        },
+        {
+          "id": "CRITERION-6",
+          "level": "Analyze",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Revisit the same candidate trace under two caller-supplied comparisons and identify who now decides improvement and ties",
+          "trap": "The largest numeric field must win every comparison",
+          "requires": [
+            "CRITERION-3"
+          ],
+          "weave": "return",
+          "focus": "Keep the best",
+          "from": "BEST-3",
+          "cue": "For records (price 6, score 9) and (price 4, score 7), which wins under cheaper and which under higher score?"
         }
       ],
       "sources": [
@@ -4200,7 +4753,10 @@
         "ch3--ch3-5--L667"
       ],
       "boundary": "Include record-specific ForEach, Filter and Fold as transfer once their implementation is known. Supply string.Compare for alphabetical criteria.",
-      "unit": "ROWS"
+      "unit": "ROWS",
+      "constructs": [
+        "compare-text"
+      ]
     },
     {
       "id": "NEST",
@@ -4335,6 +4891,21 @@
             "STRUCT-6",
             "CALL-6"
           ]
+        },
+        {
+          "id": "CLASS-7",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Repeat the struct-with-array experiment using a class and predict the effect of a field reassignment through the second name",
+          "trap": "A class assignment copies each field into a fresh object",
+          "requires": [
+            "CLASS-4"
+          ],
+          "weave": "return",
+          "focus": "Copy or share",
+          "from": "INSIDE-2",
+          "cue": "After b = a, which name sees b.X replaced when the container is a class?"
         }
       ],
       "sources": [
@@ -4355,7 +4926,12 @@
         "ch4--index--L13"
       ],
       "boundary": "Require array aliasing and value copies. Constructor parameters are familiar. No sorting, scanning or callbacks are required.",
-      "unit": "CLASS"
+      "unit": "CLASS",
+      "constructs": [
+        "class",
+        "constructor",
+        "object-identity"
+      ]
     },
     {
       "id": "THIS",
@@ -4427,7 +5003,10 @@
         "ch4--ch4-2--L816",
         "ch4--ch4-2--L826"
       ],
-      "unit": "CLASS"
+      "unit": "CLASS",
+      "constructs": [
+        "instance"
+      ]
     },
     {
       "id": "HIDE",
@@ -4507,6 +5086,21 @@
             "THIS-4",
             "CASE-5"
           ]
+        },
+        {
+          "id": "HIDE-7",
+          "level": "Style",
+          "direction": "writing",
+          "scale": "whole method",
+          "act": "Restyle getter and setter methods as a property while preserving the same validation and explain the choice at the call site",
+          "trap": "A public field enforces the same checks as a setter",
+          "requires": [
+            "HIDE-6"
+          ],
+          "weave": "style",
+          "focus": "Access form",
+          "rule": "Keep backing fields private",
+          "assessed": false
         }
       ],
       "sources": [
@@ -4516,7 +5110,11 @@
         "ch4--ch4-2--L883",
         "ch4--ch4-2--L897"
       ],
-      "unit": "CLASS"
+      "unit": "CLASS",
+      "constructs": [
+        "access",
+        "property"
+      ]
     },
     {
       "id": "NODE",
@@ -4635,6 +5233,21 @@
             "CALL-6",
             "DIV-6"
           ]
+        },
+        {
+          "id": "NODE-10",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "connections",
+          "act": "Adapt the supplied array sum to a chain, replacing indexing with link traversal and retaining the initial total, contribution and final return",
+          "trap": "The head must move with the scanning cursor",
+          "requires": [
+            "NODE-9"
+          ],
+          "weave": "return",
+          "focus": "Accumulate",
+          "from": "AGG-3",
+          "cue": "For nodes 4 → 1, how do you reach the 1 and still have the original head?"
         }
       ],
       "sources": [
@@ -4657,7 +5270,11 @@
         "merged": "WALK",
         "title": "Advance without losing the head",
         "reason": "Tight cycle: each idea is defined in terms of the other (weaving decision, 16 Dec 2026)"
-      }
+      },
+      "constructs": [
+        "nullable",
+        "reachability"
+      ]
     },
     {
       "id": "WRAP",
@@ -4704,6 +5321,21 @@
           "requires": [
             "WRAP-2"
           ]
+        },
+        {
+          "id": "WRAP-4",
+          "level": "Trace",
+          "direction": "reading",
+          "scale": "connections",
+          "act": "Trace the same two exits in a membership method, replacing an array bound with an absent next node and returning a Boolean",
+          "trap": "A node with no successor cannot be a witness",
+          "requires": [
+            "WRAP-2"
+          ],
+          "weave": "return",
+          "focus": "Search for a witness",
+          "from": "FIND-4",
+          "cue": "On 3 → 6, when can Contains(6) and Contains(4) each return?"
         }
       ],
       "sources": [
@@ -4727,7 +5359,8 @@
       "type": "construct",
       "object": "Throwing for invalid state · 14.4",
       "recap": [
-        "PARSE-4"
+        "PARSE-4",
+        "CRITERION-3"
       ],
       "objectives": [
         {
@@ -4797,12 +5430,30 @@
             "FAIL-5",
             "BEST-5"
           ]
+        },
+        {
+          "id": "FAIL-7",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "connections",
+          "act": "Adapt a supplied comparison scan to a public maximum method that throws on an empty list and justify the guard before reading a candidate",
+          "trap": "A comparison can supply a missing member on empty input",
+          "requires": [
+            "FAIL-6"
+          ],
+          "weave": "return",
+          "focus": "Keep the best",
+          "from": "CRITERION-3",
+          "cue": "What can the comparison inspect if the list has no first node?"
         }
       ],
       "sources": [
         "ch4--ch4-3--L508"
       ],
-      "unit": "NODE"
+      "unit": "NODE",
+      "constructs": [
+        "throw"
+      ]
     },
     {
       "id": "HEAD",
@@ -4972,7 +5623,8 @@
       "object": "Recursive list traversal · 15.7",
       "recap": [
         "REDUCE-3",
-        "FAIL-4"
+        "FAIL-4",
+        "NODE-9"
       ],
       "objectives": [
         {
@@ -5033,6 +5685,21 @@
             "RECUR-4",
             "NODE-9"
           ]
+        },
+        {
+          "id": "REST-6",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "connections",
+          "act": "Rewrite a chain sum as a sum of the head and the remaining chain and locate the former seed in the base case",
+          "trap": "Returning zero at the last node includes its contribution",
+          "requires": [
+            "REST-5"
+          ],
+          "weave": "return",
+          "focus": "Accumulate",
+          "from": "NODE-9",
+          "cue": "On 9 → 2, which addition waits while the suffix sum runs?"
         }
       ],
       "sources": [
@@ -5069,7 +5736,11 @@
             "REST-3",
             "RANGE-4",
             "CALL-4"
-          ]
+          ],
+          "weave": "style",
+          "focus": "Method body",
+          "assessed": false,
+          "rule": "Use an expression body only when the base and recursive cases remain easy to locate"
         },
         {
           "id": "SHORT-2",
@@ -5093,7 +5764,11 @@
             "SHORT-2",
             "REST-5",
             "RANGE-6"
-          ]
+          ],
+          "weave": "style",
+          "focus": "Method body",
+          "assessed": false,
+          "rule": "Use an expression body only when the base and recursive cases remain easy to locate"
         }
       ],
       "sources": [],
@@ -5101,7 +5776,12 @@
         "ch4--ch4-4--L15"
       ],
       "boundary": "Give the expanded equivalents of each shorthand. Read and translate the overloads, expression bodies and null patterns before rewriting. All other lessons can use full bodies and named helpers.",
-      "unit": "REST"
+      "unit": "REST",
+      "constructs": [
+        "expression-body",
+        "null-pattern",
+        "overload"
+      ]
     },
     {
       "id": "LCOPY",
@@ -5194,7 +5874,8 @@
       "object": "Accumulator-passing recursion · 15.7",
       "recap": [
         "SHORT-2",
-        "REDUCE-3"
+        "REDUCE-3",
+        "REST-5"
       ],
       "objectives": [
         {
@@ -5254,6 +5935,21 @@
             "REST-5",
             "FOLD-5"
           ]
+        },
+        {
+          "id": "LFOLD-6",
+          "level": "Apply",
+          "direction": "writing",
+          "scale": "connections",
+          "act": "Move a suffix sum into an accumulator parameter and show where each pending addition went and what the empty call returns",
+          "trap": "The empty case always returns zero even with an incoming total",
+          "requires": [
+            "LFOLD-5"
+          ],
+          "weave": "return",
+          "focus": "Accumulate",
+          "from": "REST-5",
+          "cue": "Starting at 5 on 3 → 8, what reaches the empty call?"
         }
       ],
       "sources": [
@@ -5410,7 +6106,11 @@
         "ch4--ch4-1--L482"
       ],
       "boundary": "Use nodes and a private head. Equality and callbacks enter when operations inspect an element. Generalize front insertion here.",
-      "unit": "GEN"
+      "unit": "GEN",
+      "constructs": [
+        "generic-type",
+        "type-argument"
+      ]
     },
     {
       "id": "EQUAL",
@@ -5462,7 +6162,10 @@
         "ch4--ch4-5--L228"
       ],
       "boundary": "Fix the element domain and equality rule. Include aliases and independent equal-looking objects.",
-      "unit": "GEN"
+      "unit": "GEN",
+      "constructs": [
+        "equals"
+      ]
     },
     {
       "id": "SAME",
@@ -5607,7 +6310,10 @@
         "ch4--ch4-5--L412",
         "ch4--ch4-5--L500"
       ],
-      "unit": "GEN"
+      "unit": "GEN",
+      "constructs": [
+        "generic-method"
+      ]
     },
     {
       "id": "INFER",
@@ -5671,7 +6377,11 @@
         "ch4--ch4-5--L500"
       ],
       "boundary": "Use one consistent Balance type across examples. Supply ToString. Standard collections and LINQ are closing connections. No replacement implementation is required.",
-      "unit": "GEN"
+      "unit": "GEN",
+      "constructs": [
+        "to-string",
+        "type-inference"
+      ]
     }
   ]
 }

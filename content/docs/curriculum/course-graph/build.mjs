@@ -44,10 +44,26 @@ const ids = new Set(lessons.map((l) => l.id)),
   priorLessons = new Set(),
   owner = new Map(),
   segments = {}
+// The author-facing table owns the vocabulary. Each ID has one teaching act.
+const constructs = new Map()
+for (const line of read("../lesson-authoring/construct-list.md").split("\n")) {
+  if (!line.startsWith("| ") || line.startsWith("| ID |")) continue
+  const [id, host, use, form, gloss] = line.slice(2, -2).split(" | ")
+  assert(/^[a-z][a-z0-9-]*$/.test(id) && ids.has(host) && ["Core", "Given"].includes(use), line)
+  assert(form && gloss && !constructs.has(id), id)
+  constructs.set(id, host)
+}
+eq(
+  lessons.flatMap((l) => l.constructs || []),
+  constructs.keys(),
+  "Construct coverage",
+)
 let currentUnit,
   chapter = -1
 for (const l of lessons) {
   assert(l.title && l.object && /^[A-Z]+$/.test(l.id), l.id)
+  if (l.type === "construct") assert(l.constructs?.length, l.id)
+  for (const id of l.constructs || []) assert.equal(constructs.get(id), l.id, id)
   if (l.id === l.unit) currentUnit = l.id
   assert.equal(l.unit, currentUnit, l.id)
   assert(l.chapter === chapter || l.chapter === chapter + 1, l.id)
@@ -69,6 +85,17 @@ for (const l of lessons) {
         l.objectives.slice(0, i).some((p) => p.direction === "reading"),
         o.id,
       )
+    if (o.weave) {
+      assert(["joint", "return", "style"].includes(o.weave) && o.focus, o.id)
+      if (o.weave === "joint")
+        assert(new Set(o.requires.map((id) => owner.get(id))).size >= 2, o.id)
+      if (o.weave === "return") {
+        assert(o.cue && prior.has(o.from) && owner.get(o.from) !== l.id, o.id)
+        assert(o.requires.includes(o.from) || l.recap.includes(o.from), o.id)
+      }
+    }
+    if (o.level === "Style" || o.weave === "style")
+      assert(o.level === "Style" && o.weave === "style" && o.assessed === false && o.rule, o.id)
     distinct(o.requires, o.id)
     for (const k of o.requires) {
       assert(prior.has(k), o.id + " needs a missing, cyclic or later objective " + k)
@@ -169,6 +196,8 @@ const lines = [
 for (const [i, ch] of chapters.entries()) {
   lines.push("## " + i + " · " + ch, "")
   for (const l of lessons.filter((x) => x.chapter === i)) {
+    if (l.type === "construct") assert(l.constructs?.length, l.id)
+    for (const id of l.constructs || []) assert.equal(constructs.get(id), l.id, id)
     if (l.id === l.unit) {
       const u = units.find((u) => u.start === l.id)
       lines.push(
@@ -188,7 +217,7 @@ for (const [i, ch] of chapters.entries()) {
         " | " +
         l.type +
         " | " +
-        l.objectives.at(-1).act +
+        l.objectives.findLast((o) => !o.weave || l.type === "style").act +
         " | " +
         (l.needs.join(", ") || "Start here") +
         " |",
@@ -196,6 +225,33 @@ for (const [i, ch] of chapters.entries()) {
     if (!lessons.some((x) => x.unit === l.unit && lessons.indexOf(x) > lessons.indexOf(l)))
       lines.push("")
   }
+}
+lines.push(
+  "## Woven objectives",
+  "",
+  "The main tables retain each act’s original exit. A return names the earlier skill to retrieve. A supplied recap can substitute for that skill unless it is also required. Style is practice without a mastery score.",
+  "",
+)
+for (const [mode, heading] of [
+  ["joint", "Joint decisions"],
+  ["return", "Returns"],
+  ["style", "Style"],
+]) {
+  lines.push(
+    "### " + heading,
+    "",
+    "| ID | Focus | Student task | " +
+      { joint: "Requires", return: "Retrieval prompt", style: "House rule" }[mode] +
+      " |",
+    "|---|---|---|---|",
+  )
+  for (const o of all.filter((o) => o.weave === mode)) {
+    const focus = o.focus + (o.from ? " · " + o.from : "")
+    lines.push(
+      "| " + [o.id, focus, o.act, o.cue || o.rule || o.requires.join(", ")].join(" | ") + " |",
+    )
+  }
+  lines.push("")
 }
 lines.push("## Open choices", "")
 for (const d of review.decisions)

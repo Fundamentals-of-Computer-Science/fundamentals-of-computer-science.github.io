@@ -1,4 +1,4 @@
-# FunCS problem kinds for interface design
+# FunCS problem-kinds for interface design
 
 > For implementation and new content follow [From a problem to a lesson](AUTHORING.md). This local edition includes updates to the reference snapshot.
 
@@ -6,9 +6,9 @@ Dec 14, 2026 · @Mark Holcomb
 
 ## Summary
 
-The book needs 51 problem kinds, but they reduce to 14 interface primitives. Design the primitives well and each problem kind becomes a configuration of one or more primitives, so students meet the same controls everywhere.
+The book needs 51 problem-kinds, but they reduce to 14 interface primitives. Design the primitives well and each problem-kind becomes a configuration of one or more primitives, so students meet the same controls everywhere.
 
-- **Problem kind** = what the student is given, what they produce, and how it is checked. The kinds come from the [question taxonomy](https://claude.ai/artifact/TdrJaZ7Sf8JVuvUqaaMQtX) (Recognize through Create, plus Style) and the practice site's spec-given method problems.
+- **Problem-kind** = what the student is given, what they produce, and how it is checked. The problem-kinds come from the [question taxonomy](https://claude.ai/artifact/TdrJaZ7Sf8JVuvUqaaMQtX) (Recognize through Create, plus Style) and the practice site's spec-given method problems.
 - **Interface primitive** = the response control: a choice list, a state table, clickable code lines, a subgoal tree, and so on.
 - **Content axes** such as plan leaf, data shape and tool restriction tag a problem. They change what is shown, not how the student answers, so they need filters and labels rather than new interfaces.
 
@@ -16,11 +16,11 @@ The [integrated framework](https://claude.ai/artifact/WNgfHGUhbY8dSSvcAefskG) al
 
 Status follows the taxonomy doc: **agreed** means settled in discussion; **proposed** means drafted and still on the [to-do list](https://claude.ai/artifact/TdrJaZ7Sf8JVuvUqaaMQtX#d3aad804-3c67).
 
-## The problem kinds
+## The problem-kinds
 
-Each row is one kind. The Primitives column uses the codes from the next section (P1 to P14).
+Each row is one problem-kind. The Primitives column uses the codes from the next section (P1 to P14).
 
-| # | Level | Problem kind | Student is given → produces | Checked by | Primitives | Status |
+| # | Level | Problem-kind | Student is given → produces | Checked by | Primitives | Status |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Remember | Recognize | Term and candidate answers → pick or match (incl. "which of these compiles?") | Selection | P1 | Agreed |
 | 2 | Remember | Recall | Term only → keyword, value or name | Exact match after normalizing, or flashcard self-grade | P2, P3 | Agreed |
@@ -69,16 +69,16 @@ Each row is one kind. The Primitives column uses the codes from the next section
 | 45 | Create | Design tests | Spec and code → tests that cover every branch or catch every variant | Precomputed coverage | P12 | Agreed |
 | 46 | Create | Design choice plus evidence | Spec → a choice (static or instance, which collection), then the spec lines that justify it | Choice plus evidence set | P1, P5 | Agreed |
 | 47 | Style | Preference | Same program in two styles → which the student prefers | Not graded | P11 | Agreed |
-| 48 | Style | Style tournament | A run of A/B choices → programs in the chosen style, then trace and subgoal items on them | Kinds 8, 9, 17 on generated code | P11, then others | Agreed · Flagged for review |
+| 48 | Style | Style tournament | A run of A/B choices → programs in the chosen style, then trace and subgoal items on them | Problem-kinds 8, 9, 17 on generated code | P11, then others | Agreed · Flagged for review |
 | 49 | Style | Restyle | Goal and subgoals → a solution under rule set A, then under B | Open form | P14 | Agreed · Flagged for review |
 | 50 | Style | Constraint challenge | A familiar problem and a constraint (no if/else, operator overloading) → a solution | Outputs, plus self-check on the constraint | P14 | Agreed · Flagged for review |
 | 51 | Analyze | Program outline | A whole program → its outline: the methods, and which calls which | Tree match against the model outline, or selection from four outlines | P9, P1 | Proposed |
 
-**Flagged for review** marks the open-ended kinds: 4, 21, 22, 44, 48, 49 and 50. As of Dec 15, every other kind is drawn in [FunCS interface primitives](https://claude.ai/artifact/78BbnYR9FDLiDWosS2E2r4), applied to one shared problem, and so are kind 4 (on P4), kind 48 (a mockup-only board) and kind 51 (a proposed board). Still held off: 21, 22, 44, 49 and 50.
+**Flagged for review** marks the open-ended problem-kinds: 4, 21, 22, 44, 48, 49 and 50. As of Dec 15, every other problem-kind is drawn in [FunCS interface primitives](https://claude.ai/artifact/78BbnYR9FDLiDWosS2E2r4), applied to one shared problem, and so are problem-kind 4 (on P4), problem-kind 48 (a mockup-only board) and problem-kind 51 (a proposed board). Still held off: 21, 22, 44, 49 and 50.
 
 ## Block Model coverage (first pass, Dec 15)
 
-Each reading kind placed on Schulte's Block Model (2008): four sizes of code against three views. A kind that spans two cells sits in its main one. This is a first-pass tagging for review, not agreed.
+Each reading problem-kind placed on Schulte's Block Model (2008): four sizes of code against three views. A problem-kind that spans two cells sits in its main one. This is a first-pass tagging for review, not agreed.
 
 | Size | Text (what it says) | Running (what it does) | Purpose (what it is for) |
 | --- | --- | --- | --- |
@@ -87,9 +87,9 @@ Each reading kind placed on Schulte's Block Model (2008): four sizes of code aga
 | Connections between blocks | 24, 25 | 31, 32, 33 | 17, 28, 41 |
 | Whole program | 51; 47 (style only) | 11, 12, 34, 38, 39, 40 | 13, 27, 37 |
 
-Outside the grid: the writing kinds 19, 21, 22, 43, 44, 45, 46, 49 and 50, since the Block Model is about reading code. Kind 48 reuses 8, 9 and 17 on generated code.
+Outside the grid: the writing problem-kinds 19, 21, 22, 43, 44, 45, 46, 49 and 50, since the Block Model is about reading code. Problem-kind 48 reuses 8, 9 and 17 on generated code.
 
-**Gap: whole program, text.** No kind asks a student to read the shape of a whole program: which methods it has, which calls which, where each part lives. Kind 47 only asks for a style preference. Kind 51, program outline, now fills it (proposed Dec 15).
+**Gap: whole program, text.** No problem-kind asks a student to read the shape of a whole program: which methods it has, which calls which, where each part lives. Problem-kind 47 only asks for a style preference. Problem-kind 51, program outline, now fills it (proposed Dec 15).
 
 **Thin: connections, text.** Only resolve the name (25) and property plus evidence (24). A possible addition: click every call site of a given method, or every line that uses a given field.
 
@@ -97,9 +97,9 @@ Outside the grid: the writing kinds 19, 21, 22, 43, 44, 45, 46, 49 and 50, since
 
 ## Interface primitives
 
-Two primitives carry almost half the list: choice (14 kinds) and clicking lines or tokens in code (11 kinds). Those two, plus the state table, are where design effort pays off most.
+Two primitives carry almost half the list: choice (14 problem-kinds) and clicking lines or tokens in code (11 problem-kinds). Those two, plus the state table, are where design effort pays off most.
 
-| Code | Primitive | What the student does | Kinds that use it | Count | Design notes |
+| Code | Primitive | What the student does | Problem-kinds that use it | Count | Design notes |
 | --- | --- | --- | --- | --- | --- |
 | P1 | Choice | Pick one, select all that apply (zero or more), match, true/false, assign from a fixed list, or judge options one at a time (commit or skip, no going back, first commit ends the sequence, feedback follows the placement policy) | 1, 12, 13, 14, 24, 26, 27, 30, 33, 34, 35, 41, 46, 51 | 14 | Each wrong option carries a misconception tag so feedback can name the error |
 | P5 | Code selection | Click lines or tokens in a code view; optionally colour them by group | 5, 16, 24, 25, 28, 29, 31, 32, 41, 42, 46 | 11 | One code view with line numbers, multi-select and colour sets; checked by set equality |
@@ -124,7 +124,7 @@ These come from decisions already made in the taxonomy doc and the practice site
 
 1. **Recall over recognition when the item claims recall.** If the answer is visible on screen, the item tests recognition. Use hidden reveals or production from memory. Token banks are constrained construction.
 2. **Commit before feedback in Practice and Check.** Explore can give immediate feedback. Feedback, model answers, lesson links and plan names appear only after the student submits.
-3. **Evidence turns guesses into work.** Wherever a yes/no or a choice can be guessed, add a second step where the student clicks the lines that prove it (kinds 24, 41, 46).
+3. **Evidence turns guesses into work.** Wherever a yes/no or a choice can be guessed, add a second step where the student clicks the lines that prove it (problem-kinds 24, 41, 46).
 4. **Hold back test cases.** After a student says their solution works, show cases they have not seen yet, such as empty, single, ties and negatives, before they rate it.
 5. **Wrong options name misconceptions.** Every distractor is tagged (off-by-one, integer division, aliasing), so feedback names the error and results can be counted per misconception.
 6. **Constrained input over free text.** Use clicks, token banks, dropdowns and drag targets wherever the exact form matters. Free text is for subgoal wording only, checked by self-grading.
@@ -160,16 +160,16 @@ Start with the three primitives that are agreed, used most, and unique to this b
 
 Open decisions that change this list:
 
-- [x] Does translation run both ways? If yes, kind 4 stays and the token bank must work for code as well as for book language.
+- [x] Does translation run both ways? If yes, problem-kind 4 stays and the token bank must work for code as well as for book language.
 
-  Decided Dec 15: yes, both ways. Kind 4 stays.
-- [x] Keep two trace formats, or one before/after format with a growing chunk size? One format would merge kinds 8 and 9 into one state-table mode.
+  Decided Dec 15: yes, both ways. Problem-kind 4 stays.
+- [x] Keep two trace formats, or one before/after format with a growing chunk size? One format would merge problem-kinds 8 and 9 into one state-table mode.
 
-  Decided Dec 15: one before/after format with a growing chunk size. Kinds 8 and 9 are now one state-table mode.
-- [x] Which research items stay in Analyze (kinds 29 to 36)? Dropping some removes rows here but no primitives.
+  Decided Dec 15: one before/after format with a growing chunk size. Problem-kinds 8 and 9 are now one state-table mode.
+- [x] Which research items stay in Analyze (problem-kinds 29 to 36)? Dropping some removes rows here but no primitives.
 
   Decided Dec 15: keep all of them.
-- [x] Review Evaluate and Create (kinds 37 to 46). P12, the test menu, exists only for them.
+- [x] Review Evaluate and Create (problem-kinds 37 to 46). P12, the test menu, exists only for them.
 
   Decided Dec 15: agreed. Every code-interpretation item shows the code in its prompt.
 - [x] Should the style tournament ship early? It needs generated program variants before any interface work matters.

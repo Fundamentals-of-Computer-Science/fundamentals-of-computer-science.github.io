@@ -2,6 +2,8 @@
 id: "seed.evaluate"
 record: "objective"
 lesson: "[[Which value survives the scan?]]"
+graph_id: "AGG-4"
+object: "seed"
 strand: "math"
 level: "evaluate"
 direction: "reading"

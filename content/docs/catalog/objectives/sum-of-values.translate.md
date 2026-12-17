@@ -2,6 +2,8 @@
 id: "sum-of-values.translate"
 record: "objective"
 lesson: "[[Which value survives the scan?]]"
+graph_id: "AGG-2"
+object: "sum-of-values"
 strand: "language"
 level: "translate"
 direction: "both"

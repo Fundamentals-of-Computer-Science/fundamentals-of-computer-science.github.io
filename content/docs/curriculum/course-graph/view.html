@@ -673,7 +673,7 @@
           page = ""
         const fmt = (i) => (i === 0 ? "Start" : "Ch. " + i)
         function match(l) {
-          return [l.id, l.title, l.object, l.boundary, ...l.objectives.map((o) => o.act)]
+          return [l.id, l.title, l.object, l.boundary, ...(l.constructs || []), ...l.objectives.flatMap((o) => [o.act, o.focus || "", o.weave || ""])]
             .join(" ")
             .toLowerCase()
             .includes(query.trim().toLowerCase())
@@ -848,7 +848,7 @@
             "</h2><small>" +
             html(l.object) +
             "</small><hr><strong>Exit target</strong>" +
-            p(l.objectives.at(-1).act + ".") +
+            p(l.objectives.findLast((o) => !o.weave || l.type === "style").act + ".") +
             "</div>"
           root.innerHTML =
             '<div class="bar"><button class="plain" data-page="sequence">← Sequence</button><select aria-label="Inspect a lesson" id="pick">' +
@@ -891,12 +891,16 @@
                   o.id +
                   '</span><span class="chip">' +
                   o.level +
+                  (o.weave && o.weave !== "style" ? " · " + o.weave : "") +
+                  (o.assessed === false ? " · unscored" : "") +
                   "</span><small>" +
                   o.direction +
                   " · " +
                   o.scale +
                   "</small></div>" +
                   p(o.act + ".") +
+                  (o.cue ? '<div class="small"><b>Recall</b> ' + ref(o.from) + " " + html(o.cue) + "</div>" : "") +
+                  (o.rule ? '<div class="small"><b>House rule</b> · ' + html(o.rule) + "</div>" : "") +
                   '<div class="small"><b>Watch for</b> · ' +
                   html(o.trap) +
                   "</div>" +

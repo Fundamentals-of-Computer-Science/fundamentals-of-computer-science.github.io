@@ -9,7 +9,7 @@ draft: true
 
 [Read the full sequence and the eight decisions](sequence.md) · [Inspect the proposed objectives](plan.json) · [Compare the previous 39 groupings](../lesson-map/README.md)
 
-This is a competing plan for steps 1 and 2 of the [authoring framework](../lesson-authoring/README.md). I would review the 27 units first. Inside them are 70 candidate lessons with 339 observable objectives. A unit is a useful stopping place in the book. A lesson is the smallest group of objectives I currently think deserves a separate explanation and independent check. A class meeting can cover part of a unit or several short lessons. None of the counts are quotas.
+This is a competing plan for steps 1 and 2 of the [authoring framework](../lesson-authoring/README.md). I would review the 27 units first. Inside them are 70 candidate lessons with 376 observable objectives. A unit is a useful stopping place in the book. A lesson is the smallest group of objectives I currently think deserves a separate explanation and independent check. A class meeting can cover part of a unit or several short lessons. None of the counts are quotas.
 
 ## Weaving applied (16 Dec 2026)
 
@@ -20,7 +20,11 @@ Version 2 of `plan.json` applies the decisions in the weaving review. A backup o
 - **Each unit is one five-part lesson page,** so three units split where one opening example cannot carry both halves: Control a range became Loop forms and Collect or stop, Summarize or search became Keep a result and Stop early, and Separate behavior from traversal became Use and build a traversal and Combine passes. USE no longer recaps PIPE-1, which now comes after it.
 - `build.mjs` allows up to 12 objectives per lesson, since objective count sets quiz load, not lesson length.
 
-Joint, return and style objectives from the weaving review are not written into the plan yet.
+The [woven objectives](sequence.md#woven-objectives) retain the original 339 IDs. Ten contrasts and two client/implementation pairs add 12 joint objectives. Four recurring ideas add 12 retrieval tasks. Thirteen new style objectives join the two in SHORT, giving 15 unscored opportunities across 14 acts.
+
+The act that completes a comparison owns its joint objective. BUILD and FOLD supply the client contract for the joint task. USE-2 stays optional, so a route can teach implementation first. For a return, `from` names the earlier example and `cue` asks for retrieval on new data. If `from` is in `recap`, offer the earlier example after the attempt. Only `requires` affects scheduling. AGG asks students to rewrite the range sum independently. Each style task compares working alternatives, elicits a preference (47), checks a stated rule (42) and offers a restyle (49). Keep style out of mastery totals.
+
+The [construct list](../lesson-authoring/construct-list.md) defines the IDs in `constructs`. The graph checks ownership and coverage. The [Keep a result spec](../lesson-authoring/keep-a-result.md) maps AGG, MEAN and BEST to the catalog and distinguishes what this page builds from what it assesses.
 
 ## The route I would teach
 
@@ -49,7 +53,7 @@ The default path visits every lesson. A dependency tells an author what they can
 | Accumulating a result | TOTAL → AGG | MEAN needs a denominator. FOLD lets a caller choose the update. LFOLD carries it through recursive calls. OUT allows a result type different from the element type. |
 | Deciding correctness | PROVE | Exhausting Boolean cases is feasible. AUDIT uses counterexamples and distinguishes return values from side effects. FAIL, EQUAL and SPLICE require the contract to settle edge cases first. |
 
-These threads are conceptual comparisons. The dependency view shows which skills are actually required. For example, learning selection sort is important to this book and unlocks no later mandatory lesson. Introducing `for` before VISIT is a much more consequential choice. Under this plan 26 later lessons depend on it directly or indirectly. Moving it later means rewriting the first traversal in terms of `while`.
+These threads are conceptual comparisons. The dependency view shows which skills are actually required. For example, INSERT now requires SELECT-3 because its final comparison asks which sorting invariant holds after a pass. Introducing `for` before VISIT is a much more consequential choice. Under this plan 26 later lessons depend on it directly or indirectly. Moving it later means rewriting the first traversal in terms of `while`.
 
 ## How to inspect a claim
 
@@ -63,7 +67,7 @@ The source boundary is the [current book inventory](../current-book-outline.md),
 
 The source check establishes retention at the passage level. It does not certify individual problems, answer keys or learning outcomes. Adjacent labs, projects, the methods bank and the broader practice taxonomy remain places to look for later transfer work. Grids, simulations and a full text-processing course do not become new requirements just because the practice bank contains them. The ten source issues have [proposed resolutions](sequence.md#source-decisions).
 
-Each objective inherits its object from its lesson. Its act, direction, scale, misconception and prerequisites are specific to that objective. The [review settings](review.json) supply provisional mastery criteria by direction and candidate evidence families by level. The examples of evidence are possibilities only. Choosing actual kinds, deciding the support to fade, writing assessment items, measuring time and authoring lessons remain later work.
+Each objective inherits its object from its lesson. Its act, direction, scale, misconception and prerequisites are specific to that objective. The [review settings](review.json) supply provisional mastery criteria by direction and candidate evidence families by level. The examples of evidence are possibilities only. The pilot selects problem-kinds and specifies the support to fade. Timing and classroom validation remain open.
 
 ## Maintain this proposal
 

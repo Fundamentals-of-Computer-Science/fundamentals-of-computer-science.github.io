@@ -215,7 +215,7 @@ Further analyze items from computing-education research, not yet reviewed:
 
 Also unreviewed: **growth**, an early start on complexity. "If the array doubles, how many more times does this line run?" Typed integer or ratio, precomputed.
 
-Agreed Dec 15: the Block Model (Schulte) is our coverage check. It crosses levels of code (single tokens, blocks, relations between blocks, whole program) with three views: the text, its execution, and its purpose. Analyze mostly covers the relations level. Every kind is tagged on the grid in the Block Model coverage section of the problem kinds doc. The check found one gap, reading a whole program's outline, now filled by the proposed kind 51: given a program, build or pick its outline of methods and which calls which.
+Agreed Dec 15: the Block Model (Schulte) is our coverage check. It crosses levels of code (single tokens, blocks, relations between blocks, whole program) with three views: the text, its execution, and its purpose. Analyze mostly covers the relations level. Every problem-kind is tagged on the grid in the Block Model coverage section of the problem-kinds doc. The check found one gap, reading a whole program's outline, now filled by the proposed problem-kind 51: given a program, build or pick its outline of methods and which calls which.
 
 ### Evaluate (agreed)
 
@@ -279,7 +279,7 @@ Agreed, to keep that cost down:
 
 ### Still to review
 
-Every level now has a draft, and most of it is agreed. Still to review: the memory-model items (more variants and a clearer mockup), the program-outline kind (51), the style tournament mockups, the authoring proposals and the design patterns.
+Every level now has a draft, and most of it is agreed. Still to review: the memory-model items (more variants and a clearer mockup), the program-outline problem-kind (51), the style tournament mockups, the authoring proposals and the design patterns.
 
 ## Authoring principles
 
