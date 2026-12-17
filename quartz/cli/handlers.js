@@ -10,6 +10,7 @@ import chokidar from "chokidar"
 import prettyBytes from "pretty-bytes"
 import { execSync, spawnSync } from "child_process"
 import http from "http"
+import { hostname } from "node:os"
 import serveHandler from "serve-handler"
 import { WebSocketServer } from "ws"
 import { randomUUID } from "crypto"
@@ -432,6 +433,7 @@ export async function handleBuild(argv) {
         `Started a Quartz server listening at http://localhost:${argv.port}${argv.baseDir}`,
       ),
     )
+    console.log(`On the same network: http://${hostname()}:${argv.port}${argv.baseDir}/`)
     console.log("hint: exit with ctrl+c")
     const paths = await globby(["**/*.ts", "**/*.tsx", "**/*.scss", "package.json"])
     chokidar

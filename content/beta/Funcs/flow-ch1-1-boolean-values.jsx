@@ -167,49 +167,40 @@ const CH1_BOOLEAN_VALUES_STATES = [
       layout: 'verticalStack',
       blocks: [
         {
-          showAt: 0,
           levels: [
             {
               expression: 'bool doorOpen = !doorClosed',
-              showAt: 0,
               activeAt: [0],
               evalSpan: [17, 27],
               label: 'var',
-              lineShowAt: 0,
               lineActiveAt: [0],
-              strike: { showAt: 0, activeAt: [0], span: [17, 27] },
+              strike: { activeAt: [0], span: [17, 27] },
             },
-            { expression: 'false', showAt: 0, activeAt: [0] },
+            { expression: 'false', activeAt: [0] },
           ],
-          arrowAfter: { showAt: 0, activeAt: [0] },
+          arrowAfter: { activeAt: [0] },
         },
         {
-          showAt: 0,
           levels: [
             {
               expression: 'bool doorOpen = !false',
-              showAt: 0,
               activeAt: [0, 1],
               evalSpan: [16, 22],
               label: '!',
-              lineShowAt: 1,
               lineActiveAt: [1],
-              strike: { showAt: 1, activeAt: [1], span: [16, 22] },
+              strike: { activeAt: [1], span: [16, 22] },
             },
-            { expression: 'true', showAt: 1, activeAt: [1] },
+            { expression: 'true', activeAt: [1] },
           ],
-          arrowAfter: { showAt: 1, activeAt: [1] },
+          arrowAfter: { activeAt: [1] },
         },
         {
-          showAt: 1,
           levels: [
             {
               expression: 'bool doorOpen = true',
-              showAt: 1,
               activeAt: [1, 2],
               evalSpan: [16, 20],
               label: 'value',
-              lineShowAt: 1,
               lineActiveAt: [1, 2],
             },
           ],
@@ -243,66 +234,54 @@ const CH1_BOOLEAN_VALUES_STATES = [
       layout: 'verticalStack',
       blocks: [
         {
-          showAt: 0,
           levels: [
             {
               expression: 'bool safeToStart = doorClosed && recordedDoorClosed',
-              showAt: 0,
               activeAt: [0],
               evalSpan: [19, 29],
               label: 'var',
-              lineShowAt: 0,
               lineActiveAt: [0],
-              strike: { showAt: 0, activeAt: [0], span: [19, 29] },
+              strike: { activeAt: [0], span: [19, 29] },
             },
-            { expression: 'false', showAt: 0, activeAt: [0] },
+            { expression: 'false', activeAt: [0] },
           ],
-          arrowAfter: { showAt: 0, activeAt: [0] },
+          arrowAfter: { activeAt: [0] },
         },
         {
-          showAt: 0,
           levels: [
             {
               expression: 'bool safeToStart = false && recordedDoorClosed',
-              showAt: 0,
               activeAt: [0, 1],
               evalSpan: [28, 46],
               label: 'var',
-              lineShowAt: 1,
               lineActiveAt: [1],
-              strike: { showAt: 1, activeAt: [1], span: [28, 46] },
+              strike: { activeAt: [1], span: [28, 46] },
             },
-            { expression: 'true', showAt: 1, activeAt: [1] },
+            { expression: 'true', activeAt: [1] },
           ],
-          arrowAfter: { showAt: 1, activeAt: [1] },
+          arrowAfter: { activeAt: [1] },
         },
         {
-          showAt: 1,
           levels: [
             {
               expression: 'bool safeToStart = false && true',
-              showAt: 1,
               activeAt: [1, 2],
               evalSpan: [19, 32],
               label: '&&',
-              lineShowAt: 2,
               lineActiveAt: [2],
-              strike: { showAt: 2, activeAt: [2], span: [19, 32] },
+              strike: { activeAt: [2], span: [19, 32] },
             },
-            { expression: 'false', showAt: 2, activeAt: [2] },
+            { expression: 'false', activeAt: [2] },
           ],
-          arrowAfter: { showAt: 2, activeAt: [2] },
+          arrowAfter: { activeAt: [2] },
         },
         {
-          showAt: 2,
           levels: [
             {
               expression: 'bool safeToStart = false',
-              showAt: 2,
               activeAt: [2, 3],
               evalSpan: [19, 24],
               label: 'value',
-              lineShowAt: 2,
               lineActiveAt: [2, 3],
             },
           ],
@@ -337,66 +316,54 @@ const CH1_BOOLEAN_VALUES_STATES = [
       layout: 'verticalStack',
       blocks: [
         {
-          showAt: 0,
           levels: [
             {
               expression: 'bool sameStatus = doorClosed == recordedDoorClosed',
-              showAt: 0,
               activeAt: [0],
               evalSpan: [18, 28],
               label: 'var',
-              lineShowAt: 0,
               lineActiveAt: [0],
-              strike: { showAt: 0, activeAt: [0], span: [18, 28] },
+              strike: { activeAt: [0], span: [18, 28] },
             },
-            { expression: 'false', showAt: 0, activeAt: [0] },
+            { expression: 'false', activeAt: [0] },
           ],
-          arrowAfter: { showAt: 0, activeAt: [0] },
+          arrowAfter: { activeAt: [0] },
         },
         {
-          showAt: 0,
           levels: [
             {
               expression: 'bool sameStatus = false == recordedDoorClosed',
-              showAt: 0,
               activeAt: [0, 1],
               evalSpan: [27, 45],
               label: 'var',
-              lineShowAt: 1,
               lineActiveAt: [1],
-              strike: { showAt: 1, activeAt: [1], span: [27, 45] },
+              strike: { activeAt: [1], span: [27, 45] },
             },
-            { expression: 'true', showAt: 1, activeAt: [1] },
+            { expression: 'true', activeAt: [1] },
           ],
-          arrowAfter: { showAt: 1, activeAt: [1] },
+          arrowAfter: { activeAt: [1] },
         },
         {
-          showAt: 1,
           levels: [
             {
               expression: 'bool sameStatus = false == true',
-              showAt: 1,
               activeAt: [1, 2],
               evalSpan: [18, 31],
               label: '==',
-              lineShowAt: 2,
               lineActiveAt: [2],
-              strike: { showAt: 2, activeAt: [2], span: [18, 31] },
+              strike: { activeAt: [2], span: [18, 31] },
             },
-            { expression: 'false', showAt: 2, activeAt: [2] },
+            { expression: 'false', activeAt: [2] },
           ],
-          arrowAfter: { showAt: 2, activeAt: [2] },
+          arrowAfter: { activeAt: [2] },
         },
         {
-          showAt: 2,
           levels: [
             {
               expression: 'bool sameStatus = false',
-              showAt: 2,
               activeAt: [2, 3],
               evalSpan: [18, 23],
               label: 'value',
-              lineShowAt: 2,
               lineActiveAt: [2, 3],
             },
           ],
@@ -562,7 +529,8 @@ const CH1_BOOLEAN_VALUES_LESSON = {
       chapterLabel: 'Chapter 1',
       exampleTitle: 'Example: Track a door status and display the results',
       modeLabel: 'Full walkthrough',
-      instructions: 'Run one line at a time. Watch each stored value and each console result.',
+      purpose: 'Use Boolean values to represent a door’s status, then compute and display results from those values.',
+      instructions: 'Watch Program State and Console below as you step through the program.',
       programLabel: 'Program.cs',
       programNote: 'The recorded status is copied before the current status changes.',
     },
@@ -581,35 +549,22 @@ const CH1_BOOLEAN_VALUES_LESSON = {
   mainLesson: {
     title: 'Boolean Values Move Through Separate Storage',
     label: 'Main Lesson',
-    intro: 'A type defines a group of data with a set of valid values. A value is data that cannot be simplified further. Every value belongs to exactly one type. The Boolean type has exactly two valid values: true and false.',
+    intro: 'A bool can store true or false. Each declaration adds a binding to program state. Later expressions read those bindings to compute new Boolean results, and Console.WriteLine displays the results.',
     acts: [
       {
         n: 1,
         title: 'Store Boolean values in separate variables.',
-        body: [
-          'C# writes the Boolean type as bool. The literals true and false are Boolean values. The quoted text "true" is a string value instead.',
-          'Each declaration creates one variable and adds its binding to program state.',
-          'The first declaration creates powerAvailable and binds true. The second creates maintenanceMode and binds false.',
-        ],
-        definitions: [
-          { term: 'Boolean', definition: 'The type whose only values are true and false.' },
-          { term: 'Variable', definition: 'A named location in memory that holds a value of a specific type.' },
-          { term: 'Binding', definition: 'The association between a variable name and its current value.' },
-          { term: 'Program state', definition: 'The full set of bindings at one point in execution.' },
-        ],
-        code: [
-          'bool powerAvailable = true;',
-          'bool maintenanceMode = false;',
-        ],
-        translations: [
-          {
-            code: 'bool powerAvailable = true;',
-            text: 'Create a Boolean variable named powerAvailable and bind true to it.',
-          },
-          {
-            code: 'bool maintenanceMode = false;',
-            text: 'Create a Boolean variable named maintenanceMode and bind false to it.',
-          },
+        reading: [
+          { type: 'paragraph', text: 'C# groups data by type.', definition: { lead: 'A ', term: 'type', text: 'is a group of data with a set of valid values.' }, after: 'The type tells us which values a piece of code may use and which operations make sense for those values.' },
+          { type: 'paragraph', text: 'Programs work with data.', definition: { lead: 'A ', term: 'value', text: 'is one piece of data that belongs to a type.' }, after: 'Each value belongs to exactly one type.' },
+          { type: 'paragraph', text: 'The first type in this chapter is Boolean.', definition: { lead: 'The ', term: 'Boolean', text: 'type has exactly two valid values: true and false.' }, after: 'C# writes its type name as bool. The quoted text "true" is a string value instead.' },
+          { type: 'paragraph', text: 'To use a value later, the program stores it under a name.', definition: { lead: 'A ', term: 'variable', text: 'is a named location in memory that holds a value of a specific type.' } },
+          { type: 'code', lines: ['bool powerAvailable = true;'] },
+          { type: 'translation', code: 'bool powerAvailable = true;', text: 'Create a Boolean variable named powerAvailable and bind true to it.' },
+          { type: 'paragraph', text: 'After this line runs, powerAvailable is associated with true.', definition: { lead: 'A ', term: 'binding', text: 'is the association between a variable name and its current value.' } },
+          { type: 'code', lines: ['bool maintenanceMode = false;'] },
+          { type: 'translation', code: 'bool maintenanceMode = false;', text: 'Create a Boolean variable named maintenanceMode and bind false to it.' },
+          { type: 'paragraph', text: 'After the second declaration, memory contains two bindings.', definition: { lead: 'The ', term: 'program state', text: 'is the full set of bindings at one point in execution.' } },
         ],
         recall: {
           cards: [
@@ -621,35 +576,18 @@ const CH1_BOOLEAN_VALUES_LESSON = {
       {
         n: 2,
         title: 'Copy a stored Boolean value before rebinding the original variable.',
-        body: [
-          'A variable name on the right side of = is evaluated before the surrounding declaration or assignment stores a result.',
-          'Line 2 evaluates originalStatus first. At that moment, originalStatus supplies true. The declaration creates savedStatus and binds true to it.',
-          'Assigning one Boolean variable to another copies the value into a separate binding. Line 3 changes originalStatus to false, but it does not write to savedStatus.',
-          'The first line initializes a new variable. Rebinding replaces the value of a variable that already exists, so line 3 omits the bool type.',
-        ],
-        definitions: [
-          { term: 'Evaluate a variable', definition: 'Retrieve the value currently bound to that variable name.' },
-          { term: 'Value type', definition: 'A type whose value is copied into a separate binding when it is assigned to another variable.' },
-          { term: 'Rebind', definition: 'Replace the value currently bound to an existing variable.' },
-        ],
-        code: [
-          'bool originalStatus = true;',
-          'bool savedStatus = originalStatus;',
-          'originalStatus = false;',
-        ],
-        translations: [
-          {
-            code: 'bool originalStatus = true;',
-            text: 'Create a Boolean variable named originalStatus and bind true to it.',
-          },
-          {
-            code: 'bool savedStatus = originalStatus;',
-            text: 'Evaluate originalStatus, then create savedStatus and bind the resulting value to it.',
-          },
-          {
-            code: 'originalStatus = false;',
-            text: 'Bind false to the existing variable originalStatus.',
-          },
+        reading: [
+          { type: 'paragraph', text: 'The first line initializes originalStatus. This first binding gives the next line a stored value to read.' },
+          { type: 'code', lines: ['bool originalStatus = true;'] },
+          { type: 'translation', code: 'bool originalStatus = true;', text: 'Create a Boolean variable named originalStatus and bind true to it.' },
+          { type: 'paragraph', text: 'On the right side of the next declaration, originalStatus is read before savedStatus receives a value.', definition: { lead: 'To ', term: 'evaluate a variable', text: 'means to retrieve the value currently bound to that variable name.' } },
+          { type: 'code', lines: ['bool savedStatus = originalStatus;'] },
+          { type: 'translation', code: 'bool savedStatus = originalStatus;', text: 'Evaluate originalStatus, then create savedStatus and bind the resulting value to it.' },
+          { type: 'paragraph', text: 'savedStatus now has its own copy of true.', definition: { lead: 'A ', term: 'value type', text: 'copies its value into a separate binding when it is assigned to another variable.' }, after: 'Boolean is a value type, so savedStatus and originalStatus do not share Boolean storage.' },
+          { type: 'paragraph', text: 'The final line changes an existing binding.', definition: { lead: 'To ', term: 'rebind', text: 'a variable means to replace the value currently bound to it.' }, after: 'Because originalStatus already exists, the line omits bool.' },
+          { type: 'code', lines: ['originalStatus = false;'] },
+          { type: 'translation', code: 'originalStatus = false;', text: 'Bind false to the existing variable originalStatus.' },
+          { type: 'paragraph', text: 'originalStatus is now false, while savedStatus remains true. Rebinding one variable does not write to the other variable.' },
         ],
         recall: {
           cards: [
@@ -661,42 +599,23 @@ const CH1_BOOLEAN_VALUES_LESSON = {
       {
         n: 3,
         title: 'Compute and display Boolean results.',
-        body: [
-          'A Boolean operator reads one or more Boolean inputs and supplies a Boolean result.',
-          'NOT, written !, reverses one Boolean value. AND, written &&, supplies true only when both inputs are true.',
-          'Equality, written ==, supplies true when two values are the same. Inequality, written !=, supplies true when they differ. Both comparison operators are binary.',
-          'The assignment operator = binds a value to a variable. The equality operator == compares two values. The number of symbols changes the operation.',
-          'Console.WriteLine reviews the Chapter 0 output procedure. Its argument is evaluated first, then WriteLine displays the supplied value without changing the Boolean binding it reads.',
-        ],
-        definitions: [
-          { term: 'Expression', definition: 'Code that evaluates to a value.' },
-          { term: 'Unary operator', definition: 'An operator with one input.' },
-          { term: 'Binary operator', definition: 'An operator with two input positions.' },
-        ],
-        code: [
-          'bool opposite = !false;',
-          'bool bothReady = true && false;',
-          'bool sameValue = true == false;',
-          'bool differentValues = true != false;',
-          'Console.WriteLine(opposite);',
-        ],
-        translations: [
-          {
-            code: 'bool opposite = !false;',
-            text: 'Evaluate not false, then create opposite and bind the resulting value to it.',
-          },
-          {
-            code: 'bool bothReady = true && false;',
-            text: 'Evaluate true and false with AND, then create bothReady and bind the resulting value to it.',
-          },
-          {
-            code: 'bool sameValue = true == false;',
-            text: 'Compare true and false for equality, then create sameValue and bind the resulting value to it.',
-          },
-          {
-            code: 'Console.WriteLine(opposite);',
-            text: 'Evaluate opposite and display the resulting Boolean value in the console.',
-          },
+        reading: [
+          { type: 'paragraph', text: 'The right side of a declaration can compute a value instead of naming one directly.', definition: { lead: 'An ', term: 'expression', text: 'is code that evaluates to a value.' } },
+          { type: 'paragraph', text: 'NOT, written !, uses one Boolean input and supplies its opposite.', definition: { lead: 'A ', term: 'unary operator', text: 'has one input.' } },
+          { type: 'code', lines: ['bool opposite = !false;'] },
+          { type: 'translation', code: 'bool opposite = !false;', text: 'Evaluate not false, then create opposite and bind the resulting value to it.' },
+          { type: 'paragraph', text: 'AND, written &&, uses two Boolean inputs and supplies true only when both inputs are true.', definition: { lead: 'A ', term: 'binary operator', text: 'has two input positions.' } },
+          { type: 'code', lines: ['bool bothReady = true && false;'] },
+          { type: 'translation', code: 'bool bothReady = true && false;', text: 'Evaluate true and false with AND, then create bothReady and bind the resulting value to it.' },
+          { type: 'paragraph', text: 'Equality, written ==, supplies true when two values are the same. Inequality, written !=, supplies true when they differ. Both comparisons are binary.' },
+          { type: 'code', lines: ['bool sameValue = true == false;'] },
+          { type: 'translation', code: 'bool sameValue = true == false;', text: 'Compare true and false for equality, then create sameValue and bind the resulting value to it.' },
+          { type: 'code', lines: ['bool differentValues = true != false;'] },
+          { type: 'translation', code: 'bool differentValues = true != false;', text: 'Compare true and false for inequality, then create differentValues and bind the resulting value to it.' },
+          { type: 'paragraph', text: 'The assignment operator = binds a value. The equality operator == compares two values. The number of symbols changes the operation.' },
+          { type: 'paragraph', text: 'Console.WriteLine follows the Chapter 0 output procedure: evaluate its argument, then display the supplied value. Reading opposite for output does not change its binding.' },
+          { type: 'code', lines: ['Console.WriteLine(opposite);'] },
+          { type: 'translation', code: 'Console.WriteLine(opposite);', text: 'Evaluate opposite and display the resulting Boolean value in the console.' },
         ],
         recall: {
           cards: [
@@ -727,9 +646,7 @@ const CH1_BOOLEAN_VALUES_LESSON = {
       activeGoal: 'state',
       activeSubgoal: 'store',
       activeKey: 'door-line-1',
-      startLabel: 'Start example',
       startStatus: 'example not yet run',
-      runLabel: 'Run next line',
       note: 'Source shows the current instruction. State shows each stored bool. Console shows only values already displayed.',
     },
 

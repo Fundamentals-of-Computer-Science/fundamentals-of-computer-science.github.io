@@ -84,75 +84,156 @@ function FlowIntroStage({ lesson, page, chrome, sequence, navigation }) {
 }
 
 function flowGoalSteps(fullExample) {
-  const initialStep = { id: 'before-execution', stateIndex: 0 };
-  const goals = Object.values(fullExample.goals || fullExample.code?.goals || {});
-  const goalSteps = goals.map((goal, index) => ({
-    id: `goal-intro-${goal.id || index + 1}`,
-    stateIndex: 0,
-    goal: goal.id,
-    goalFocus: goal.id,
-    rowState: {
-      label: goal.n ? `Goal ${goal.n}` : `Goal ${index + 1}`,
-      desc: goal.gloss || goal.label,
-      memory: [],
-      console: [],
-    },
-  }));
+  const initialStep = { id: 'before-execution', eventType: 'orientation', stateIndex: 0 };
+  const goals = fullExample.goals || fullExample.code?.goals || {};
+  const subgoals = fullExample.subgoals || fullExample.code?.subgoals || {};
+  const lines = fullExample.code?.lines || [];
+  const linesById = Object.fromEntries(lines.map(line => [line.id, line]));
+  let executionSteps;
 
   if (fullExample.executionTrace?.length) {
-    return [initialStep, ...goalSteps, ...fullExample.executionTrace];
+    executionSteps = fullExample.executionTrace.map(step => ({ ...step, eventType: 'execution' }));
+  } else {
+    executionSteps = (fullExample.states || []).slice(1).map((state, offset) => {
+      const index = offset + 1;
+      const line = lines.length ? lines[Math.min(index - 1, lines.length - 1)] : null;
+      return {
+        id: `state-${index}`,
+        eventType: 'execution',
+        stateIndex: index,
+        rowKey: line?.id || null,
+        subgoal: line?.subgoal || null,
+        goal: line?.subgoal ? subgoals[line.subgoal]?.goal : null,
+      };
+    });
   }
-  const lines = fullExample.code?.lines || [];
-  const stateSteps = (fullExample.states || []).slice(1).map((state, offset) => {
-    const index = offset + 1;
-    const line = lines.length ? lines[Math.min(index - 1, lines.length - 1)] : null;
-    return {
-      id: `state-${index}`,
-      stateIndex: index,
-      rowKey: line?.id || null,
-      subgoal: line?.subgoal || null,
-      goal: line?.subgoal ? fullExample.subgoals?.[line.subgoal]?.goal : null,
-    };
+
+  const steps = [initialStep];
+  let activeGoal = null;
+  let previousExecution = initialStep;
+  let transitionCount = 0;
+
+  executionSteps.forEach((executionStep) => {
+    const line = linesById[executionStep.rowKey];
+    const subgoalId = executionStep.subgoal || executionStep.activeSubgoal || line?.subgoal;
+    const goalId = executionStep.goal || executionStep.activeGoal || subgoals[subgoalId]?.goal || null;
+    if (goalId && goalId !== activeGoal) {
+      const goal = goals[goalId] || { id: goalId, label: goalId };
+      const previousState = flowGoalStepState(fullExample, previousExecution);
+      transitionCount += 1;
+      steps.push({
+        id: `goal-transition-${goalId}-${transitionCount}`,
+        eventType: 'goal-transition',
+        stateIndex: previousExecution.stateIndex ?? 0,
+        goal: goalId,
+        goalFocus: goalId,
+        rowState: {
+          label: goal.n ? `Goal ${goal.n}` : `Goal ${transitionCount}`,
+          desc: goal.gloss || goal.label,
+          memory: previousState.memory || [],
+          console: previousState.console || [],
+        },
+      });
+      activeGoal = goalId;
+    }
+    const normalizedExecution = { ...executionStep, goal: goalId || executionStep.goal || null };
+    steps.push(normalizedExecution);
+    previousExecution = normalizedExecution;
   });
-  return [initialStep, ...goalSteps, ...stateSteps];
+
+  return steps;
 }
 
-/* 1 · Goal Introduction — the shipped walkthrough; only the footer verb changes
-   until execution starts. */
+function flowGoalStepState(fullExample, step) {
+  if (step?.rowState) return step.rowState;
+  const states = fullExample.states || [];
+  const stateIndex = Math.min(step?.stateIndex || 0, Math.max(0, states.length - 1));
+  return states[stateIndex] || states[0] || { label: 'Before execution', desc: '', memory: [], console: [] };
+}
+
+function flowGoalEventProgress(steps, stepIndex) {
+  const safeIndex = Math.max(0, Math.min(stepIndex, Math.max(0, steps.length - 1)));
+  const throughCurrent = steps.slice(0, safeIndex + 1);
+  return {
+    executedRows: throughCurrent.filter(step => step.eventType === 'execution').length,
+    totalExecutedRows: steps.filter(step => step.eventType === 'execution').length,
+    transitionNumber: throughCurrent.filter(step => step.eventType === 'goal-transition').length,
+    totalTransitions: steps.filter(step => step.eventType === 'goal-transition').length,
+  };
+}
+
+function flowGoalEventPresentation(fullExample, steps, stepIndex, options = {}) {
+  const safeIndex = Math.max(0, Math.min(stepIndex, Math.max(0, steps.length - 1)));
+  const current = steps[safeIndex] || { eventType: 'orientation', stateIndex: 0 };
+  const next = steps[safeIndex + 1] || null;
+  const previous = steps[safeIndex - 1] || null;
+  const currentState = flowGoalStepState(fullExample, current);
+  const previousState = flowGoalStepState(fullExample, previous);
+  const progress = flowGoalEventProgress(steps, safeIndex);
+  const nextLabel = next?.eventType === 'execution'
+    ? 'Run line'
+    : next?.eventType === 'goal-transition'
+      ? `Continue to ${next.rowState?.label || 'next goal'}`
+      : null;
+  const backTarget = previous?.eventType === 'orientation'
+    ? 'before execution'
+    : previous?.eventType === 'goal-transition'
+      ? previous.rowState?.label || 'previous goal'
+      : previous ? previousState.label : null;
+  const status = current.eventType === 'orientation'
+    ? (options.startStatus || 'example not yet run')
+    : current.eventType === 'goal-transition'
+      ? `Goal transition ${progress.transitionNumber} of ${progress.totalTransitions} · ${progress.executedRows} of ${progress.totalExecutedRows} rows run`
+      : `${currentState.label} · ${progress.executedRows} of ${progress.totalExecutedRows} rows run`;
+
+  return {
+    tone: next?.eventType === 'execution' ? 'run' : 'read',
+    nextLabel,
+    nextEventType: next?.eventType || null,
+    backLabel: backTarget ? `Back: ${backTarget}` : null,
+    backEventType: previous?.eventType || null,
+    status,
+    ...progress,
+  };
+}
+
+/* 1 · Goal Introduction — goal focus and executable rows are separate events. */
 function FlowGoalStage({ lesson, chrome, sequence, navigation }) {
-  const { FlowStageFrame, FlowPaneLabel, FLOW_MONO, FuncsCodeGoalHeader, FuncsCodeBlock, FuncsMemoryStatePanel, FuncsConsole, FuncsStackedEvaluationDetail } = window;
+  const { FlowStageFrame, FlowPaneLabel, FLOW_MONO, FuncsCodeGoalHeader, FuncsCodeBlock, FuncsMemoryStatePanel, FuncsConsole, funcsResolveStateEvaluationView, FuncsStateEvaluationControl, FuncsStackedEvaluationDetail } = window;
   const goal = flowBlock(lesson, 'goal');
   const full = lesson.fullExample;
   const steps = React.useMemo(() => flowGoalSteps(full), [full]);
   const [stepIndex, setStepIndex] = React.useState(0);
-  const [showEval, setShowEval] = React.useState(false);
+  const [requestedStateView, setRequestedStateView] = React.useState('state');
   const step = steps[stepIndex] || steps[0] || { stateIndex: 0 };
-  const stateIndex = Math.min(step.stateIndex ?? stepIndex, Math.max(0, full.states.length - 1));
-  const state = step.rowState || full.states[stateIndex] || full.states[0];
+  const state = flowGoalStepState(full, step);
+  const stateEvaluationView = funcsResolveStateEvaluationView(state, requestedStateView);
+  const evaluationActive = stateEvaluationView.evaluationActive;
   const started = stepIndex > 0;
   const atEnd = stepIndex >= steps.length - 1;
-  const goalFocused = Boolean(step.goalFocus);
-  const activeKey = started && !goalFocused ? (step.rowKey || goal.activeKey) : null;
-  const activeSubgoal = started && !goalFocused ? (step.subgoal || step.activeSubgoal || goal.activeSubgoal) : null;
+  const executionEvent = step.eventType === 'execution';
+  const activeKey = executionEvent ? (step.rowKey || goal.activeKey) : null;
+  const activeSubgoal = executionEvent ? (step.subgoal || step.activeSubgoal || goal.activeSubgoal) : null;
   const activeGoal = started ? (step.goal || step.activeGoal || goal.activeGoal) : null;
+  const eventPresentation = React.useMemo(
+    () => flowGoalEventPresentation(full, steps, stepIndex, { startStatus: goal.startStatus }),
+    [full, goal.startStatus, stepIndex, steps],
+  );
 
   React.useEffect(() => {
-    setShowEval(false);
+    setRequestedStateView('state');
   }, [stepIndex]);
 
   const controls = {
-    tone: started ? 'run' : 'read',
+    tone: eventPresentation.tone,
     backLabel: started
-      ? 'Back: previous step'
+      ? eventPresentation.backLabel
       : navigation?.prev ? flowNavigationLabel('Back', navigation.prev, 'previous page') : 'previous page',
     canBack: started || Boolean(navigation?.prev && sequence?.goPrevPage),
-    nextLabel: !started
-      ? (goal.startLabel || 'Continue — start running')
-      : atEnd ? flowNavigationLabel('Next', navigation?.next, 'continue') : (goal.runLabel || 'Run next line'),
-    status: !started
-      ? (goal.startStatus || 'goal · nothing has run')
-      : `${state.label} · ${stepIndex}/${Math.max(1, steps.length - 1)}`,
+    nextLabel: atEnd ? flowNavigationLabel('Next', navigation?.next, 'continue') : eventPresentation.nextLabel,
+    status: eventPresentation.status,
     canNext: !atEnd || Boolean(sequence?.goNextPage),
+    hidePrimaryAction: stateEvaluationView.hidePrimaryAction,
     onBack: () => {
       if (started) setStepIndex(index => Math.max(0, index - 1));
       else sequence?.goPrevPage();
@@ -186,26 +267,14 @@ function FlowGoalStage({ lesson, chrome, sequence, navigation }) {
           <div style={{ padding: 14, display: 'grid', gap: 12, alignContent: 'start' }}>
             {state.evalDetail && (
               <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-                <button
-                  type="button"
-                  onClick={() => setShowEval(value => !value)}
-                  style={{
-                    border: `1px solid ${showEval ? '#bfdbfe' : '#f59e0b'}`,
-                    background: showEval ? '#dbeafe' : '#fff7ed',
-                    color: showEval ? '#1d4ed8' : '#92400e',
-                    borderRadius: 5,
-                    padding: '5px 10px',
-                    fontSize: 11.5,
-                    fontWeight: 800,
-                    cursor: 'pointer',
-                  }}
-                >
-                  {showEval ? 'Show memory state' : 'Show evaluation steps'}
-                </button>
+                <FuncsStateEvaluationControl
+                  view={stateEvaluationView.view}
+                  onViewChange={setRequestedStateView}
+                />
               </div>
             )}
-            {showEval && state.evalDetail ? (
-              <FuncsStackedEvaluationDetail detail={state.evalDetail} onClose={() => setShowEval(false)} />
+            {evaluationActive ? (
+              <FuncsStackedEvaluationDetail detail={state.evalDetail} />
             ) : (
               <React.Fragment>
                 <div>
@@ -230,7 +299,7 @@ function FlowGoalStage({ lesson, chrome, sequence, navigation }) {
 /* 2 · Pre-Quiz — part 1 asks for the order of the categories, part 2 opens each
    category in that order for one detail question. */
 function FlowPreQuizStage({ lesson, chrome, sequence, navigation }) {
-  const { FlowStageFrame, FlowQuestion, FlowExplain, FlowTypeTag, FuncsSubgoalTag, FLOW_MONO, flowQuestionRight, flowQuestionKind } = window;
+  const { FlowStageFrame, FlowQuestion, FlowAssessmentFeedback, FlowTypeTag, FuncsSubgoalTag, FLOW_MONO, flowQuestionRight, flowQuestionKind, flowAssessmentItemSemantics } = window;
   const pq = flowBlock(lesson, 'preQuiz');
   const categories = pq.categories || [];
   const byId = Object.fromEntries(categories.map(cat => [cat.id, cat]));
@@ -296,9 +365,9 @@ function FlowPreQuizStage({ lesson, chrome, sequence, navigation }) {
             )}
             <FlowQuestion question={orderQuestion} value={order} onChange={setOrder} revealed={orderChecked} />
             {orderChecked && (
-              <FlowExplain correct={orderScore === correctOrder.length}>
+              <FlowAssessmentFeedback correct={orderScore === correctOrder.length} context="Pre-Quiz order">
                 {orderScore === correctOrder.length ? pq.orderSuccess : pq.orderRetry}
-              </FlowExplain>
+              </FlowAssessmentFeedback>
             )}
           </React.Fragment>
         ) : (
@@ -310,8 +379,18 @@ function FlowPreQuizStage({ lesson, chrome, sequence, navigation }) {
                 const ans = answers[id];
                 const ok = flowQuestionRight(question, ans);
                 const isFocus = focus === id;
+                const semantics = flowAssessmentItemSemantics({ current: isFocus, completed: ans != null });
+                const stateLabel = `${isFocus ? 'Current. ' : ''}${ans != null ? `Completed. ${ok ? 'Correct.' : 'Not yet.'}` : 'Available.'}`;
+                const categoryLabel = byId[id].label.replace(/[.!?]\s*$/, '');
                 return (
-                  <button className="flow-prequiz-category" key={id} type="button" onClick={() => setFocus(id)} style={{
+                  <button
+                    className="flow-prequiz-category"
+                    key={id}
+                    type="button"
+                    {...semantics}
+                    aria-label={`${i + 1}. ${categoryLabel}. ${stateLabel}`}
+                    onClick={() => setFocus(id)}
+                    style={{
                     display: 'flex', alignItems: 'center', gap: 9, textAlign: 'left', padding: '7px 10px', borderRadius: 8, cursor: 'pointer',
                     minWidth: 0, width: '100%', maxWidth: '100%', overflow: 'hidden',
                     border: `1.5px solid ${isFocus ? '#2563eb' : ans != null ? (ok ? '#bbf7d0' : '#fed7aa') : '#e2e8f0'}`,
@@ -334,7 +413,7 @@ function FlowPreQuizStage({ lesson, chrome, sequence, navigation }) {
                 )}
                 <div style={{ fontSize: 14.5, fontWeight: 800, lineHeight: 1.35, color: '#1e293b', overflowWrap: 'anywhere' }}>{detail.q}</div>
                 <FlowQuestion question={detail} value={given} onChange={(v) => setAnswers(prev => ({ ...prev, [focus]: v }))} revealed={given != null} />
-                {given != null && <FlowExplain correct={flowQuestionRight(detail, given)}>{detail.why}</FlowExplain>}
+                {given != null && <FlowAssessmentFeedback correct={flowQuestionRight(detail, given)} context={`${byId[focus].label} answer`}>{detail.why}</FlowAssessmentFeedback>}
               </section>
             )}
           </React.Fragment>
@@ -347,11 +426,16 @@ function FlowPreQuizStage({ lesson, chrome, sequence, navigation }) {
 /* 3 · Main Lesson — one page. The continuation stays visible but blurred and inert
    until the current check is answered. */
 function FlowLessonCheck({ check, index, answer, onAnswer }) {
-  const { FlowQuestion, FlowExplain, FlowTypeTag, flowQuestionRight, flowQuestionKind } = window;
+  const { FlowQuestion, FlowAssessmentFeedback, FlowTypeTag, flowQuestionRight, flowQuestionKind, flowAssessmentItemSemantics } = window;
   const answered = answer != null;
   const correct = answered && flowQuestionRight(check, answer);
+  const semantics = flowAssessmentItemSemantics({ current: !answered, completed: answered });
   return (
-    <section style={{ border: `1.5px solid ${answered ? (correct ? '#bbf7d0' : '#fed7aa') : '#bfdbfe'}`, borderRadius: 9, background: '#fff', overflow: 'hidden' }}>
+    <section
+      {...semantics}
+      aria-label={`Check ${index + 1}. ${answered ? `Completed. ${correct ? 'Correct.' : 'Not yet.'}` : 'Current. Required to continue.'}`}
+      style={{ border: `1.5px solid ${answered ? (correct ? '#bbf7d0' : '#fed7aa') : '#bfdbfe'}`, borderRadius: 9, background: '#fff', overflow: 'hidden' }}
+    >
       <div style={{ padding: '7px 12px', background: answered ? (correct ? '#f0fdf4' : '#fff7ed') : '#eff6ff', borderBottom: '1px solid #edf2f7', display: 'flex', alignItems: 'center', gap: 8 }}>
         <span style={{ fontSize: 9.5, fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.08em', color: answered ? (correct ? '#047857' : '#b45309') : '#2563eb' }}>
           Check {index + 1} {answered ? (correct ? '· correct' : '· see why') : '· required to continue'}
@@ -361,7 +445,7 @@ function FlowLessonCheck({ check, index, answer, onAnswer }) {
       <div style={{ padding: 11, display: 'grid', gap: 8 }}>
         <div style={{ fontSize: 14, fontWeight: 800, lineHeight: 1.4, color: '#1e293b' }}>{check.q}</div>
         <FlowQuestion question={check} value={answer} onChange={onAnswer} revealed={answered} />
-        {answered && <FlowExplain correct={correct}>{check.why}</FlowExplain>}
+        {answered && <FlowAssessmentFeedback correct={correct} context={`Check ${index + 1}`}>{check.why}</FlowAssessmentFeedback>}
       </div>
     </section>
   );
@@ -406,6 +490,69 @@ function FlowTranslationCallout({ translations }) {
         ))}
       </div>
     </aside>
+  );
+}
+
+function FlowMainLessonCode({ lines }) {
+  const { FLOW_MONO } = window;
+  if (!Array.isArray(lines) || lines.length === 0) return null;
+
+  return (
+    <div className="flow-main-lesson-code" style={{ border: '1px solid #e2e8f0', borderRadius: 8, background: '#f8fafc', padding: '9px 12px', display: 'grid', gap: 5 }}>
+      {lines.map((line, index) => <code key={`${index}:${line}`} style={{ fontFamily: FLOW_MONO, fontSize: 12.2, color: '#1e293b' }}>{line}</code>)}
+    </div>
+  );
+}
+
+function FlowInlineDefinition({ definition }) {
+  if (!definition?.term || !definition?.text) return null;
+
+  return (
+    <span className="flow-inline-definition">
+      {definition.lead || ''}<strong>{definition.term}</strong>{' '}{definition.text}
+    </span>
+  );
+}
+
+function FlowMainLessonParagraph({ block }) {
+  const hasDefinition = Boolean(block.definition?.term && block.definition?.text);
+
+  return (
+    <p>
+      {block.text}
+      {hasDefinition && <React.Fragment>{block.text ? ' ' : null}<FlowInlineDefinition definition={block.definition} /></React.Fragment>}
+      {block.after && <React.Fragment>{block.text || hasDefinition ? ' ' : null}{block.after}</React.Fragment>}
+    </p>
+  );
+}
+
+function FlowMainLessonReading({ act }) {
+  if (!Array.isArray(act.reading)) {
+    return (
+      <React.Fragment>
+        <div style={{ display: 'grid', gap: 7 }}>
+          {act.body.map(p => <p key={p} style={{ margin: 0, fontSize: 14, lineHeight: 1.58, color: '#334155' }}>{p}</p>)}
+        </div>
+        <FlowDefinitionCallout definitions={act.definitions} />
+        <FlowMainLessonCode lines={act.code} />
+        <FlowTranslationCallout translations={act.translations} />
+      </React.Fragment>
+    );
+  }
+
+  return (
+    <div className="flow-main-lesson-reading">
+      {act.reading.map((block, index) => {
+        const key = block.id || `${block.type}:${index}`;
+        if (block.type === 'paragraph') return <FlowMainLessonParagraph key={key} block={block} />;
+        if (block.type === 'definition') {
+          return <p className="flow-inline-definition-paragraph" key={key}><FlowInlineDefinition definition={{ term: block.term, text: block.definition }} /></p>;
+        }
+        if (block.type === 'code') return <FlowMainLessonCode key={key} lines={block.lines} />;
+        if (block.type === 'translation') return <FlowTranslationCallout key={key} translations={[block]} />;
+        return null;
+      })}
+    </div>
   );
 }
 
@@ -456,7 +603,7 @@ function FlowLessonRecall({ recall, actIndex, revealed, onReveal }) {
 }
 
 function FlowMainLessonStage({ lesson, chrome, sequence, navigation }) {
-  const { FlowStageFrame, FLOW_MONO, flowQuestionDone } = window;
+  const { FlowStageFrame, flowQuestionDone } = window;
   const main = lesson.mainLesson;
   const flow = flowBlock(lesson, 'mainLesson');
   const acts = main.acts;
@@ -498,16 +645,7 @@ function FlowMainLessonStage({ lesson, chrome, sequence, navigation }) {
                   <span style={{ fontFamily: FLOW_MONO, fontSize: 10, fontWeight: 800, color: '#64748b', background: '#f1f5f9', borderRadius: 4, padding: '2px 7px' }}>part {act.n} of {acts.length}</span>
                   <h4 style={{ margin: '7px 0 0', fontSize: 17, lineHeight: 1.2, color: '#1e293b' }}>{act.title}</h4>
                 </div>
-                <div style={{ display: 'grid', gap: 7 }}>
-                  {act.body.map(p => <p key={p} style={{ margin: 0, fontSize: 14, lineHeight: 1.58, color: '#334155' }}>{p}</p>)}
-                </div>
-                <FlowDefinitionCallout definitions={act.definitions} />
-                {act.code && (
-                  <div className="flow-main-lesson-code" style={{ border: '1px solid #e2e8f0', borderRadius: 8, background: '#f8fafc', padding: '9px 12px', display: 'grid', gap: 5 }}>
-                    {act.code.map(line => <code key={line} style={{ fontFamily: FLOW_MONO, fontSize: 12.2, color: '#1e293b' }}>{line}</code>)}
-                  </div>
-                )}
-                <FlowTranslationCallout translations={act.translations} />
+                <FlowMainLessonReading act={act} />
               </section>
               {check && !locked && (
                 <FlowLessonCheck check={check} index={i} answer={given[i]} onAnswer={(v) => setGiven(prev => ({ ...prev, [i]: v }))} />
@@ -541,7 +679,7 @@ function FlowMainLessonStage({ lesson, chrome, sequence, navigation }) {
 /* 4 · Rigorous Quiz — one question in view at a time, each scoped to a single
    moment of the trace, in whatever assessment type suits it. */
 function FlowRigorousQuizStage({ lesson, chrome, sequence, navigation }) {
-  const { FlowStageFrame, FlowQuestion, FlowExplain, FlowTypeTag, FuncsCodeBlock, FLOW_MONO, flowQuestionDone, flowQuestionRight, flowQuestionSummary, flowQuestionKind } = window;
+  const { FlowStageFrame, FlowQuestion, FlowAssessmentFeedback, FlowTypeTag, FuncsCodeBlock, FLOW_MONO, flowQuestionDone, flowQuestionRight, flowQuestionSummary, flowQuestionKind, flowAssessmentItemSemantics } = window;
   const quiz = lesson.rigorousQuiz;
   const flow = flowBlock(lesson, 'rigorousQuiz');
   const cards = flow.cards || [];
@@ -574,23 +712,23 @@ function FlowRigorousQuizStage({ lesson, chrome, sequence, navigation }) {
             const finished = flowQuestionDone(card, value);
             const isActive = i === activeIdx;
             if (!finished && !isActive) {
-              return <div key={card.id} style={{ border: '1px dashed #dbe4ef', borderRadius: 8, padding: '7px 11px', color: '#c1c8d4', fontSize: 11.5, fontStyle: 'italic' }}>Question {i + 1} · {card.type || flowQuestionKind(card)}</div>;
+              return <div key={card.id} role="group" {...flowAssessmentItemSemantics({ available: false })} aria-label={`Question ${i + 1}. Unavailable until the previous question is completed.`} style={{ border: '1px dashed #dbe4ef', borderRadius: 8, padding: '7px 11px', color: '#64748b', fontSize: 11.5, fontStyle: 'italic' }}>Question {i + 1} · unavailable until the previous question is completed</div>;
             }
             if (finished) {
               const right = flowQuestionRight(card, value);
               return (
-                <div key={card.id} style={{ border: `1px solid ${right ? '#bbf7d0' : '#fecaca'}`, borderRadius: 8, background: right ? '#f0fdf4' : '#fef2f2', padding: '8px 11px', display: 'grid', gap: 3 }}>
+                <div key={card.id} role="group" {...flowAssessmentItemSemantics({ completed: true })} aria-label={`Question ${i + 1}. Completed. ${right ? 'Correct.' : 'Not yet.'}`} style={{ border: `1px solid ${right ? '#bbf7d0' : '#fecaca'}`, borderRadius: 8, background: '#fff', padding: '8px 11px', display: 'grid', gap: 7 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <span style={{ fontSize: 11, fontWeight: 900, color: right ? '#16a34a' : '#dc2626' }}>{right ? '✓' : '✗'} Q{i + 1}</span>
+                    <span style={{ fontSize: 11, fontWeight: 900, color: right ? '#047857' : '#b45309' }}>Q{i + 1} · completed</span>
                     <span style={{ fontSize: 12, color: '#475569' }}>{card.q}</span>
                   </div>
                   <div style={{ fontFamily: FLOW_MONO, fontSize: 11, color: '#1e293b', paddingLeft: 22 }}>{flowQuestionSummary(card, value)}</div>
-                  {!right && <div style={{ fontSize: 11.5, color: '#9a3412', paddingLeft: 22, lineHeight: 1.4 }}>{card.why}</div>}
+                  <FlowAssessmentFeedback correct={right} context={`Question ${i + 1}`}>{card.why}</FlowAssessmentFeedback>
                 </div>
               );
             }
             return (
-              <section key={card.id} style={{ border: '1.5px solid #bfdbfe', borderRadius: 9, background: '#fff', padding: 12, display: 'grid', gap: 9 }}>
+              <section key={card.id} {...flowAssessmentItemSemantics({ current: true })} aria-label={`Question ${i + 1}. Current.`} style={{ border: '1.5px solid #bfdbfe', borderRadius: 9, background: '#fff', padding: 12, display: 'grid', gap: 9 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                   <span style={{ fontSize: 9.5, fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#2563eb' }}>Question {i + 1}</span>
                   <span style={{ marginLeft: 'auto' }}><FlowTypeTag>{card.type || flowQuestionKind(card)}</FlowTypeTag></span>
@@ -601,9 +739,9 @@ function FlowRigorousQuizStage({ lesson, chrome, sequence, navigation }) {
             );
           })}
           {done && (
-            <FlowExplain correct={score === cards.length}>
+            <FlowAssessmentFeedback correct={score === cards.length} context="Post-Reading Quiz">
               {score === cards.length ? flow.success : `${score}/${cards.length} correct — each red card carries your answer next to the reason.`}
-            </FlowExplain>
+            </FlowAssessmentFeedback>
           )}
         </div>
       </div>
@@ -618,12 +756,17 @@ function FlowExercisesStage({ lesson, chrome, sequence, navigation }) {
   const problems = flow.problems || [];
   const set = lesson.exercises || {};
   const hasNextPage = Boolean(sequence?.goNextPage && navigation?.next);
+  const completion = flow.completion;
+  const hasCompletionDestination = Boolean(completion?.href);
 
   const controls = {
-    tone: 'read', backLabel: flowNavigationLabel('Back', navigation?.prev, 'Rigorous Quiz'), canBack: Boolean(sequence?.goPrevPage), canNext: hasNextPage, nextLabel: hasNextPage ? flowNavigationLabel('Next', navigation.next, 'Next page') : 'End of lesson',
-    status: `${(set.title || 'exercises').toLowerCase()} · ${problems.length} problems`,
+    tone: 'read', backLabel: flowNavigationLabel('Back', navigation?.prev, 'Rigorous Quiz'), canBack: Boolean(sequence?.goPrevPage), canNext: hasNextPage || hasCompletionDestination, nextLabel: hasNextPage ? flowNavigationLabel('Next', navigation.next, 'Next page') : hasCompletionDestination ? `Continue to ${completion.label}` : 'Lesson complete',
+    status: `lesson complete · ${problems.length} practice problems`,
     onBack: () => sequence?.goPrevPage(),
-    onNext: () => sequence?.goNextPage(),
+    onNext: () => {
+      if (hasNextPage) sequence?.goNextPage();
+      else if (hasCompletionDestination) window.location.assign(completion.href);
+    },
   };
 
   return (
@@ -632,6 +775,10 @@ function FlowExercisesStage({ lesson, chrome, sequence, navigation }) {
         <div>
           <div style={{ fontSize: 10, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#2563eb', marginBottom: 4 }}>Exercises · {lesson.title}</div>
           <div style={{ fontSize: 13.5, color: '#475569', lineHeight: 1.45 }}>{flow.intro || set.intro}</div>
+        </div>
+        <div role="status" aria-live="polite" aria-atomic="true" style={{ border: '1.5px solid #bbf7d0', background: '#f0fdf4', borderRadius: 9, padding: '11px 13px', fontSize: 13, lineHeight: 1.5, color: '#166534' }}>
+          <strong>Lesson complete.</strong> You reached the independent practice set.
+          {hasCompletionDestination && <> When you finish, continue to {completion.label}.</>}
         </div>
         {problems.map(ex => (
           <article key={ex.n} style={{ border: '1px solid #dbe4ef', borderRadius: 9, background: '#fff', overflow: 'hidden' }}>
@@ -680,12 +827,20 @@ function FlowExercisesStage({ lesson, chrome, sequence, navigation }) {
   );
 }
 
+const FLOW_LESSON_PHASES = [
+  { id: 'full-example', title: 'Full Example', blockType: 'fullExample' },
+  { id: 'pre-quiz', title: 'Pre-Quiz', blockType: 'preQuiz' },
+  { id: 'main-lesson', title: 'Main Lesson', blockType: 'mainLesson' },
+  { id: 'post-reading-quiz', title: 'Post-Reading Quiz', blockType: 'rigorousQuiz' },
+  { id: 'exercises', title: 'Exercises', blockType: 'exercises' },
+];
+
 const FLOW_LESSON_STAGES = [
-  { id: 'goal', kicker: 'Example', title: 'Goal Introduction', blockType: 'fullExample', component: FlowGoalStage },
-  { id: 'pre-quiz', kicker: 'Check', title: 'Pre-Quiz', blockType: 'preQuiz', component: FlowPreQuizStage },
-  { id: 'main-lesson', kicker: 'Lesson', title: 'Main Lesson', blockType: 'mainLesson', component: FlowMainLessonStage },
-  { id: 'rigorous-quiz', kicker: 'Quiz', title: 'Rigorous Quiz', blockType: 'rigorousQuiz', component: FlowRigorousQuizStage },
-  { id: 'exercises', kicker: 'Practice', title: 'Exercises', blockType: 'exercises', component: FlowExercisesStage },
+  { id: 'goal', phaseId: 'full-example', kicker: 'Example', title: 'Goal Introduction', blockType: 'fullExample', component: FlowGoalStage },
+  { id: 'pre-quiz', phaseId: 'pre-quiz', kicker: 'Check', title: 'Pre-Quiz', blockType: 'preQuiz', component: FlowPreQuizStage },
+  { id: 'main-lesson', phaseId: 'main-lesson', kicker: 'Lesson', title: 'Main Lesson', blockType: 'mainLesson', component: FlowMainLessonStage },
+  { id: 'rigorous-quiz', phaseId: 'post-reading-quiz', kicker: 'Quiz', title: 'Rigorous Quiz', blockType: 'rigorousQuiz', component: FlowRigorousQuizStage },
+  { id: 'exercises', phaseId: 'exercises', kicker: 'Practice', title: 'Exercises', blockType: 'exercises', component: FlowExercisesStage },
 ];
 
 const FLOW_LESSON_RENDERERS = {
@@ -697,12 +852,38 @@ const FLOW_LESSON_RENDERERS = {
   exercises: FlowExercisesStage,
 };
 
+function flowAnnotatePhaseSteps(stages) {
+  const phaseById = new Map(FLOW_LESSON_PHASES.map((phase, index) => [phase.id, { ...phase, number: index + 1 }]));
+  const phaseByBlockType = new Map(Array.from(phaseById.values(), phase => [phase.blockType, phase]));
+  const resolved = stages.map(stage => {
+    const phase = phaseById.get(stage.phaseId) || phaseByBlockType.get(stage.blockType);
+    return phase ? {
+      ...stage,
+      phaseId: phase.id,
+      phaseNumber: phase.number,
+      phaseTitle: phase.title,
+      phaseCount: FLOW_LESSON_PHASES.length,
+    } : { ...stage };
+  });
+  const phaseStepCounts = resolved.reduce((counts, stage) => {
+    if (stage.phaseId) counts.set(stage.phaseId, (counts.get(stage.phaseId) || 0) + 1);
+    return counts;
+  }, new Map());
+  const nextStepByPhase = new Map();
+  return resolved.map(stage => {
+    if (!stage.phaseId) return stage;
+    const stepNumber = (nextStepByPhase.get(stage.phaseId) || 0) + 1;
+    nextStepByPhase.set(stage.phaseId, stepNumber);
+    return { ...stage, stepNumber, stepCount: phaseStepCounts.get(stage.phaseId) };
+  });
+}
+
 function flowSequenceDescriptors(lesson) {
   const authored = lesson.flow?.sequence;
   if (!Array.isArray(authored)) {
-    return FLOW_LESSON_STAGES.map(({ component, ...stage }) => ({ ...stage }));
+    return flowAnnotatePhaseSteps(FLOW_LESSON_STAGES.map(({ component, ...stage }) => ({ ...stage })));
   }
-  return authored.map(stage => {
+  return flowAnnotatePhaseSteps(authored.map(stage => {
     const canonical = FLOW_LESSON_STAGES.find(candidate => candidate.blockType === stage.blockType);
     const { component, ...canonicalData } = canonical || {};
     return {
@@ -712,7 +893,7 @@ function flowSequenceDescriptors(lesson) {
       kicker: stage.kicker || canonicalData.kicker || 'Introduction',
       title: stage.title || canonicalData.title || 'Introduction',
     };
-  });
+  }));
 }
 
 function flowResolveLessonStages(lesson) {
@@ -722,11 +903,45 @@ function flowResolveLessonStages(lesson) {
   }));
 }
 
+function flowResolveLessonRelease(lesson) {
+  if (typeof window.funcsBetaReleaseLesson !== 'function') return null;
+  const releaseId = lesson.releaseId || `${lesson.chapterId.replace(/^ch/, 'c')}-${lesson.order}`;
+  return window.funcsBetaReleaseLesson(lesson.chapterId, releaseId) || {
+    id: releaseId,
+    number: lesson.order,
+    releaseStatus: 'coming-soon',
+  };
+}
+
 /* Authoring check: what a lesson must supply before the revised flow can render it. */
 function flowValidateLesson(lesson) {
   const missing = [];
   const flow = lesson.flow || {};
+  const fullExample = lesson.fullExample || {};
+  const fullExampleLines = fullExample.code?.lines || [];
+  const fullExampleLinesById = Object.fromEntries(fullExampleLines.map(line => [line.id, line]));
+  const fullExampleTrace = fullExample.executionTrace || [];
+  const fullExampleGoals = fullExample.goals || fullExample.code?.goals || {};
+  const fullExampleEvents = flowGoalSteps(fullExample).filter(step => step.eventType === 'execution');
   if (!lesson.fullExample?.code) missing.push('fullExample.code');
+  fullExampleEvents.forEach((step, index) => {
+    const eventPath = fullExampleTrace.length
+      ? `fullExample.executionTrace[${index}]`
+      : `fullExample.executionEvents[${index}]`;
+    const traceStep = fullExampleTrace[index];
+    const sourceLine = fullExampleTrace.length
+      ? fullExampleLinesById[step.rowKey]
+      : fullExampleLines[Math.min(index, Math.max(0, fullExampleLines.length - 1))];
+    if (!step.rowKey || !fullExampleLinesById[step.rowKey]) {
+      missing.push(`${eventPath}.rowKey`);
+    }
+    const ownershipClaimed = Object.keys(fullExampleGoals).length > 0
+      || Boolean(traceStep?.goal || traceStep?.activeGoal || traceStep?.subgoal || traceStep?.activeSubgoal)
+      || Boolean(sourceLine?.subgoal || step.goal);
+    if (ownershipClaimed && (!step.goal || !fullExampleGoals[step.goal])) {
+      missing.push(`${eventPath}.goal`);
+    }
+  });
   if (!flow.goal) missing.push('flow.goal');
   if (!flow.preQuiz?.categories?.length) missing.push('flow.preQuiz.categories[]');
   if (!flow.preQuiz?.details) missing.push('flow.preQuiz.details{}');
@@ -734,6 +949,51 @@ function flowValidateLesson(lesson) {
   const checks = flow.mainLesson?.checks || [];
   (lesson.mainLesson?.acts || []).forEach((act, i) => {
     if (!act.check && !checks[i]) missing.push(`flow.mainLesson.checks[${i}]`);
+    if (act.reading != null) {
+      if (!Array.isArray(act.reading) || act.reading.length === 0) {
+        missing.push(`mainLesson.acts[${i}].reading[]`);
+      } else {
+        const legacyFields = ['body', 'definitions', 'code', 'translations'].filter(field => act[field] != null);
+        if (legacyFields.length > 0) missing.push(`mainLesson.acts[${i}].reading-only`);
+        act.reading.forEach((block, blockIndex) => {
+          const blockPath = `mainLesson.acts[${i}].reading[${blockIndex}]`;
+          if (!['paragraph', 'definition', 'code', 'translation'].includes(block?.type)) {
+            missing.push(`${blockPath}.type`);
+            return;
+          }
+          if (block.type === 'paragraph') {
+            if (!block.text) missing.push(`${blockPath}.text`);
+            if (block.definition != null) {
+              if (typeof block.definition !== 'object') {
+                missing.push(`${blockPath}.definition{}`);
+              } else {
+                if (!block.definition.term) missing.push(`${blockPath}.definition.term`);
+                if (!block.definition.text) missing.push(`${blockPath}.definition.text`);
+                if (block.definition.lead != null && typeof block.definition.lead !== 'string') {
+                  missing.push(`${blockPath}.definition.lead`);
+                }
+              }
+            }
+            if (block.after != null && typeof block.after !== 'string') missing.push(`${blockPath}.after`);
+          }
+          if (block.type === 'definition') {
+            if (!block.term) missing.push(`${blockPath}.term`);
+            if (!block.definition) missing.push(`${blockPath}.definition`);
+          }
+          if (block.type === 'code' && (!Array.isArray(block.lines) || block.lines.length === 0)) {
+            missing.push(`${blockPath}.lines[]`);
+          }
+          if (block.type === 'translation') {
+            if (!block.code) missing.push(`${blockPath}.code`);
+            if (!block.text) missing.push(`${blockPath}.text`);
+            const previous = act.reading[blockIndex - 1];
+            if (previous?.type !== 'code' || !previous.lines?.some(line => line.includes(block.code))) {
+              missing.push(`${blockPath}.adjacentCode`);
+            }
+          }
+        });
+      }
+    }
     if (act.definitions != null) {
       if (!Array.isArray(act.definitions) || act.definitions.length === 0) {
         missing.push(`mainLesson.acts[${i}].definitions[]`);
@@ -769,6 +1029,10 @@ function flowValidateLesson(lesson) {
   if (!flow.rigorousQuiz?.cards?.length) missing.push('flow.rigorousQuiz.cards[]');
   if (!lesson.rigorousQuiz?.transferCode) missing.push('rigorousQuiz.transferCode');
   if (!flow.exercises?.problems?.length) missing.push('flow.exercises.problems[]');
+  if (flow.exercises?.completion != null) {
+    if (!flow.exercises.completion.label) missing.push('flow.exercises.completion.label');
+    if (!flow.exercises.completion.href) missing.push('flow.exercises.completion.href');
+  }
 
   (lesson.fullExample?.states || []).forEach((state, stateIndex) => {
     if (!state?.evalDetail) return;
@@ -787,6 +1051,7 @@ function flowValidateLesson(lesson) {
       missing.push('flow.sequence[]');
     } else {
       const knownTypes = new Set(Object.keys(FLOW_LESSON_RENDERERS));
+      const knownPhaseIds = FLOW_LESSON_PHASES.map(phase => phase.id);
       const ids = new Set();
       flow.sequence.forEach((page, index) => {
         if (!page?.id) missing.push(`flow.sequence[${index}].id`);
@@ -796,6 +1061,13 @@ function flowValidateLesson(lesson) {
         if (!knownTypes.has(page?.blockType)) {
           missing.push(`flow.sequence[${index}].blockType`);
           return;
+        }
+        if (!knownPhaseIds.includes(page.phaseId)) {
+          missing.push(`flow.sequence[${index}].phaseId`);
+        }
+        const canonicalPhase = FLOW_LESSON_PHASES.find(phase => phase.blockType === page.blockType);
+        if (canonicalPhase && page.phaseId !== canonicalPhase.id) {
+          missing.push(`flow.sequence[${index}].phaseId for ${page.blockType}`);
         }
         if (page.blockType === 'intro') {
           if (!page.intro) missing.push(`flow.sequence[${index}].intro`);
@@ -816,14 +1088,19 @@ function flowValidateLesson(lesson) {
       if (canonicalOrder.some((value, index) => index > 0 && value <= canonicalOrder[index - 1])) {
         missing.push('flow.sequence canonical stage order');
       }
+      const phaseOrder = flow.sequence.map(page => knownPhaseIds.indexOf(page.phaseId));
+      if (phaseOrder.some((value, index) => value < 0 || (index > 0 && value < phaseOrder[index - 1]))) {
+        missing.push('flow.sequence phase order');
+      }
     }
   }
   return { valid: missing.length === 0, missing };
 }
 
 function FlowLessonSequence({ lesson }) {
-  const { TBPageSequence, FuncsChapterOverviewPanel } = window;
+  const { TBPageSequence, FuncsChapterOverviewPanel, tbLessonDirectoryCount } = window;
   const validation = flowValidateLesson(lesson);
+  const lessonRelease = flowResolveLessonRelease(lesson);
   const pages = React.useMemo(() => {
     const stages = flowResolveLessonStages(lesson);
     return stages.map((stage, index) => {
@@ -845,6 +1122,12 @@ function FlowLessonSequence({ lesson }) {
         id: stage.id,
         kicker: stage.kicker,
         title: stage.title,
+        phaseId: stage.phaseId,
+        phaseNumber: stage.phaseNumber,
+        phaseTitle: stage.phaseTitle,
+        phaseCount: stage.phaseCount,
+        phaseStepNumber: stage.stepNumber,
+        phaseStepCount: stage.stepCount,
         component: FlowSequenceStage,
       };
     });
@@ -860,13 +1143,16 @@ function FlowLessonSequence({ lesson }) {
       learningTarget={lesson.learningTarget}
       availableSyntax={lesson.availableSyntax}
       lessonSelector={<FuncsChapterOverviewPanel lesson={lesson} variant="dropdown" />}
+      lessonDirectoryCount={tbLessonDirectoryCount(lesson)}
+      lessonRelease={lessonRelease}
       pages={pages}
     />
   );
 }
 
 Object.assign(window, {
-  flowBlock, flowNavigationLabel, flowGoalSteps, FlowIntroStage, FlowGoalStage, FlowPreQuizStage, FlowLessonCheck, FlowMainLessonStage,
-  FlowRigorousQuizStage, FlowExercisesStage, FLOW_LESSON_STAGES, FLOW_LESSON_RENDERERS,
-  flowSequenceDescriptors, flowResolveLessonStages, flowValidateLesson, FlowLessonSequence,
+  flowBlock, flowNavigationLabel, flowGoalSteps, flowGoalStepState, flowGoalEventProgress, flowGoalEventPresentation,
+  FlowIntroStage, FlowGoalStage, FlowPreQuizStage, FlowLessonCheck, FlowMainLessonStage,
+  FlowRigorousQuizStage, FlowExercisesStage, FLOW_LESSON_PHASES, FLOW_LESSON_STAGES, FLOW_LESSON_RENDERERS,
+  flowAnnotatePhaseSteps, flowSequenceDescriptors, flowResolveLessonStages, flowResolveLessonRelease, flowValidateLesson, FlowLessonSequence,
 });

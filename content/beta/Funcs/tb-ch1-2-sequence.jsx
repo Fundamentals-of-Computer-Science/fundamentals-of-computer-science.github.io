@@ -192,11 +192,9 @@ const CH1_2_FULL_STATES = [
       layout: 'verticalStack',
       blocks: [
         {
-          showAt: 0,
           levels: [
             {
               expression: 'bool stayInside = !sunny',
-              showAt: 0,
               activeAt: [
                 0,
                 1,
@@ -207,12 +205,10 @@ const CH1_2_FULL_STATES = [
                 24
               ],
               label: 'var',
-              lineShowAt: 1,
               lineActiveAt: [
                 1
               ],
               strike: {
-                showAt: 2,
                 activeAt: [
                   2
                 ],
@@ -224,25 +220,21 @@ const CH1_2_FULL_STATES = [
             },
             {
               expression: 'true',
-              showAt: 1,
               activeAt: [
                 1
               ]
             }
           ],
           arrowAfter: {
-            showAt: 2,
             activeAt: [
               2
             ]
           }
         },
         {
-          showAt: 2,
           levels: [
             {
               expression: 'bool stayInside = !true',
-              showAt: 2,
               activeAt: [
                 2,
                 3
@@ -252,12 +244,10 @@ const CH1_2_FULL_STATES = [
                 23
               ],
               label: 'not',
-              lineShowAt: 3,
               lineActiveAt: [
                 3
               ],
               strike: {
-                showAt: 3,
                 activeAt: [
                   3
                 ],
@@ -269,25 +259,21 @@ const CH1_2_FULL_STATES = [
             },
             {
               expression: 'false',
-              showAt: 3,
               activeAt: [
                 3
               ]
             }
           ],
           arrowAfter: {
-            showAt: 3,
             activeAt: [
               3
             ]
           }
         },
         {
-          showAt: 3,
           levels: [
             {
               expression: 'bool stayInside = false',
-              showAt: 3,
               activeAt: [
                 3
               ]
@@ -325,11 +311,9 @@ const CH1_2_FULL_STATES = [
       layout: 'verticalStack',
       blocks: [
         {
-          showAt: 0,
           levels: [
             {
               expression: 'bool goOutside = sunny && !weekend',
-              showAt: 0,
               activeAt: [
                 0,
                 1,
@@ -340,12 +324,10 @@ const CH1_2_FULL_STATES = [
                 22
               ],
               label: 'var',
-              lineShowAt: 1,
               lineActiveAt: [
                 1
               ],
               strike: {
-                showAt: 2,
                 activeAt: [
                   2
                 ],
@@ -357,25 +339,21 @@ const CH1_2_FULL_STATES = [
             },
             {
               expression: 'true',
-              showAt: 1,
               activeAt: [
                 1
               ]
             }
           ],
           arrowAfter: {
-            showAt: 2,
             activeAt: [
               2
             ]
           }
         },
         {
-          showAt: 2,
           levels: [
             {
               expression: 'bool goOutside = true && !weekend',
-              showAt: 2,
               activeAt: [
                 2,
                 3,
@@ -386,12 +364,10 @@ const CH1_2_FULL_STATES = [
                 33
               ],
               label: 'var',
-              lineShowAt: 3,
               lineActiveAt: [
                 3
               ],
               strike: {
-                showAt: 4,
                 activeAt: [
                   4
                 ],
@@ -403,42 +379,35 @@ const CH1_2_FULL_STATES = [
             },
             {
               expression: 'false',
-              showAt: 3,
               activeAt: [
                 3
               ]
             }
           ],
           arrowAfter: {
-            showAt: 4,
             activeAt: [
               4
             ]
           }
         },
         {
-          showAt: 4,
           levels: [
             {
               expression: 'bool goOutside = true && !false',
-              showAt: 4,
               activeAt: [4, 5, 6],
               evalSpan: [25, 31],
               label: 'not',
-              lineShowAt: 5,
               lineActiveAt: [5],
-              strike: { showAt: 6, activeAt: [6], span: [25, 31] },
+              strike: { activeAt: [6], span: [25, 31] },
             },
-            { expression: 'true', showAt: 5, activeAt: [5] },
+            { expression: 'true', activeAt: [5] },
           ],
-          arrowAfter: { showAt: 6, activeAt: [6] },
+          arrowAfter: { activeAt: [6] },
         },
         {
-          showAt: 6,
           levels: [
             {
               expression: 'bool goOutside = true && true',
-              showAt: 6,
               activeAt: [
                 6,
                 7
@@ -448,12 +417,10 @@ const CH1_2_FULL_STATES = [
                 29
               ],
               label: 'and',
-              lineShowAt: 7,
               lineActiveAt: [
                 7
               ],
               strike: {
-                showAt: 8,
                 activeAt: [
                   8
                 ],
@@ -465,25 +432,21 @@ const CH1_2_FULL_STATES = [
             },
             {
               expression: 'true',
-              showAt: 7,
               activeAt: [
                 7
               ]
             }
           ],
           arrowAfter: {
-            showAt: 8,
             activeAt: [
               8
             ]
           }
         },
         {
-          showAt: 8,
           levels: [
             {
               expression: 'bool goOutside = true',
-              showAt: 8,
               activeAt: [
                 8
               ]
@@ -511,16 +474,13 @@ const CH1_2_FULL_STATES = [
         { label: 'Call', note: 'Evaluate the argument inside the call.' },
         { label: 'Lookup', note: 'Look up goOutside in memory.' },
         { label: 'Substitute', note: 'Substitute true for goOutside.' },
-        { label: 'Print', note: 'WriteLine sends the value to the console.' },
       ],
       layout: 'verticalStack',
       blocks: [
         {
-          showAt: 0,
           levels: [
             {
               expression: 'Console.WriteLine(goOutside)',
-              showAt: 0,
               activeAt: [
                 0,
                 1,
@@ -531,12 +491,10 @@ const CH1_2_FULL_STATES = [
                 27
               ],
               label: 'var',
-              lineShowAt: 1,
               lineActiveAt: [
                 1
               ],
               strike: {
-                showAt: 2,
                 activeAt: [
                   2
                 ],
@@ -548,46 +506,23 @@ const CH1_2_FULL_STATES = [
             },
             {
               expression: 'true',
-              showAt: 1,
               activeAt: [
                 1
               ]
             }
           ],
           arrowAfter: {
-            showAt: 2,
             activeAt: [
               2
             ]
           }
         },
         {
-          showAt: 2,
           levels: [
             {
               expression: 'Console.WriteLine(true)',
-              showAt: 2,
               activeAt: [
-                2,
-                3
-              ]
-            }
-          ],
-          arrowAfter: {
-            showAt: 3,
-            activeAt: [
-              3
-            ]
-          }
-        },
-        {
-          showAt: 3,
-          levels: [
-            {
-              expression: 'console output: true',
-              showAt: 3,
-              activeAt: [
-                3
+                2
               ]
             }
           ]

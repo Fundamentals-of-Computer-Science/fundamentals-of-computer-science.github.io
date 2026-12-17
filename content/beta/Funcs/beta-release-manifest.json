@@ -1,0 +1,133 @@
+{
+  "buildStamp": "beta-84.11-startup-responsive-20261030",
+  "chapters": [
+    {
+      "n": 0,
+      "id": "ch0",
+      "label": "Chapter 0",
+      "title": "Before You Begin",
+      "href": "/beta/Funcs/Ch0-1-Programs-Input-Output-Tour.html",
+      "releaseStatus": "released",
+      "homeSummary": "Learn the structure of an interactive lesson, work with the console, and trace a program from input to output.",
+      "homeNote": "Available now",
+      "lessons": [
+        {
+          "id": "c0-1",
+          "number": 1,
+          "title": "Interact with a Program Using the Console",
+          "betaRoute": "/beta/Funcs/Ch0-1-Programs-Input-Output-Tour.html",
+          "releaseStatus": "released",
+          "tools": [
+            "Write",
+            "ReadLine",
+            "WriteLine",
+            "Length"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 1,
+      "id": "ch1",
+      "label": "Chapter 1",
+      "title": "Booleans",
+      "href": "/beta/Funcs/Ch1-Chapter-Overview.html",
+      "releaseStatus": "coming-soon",
+      "homeSummary": "Represent program state with true and false, make decisions, control repetition, and define Boolean operations.",
+      "homeNote": "Chapter 1 is still in student-testing preparation.",
+      "lessons": [
+        {
+          "id": "c1-1",
+          "number": 1,
+          "betaRoute": "/beta/Funcs/Ch1-1-Boolean-Values-State-Visible-Results.html",
+          "releaseStatus": "coming-soon"
+        },
+        {
+          "id": "c1-2",
+          "number": 2,
+          "betaRoute": "/beta/Funcs/Ch1-2-Simple-Decisions-From-Input.html",
+          "releaseStatus": "coming-soon"
+        },
+        {
+          "id": "c1-3",
+          "number": 3,
+          "betaRoute": "/beta/Funcs/Ch1-3-Truth-Tables-Compound-Evaluation.html",
+          "releaseStatus": "coming-soon"
+        },
+        {
+          "id": "c1-4",
+          "number": 4,
+          "betaRoute": "/beta/Funcs/Ch1-4-Ordered-Nested-Decisions.html",
+          "releaseStatus": "coming-soon"
+        },
+        {
+          "id": "c1-5",
+          "number": 5,
+          "betaRoute": "/beta/Funcs/Ch1-5-Boolean-Loops-Progress.html",
+          "releaseStatus": "coming-soon"
+        },
+        {
+          "id": "c1-6",
+          "number": 6,
+          "betaRoute": "/beta/Funcs/Ch1-6-Boolean-Methods-Operations.html",
+          "releaseStatus": "coming-soon"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "id": "ch2",
+      "label": "Chapter 2",
+      "title": "Integers and Doubles",
+      "href": "/beta/Funcs/Ch2-Numeric-Data-Memory-Sequence.html",
+      "releaseStatus": "coming-soon",
+      "homeSummary": "Work with numeric data, memory, loops, and recursive computations.",
+      "homeNote": "This chapter is not available for testing yet.",
+      "lessons": []
+    },
+    {
+      "n": 3,
+      "id": "ch3",
+      "label": "Chapter 3",
+      "title": "Arrays",
+      "href": "/beta/Funcs/Ch3-Array-Memory-Sequence.html",
+      "releaseStatus": "coming-soon",
+      "homeSummary": "Organize related values in sequence and trace how indexed memory changes.",
+      "homeNote": "This chapter is not available for testing yet.",
+      "lessons": []
+    },
+    {
+      "n": 4,
+      "id": "ch4",
+      "label": "Chapter 4",
+      "title": "Classes and Linked Lists",
+      "href": "/beta/Funcs/Ch4-Linked-Node-Chain-Sequence.html",
+      "releaseStatus": "coming-soon",
+      "homeSummary": "Build connected data structures and follow references from one object to another.",
+      "homeNote": "This chapter is not available for testing yet.",
+      "lessons": []
+    }
+  ],
+  "activeEntries": [
+    {
+      "source": "Ch0 1 Programs Input Output Tour.html",
+      "route": "/beta/Funcs/Ch0-1-Programs-Input-Output-Tour.html"
+    },
+    {
+      "source": "Ch1-Chapter-Overview.html",
+      "route": "/beta/Funcs/Ch1-Chapter-Overview.html"
+    },
+    {
+      "source": "Ch1-1-Boolean-Values-State-Visible-Results.html",
+      "route": "/beta/Funcs/Ch1-1-Boolean-Values-State-Visible-Results.html"
+    },
+    {
+      "source": "Ch1-2-Simple-Decisions-From-Input.html",
+      "route": "/beta/Funcs/Ch1-2-Simple-Decisions-From-Input.html"
+    },
+    {
+      "source": "Ch1-3-Truth-Tables-Compound-Evaluation.html",
+      "route": "/beta/Funcs/Ch1-3-Truth-Tables-Compound-Evaluation.html"
+    }
+  ]
+}

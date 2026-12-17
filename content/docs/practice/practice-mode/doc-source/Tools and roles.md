@@ -10,7 +10,7 @@ The practice site lets students pick the tools they want to practice, and it off
 | Choose | choose | Take one path or another depending on a value |
 | Many values | many | Keep a sequence of values: an array, a list or a string |
 | Digits | digits | Take a number apart into digits, or build one from them |
-| Console | console | Read what the user types, or print to the screen |
+| Console input and output | console | Read what the user types, or print to the screen |
 | Objects | objects | Define a type with its own fields and methods |
 | Behavior | behavior | Pass a computation around as a value |
 
@@ -26,17 +26,17 @@ The practice site lets students pick the tools they want to practice, and it off
 | while | while | repeat, choose | `while (c) { ...; break; }` acts as an if |
 | do-while | dowhile | repeat | Runs the body before the first check |
 | foreach | foreach | repeat | Walks every value, with no index |
-| recursion | recursion | repeat | A method that calls itself; its base case still needs a way to choose |
+| Recursion | recursion | repeat | A method that calls itself; its base case still needs a way to choose |
 | Map | map | repeat | One result per value |
 | Filter | filter | repeat, choose | Keeps the values that pass a test |
 | Fold | fold | repeat | Combines every value into one result |
-| lambdas | lambda | behavior | A function written where it's used |
-| arrays | array | many | Fixed size, indexed |
-| linked lists | list | many | Nodes walked from the head |
-| strings | string | many, digits | `n.ToString()` turns a number into its digits as characters |
+| Lambdas | lambda | behavior | A function written where it's used |
+| Arrays | array | many | Fixed size, indexed |
+| Linked lists | list | many | Nodes walked from the head |
+| Strings | string | many, digits | `n.ToString()` turns a number into its digits as characters |
 | % and / | divmod | digits | `n % 10` is the last digit, and `n / 10` drops it |
-| Console | console | console | `Console.ReadLine` and `Console.WriteLine` |
-| classes and structs | class | objects | Fields, constructors, properties and methods |
+| Console input and output | console | console | `Console.ReadLine` and `Console.WriteLine` |
+| Classes and structs | class | objects | Fields, constructors, properties and methods |
 
 ## Plans
 

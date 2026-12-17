@@ -2,7 +2,7 @@
 """
 sync_bank.py: rebuild the practice site's problem bank from the doc.
 
-The doc "Spec-Given Method Problems: A Tree of Solution Shapes" is the source of truth.
+Standalone Markdown owns statements. contracts.json owns checks and structured constraints.
 Export the rewritten tabs, Restriction variants, and Tools and roles as Markdown.
 Run this script with the exports directory and the practice page's data directory.
 
@@ -12,12 +12,12 @@ What it reads from each tab:
   paragraphs / "- " items the student statement (inline `code` is kept)
   ```latex blocks        math shown to students (piecewise definitions)
   the LAST code block     the examples
-  "> Instructor note:"    never shown; "Hidden test(s): ..." in it become the extra checks
+  "> Instructor note:"    legacy check labels trigger validation against structured contracts
   "| Problem | Leaves |"  table under a Composites heading: the plans each composite combines
   "| Variant | Restriction | Instructor note |"  restriction-only variants, built from their
                            original with the row's Restriction line in place of the original's
   "Needs: ..."             in an instructor note: the roles that problem needs, overriding its plan's
-  "Restriction: ..."       pins the tools it names ("use recursion" -> recursion)
+  "Restriction: ..."       keep the student-facing wording aligned with the contract
   The "Tools and roles" tab: the roles, which tools fill which roles, and what each plan needs
 
 The generated problems.json and tools.json are loaded by Practice Mode.
@@ -189,7 +189,9 @@ def build(folder):
     probs, comp, variant_rows = [], {}, []
     tools_meta = None
     for f in sorted(glob.glob(os.path.join(folder, '*.md'))):
-        text = open(f, encoding='utf-8').read()
+        if Path(f).name in {'00-overview.md', '01-question-writing-guidelines.md'}:
+            continue
+        text = Path(f).read_text(encoding='utf-8')
         if text.lstrip().startswith('# Tools and roles'):
             tools_meta = parse_tools(text); continue
         p, c, v = parse_tab(text, os.path.basename(f))
@@ -261,12 +263,75 @@ def keyed(index, e):
             'plans': plans, 'needs': needs, 'refs': refs,
             'extraChecks': extra or None, 'pins': pins}
 
+def apply_contracts(problems, contracts, tools):
+    """Compile structured constraints and checks into legacy student fields."""
+    by_id = {p['id']: p for p in problems if not p.get('removed')}
+    errors, visiting, visited = [], set(), set()
+
+    def visit(pid):
+        if pid in visiting:
+            errors.append(f'{pid}: cyclic prerequisite')
+            return
+        if pid in visited:
+            return
+        if pid not in by_id:
+            errors.append(f'{pid}: missing problem or prerequisite')
+            return
+        visiting.add(pid)
+        for ref in contracts.get(pid, {}).get('requires', []):
+            visit(ref)
+        visiting.remove(pid)
+        visited.add(pid)
+
+    for pid in contracts:
+        visit(pid)
+    for pid, card in by_id.items():
+        contract = contracts.get(pid, {})
+        if contract.get('requires'):
+            card['requires'] = contract['requires']
+        if contract.get('primary'):
+            if contract['primary'] not in card['plans']:
+                errors.append(f'{pid}: target must be a plan on this problem')
+            card['primary'] = contract['primary']
+        if any(re.search(r'\b(?:\d+\.\d+[a-z]?-[A-Z]|[A-Z]\d+)\b', b['text'])
+               for b in card['statement'] if b['kind'] == 'p'):
+            errors.append(f'{pid}: expand the referenced exercise for independent practice')
+        rules = contract.get('constraints', {})
+        if any(b['text'].startswith(('Restriction:', 'Structure:')) for b in card['statement']) and not rules:
+            errors.append(f'{pid}: add explicit constraints to contracts.json')
+        if rules:
+            groups, forbidden = rules.get('requireAny', []), set(rules.get('forbid', []))
+            if forbidden - tools or any(not set(g) - forbidden or set(g) - tools for g in groups):
+                errors.append(f'{pid}: impossible or unknown tool constraint')
+            card['pins'] = [[t for t in group if t not in forbidden] for group in groups]
+            if forbidden:
+                card['forbid'] = sorted(forbidden)
+        checks = contract.get('checks', [])
+        if card['extraChecks'] and not checks:
+            errors.append(f'{pid}: move held-back checks into contracts.json')
+        rendered = []
+        for case in checks:
+            if case.get('inspect'):
+                rendered.append(case['inspect'])
+            elif case.get('input') and case.get('expected'):
+                rendered.append(case['input'] + '   →   ' + case['expected'] +
+                                (' · ' + case['effect'] if case.get('effect') else ''))
+            else:
+                errors.append(f'{pid}: give a check its input and expected value or inspection rule')
+        if rules.get('inspect') or rules.get('structure') or rules.get('algorithm'):
+            rendered.append('Check your code against the stated requirements.\n' +
+                            ' '.join([rules.get('structure', ''), rules.get('inspect') or rules.get('algorithm', '')]).strip().replace(chr(96), ''))
+        card['extraChecks'] = '\n'.join(rendered) or None
+    return errors
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('exports', type=Path, help='directory with the Markdown tabs')
     parser.add_argument('output', type=Path, help='practice data directory')
     parser.add_argument('--ids', type=Path, default=Path(__file__).with_name('bank-ids.json'),
                         help='path to the append-only problem ID lock')
+    parser.add_argument('--contracts', type=Path, default=Path(__file__).with_name('contracts.json'))
+    parser.add_argument('--allow-removals', action='store_true')
     args = parser.parse_args()
 
     bank, errors, meta = build(args.exports)
@@ -302,6 +367,19 @@ def main():
     gone = [pid for pid in order if pid not in bank]
     problems = [keyed(index, bank.get(pid)) for index, pid in enumerate(order)]
 
+    existing = args.output / 'problems.json'
+    previous_slots = json.loads(existing.read_text(encoding='utf-8')) if existing.exists() else []
+    for i, slot in enumerate(previous_slots):
+        if i >= len(order) or slot.get('index') != i or (not slot.get('removed') and slot.get('id') != order[i]):
+            parser.exit(2, f'Existing slot {i} does not match the ID lock. Nothing written.\n')
+    missing = [p['index'] for p in problems if p.get('removed')
+               and (p['index'] >= len(previous_slots) or not previous_slots[p['index']].get('removed'))]
+    if missing and not args.allow_removals:
+        parser.exit(2, f'Unexpected missing IDs: {[order[i] for i in missing]}. Confirm intentional tombstones with --allow-removals.\n')
+    contracts = json.loads(args.contracts.read_text(encoding='utf-8'))
+    errors = apply_contracts(problems, contracts, set(tool_keys))
+    if errors:
+        parser.exit(2, 'Nothing written.\n' + '\n'.join(errors) + '\n')
     args.output.mkdir(parents=True, exist_ok=True)
     args.ids.write_text(json.dumps(order, indent=0), encoding='utf-8')
     (args.output / 'problems.json').write_text(json.dumps(problems, ensure_ascii=False, indent=1), encoding='utf-8')

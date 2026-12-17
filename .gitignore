@@ -11,3 +11,8 @@ tsconfig.tsbuildinfo
 private/
 .replit
 replit.nix
+
+# .NET build output
+**/bin/Debug/
+**/bin/Release/
+**/obj/

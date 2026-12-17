@@ -342,7 +342,7 @@ LongestPrimeRun({});                      // returns 0
 
 ### C3 StartOfLongestIncreasingRun
 
-Write a method `StartOfLongestIncreasingRun` that takes an array of integers, `prices`, and returns the index where the longest increasing stretch begins, using 2.6-C's meaning of a stretch. If two stretches are equally long, return the earlier one. If `prices` is empty, return -1.
+Write a method `StartOfLongestIncreasingRun` that takes an array of integers, `prices`, and returns the index where the longest increasing stretch begins. A stretch is a sequence of consecutive prices where each price is greater than the one before it. A single price counts as a stretch of length 1. If two stretches are equally long, return the earlier one. If `prices` is empty, return -1.
 
 ```
 StartOfLongestIncreasingRun({1, 3, 5, 4, 6, 7, 8, 2});   // returns 3
@@ -383,7 +383,7 @@ FirstEqualsPrefixSum({});                // returns -1
 
 ### C6 CountAboveAverage on a linked list
 
-Solve C1 again with a method `CountAboveAverage` that takes a linked list of integers, `scores`, instead of an array. Use the list's `Fold`, `Filter` and `Count` methods instead of writing a loop. Lists are written in brackets, head first.
+Write a method `CountAboveAverage` that takes a linked list of integers, `scores`, and returns how many scores are greater than their average. If the list is empty, return 0. Use the list's `Fold`, `Filter` and `Count` methods instead of writing a loop. Lists are written in brackets, head first.
 
 ```
 CountAboveAverage([70, 80, 90]);   // returns 1

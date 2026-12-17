@@ -203,9 +203,7 @@ const CH1_BRANCHING_LESSON = {
       activeGoal: 'state',
       activeSubgoal: 'flag',
       activeKey: 'br-line-1',
-      startLabel: 'Continue — start running',
       startStatus: 'goal · nothing has run',
-      runLabel: 'Run next line',
       note: 'the branch has not been tested yet — the guarded line may never run at all',
     },
     preQuiz: {

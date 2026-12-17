@@ -1,0 +1,114 @@
+/* FunCS · Sanzo Wada · Combination 166
+   Accent / Grenadine Pink #F48067
+   Highlight / Naples Yellow #FBE6A0
+   Console / Deep Slate Green #112F2C
+   Apply after the base styles in the site and lesson documents. */
+:root[data-theme="light"] {
+  --palette-accent: #f48067;
+  --palette-highlight: #fbe6a0;
+  --palette-console: #112f2c;
+  --palette-page: #fbe6a0;
+  --on-accent: #000000;
+  --on-console: #fffcf5;
+  --console-new: #fbe6a0;
+  --goal-fill: #e7dfc4;
+  --bg: #faf9f4;
+  --panel: #fffffe;
+  --paper: #fffffe;
+  --panel2: #fffcf3;
+  --text: #291612;
+  --ink: #291612;
+  --body: #493935;
+  --mute: #786e6b;
+  --dim: #786e6b;
+  --line: #e0dddc;
+  --edge: #e0dddc;
+  --header: #fdf4d6;
+  --accent: #924d3e;
+  --hot: #924d3e;
+  --wash: #fdf4d6;
+  --lime: #924d3e;
+  --lime-ink: #924d3e;
+  --lime-soft: #fdf4d6;
+  --lime-16: #fdf4d6;
+  --lime-55: #c39d94;
+  --tok-kw: #3b49c4;
+  --tok-call: #8a3cb3;
+  --tok-name: #a52651;
+  --cyan: #0b6f88;
+  --amber: #a85208;
+}
+
+:root[data-theme="dark"] {
+  --palette-accent: #f48067;
+  --palette-highlight: #fbe6a0;
+  --palette-console: #112f2c;
+  --palette-page: #fbe6a0;
+  --on-accent: #000000;
+  --on-console: #fffcf5;
+  --console-new: #fbe6a0;
+  --goal-fill: #3a3730;
+  --bg: #1c1e1e;
+  --panel: #1a1c22;
+  --paper: #1a1c22;
+  --panel2: #353431;
+  --text: #fde9e5;
+  --ink: #fde9e5;
+  --body: #dbcac8;
+  --mute: #9b9191;
+  --dim: #9b9191;
+  --line: #3b3a3e;
+  --edge: #3b3a3e;
+  --header: #47443b;
+  --accent: #f69985;
+  --hot: #f69985;
+  --wash: #47443b;
+  --lime: #f69985;
+  --lime-ink: #f69985;
+  --lime-soft: #47443b;
+  --lime-16: #47443b;
+  --lime-55: #936158;
+  --tok-kw: #9fb0ff;
+  --tok-call: #e9c8ff;
+  --tok-name: #ffabbd;
+  --cyan: #6fd3ea;
+  --amber: #ffb547;
+}
+
+:root .x-reading {
+  --goal-bg: var(--goal-fill);
+}
+:root .x-terminal,
+:root .x-terminal h3,
+:root .x-output {
+  background-color: var(--palette-console);
+  color: var(--on-console);
+}
+:root .x-terminal h3 span,
+:root .x-fresh {
+  color: var(--console-new);
+}
+:root .x-cursor {
+  background: var(--console-new);
+}
+:root .cover {
+  background: var(--wash);
+  color: var(--ink);
+}
+:root .cover .eyebrow,
+:root .cover-copy > p {
+  color: var(--body);
+}
+:root .primary,
+:root .primary:not(:disabled):hover,
+:root .x-example .x-primary,
+:root .x-example .x-primary:hover:not(:disabled),
+:root .lesson-book .open-stack {
+  color: var(--on-accent);
+  background: var(--palette-accent);
+  filter: none;
+}
+:root .primary:hover,
+:root .x-example .x-primary:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 2px var(--on-accent);
+}

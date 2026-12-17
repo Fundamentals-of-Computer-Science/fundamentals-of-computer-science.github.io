@@ -1,0 +1,443 @@
+.network {
+  --line: #a0afa9;
+  --up: #b04a30;
+  --down: #217264;
+}
+.network .ch0 {
+  --fill: #f3ede5;
+  --stroke: #b2a698;
+  --dot: #8d7c6b;
+}
+.network .ch1 {
+  --fill: #fff1be;
+  --stroke: #d7ad48;
+  --dot: #eebd3f;
+}
+.network .ch2 {
+  --fill: #d9efe6;
+  --stroke: #77b5a2;
+  --dot: #56a38c;
+}
+.network .ch3 {
+  --fill: #e8e8ff;
+  --stroke: #a3a1d7;
+  --dot: #908ad2;
+}
+.network .ch4 {
+  --fill: #ffe1d6;
+  --stroke: #e29b86;
+  --dot: #e78165;
+}
+.net-title,
+.net-key,
+.net-toolbar,
+.net-caption,
+.net-controls,
+.net-zoom,
+.net-scopes,
+.net-controls label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.net-title,
+.net-toolbar {
+  justify-content: space-between;
+}
+.net-title {
+  margin: 10px 0 16px;
+}
+.net-title select {
+  width: min(100%, 340px);
+  font-size: 0.91rem;
+}
+.net-key {
+  gap: 5px;
+  margin-bottom: 16px;
+}
+.net-key button,
+.net-scopes button,
+.net-zoom button {
+  font-size: 0.85rem;
+  padding: 0.44em 0.72em;
+}
+.net-key button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: none;
+  border-color: transparent;
+}
+.net-key button:hover {
+  background: var(--paper);
+  border-color: var(--edge);
+}
+.net-key button[aria-pressed="true"],
+.net-scopes button[aria-pressed="true"] {
+  background: var(--dark);
+  color: white;
+}
+.net-key i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+.net-frame {
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.net-toolbar {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--edge);
+  min-height: 65px;
+}
+.net-caption {
+  gap: 6px 12px;
+}
+.net-caption strong {
+  font:
+    700 1.08rem Bitter,
+    Georgia,
+    serif;
+  color: var(--text);
+}
+.net-caption > span:not(.code),
+.net-direction,
+.net-controls,
+.net-note {
+  font-size: 0.87rem;
+  color: var(--dim);
+}
+.net-caption button {
+  font:
+    700 1.06rem/1.35 Bitter,
+    Georgia,
+    serif;
+  text-align: left;
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--text);
+}
+.net-caption button:hover {
+  color: var(--hot);
+  text-decoration: underline;
+}
+.net-caption button span {
+  font:
+    600 1rem "DM Sans",
+    sans-serif;
+  color: var(--hot);
+}
+.net-caption .code {
+  background: var(--wash);
+  padding: 4px 8px 2px;
+  border-radius: 5px;
+}
+.net-direction b {
+  color: var(--hot);
+  margin: 0 4px;
+}
+.net-scopes,
+.net-zoom {
+  gap: 4px;
+}
+.net-scopes button[data-scope="clear"] {
+  font:
+    500 21px/1 "DM Sans",
+    sans-serif;
+  border: none;
+  color: var(--dim);
+  padding: 5px 8px;
+}
+.net-controls {
+  padding: 9px 18px;
+  gap: 8px 22px;
+  border-bottom: 1px solid var(--edge);
+  background: #fcfbf7;
+}
+.net-controls label {
+  gap: 6px;
+  cursor: pointer;
+  color: var(--body);
+}
+.net-controls input {
+  margin: 0;
+  accent-color: var(--dark);
+  width: 15px;
+  height: 15px;
+}
+.net-zoom {
+  margin-left: auto;
+  color: var(--body);
+}
+.net-zoom button {
+  padding: 3px 8px;
+  height: 31px;
+  min-width: 31px;
+}
+.net-zoom button:is([data-zoom="in"], [data-zoom="out"]) {
+  font-size: 18px;
+  line-height: 1;
+}
+.net-note {
+  margin: 12px 4px;
+  max-width: 95ch;
+}
+.net-viewport,
+.net-closeup {
+  position: relative;
+  background-image: radial-gradient(#eae7df 1px, transparent 1px);
+  background-size: 19px 19px;
+}
+.net-viewport {
+  overflow: auto;
+  height: clamp(385px, calc(100dvh - 341px), 950px);
+  scrollbar-gutter: stable both-edges;
+  cursor: grab;
+  outline-offset: -3px;
+}
+.net-viewport:active {
+  cursor: grabbing;
+}
+.net-stage {
+  position: relative;
+  overflow: hidden;
+  margin: auto;
+}
+.net-sheet {
+  transform-origin: 0 0;
+}
+.network svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.network svg > path {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.55;
+  marker-end: url(#arrow-line);
+}
+.network svg > .up {
+  stroke: var(--up);
+  marker-end: url(#arrow-up);
+}
+.network svg > .down {
+  stroke: var(--down);
+  marker-end: url(#arrow-down);
+}
+.network svg > .up,
+.network svg > .down {
+  stroke-width: 2.25;
+}
+.network svg > .muted {
+  opacity: 0.16;
+}
+.net-node,
+.net-card {
+  background: var(--fill);
+  border: 1.4px solid var(--stroke);
+  color: var(--dark);
+  border-radius: 10px;
+  box-shadow: 0 2px 0 #112f2c0b;
+}
+.net-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 2px 0 0;
+  width: 86px;
+  height: 36px;
+  font:
+    700 15.5px "Courier Prime",
+    monospace;
+}
+.net-node:hover,
+.net-card:hover {
+  color: var(--dark);
+  border-color: var(--dark);
+  box-shadow: 0 0 0 1px var(--dark);
+}
+.net-node.muted {
+  opacity: 0.51;
+}
+.net-node.traced {
+  box-shadow:
+    0 0 0 2px var(--paper),
+    0 0 0 4px var(--dark);
+}
+.net-node[aria-pressed="true"] {
+  border-color: var(--dark);
+  opacity: 1;
+}
+.net-tip {
+  background: var(--dark);
+  color: white;
+  line-height: 1.35;
+  font-size: 0.91rem;
+  max-width: min(310px, 85%);
+  position: absolute;
+  pointer-events: none;
+  box-shadow: 0 4px 12px #112f2c19;
+  padding: 7px 12px;
+  border-radius: 7px;
+}
+.net-closeup {
+  padding: 24px clamp(16px, 3vw, 36px) 32px;
+  display: grid;
+  grid-template-columns: 1fr 0.94fr 1fr;
+  gap: clamp(38px, 7vw, 98px);
+}
+.net-column {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 16px;
+}
+.net-column .tag {
+  text-align: center;
+  background: var(--paper);
+  justify-self: center;
+  padding: 0 6px;
+}
+.net-cards {
+  display: grid;
+  align-content: safe center;
+  gap: 10px;
+  height: clamp(324px, calc(100dvh - 380px), 810px);
+  overflow-y: auto;
+  padding: 6px;
+  margin: 0 -6px;
+  scrollbar-width: thin;
+  scrollbar-color: #d7cec7 transparent;
+  position: relative;
+}
+.net-cards > small {
+  text-align: center;
+}
+.net-card {
+  display: grid;
+  gap: 3px;
+  padding: 12px 15px;
+  text-align: left;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  font-size: 0.95rem;
+}
+.net-card .code {
+  color: var(--dark);
+  font-size: 0.83rem;
+}
+.net-card[data-id] {
+  color: white;
+  background: var(--dark);
+  border-color: var(--dark);
+  padding: 19px;
+  gap: 10px;
+  font:
+    700 1.18rem/1.28 Bitter,
+    Georgia,
+    serif;
+}
+.net-card[data-id] .code {
+  color: var(--gold);
+}
+.net-card[data-id] small {
+  color: var(--mint);
+  font:
+    500 0.85rem "DM Sans",
+    sans-serif;
+}
+.net-sheet.compact .net-node {
+  font-size: 19px;
+  letter-spacing: -0.03em;
+}
+.net-sheet.compact .net-node:is([data-length="8"], [data-length="9"]) {
+  font-size: 15px;
+}
+.net-key .short-name {
+  display: none;
+}
+@media (max-width: 940px) {
+  .net-key .short-name {
+    display: inline;
+  }
+  .net-key .full-name {
+    display: none;
+  }
+  .net-key button {
+    padding: 6px 7px;
+  }
+  .net-card {
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
+  .net-card[data-id] {
+    padding: 14px;
+    font-size: 1.07rem;
+  }
+  .net-caption button {
+    font-size: 1rem;
+  }
+  .net-scopes button {
+    padding: 6px 8px;
+    font-size: 0.8rem;
+  }
+}
+@media (max-width: 680px) {
+  .net-closeup {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 18px;
+  }
+  .net-closeup svg {
+    display: none;
+  }
+  .net-cards {
+    height: auto;
+    gap: 8px;
+  }
+  .net-column {
+    gap: 8px;
+  }
+  .net-column + .net-column:before {
+    content: "↓";
+    text-align: center;
+    color: var(--hot);
+    font-weight: bold;
+  }
+  .net-title select {
+    width: 100%;
+  }
+  .net-key button {
+    font-size: 0.8rem;
+    padding: 4px 6px;
+  }
+  .net-controls,
+  .net-toolbar {
+    padding: 10px 12px;
+    gap: 8px 14px;
+  }
+  .net-caption button {
+    font-size: 1rem;
+  }
+  .net-direction {
+    display: none;
+  }
+  .net-scopes button {
+    padding: 6px 8px;
+    font-size: 0.8rem;
+  }
+  .net-count {
+    flex-basis: 100%;
+  }
+  header nav button {
+    font-size: clamp(0.72rem, 3.4vw, 0.9rem);
+    padding: 6px 4px;
+  }
+}

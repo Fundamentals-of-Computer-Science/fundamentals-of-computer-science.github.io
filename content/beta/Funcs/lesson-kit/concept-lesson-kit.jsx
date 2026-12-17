@@ -86,9 +86,9 @@ const FUNCS_EXERCISE_BLOCK_TYPES = {
 };
 
 const FUNCS_LESSON_KIT_DOC_BREADCRUMBS = {
-  componentReference: 'doc-21',
-  authoringContract: 'doc-22',
-  prototypeGuide: 'doc-23',
+  componentReference: 'beta/Funcs/lesson-kit/concept-lesson-kit.jsx',
+  authoringContract: 'beta/Funcs/lesson-kit/FLOW_AUTHORING.md',
+  prototypeGuide: 'beta/Funcs/lesson-book/BASELINE.md',
   evaluationPolicy: 'Base-only opening; one immediate result upward per action; substitution across on the following action.',
   mainLessonLanguageSupport: 'Optional act definitions, displayed code translations, and unscored post-check recall cards use the shared Main Lesson renderer.',
 };
@@ -168,7 +168,7 @@ const FUNCS_EVALUATION_AUTHORING_RULES = {
   simplifyAcross: 'On the Next action after the terminal upward result, use strike + arrow to reveal the simplified containing expression in the next block.',
   substituteOnlyTerminalResults: 'Only values or other terminal results may cross the arrow between blocks; unfinished expressions remain in the current upward evaluation.',
   hideFutureWork: 'No evaluated result, substitution arrow, or future block may appear before its reveal action.',
-  engineOwnsTiming: 'Authors order blocks and levels; the shared engine derives every reveal index so fixtures cannot group multiple evaluation actions on one click.',
+  engineOwnsTiming: 'Authors order blocks and levels; do not author showAt or lineShowAt. The shared engine derives every reveal index, and validation rejects fixture-owned reveal timing.',
   canonicalLayout: 'Every evalDetail uses layout "verticalStack" with blocks and one caption for every base, upward, or substitution reveal state. The horizontal frames payload is invalid.',
 };
 
@@ -178,8 +178,13 @@ const FUNCS_EVALUATION_STEP_INTERACTION = {
   visualizerGrammar: FUNCS_VISUALIZER_GRAMMAR.reduction,
   component: 'FuncsStackedEvaluationDetail',
   authoringRules: FUNCS_EVALUATION_AUTHORING_RULES,
-  triggerLabel: 'Show evaluation steps',
-  returnLabel: 'Show memory state',
+  viewControl: {
+    groupLabel: 'State or evaluation view',
+    stateLabel: 'State',
+    evaluationLabel: 'Evaluation',
+  },
+  primaryAction: 'Next',
+  hideOuterPrimaryWhileActive: true,
   panelRole: 'vertical evaluate-upward, simplify-across detail',
   sequenceField: 'steps',
   blockField: 'blocks',
@@ -193,12 +198,12 @@ const FUNCS_EVALUATION_STEP_INTERACTION = {
   },
   blockShape: {
     stackSlots: 'optional evalDetail-level bottom-to-top reduction skeleton used by every block to preserve the same stack shape and inherited evaluation bars across substitutions',
-    revealTiming: 'derived by the shared engine from block and level order; authored showAt values are not used to decide click chronology',
+    revealTiming: 'derived by the shared engine from block and level order; authored showAt and lineShowAt fields are invalid',
     baseLevelCount: 'optional number of existing context levels revealed together when a substitution recreates a waiting expression stack; defaults to 1 and the first block must use 1',
     levels: 'bottom-to-top expressions in one upward evaluation block; base context levels appear with the block and each newly evaluated result uses a later unique reveal state',
     slot: 'optional level index into stackSlots or block.slots; replacement expressions stay anchored to that original stack level instead of reflowing; unchanged slot expressions inherit the slot evaluation bar unless inheritSlotLine is false',
     evalSpan: 'optional span on a level that draws the evaluation bar leading to the next visible level',
-    strike: 'optional span struck on the same reveal state as the substitution arrow',
+    strike: 'required on exactly one level in every non-final block and invalid on the final block; its span is struck on the same reveal state as the substitution arrow',
     arrowAfter: 'required on every non-final block; its reveal state must follow the terminal upward result and match the next block base',
   },
 };
@@ -701,10 +706,9 @@ function FuncsCodeLineSource({ text, tokenSpec, onDef }) {
       style={{
         minWidth: 0,
         flex: '1 1 auto',
-        overflowX: 'auto',
+        overflowX: 'visible',
         overflowY: 'hidden',
         whiteSpace: 'nowrap',
-        scrollbarWidth: 'thin',
       }}
     >
       {funcsTokenPieces(text || '', tokenSpec).map((piece, idx) => piece.tone ? (
@@ -1322,7 +1326,10 @@ function FuncsCodeBlock({
   }
 
   return (
-    <React.Fragment>
+    <div
+      className="funcs-code-block-scroll"
+      style={{ minWidth: 0, maxWidth: '100%', overflowX: 'auto', overflowY: 'hidden' }}
+    >
       {lines.map((line, i) => {
         const lineKey = funcsCodeLineKey(line, i);
         const scopedKeys = (Array.isArray(line.scope) ? line.scope : [])
@@ -1349,7 +1356,7 @@ function FuncsCodeBlock({
           />
         );
       })}
-    </React.Fragment>
+    </div>
   );
 }
 
@@ -1649,11 +1656,11 @@ function FuncsMemoryStatePanel({ state }) {
   );
 }
 
-function FuncsChapterOverviewPanel({ lesson, variant = 'inline', onClose }) {
+function FuncsChapterOverviewPanel({ lesson, variant = 'inline' }) {
   const AcademicChapterOverviewPanel = window.FuncsAcademicChapterOverviewPanel;
   const academicChapter = window.FUNCS_BETA_CHAPTER_OVERVIEWS?.[lesson.chapterId];
   if (AcademicChapterOverviewPanel && academicChapter) {
-    return <AcademicChapterOverviewPanel lesson={lesson} onClose={onClose} />;
+    return <AcademicChapterOverviewPanel lesson={lesson} />;
   }
 
   const { chapterExamples = [] } = lesson;
@@ -2009,18 +2016,84 @@ function FuncsLoopStepperDetail({ detail, currentStep = 0, onStepChange, onClose
   );
 }
 
+function funcsResolveStateEvaluationView(programState, requestedView = 'state') {
+  const evaluationAvailable = Boolean(programState?.evalDetail);
+  const view = requestedView === 'evaluation' && evaluationAvailable ? 'evaluation' : 'state';
+
+  return {
+    view,
+    programState,
+    evaluationAvailable,
+    evaluationActive: view === 'evaluation',
+    hidePrimaryAction: view === 'evaluation',
+  };
+}
+
+function FuncsStateEvaluationControl({ view = 'state', onViewChange }) {
+  const viewControl = FUNCS_EVALUATION_STEP_INTERACTION.viewControl;
+  const options = [
+    { id: 'state', label: viewControl.stateLabel },
+    { id: 'evaluation', label: viewControl.evaluationLabel },
+  ];
+
+  return (
+    <div
+      className="funcs-state-evaluation-control"
+      role="group"
+      aria-label={viewControl.groupLabel}
+      style={{
+        display: 'inline-grid',
+        gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+        padding: 2,
+        border: '1px solid #cbd5e1',
+        borderRadius: 7,
+        background: '#f1f5f9',
+      }}
+    >
+      {options.map(option => {
+        const selected = view === option.id;
+        return (
+          <button
+            key={option.id}
+            type="button"
+            aria-pressed={selected}
+            onClick={() => onViewChange?.(option.id)}
+            style={{
+              minHeight: 30,
+              border: selected ? '1px solid #bfdbfe' : '1px solid transparent',
+              borderRadius: 5,
+              background: selected ? '#fff' : 'transparent',
+              color: selected ? '#1d4ed8' : '#64748b',
+              boxShadow: selected ? '0 1px 2px rgba(15, 23, 42, 0.08)' : 'none',
+              padding: '5px 10px',
+              fontSize: 11.5,
+              fontWeight: 800,
+              cursor: 'pointer',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {option.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 function FuncsFullExamplePage({ sequence, lesson }) {
   const fullExample = lesson.fullExample;
   const header = fullExample.header;
   const step = sequence?.currentStep ?? 0;
   const [expandedLine, setExpandedLine] = React.useState(null);
-  const [showEval, setShowEval] = React.useState(false);
+  const [requestedStateView, setRequestedStateView] = React.useState('state');
   const [showLoopTrace, setShowLoopTrace] = React.useState(false);
   const [loopTraceStep, setLoopTraceStep] = React.useState(0);
   const tokenSpec = funcsNormalizeTokenSpec(fullExample.code, fullExample.tokens, fullExample.definitions);
   const executionSteps = funcsBuildFullExampleSteps(fullExample);
   const activeStep = executionSteps[Math.min(step, Math.max(executionSteps.length - 1, 0))] || executionSteps[0];
   const state = funcsFullExampleStateForStep(fullExample, activeStep);
+  const stateEvaluationView = funcsResolveStateEvaluationView(state, requestedStateView);
+  const evaluationActive = stateEvaluationView.evaluationActive;
   const activeLine = activeStep?.lineIndex ?? null;
   const activeKey = activeStep?.rowKey ?? null;
   const activeSourceLabel = activeStep?.sourceLabel || 'before execution';
@@ -2051,7 +2124,7 @@ function FuncsFullExamplePage({ sequence, lesson }) {
 
   React.useEffect(() => {
     setExpandedLine(null);
-    setShowEval(false);
+    setRequestedStateView('state');
     setShowLoopTrace(false);
     setLoopTraceStep(0);
   }, [step]);
@@ -2059,8 +2132,9 @@ function FuncsFullExamplePage({ sequence, lesson }) {
   React.useEffect(() => {
     sequence?.registerControls?.({
       status: `${activeSourceLabel} · ${progressLabel}`,
+      hidePrimaryAction: stateEvaluationView.hidePrimaryAction,
     });
-  }, [activeSourceLabel, progressLabel, sequence]);
+  }, [activeSourceLabel, progressLabel, sequence, stateEvaluationView.hidePrimaryAction]);
 
   return (
     <div style={{
@@ -2116,7 +2190,7 @@ function FuncsFullExamplePage({ sequence, lesson }) {
         flex: 1,
         minHeight: 0,
         display: 'grid',
-        gridTemplateColumns: showEval ? '34% 66%' : '55% 45%',
+        gridTemplateColumns: evaluationActive ? '34% 66%' : '55% 45%',
       }}>
         <div className="funcs-full-example-code-pane" style={{ borderRight: '1px solid #e2e6ee', minHeight: 0, display: 'flex', flexDirection: 'column' }}>
           {Object.keys(goals).length > 0 ? (
@@ -2132,7 +2206,7 @@ function FuncsFullExamplePage({ sequence, lesson }) {
               </div>
             </div>
           )}
-          <div style={{ flex: 1, overflow: 'auto', paddingTop: 8 }}>
+          <div style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden', paddingTop: 8 }}>
             <FuncsCodeBlock
               code={fullExample.code}
               translations={fullExample.translations}
@@ -2162,22 +2236,13 @@ function FuncsFullExamplePage({ sequence, lesson }) {
           <div style={{ flex: 1, overflow: 'auto', padding: 16, display: 'grid', gap: 14, alignContent: 'start' }}>
             {state.evalDetail && (
               <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-                <button
-                  type="button"
-                  className={!showEval ? 'funcs-eval-prompt' : undefined}
-                  onClick={() => {
+                <FuncsStateEvaluationControl
+                  view={stateEvaluationView.view}
+                  onViewChange={(view) => {
                     setShowLoopTrace(false);
-                    setShowEval(prev => !prev);
+                    setRequestedStateView(view);
                   }}
-                  style={{
-                    border: showEval ? '1px solid #bfdbfe' : '1px solid #f59e0b',
-                    background: showEval ? '#dbeafe' : '#fff7ed',
-                    color: '#1d4ed8', borderRadius: 5, padding: '5px 10px',
-                    fontSize: 11.5, fontWeight: 800, cursor: 'pointer',
-                    animation: !showEval ? 'funcsEvalPromptGlow 2.25s ease-in-out infinite' : 'none',
-                  }}>
-                  {showEval ? 'Show memory state' : 'Show evaluation steps'}
-                </button>
+                />
               </div>
             )}
             {state.loopTrace && !showLoopTrace && (
@@ -2186,7 +2251,7 @@ function FuncsFullExamplePage({ sequence, lesson }) {
                   type="button"
                   className="funcs-eval-prompt"
                   onClick={() => {
-                    setShowEval(false);
+                    setRequestedStateView('state');
                     setLoopTraceStep(0);
                     setShowLoopTrace(true);
                   }}
@@ -2201,8 +2266,8 @@ function FuncsFullExamplePage({ sequence, lesson }) {
                 </button>
               </div>
             )}
-            {showEval ? (
-              <FuncsStackedEvaluationDetail detail={state.evalDetail} onClose={() => setShowEval(false)} />
+            {evaluationActive ? (
+              <FuncsStackedEvaluationDetail detail={state.evalDetail} />
             ) : showLoopTrace ? (
               <FuncsLoopStepperDetail
                 detail={state.loopTrace}
@@ -2293,7 +2358,8 @@ function FuncsQuizWorkspace({
           border: 1px solid #e2e8f0;
           border-radius: 8px;
           background: #f8fafc;
-          overflow: auto;
+          overflow-y: auto;
+          overflow-x: hidden;
           max-height: calc(100vh - 220px);
           min-width: 0;
         }
@@ -2304,7 +2370,7 @@ function FuncsQuizWorkspace({
 
         .funcs-quiz-code-body {
           padding: 10px 0 8px;
-          min-width: max-content;
+          min-width: 0;
         }
 
         .funcs-quiz-flow {
@@ -3507,6 +3573,24 @@ function funcsValidateStackedEvaluationDetail(detail) {
         return;
       }
 
+      if (Object.prototype.hasOwnProperty.call(block, 'showAt')) {
+        missing.push(`blocks[${index}].showAt (reveal timing is derived)`);
+      }
+      if (Object.prototype.hasOwnProperty.call(block?.arrowAfter || {}, 'showAt')) {
+        missing.push(`blocks[${index}].arrowAfter.showAt (reveal timing is derived)`);
+      }
+      block.levels.forEach((level, levelIndex) => {
+        if (Object.prototype.hasOwnProperty.call(level, 'showAt')) {
+          missing.push(`blocks[${index}].levels[${levelIndex}].showAt (reveal timing is derived)`);
+        }
+        if (Object.prototype.hasOwnProperty.call(level, 'lineShowAt')) {
+          missing.push(`blocks[${index}].levels[${levelIndex}].lineShowAt (reveal timing is derived)`);
+        }
+        if (Object.prototype.hasOwnProperty.call(level?.strike || {}, 'showAt')) {
+          missing.push(`blocks[${index}].levels[${levelIndex}].strike.showAt (reveal timing is derived)`);
+        }
+      });
+
       const baseLevelCount = block.baseLevelCount ?? 1;
       if (!Number.isInteger(baseLevelCount) || baseLevelCount < 1 || baseLevelCount > block.levels.length) {
         missing.push(`blocks[${index}].baseLevelCount (between 1 and levels.length)`);
@@ -3518,9 +3602,18 @@ function funcsValidateStackedEvaluationDetail(detail) {
       if (index < detail.blocks.length - 1 && !block?.arrowAfter) {
         missing.push(`blocks[${index}].arrowAfter`);
       }
+      if (index < detail.blocks.length - 1) {
+        const strikeCount = block.levels.filter(level => level?.strike).length;
+        if (strikeCount !== 1) {
+          missing.push(`blocks[${index}].levels[].strike (exactly one target is required for substitution)`);
+        }
+      }
 
       if (index === detail.blocks.length - 1 && block?.arrowAfter) {
         missing.push(`blocks[${index}].arrowAfter (final block must not substitute again)`);
+      }
+      if (index === detail.blocks.length - 1 && block.levels.some(level => level?.strike)) {
+        missing.push(`blocks[${index}].levels[].strike (final block must not substitute again)`);
       }
 
     });
@@ -3821,7 +3914,7 @@ function FuncsStackedEvaluationScene({ detail, subStep }) {
   return <FuncsVerticalStackEvaluationScene detail={detail} subStep={subStep} />;
 }
 
-function FuncsStackedEvaluationDetail({ detail, onClose }) {
+function FuncsStackedEvaluationDetail({ detail }) {
   const [sub, setSub] = React.useState(0);
   const sceneScrollRef = React.useRef(null);
   const atomicDetail = React.useMemo(() => funcsBuildAtomicEvaluationDetail(detail), [detail]);
@@ -3932,7 +4025,7 @@ function FuncsStackedEvaluationDetail({ detail, onClose }) {
         borderBottom: '1px solid #dbeafe',
         background: '#f8fafc',
         display: 'grid',
-        gridTemplateColumns: '1fr auto',
+        gridTemplateColumns: '1fr',
         gap: 10,
         alignItems: 'center',
       }}>
@@ -3942,16 +4035,6 @@ function FuncsStackedEvaluationDetail({ detail, onClose }) {
           </div>
           <div style={{ fontSize: 12.5, color: '#1e293b', fontWeight: 800 }}>{detail.title}</div>
         </div>
-        {onClose && (
-          <button type="button" onClick={onClose} style={{
-            ...btnBase,
-            borderColor: '#bfdbfe',
-            color: '#1d4ed8',
-            background: '#eff6ff',
-          }}>
-            Memory
-          </button>
-        )}
       </div>
       <div style={{ padding: 14, display: 'grid', gap: 10, minHeight: 0 }}>
         <div style={{
@@ -4112,7 +4195,7 @@ function funcsValidateConceptLesson(lesson) {
 }
 
 function ConceptLessonSequence({ lesson, renderers }) {
-  const { TBPageSequence } = window;
+  const { TBPageSequence, tbLessonDirectoryCount } = window;
   const validation = funcsValidateConceptLesson(lesson);
 
   if (!validation.valid) {
@@ -4136,6 +4219,7 @@ function ConceptLessonSequence({ lesson, renderers }) {
       learningTarget={lesson.learningTarget}
       availableSyntax={lesson.availableSyntax}
       lessonSelector={<FuncsChapterOverviewPanel lesson={lesson} variant="dropdown" />}
+      lessonDirectoryCount={tbLessonDirectoryCount(lesson)}
       pages={pages}
     />
   );
@@ -4154,6 +4238,8 @@ Object.assign(window, {
   funcsBuildAtomicEvaluationDetail,
   funcsValidateStackedEvaluationDetail,
   funcsValidateLoopTrace,
+  funcsResolveStateEvaluationView,
+  FuncsStateEvaluationControl,
   FuncsStackedEvaluationDetail,
   FuncsLoopStepperDetail,
   FuncsSubgoalTag,

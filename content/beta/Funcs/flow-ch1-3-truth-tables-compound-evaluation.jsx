@@ -326,44 +326,26 @@ const CH1_COMPOUND_BOOLEAN_LESSON = {
   mainLesson: {
     title: 'From Truth-Table Rows to One Boolean Value',
     label: 'Main Lesson',
-    intro: 'A Boolean expression may contain several operators and still produce one value. Truth tables determine each operator result, grouping identifies the operands, and short-circuit rules determine which right operands C# actually evaluates.',
+    intro: 'A truth table lists every result a Boolean operator can produce. Its rows provide the operator results needed to simplify a compound expression one term at a time.',
     acts: [
       {
         n: 1,
         title: 'Count operator inputs and build truth tables.',
-        body: [
-          'A Boolean operator takes Boolean inputs and produces a Boolean result.',
-          'One Boolean input has two possible values, so a unary truth table has two rows. Two Boolean inputs have four possible pairs, so a binary truth table has four rows.',
-          '! is unary and returns the opposite of its input. && is binary and returns true only when both inputs are true. || is binary and returns true when either input is true or both inputs are true. The last OR row matters: true || true is true because C# uses inclusive OR.',
-        ],
-        definitions: [
-          { term: 'Expression', definition: 'Code that evaluates to a value.' },
-          { term: 'Unary operator', definition: 'An operator with one input.' },
-          { term: 'Binary operator', definition: 'An operator with two input positions.' },
-          { term: 'Truth table', definition: 'A table that lists every possible input combination and the result for each combination.' },
-        ],
-        code: [
-          '// NOT: one input',
-          '// x      !x',
-          '// false  true',
-          '// true   false',
-          '// AND: two inputs',
-          '// a      b      a && b',
-          '// false  false  false',
-          '// false  true   false',
-          '// true   false  false',
-          '// true   true   true',
-          '// OR: two inputs',
-          '// a      b      a || b',
-          '// false  false  false  // only false OR row',
-          '// false  true   true',
-          '// true   false  true',
-          '// true   true   true   // inclusive OR',
-        ],
-        translations: [
-          { code: '!x', text: 'not x' },
-          { code: 'a && b', text: 'a and b' },
-          { code: 'a || b', text: 'a or b' },
+        reading: [
+          { type: 'paragraph', text: 'A Boolean operator receives Boolean inputs.', definition: { lead: 'An ', term: 'expression', text: 'is code that evaluates to a value.' }, after: 'Together, the operator and its inputs evaluate to one Boolean value.' },
+          { type: 'paragraph', text: 'NOT, written !, returns the opposite Boolean value.', definition: { lead: 'A ', term: 'unary operator', text: 'has one input.' } },
+          { type: 'code', lines: ['!x'] },
+          { type: 'translation', code: '!x', text: 'not x' },
+          { type: 'paragraph', text: 'One Boolean input has two possible values.', definition: { lead: 'A ', term: 'truth table', text: 'lists every possible input combination and the result for each combination.' }, after: 'The NOT truth table therefore has two rows.' },
+          { type: 'code', lines: ['// x      !x', '// false  true', '// true   false'] },
+          { type: 'paragraph', text: 'AND, written &&, returns true only when both inputs are true.', definition: { lead: 'A ', term: 'binary operator', text: 'has two input positions.' }, after: 'Two Boolean inputs have four possible pairs, so the AND truth table needs four rows.' },
+          { type: 'code', lines: ['a && b'] },
+          { type: 'translation', code: 'a && b', text: 'a and b' },
+          { type: 'code', lines: ['// a      b      a && b', '// false  false  false', '// false  true   false', '// true   false  false', '// true   true   true'] },
+          { type: 'paragraph', text: 'OR, written ||, is also binary. It returns true when either input is true or both inputs are true. The final row matters because C# uses inclusive OR.' },
+          { type: 'code', lines: ['a || b'] },
+          { type: 'translation', code: 'a || b', text: 'a or b' },
+          { type: 'code', lines: ['// a      b      a || b', '// false  false  false  // only false OR row', '// false  true   true', '// true   false  true', '// true   true   true   // inclusive OR'] },
         ],
         recall: {
           cards: [
@@ -375,33 +357,18 @@ const CH1_COMPOUND_BOOLEAN_LESSON = {
       {
         n: 2,
         title: 'Simplify a compound expression by its grouping.',
-        body: [
-          'Parentheses and precedence determine how a compound expression is grouped. When parentheses do not settle the grouping, ! groups first, && groups next, and || groups last.',
-          'For false || !false && true, the structure is false || ((!false) && true). The outer operator is ||. Its false left operand does not fix the result, so C# must evaluate the grouped right operand.',
-          'First, !false becomes true. Next, true && true becomes true. Finally, false || true becomes true. Preserve the containing expression until the selected term has been replaced by its result.',
-          'Precedence describes structure; it does not promise that every higher-precedence group will execute. A short-circuiting operator can skip an entire grouped right operand.',
-          'In the evaluation window, the bar marks the next term whose value is needed. Each Next action reveals one immediate result upward. After that term becomes a value, the following action substitutes it across into the simplified containing expression. A skipped group receives no evaluation step.',
-        ],
-        definitions: [
-          { term: 'Compound expression', definition: 'An expression that contains more than one operator.' },
-          { term: 'Grouping', definition: 'The structure that determines which operands belong to each operator.' },
-          { term: 'Precedence', definition: 'The rule C# uses to determine grouping when parentheses do not already settle it.' },
-        ],
-        code: [
-          'false || !false && true',
-          'false || true && true',
-          'false || true',
-          'true',
-        ],
-        translations: [
-          {
-            code: 'false || !false && true',
-            text: 'false or (not false and true)',
-          },
-          {
-            code: 'false || ((!false) && true)',
-            text: 'The explicit grouping: NOT belongs to false, that result and true belong to AND, and the AND result belongs to OR.',
-          },
+        reading: [
+          { type: 'paragraph', text: 'The next expression contains NOT, AND, and OR.', definition: { lead: 'A ', term: 'compound expression', text: 'contains more than one operator.' } },
+          { type: 'code', lines: ['false || !false && true'] },
+          { type: 'translation', code: 'false || !false && true', text: 'false or (not false and true)' },
+          { type: 'paragraph', text: 'Before evaluating the expression, identify which inputs belong to each operator.', definition: { term: 'Grouping', text: 'is the structure that determines which operands belong to each operator.' } },
+          { type: 'code', lines: ['false || ((!false) && true)'] },
+          { type: 'translation', code: 'false || ((!false) && true)', text: 'The explicit grouping: NOT belongs to false, that result and true belong to AND, and the AND result belongs to OR.' },
+          { type: 'paragraph', text: 'Parentheses settle grouping directly.', definition: { term: 'Precedence', text: 'is the rule C# uses to determine grouping when parentheses do not already settle it.' }, after: 'For Boolean operators, ! groups first, && groups next, and || groups last.' },
+          { type: 'paragraph', text: 'The outer operator is ||. Its false left input does not determine the result, so C# must evaluate the grouped right side. First !false becomes true, then true && true becomes true, and finally false || true becomes true.' },
+          { type: 'code', lines: ['false || !false && true', 'false || true && true', 'false || true', 'true'] },
+          { type: 'paragraph', text: 'Preserve the containing expression until the selected term has been replaced by its result. In the evaluation window, one action reveals that immediate result upward; the following action substitutes it into the containing expression.' },
+          { type: 'paragraph', text: 'Precedence describes structure, not guaranteed execution. A short-circuiting operator can skip an entire grouped right side, so a skipped group receives no evaluation step.' },
         ],
         recall: {
           cards: [
@@ -413,26 +380,21 @@ const CH1_COMPOUND_BOOLEAN_LESSON = {
       {
         n: 3,
         title: 'Separate the logical result from executed operands.',
-        body: [
-          'For && and ||, C# evaluates the left operand first. false && right becomes false without evaluating right. true || right becomes true without evaluating right. true && right and false || right must evaluate the right operand.',
-          'Return to (hasBadge || knowsCode) && !doorLocked. Reading hasBadge produces true, so the inner OR skips the read of knowsCode and becomes true. The outer AND still needs its right operand, so C# reads doorLocked, computes !false as true, and combines true && true.',
-          'The final result is true. knowsCode exists and stores false, but this expression never reads it. Initialization and operand evaluation occur at different moments.',
-        ],
-        definitions: [
-          { term: 'Operand', definition: 'An input expression supplied to an operator.' },
-          { term: 'Short-circuit evaluation', definition: 'Skipping a right operand when the left operand already determines the result of && or ||.' },
-        ],
-        code: [
-          'false && right  // false; right skipped',
-          'true || right   // true; right skipped',
-          'true && right   // evaluate right',
-          'false || right  // evaluate right',
-        ],
-        translations: [
-          { code: 'false && right', text: 'false and right; the result is false, so C# skips right.' },
-          { code: 'true || right', text: 'true or right; the result is true, so C# skips right.' },
-          { code: 'true && right', text: 'true and right; C# must evaluate right to determine the result.' },
-          { code: 'false || right', text: 'false or right; C# must evaluate right to determine the result.' },
+        reading: [
+          { type: 'paragraph', text: 'Each operator receives one or more input expressions.', definition: { lead: 'An ', term: 'operand', text: 'is an input expression supplied to an operator.' } },
+          { type: 'paragraph', text: 'For && and ||, C# evaluates the left operand first. Sometimes that value already determines the result.', definition: { term: 'Short-circuit evaluation', text: 'skips the right operand when the left operand already determines the result of && or ||.' } },
+          { type: 'code', lines: ['false && right  // false; right skipped'] },
+          { type: 'translation', code: 'false && right', text: 'false and right; the result is false, so C# skips right.' },
+          { type: 'code', lines: ['true || right   // true; right skipped'] },
+          { type: 'translation', code: 'true || right', text: 'true or right; the result is true, so C# skips right.' },
+          { type: 'paragraph', text: 'A true left operand does not settle AND, and a false left operand does not settle OR. Those two cases still need the right operand.' },
+          { type: 'code', lines: ['true && right   // evaluate right'] },
+          { type: 'translation', code: 'true && right', text: 'true and right; C# must evaluate right to determine the result.' },
+          { type: 'code', lines: ['false || right  // evaluate right'] },
+          { type: 'translation', code: 'false || right', text: 'false or right; C# must evaluate right to determine the result.' },
+          { type: 'paragraph', text: 'Return to (hasBadge || knowsCode) && !doorLocked. Reading hasBadge produces true, so the inner OR skips knowsCode and becomes true. The outer AND still needs its right operand, so C# reads doorLocked, computes !false as true, and combines true && true.' },
+          { type: 'code', lines: ['(hasBadge || knowsCode) && !doorLocked'] },
+          { type: 'paragraph', text: 'The final result is true. knowsCode exists and stores false, but this expression never reads it. Initialization and operand evaluation occur at different moments.' },
         ],
         recall: {
           cards: [
@@ -463,9 +425,7 @@ const CH1_COMPOUND_BOOLEAN_LESSON = {
       activeGoal: 'evaluate',
       activeSubgoal: 'initialize',
       activeKey: 'entry-line-1',
-      startLabel: 'Start example',
       startStatus: 'example not yet run',
-      runLabel: 'Run next executed row',
       note: 'The walkthrough uses the authored starting values. Opening the evaluation detail shows only the base expression before each result is revealed.',
     },
 

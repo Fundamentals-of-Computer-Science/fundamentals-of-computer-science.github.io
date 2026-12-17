@@ -66,7 +66,7 @@ Sum: 0
 
 Write a method `CelsiusInput` that takes no arguments and returns nothing. It asks for a Celsius temperature, which may have a decimal part, and prints it in Fahrenheit.
 
-Structure: do the conversion with 1.1-A's `CelsiusToFahrenheit`.
+Structure: do the conversion with `CelsiusToFahrenheit`.
 
 ```
 Celsius: [37.5]
@@ -241,7 +241,7 @@ Write a method `CalculatorMenu` that takes no arguments and returns nothing. It 
 
 You may assume the numbers are whole numbers.
 
-Structure: read the choice with 13.2-A's `ReadIntInRange`.
+Structure: read the choice with `ReadIntInRange`.
 
 ```
 1) Add  2) Multiply  0) Quit
@@ -433,7 +433,7 @@ Write a class `Fraction` with these members:
 
 The denominator must not be 0.
 
-Structure: reduce with 1.5-B's `Gcd`.
+Structure: reduce with `Gcd`.
 
 ```
 Fraction f = new Fraction(2, 4);    // f.Num is 1, f.Den is 2
@@ -552,7 +552,7 @@ t.Push();   // t.State is now "Locked"; Passes 1, Refunds 1
 
 ### 14.4-A Withdraw that throws
 
-Write a second version of 14.1-A's `BankAccount` whose `Withdraw` takes an integer `amount` and returns nothing. It subtracts `amount` from the balance.
+Write a second version of `BankAccount` whose `Withdraw` takes an integer `amount` and returns nothing. It subtracts `amount` from the balance.
 
 The amount must be greater than 0 and no more than the balance.
 
@@ -581,7 +581,7 @@ TryParseTime("9:30", out m);    // returns false, m is 0
 
 ### 14.4-C IntStack.TryPop
 
-Add a method `TryPop` to 15.5-A's `IntStack`. It returns `true` or `false`, and gives back an integer through an `out` parameter named `value`. On a non-empty stack it removes the top value, sets `value` to it, and returns `true`. On an empty stack it sets `value` to 0 and returns `false`. It never throws.
+Add a method `TryPop` to `IntStack`. It returns `true` or `false`, and gives back an integer through an `out` parameter named `value`. On a non-empty stack it removes the top value, sets `value` to it, and returns `true`. On an empty stack it sets `value` to 0 and returns `false`. It never throws.
 
 ```
 IntStack s = new IntStack();
@@ -598,7 +598,7 @@ s.IsEmpty();       // returns true
 
 ### 14.5-A BankAccount.Transfer
 
-Add a method `Transfer` to 14.1-A's `BankAccount`. It takes another `BankAccount`, `other`, and an integer `amount`, and returns `true` or `false`. It moves `amount` from this account to `other`. It returns `false` and changes nothing if `Withdraw` would refuse the amount, or if `other` is this same account.
+Add a method `Transfer` to `BankAccount`. It takes another `BankAccount`, `other`, and an integer `amount`, and returns `true` or `false`. It moves `amount` from this account to `other`. It returns `false` and changes nothing if `Withdraw` would refuse the amount, or if `other` is this same account.
 
 You may assume `BankAccount` also has a `Deposit` method that adds a positive amount.
 
@@ -634,11 +634,11 @@ Point m = new Point(2, 4).Midpoint(new Point(4, 8));   // m.X is 3, m.Y is 6
 Point n = new Point(1, 1).Midpoint(new Point(2, 2));   // n.X is 1.5, n.Y is 1.5
 ```
 
-> Instructor note: `DistanceTo` can reuse 1.1-B's `Hypotenuse` with the two coordinate differences.
+> Instructor note: `DistanceTo` can reuse `Hypotenuse` with the two coordinate differences.
 
 ### 14.5-C Fraction.Plus
 
-Add a method `Plus` to 14.2-A's `Fraction`. It takes another `Fraction` and returns a new `Fraction` holding the sum, in lowest terms. Both original fractions are left unchanged.
+Add a method `Plus` to `Fraction`. It takes another `Fraction` and returns a new `Fraction` holding the sum, in lowest terms. Both original fractions are left unchanged.
 
 Structure: build the result with `Fraction`'s constructor, so it reduces the sum for you.
 
@@ -729,7 +729,7 @@ The leaves each composite combines, which the practice site reads to decide when
 
 Write a method `GradeReport` that takes no arguments and returns nothing. It repeatedly asks for a score from 0 to 100 and prints its letter: A for 90 and up, B for 80–89, C for 70–79, D for 60–69, and F below 60. Entering -1 ends the input. It then prints how many scores were entered and their average, or a message if there were none.
 
-Structure: read each score with 13.2-A's `ReadIntInRange`, and put the letter rule in a helper method `LetterFor` that takes an integer and returns a string.
+Structure: read each score with `ReadIntInRange`, and put the letter rule in a helper method `LetterFor` that takes an integer and returns a string.
 
 ```
 Score (-1 to finish): [85]
@@ -753,7 +753,7 @@ No scores
 
 Write a method `Play` that takes an integer, `target`, and returns nothing. It repeatedly asks for a guess from 1 to 100. It answers "Too high" or "Too low" until the guess equals `target`, then reports how many guesses it took.
 
-Structure: read each guess with 13.2-A's `ReadIntInRange`.
+Structure: read each guess with `ReadIntInRange`.
 
 ```
 Play(37);   // runs this session:
@@ -769,7 +769,7 @@ Correct! Guesses: 3
 
 ### P3 Atm
 
-Write a method `Atm` that takes no arguments and returns nothing. It runs a menu over one `BankAccount` from 14.1-A that starts at 0:
+Write a method `Atm` that takes no arguments and returns nothing. It runs a menu over one `BankAccount` that starts at 0:
 
 - "d" asks for an amount and deposits it.
 
@@ -826,7 +826,7 @@ m.Refund();     // returns 10, m.Credit is now 0
 
 Write a method `RosterFromInput` that takes no arguments and returns nothing. It reads names into a `Roster` with capacity 3 until the user enters an empty line, printing the reason whenever a name is rejected. It then prints the roster as a numbered list.
 
-Structure: use 14.1-B's `Roster`. You may add members to it.
+Structure: use `Roster`. You may add members to it.
 
 ```
 Name: [Ana]

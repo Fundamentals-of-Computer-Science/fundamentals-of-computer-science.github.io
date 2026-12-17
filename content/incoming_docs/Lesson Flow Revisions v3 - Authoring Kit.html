@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Lesson Flow Revisions v3 — Authoring Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300..900;1,300..900&family=JetBrains+Mono:wght@400;500;600;700&display=swap"/>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+*{box-sizing:border-box;margin:0}html,body,#root{width:100%;height:100%}
+body{background:#f4f1eb;font-family:"Source Sans 3",sans-serif}
+a{color:#2563eb}a:hover{color:#1d4ed8}
+</style>
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="content/beta/Funcs/tb-core.jsx"></script>
+<script type="text/babel" src="content/beta/Funcs/tb-quiz.jsx"></script>
+<script type="text/babel" src="content/beta/Funcs/tb-cycle-components.jsx"></script>
+<script type="text/babel" src="content/beta/Funcs/lesson-kit/concept-lesson-kit.jsx"></script>
+<script type="text/babel" src="content/beta/Funcs/lesson-kit/flow-lesson-kit.jsx"></script>
+<script type="text/babel" src="content/beta/Funcs/lesson-kit/flow-lesson-stages.jsx"></script>
+<script type="text/babel" src="content/beta/Funcs/tb-ch1-sequence.jsx"></script>
+<script type="text/babel" src="content/beta/Funcs/tb-ch2-sequence.jsx"></script>
+<script type="text/babel" src="content/beta/Funcs/flow-ch2-4-authoring.jsx"></script>
+<script type="text/babel" src="content/beta/Funcs/tb-ch1-branching.jsx"></script>
+<script type="text/babel">
+const { DesignCanvas, DCSection, DCArtboard } = window;
+const { FlowGoalStage, FlowPreQuizStage, FlowMainLessonStage, FlowRigorousQuizStage, FlowExercisesStage } = window;
+const { FLOW_QUESTION_KINDS, FLOW_LESSON_STAGES, FLOW_MONO, flowValidateLesson } = window;
+
+const STAGE_DATA = {
+  goal: ['fullExample.code', 'fullExample.states[]', 'flow.goal'],
+  'pre-quiz': ['flow.preQuiz.categories[]', 'flow.preQuiz.shuffled[]', 'flow.preQuiz.details{}'],
+  'main-lesson': ['mainLesson.acts[]', 'flow.mainLesson.checks[]'],
+  'rigorous-quiz': ['rigorousQuiz.transferCode', 'flow.rigorousQuiz.cards[]'],
+  exercises: ['flow.exercises.problems[]'],
+};
+
+function InterfaceCard() {
+  const lessons = [window.CH2_4_FLOW_LESSON, window.CH1_BRANCHING_LESSON];
+  const row = { display: 'grid', gridTemplateColumns: '150px 1fr', gap: 12, padding: '8px 0', borderTop: '1px solid #edf1f7', alignItems: 'baseline' };
+  const code = { fontFamily: FLOW_MONO, fontSize: 11.5, color: '#1e293b' };
+  return (
+    <div style={{ height: '100%', overflow: 'auto', background: '#fff', padding: '18px 22px', fontFamily: "'Source Sans 3', sans-serif" }}>
+      <div style={{ fontSize: 10, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#2563eb' }}>Authoring interface</div>
+      <h3 style={{ margin: '5px 0 4px', fontSize: 18, color: '#0f172a' }}>A lesson is one object. The kit draws every screen.</h3>
+      <p style={{ margin: '0 0 14px', fontSize: 13, lineHeight: 1.5, color: '#475569' }}>
+        Writing a lesson means filling in the fields below — no lesson-specific components. Both lessons on this canvas
+        run through the same five stage renderers.
+      </p>
+      <div style={{ marginBottom: 16 }}>
+        {FLOW_LESSON_STAGES.map((stage, i) => (
+          <div key={stage.id} style={row}>
+            <div style={{ fontSize: 13, fontWeight: 800, color: '#1e293b' }}>{i + 1} · {stage.title}</div>
+            <div style={{ display: 'grid', gap: 3 }}>
+              {STAGE_DATA[stage.id].map(field => <code key={field} style={code}>{field}</code>)}
+            </div>
+          </div>
+        ))}
+      </div>
+      <div style={{ fontSize: 10, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#94a3b8', marginBottom: 6 }}>Every assessment is one of four shapes</div>
+      <div style={{ display: 'grid', gap: 7, marginBottom: 16 }}>
+        {Object.entries(FLOW_QUESTION_KINDS).map(([kind, spec]) => (
+          <div key={kind} style={{ border: '1px solid #e2e8f0', borderRadius: 7, padding: '8px 10px', background: '#fbfcfe' }}>
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
+              <code style={{ ...code, fontWeight: 800, color: '#2563eb' }}>kind: '{kind}'</code>
+              <span style={{ fontSize: 11.5, color: '#64748b' }}>{spec.label}</span>
+            </div>
+            <div style={{ ...code, fontSize: 10.5, color: '#64748b', marginTop: 3 }}>{spec.fields.join(' · ')}</div>
+            <div style={{ fontSize: 11.5, lineHeight: 1.4, color: '#475569', marginTop: 4 }}>{spec.note}</div>
+          </div>
+        ))}
+      </div>
+      <div style={{ fontSize: 10, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#94a3b8', marginBottom: 6 }}>Fixture check</div>
+      <div style={{ display: 'grid', gap: 6 }}>
+        {lessons.map(lesson => {
+          const result = flowValidateLesson(lesson);
+          return (
+            <div key={lesson.id} style={{ display: 'flex', alignItems: 'center', gap: 9, border: `1px solid ${result.valid ? '#bbf7d0' : '#fecaca'}`, background: result.valid ? '#f0fdf4' : '#fef2f2', borderRadius: 7, padding: '7px 10px' }}>
+              <span style={{ fontSize: 12, fontWeight: 900, color: result.valid ? '#16a34a' : '#dc2626' }}>{result.valid ? '✓' : '✗'}</span>
+              <code style={code}>{lesson.id}</code>
+              <span style={{ marginLeft: 'auto', fontSize: 11.5, color: '#475569' }}>{result.valid ? 'renders in all five stages' : `missing ${result.missing.join(', ')}`}</span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  const ch24 = window.CH2_4_FLOW_LESSON;
+  const ch14 = window.CH1_BRANCHING_LESSON;
+
+  return (
+    <DesignCanvas title="Lesson Flow Revisions v3 — the revised flow as an authoring kit">
+      <DCSection id="interface" title="0 · The interface" subtitle="The v2 screens stopped being hand-built pages and became five renderers plus a data contract. A new lesson is written, not coded.">
+        <DCArtboard id="kit-interface" label="What an author writes" width={620} height={880}>
+          <InterfaceCard />
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="ch24" title="1 · Ch2.4 Recursion — the v2 screens, now rendered from data" subtitle="Identical to Lesson Flow Revisions v2: same walkthrough, same two-part pre-quiz, same blurred gate, same mixed quiz, same problem set. The difference is that all five come from CH2_4_FLOW_LESSON rather than from five bespoke files.">
+        <DCArtboard id="ch24-goal" label="1 · Goal Introduction" width={1020} height={620}>
+          <FlowGoalStage lesson={ch24} />
+        </DCArtboard>
+        <DCArtboard id="ch24-prequiz" label="2 · Pre-Quiz — order, then details" width={760} height={780}>
+          <FlowPreQuizStage lesson={ch24} />
+        </DCArtboard>
+        <DCArtboard id="ch24-lesson" label="3 · Main Lesson — gated page" width={720} height={1020}>
+          <FlowMainLessonStage lesson={ch24} />
+        </DCArtboard>
+        <DCArtboard id="ch24-rigorous" label="4 · Rigorous Quiz — mixed types" width={900} height={800}>
+          <FlowRigorousQuizStage lesson={ch24} />
+        </DCArtboard>
+        <DCArtboard id="ch24-exercises" label="5 · Exercises — problem set" width={720} height={1100}>
+          <FlowExercisesStage lesson={ch24} />
+        </DCArtboard>
+      </DCSection>
+
+      <DCSection id="ch14" title="2 · New lesson: Ch1.4 Branching And Scope — authored as data only" subtitle="From the chapter-1 outline: a bool is the simplest state, and it is what makes program behaviour vary. Nothing below is a new component — it is one lesson object handed to the same five renderers.">
+        <DCArtboard id="ch14-goal" label="1 · Goal Introduction" width={1020} height={620}>
+          <FlowGoalStage lesson={ch14} />
+        </DCArtboard>
+        <DCArtboard id="ch14-prequiz" label="2 · Pre-Quiz — five categories" width={760} height={860}>
+          <FlowPreQuizStage lesson={ch14} />
+        </DCArtboard>
+        <DCArtboard id="ch14-lesson" label="3 · Main Lesson — gated page" width={720} height={1020}>
+          <FlowMainLessonStage lesson={ch14} />
+        </DCArtboard>
+        <DCArtboard id="ch14-rigorous" label="4 · Rigorous Quiz — the false path" width={900} height={800}>
+          <FlowRigorousQuizStage lesson={ch14} />
+        </DCArtboard>
+        <DCArtboard id="ch14-exercises" label="5 · Exercises — problem set" width={720} height={1180}>
+          <FlowExercisesStage lesson={ch14} />
+        </DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</head>
+<body><div id="root"></div></body>
+</html>

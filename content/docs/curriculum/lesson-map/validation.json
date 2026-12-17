@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "date": "2026-11-01",
+  "checks": {
+    "candidate_groupings": 39,
+    "source_files": 26,
+    "source_headings": 406,
+    "source_segments": 432,
+    "source_lines": 19099,
+    "problem_seeds": 195,
+    "local_links": 1232,
+    "protected_existing_files": 158,
+    "source_hash_changes": [],
+    "protected_file_changes": [],
+    "invalid_prerequisites": 0,
+    "omitted_or_deferred_source_segments": 0,
+    "corrected_heading_index_entries": 3
+  },
+  "errors": [],
+  "limits": [
+    "Mechanical coverage and reference checks do not establish pedagogical sufficiency.",
+    "No student timing or example-code compilation was performed for this planning-only change.",
+    "Source prompts and answers need item-level blueprint assignment and verification.",
+    "No existing chapter map, blueprint, content or release gate was approved by this task."
+  ]
+}

@@ -6,25 +6,25 @@ const CH0_PROGRAM_GOALS = {
     id: 'interact',
     n: 'A',
     label: 'Interact with the user through the console.',
-    gloss: 'Ask for text, remember the response, and display values back to the user.',
+    gloss: 'Ask for a name, store the response, and display the results.',
   },
 };
 
 const CH0_PROGRAM_SUBGOALS = {
   prompt: {
     id: 'prompt', n: 'A.a', goal: 'interact',
-    label: 'Display a prompt for a console value.',
+    label: 'Prompt the user for their name.',
     gloss: 'Tell the user what to enter before the program waits for input.',
   },
   readStore: {
     id: 'readStore', n: 'A.b', goal: 'interact',
-    label: 'Read a value from the console and write it to program state.',
+    label: 'Retrieve user input.',
     gloss: 'Retrieve the entered text, then store it under a name the program can use.',
   },
   computeDisplay: {
     id: 'computeDisplay', n: 'A.c', goal: 'interact',
-    label: 'Compute and display a program value in the console.',
-    gloss: 'Evaluate a program-side expression first, then display the resulting value.',
+    label: 'Display the results.',
+    gloss: 'Display the name, its length, and a sum on separate lines.',
   },
 };
 
@@ -41,29 +41,55 @@ const CH0_PROGRAM_CODE = {
     {
       id: 'tour-line-1', num: '1', indent: 0,
       text: 'Console.Write("Type your name: ");', subgoal: 'prompt',
-      translation: 'Display a prompt and leave the cursor on the same console line.',
+      subgoalLabel: CH0_PROGRAM_SUBGOALS.prompt.label,
+      translationParts: [
+        { token: 'Console.Write', text: 'Display' }, ' the string ',
+        { token: '"Type your name: "' }, ' to the ', { token: 'Console.Write', text: 'console' }, '.',
+      ],
     },
     {
       id: 'tour-line-2', num: '2', indent: 0,
       text: 'string name = Console.ReadLine();', subgoal: 'readStore',
-      translation: 'Read the entered text and store it in name.',
+      subgoalLabel: CH0_PROGRAM_SUBGOALS.readStore.label,
+      translationParts: [
+        'Create a ', { token: 'string' }, ' variable called ', { token: 'name' }, '. ',
+        { token: 'Console.ReadLine', text: 'Read a line of text from the console' },
+        ' and ', { token: '=', text: 'store it in' }, ' ', { token: 'name' }, '.',
+      ],
     },
     {
       id: 'tour-line-3', num: '3', indent: 0,
       text: 'Console.WriteLine(name);', subgoal: 'computeDisplay',
-      translation: 'Evaluate name and display its stored value.',
+      subgoalLabel: 'Show the entered name.',
+      translationParts: [
+        { token: 'Console.WriteLine', text: 'Display' }, ' the value stored in ', { token: 'name' },
+        ', then ', { token: 'Console.WriteLine', text: 'end the console line' }, '.',
+      ],
     },
     {
       id: 'tour-line-4', num: '4', indent: 0,
       text: 'Console.WriteLine(name.Length);', subgoal: 'computeDisplay',
-      translation: 'Evaluate name.Length and display the resulting number.',
+      subgoalLabel: 'Show the name’s length.',
+      translationParts: [
+        { token: 'Console.WriteLine', text: 'Display' }, ' the ',
+        { token: 'name.Length', text: 'number of characters in name' },
+        ', then ', { token: 'Console.WriteLine', text: 'end the console line' }, '.',
+      ],
     },
     {
       id: 'tour-line-5', num: '5', indent: 0,
       text: 'Console.WriteLine(5 + 3);', subgoal: 'computeDisplay',
-      translation: 'Evaluate 5 + 3 and display 8.',
+      subgoalLabel: 'Show the sum.',
+      translationParts: [
+        { token: 'Console.WriteLine', text: 'Display' }, ' the result of ',
+        { token: '5' }, ' ', { token: '+', text: 'plus' }, ' ', { token: '3' },
+        ', then ', { token: 'Console.WriteLine', text: 'end the console line' }, '.',
+      ],
     },
-  ],
+  ].map(line => ({
+    ...line,
+    translation: line.translationParts.map(part => part.text ?? part.token ?? part).join(''),
+  })),
   tokens: {
     Console: { tone: 'call', description: 'The console displays program text and accepts text entered by the user.' },
     'Console.Write': { tone: 'call', description: 'Display a value without ending the current console line.' },
@@ -71,6 +97,7 @@ const CH0_PROGRAM_CODE = {
     'Console.ReadLine': { tone: 'call', description: 'Wait for the user to enter one line of text and supply that text as a value.' },
     string: { tone: 'type', description: 'A type for text values.' },
     name: { tone: 'name', description: 'The name under which the program stores the user-entered text.' },
+    '=': { tone: 'op', description: 'Store the value on the right in the variable on the left.' },
     Length: { tone: 'name', description: 'A property that supplies the number of characters in a string.' },
     '5': { tone: 'value', description: 'The first number in the operator expression.' },
     '3': { tone: 'value', description: 'The second number in the operator expression.' },
@@ -81,39 +108,123 @@ const CH0_PROGRAM_CODE = {
 const CH0_PROGRAM_STATES = [
   {
     label: 'Before execution',
-    desc: 'The source is visible, but no instruction has run.',
+    desc: 'The program is ready to run. Program State and Console are empty.',
     memory: [],
     console: [],
   },
   {
     label: 'After line 1',
-    desc: 'The prompt is visible. The program has not stored a value.',
+    desc: 'The cursor stays at the end of the prompt so the user can type on the same line.',
     memory: [],
     console: ['Type your name: '],
   },
   {
     label: 'After line 2',
-    desc: 'The user entered Ada. ReadLine retrieved the text, and the declaration wrote it to name.',
+    desc: 'The user entered Ada. The variable name now stores "Ada".',
     memory: [{ name: 'name', type: 'string', value: '"Ada"' }],
     console: ['Type your name: Ada'],
   },
   {
     label: 'After line 3',
-    desc: 'The expression name supplied Ada, and WriteLine displayed it.',
+    desc: 'The console shows Ada again, this time on a separate line.',
     memory: [{ name: 'name', type: 'string', value: '"Ada"' }],
     console: ['Type your name: Ada', 'Ada'],
+    evalDetail: {
+      title: 'Evaluate the displayed name',
+      sourceLine: 'Console.WriteLine(name);',
+      steps: [
+        { label: 'Call', note: 'Start with the complete output call. The evaluation bar marks name as the argument to evaluate.' },
+        { label: 'Lookup', note: 'Read the string "Ada" from name. That immediate result appears above the call.' },
+        { label: 'Substitute', note: 'Substitute "Ada" for name. WriteLine can display the completed argument value.' },
+      ],
+      layout: 'verticalStack',
+      blocks: [
+        {
+          levels: [
+            {
+              expression: 'Console.WriteLine(name);',
+              evalSpan: [18, 22],
+              label: 'var',
+              strike: { span: [18, 22] },
+            },
+            { expression: '"Ada"' },
+          ],
+          arrowAfter: {},
+        },
+        {
+          levels: [{ expression: 'Console.WriteLine("Ada");' }],
+        },
+      ],
+      minCanvasWidth: 560,
+    },
   },
   {
     label: 'After line 4',
-    desc: 'name.Length supplied 3, and WriteLine displayed it. Program state did not change.',
+    desc: 'The console shows 3 because Ada has three characters.',
     memory: [{ name: 'name', type: 'string', value: '"Ada"' }],
     console: ['Type your name: Ada', 'Ada', '3'],
+    evalDetail: {
+      title: 'Evaluate the displayed length',
+      sourceLine: 'Console.WriteLine(name.Length);',
+      steps: [
+        { label: 'Call', note: 'Start with the complete output call. The evaluation bar marks name.Length as the argument to evaluate.' },
+        { label: 'Property value', note: 'The stored string has three characters, so name.Length supplies 3.' },
+        { label: 'Substitute', note: 'Substitute 3 for name.Length. WriteLine can display the completed argument value.' },
+      ],
+      layout: 'verticalStack',
+      blocks: [
+        {
+          levels: [
+            {
+              expression: 'Console.WriteLine(name.Length);',
+              evalSpan: [18, 29],
+              label: 'property',
+              strike: { span: [18, 29] },
+            },
+            { expression: '3' },
+          ],
+          arrowAfter: {},
+        },
+        {
+          levels: [{ expression: 'Console.WriteLine(3);' }],
+        },
+      ],
+      minCanvasWidth: 560,
+    },
   },
   {
     label: 'After line 5',
-    desc: 'The expression 5 + 3 supplied 8, and WriteLine displayed it.',
+    desc: 'The console shows 8, the sum of 5 and 3.',
     memory: [{ name: 'name', type: 'string', value: '"Ada"' }],
     console: ['Type your name: Ada', 'Ada', '3', '8'],
+    evalDetail: {
+      title: 'Evaluate the displayed sum',
+      sourceLine: 'Console.WriteLine(5 + 3);',
+      steps: [
+        { label: 'Call', note: 'Start with the complete output call. The evaluation bar marks 5 + 3 as the argument to evaluate.' },
+        { label: 'Add', note: 'Add 5 and 3. The immediate result is 8.' },
+        { label: 'Substitute', note: 'Substitute 8 for 5 + 3. WriteLine can display the completed argument value.' },
+      ],
+      layout: 'verticalStack',
+      blocks: [
+        {
+          levels: [
+            {
+              expression: 'Console.WriteLine(5 + 3);',
+              evalSpan: [18, 23],
+              label: '+',
+              strike: { span: [18, 23] },
+            },
+            { expression: '8' },
+          ],
+          arrowAfter: {},
+        },
+        {
+          levels: [{ expression: 'Console.WriteLine(8);' }],
+        },
+      ],
+      minCanvasWidth: 560,
+    },
   },
 ];
 
@@ -200,10 +311,11 @@ const CH0_PROGRAM_TOUR_LESSON = {
     header: {
       chapterLabel: 'Chapter 0',
       exampleTitle: 'Example: Ask for a name and display results',
+      purpose: 'The program asks for a name, then displays the name, its length, and the sum of 5 and 3.',
       modeLabel: 'Full walkthrough',
-      instructions: 'Run one line at a time. Watch Source, Program State, and Console after each instruction.',
+      instructions: 'Run one line at a time. Watch what changes in Program State and Console.',
       programLabel: 'Program.cs',
-      programNote: 'Assume the user enters Ada.',
+      programNote: 'In this recorded run, the user types Ada. You can follow along without typing.',
     },
     code: CH0_PROGRAM_CODE,
     subgoals: CH0_PROGRAM_SUBGOALS,
@@ -275,15 +387,15 @@ const CH0_PROGRAM_TOUR_LESSON = {
 
   flow: {
     sequence: [
-      { id: 'intro-start', blockType: 'intro', intro: 'start', kicker: 'Start', title: 'How This Lesson Works' },
-      { id: 'goal', blockType: 'fullExample', kicker: 'Example', title: 'Full Example' },
-      { id: 'intro-pre-quiz', blockType: 'intro', intro: 'preQuiz', kicker: 'Prepare', title: 'Pre-Quiz Guide' },
-      { id: 'pre-quiz', blockType: 'preQuiz', kicker: 'Check', title: 'Pre-Quiz' },
-      { id: 'main-lesson', blockType: 'mainLesson', kicker: 'Read', title: 'Main Lesson' },
-      { id: 'intro-post-quiz', blockType: 'intro', intro: 'postQuiz', kicker: 'Prepare', title: 'Try a New Program' },
-      { id: 'rigorous-quiz', blockType: 'rigorousQuiz', kicker: 'Check', title: 'Post-Reading Quiz' },
-      { id: 'intro-exercises', blockType: 'intro', intro: 'exercises', kicker: 'Prepare', title: 'Practice Independently' },
-      { id: 'exercises', blockType: 'exercises', kicker: 'Practice', title: 'Exercises' },
+      { id: 'intro-start', phaseId: 'full-example', blockType: 'intro', intro: 'start', kicker: 'Start', title: 'How This Lesson Works' },
+      { id: 'goal', phaseId: 'full-example', blockType: 'fullExample', kicker: 'Example', title: 'Full Example' },
+      { id: 'intro-pre-quiz', phaseId: 'pre-quiz', blockType: 'intro', intro: 'preQuiz', kicker: 'Prepare', title: 'Pre-Quiz Guide' },
+      { id: 'pre-quiz', phaseId: 'pre-quiz', blockType: 'preQuiz', kicker: 'Check', title: 'Pre-Quiz' },
+      { id: 'main-lesson', phaseId: 'main-lesson', blockType: 'mainLesson', kicker: 'Read', title: 'Main Lesson' },
+      { id: 'intro-post-quiz', phaseId: 'post-reading-quiz', blockType: 'intro', intro: 'postQuiz', kicker: 'Prepare', title: 'Try a New Program' },
+      { id: 'rigorous-quiz', phaseId: 'post-reading-quiz', blockType: 'rigorousQuiz', kicker: 'Check', title: 'Post-Reading Quiz' },
+      { id: 'intro-exercises', phaseId: 'exercises', blockType: 'intro', intro: 'exercises', kicker: 'Prepare', title: 'Practice Independently' },
+      { id: 'exercises', phaseId: 'exercises', blockType: 'exercises', kicker: 'Practice', title: 'Exercises' },
     ],
 
     intros: {
@@ -313,8 +425,8 @@ const CH0_PROGRAM_TOUR_LESSON = {
           },
         ],
         callout: {
-          label: 'Code labels and question directions',
-          body: 'Code labels name what a group of instructions accomplishes. Questions may instead ask you to identify the next instruction, compute a value, or update the evidence.',
+          label: 'Read the highlighted line',
+          body: 'The translation explains each part of the line in English. Matching colors connect the words to the code. The subgoal tells you what the whole line accomplishes.',
         },
       },
 
@@ -402,9 +514,7 @@ const CH0_PROGRAM_TOUR_LESSON = {
       activeGoal: 'interact',
       activeSubgoal: 'prompt',
       activeKey: 'tour-line-1',
-      startLabel: 'Start running the example',
       startStatus: 'example not yet run',
-      runLabel: 'Run next line',
       note: 'Source shows the instruction. Program State shows stored values. Console shows the interaction.',
     },
 
@@ -418,17 +528,17 @@ const CH0_PROGRAM_TOUR_LESSON = {
       categories: [
         {
           id: 'prompt', n: 'A.a',
-          label: 'Display a prompt for a console value.',
+          label: CH0_PROGRAM_SUBGOALS.prompt.label,
           why: 'The user needs to know what to enter before the program waits.',
         },
         {
           id: 'readStore', n: 'A.b',
-          label: 'Read a value from the console and write it to program state.',
+          label: CH0_PROGRAM_SUBGOALS.readStore.label,
           why: 'The program must retrieve and store the response before later instructions can use it.',
         },
         {
           id: 'computeDisplay', n: 'A.c',
-          label: 'Compute and display a program value in the console.',
+          label: CH0_PROGRAM_SUBGOALS.computeDisplay.label,
           why: 'The program evaluates each response value before displaying it.',
         },
       ],
@@ -545,6 +655,7 @@ const CH0_PROGRAM_TOUR_LESSON = {
     exercises: {
       intent: 'Fade support from a labeled trace to independent construction without adding numeric input or Boolean evaluation.',
       intro: 'Record your prediction before running each program. Open the model answer after you finish.',
+      completion: { label: 'Beta home', href: '/beta/' },
       problems: [
         {
           n: 1, title: 'Trace a food program', tag: 'guided trace',

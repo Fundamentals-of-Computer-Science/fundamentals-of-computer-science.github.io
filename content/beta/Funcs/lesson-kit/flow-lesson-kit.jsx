@@ -7,13 +7,13 @@ const FLOW_MONO = "'JetBrains Mono', monospace";
 const FLOW_LABEL = { fontSize: 9.5, fontWeight: 800, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.08em' };
 
 const FUNCS_FLOW_LESSON_KIT_DOC_BREADCRUMBS = {
-  componentReference: 'doc-21',
-  authoringContract: 'doc-22',
-  prototypeWorkflow: 'doc-23',
+  componentReference: 'beta/Funcs/lesson-kit/flow-lesson-kit.jsx',
+  authoringContract: 'beta/Funcs/lesson-kit/FLOW_AUTHORING.md',
+  prototypeWorkflow: 'beta/Funcs/lesson-book/BASELINE.md',
   authoringGuide: 'beta/Funcs/lesson-kit/FLOW_AUTHORING.md',
   canonicalStylesheet: 'beta/Funcs/lesson-kit/flow-lesson.css',
   designExperiment: 'beta/Funcs/Lesson Flow Design Skill Comparison.html',
-  note: 'This is the canonical beta lesson flow. Keep its contract, authoring guide, and verification notes synchronized with doc-21, doc-22, and doc-23.',
+  note: 'This is the canonical beta lesson flow. Keep the local authoring and baseline guides current.',
 };
 
 const FLOW_RESPONSIVE_STYLES = `
@@ -24,6 +24,11 @@ const FLOW_RESPONSIVE_STYLES = `
   .flow-stage-frame button:focus-visible {
     outline: 3px solid rgba(37, 99, 235, 0.28);
     outline-offset: 2px;
+  }
+
+  .flow-goal-code,
+  .flow-rigorous-code {
+    overflow-x: hidden !important;
   }
 
   @media (max-width: 760px) {
@@ -39,7 +44,8 @@ const FLOW_RESPONSIVE_STYLES = `
     .flow-rigorous-code {
       border-right: 0 !important;
       border-bottom: 1px solid #e2e6ee;
-      overflow: visible !important;
+      overflow-y: visible !important;
+      overflow-x: hidden !important;
     }
 
     .flow-goal-state,
@@ -73,12 +79,23 @@ const FLOW_RESPONSIVE_STYLES = `
     }
 
     .flow-prequiz-category .funcs-subgoal-tag {
+      max-width: 100%;
+      min-width: 0;
       white-space: normal !important;
+    }
+
+    .flow-prequiz-category button {
+      max-width: 100%;
+      min-width: 0;
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
 
     .flow-prequiz-category .funcs-subgoal-tag > :last-child {
       overflow: visible !important;
       text-overflow: clip !important;
+      white-space: normal !important;
+      overflow-wrap: anywhere;
     }
   }
 `;
@@ -169,7 +186,7 @@ function FlowShell({ intent, children, footer }) {
   );
 }
 
-function FlowFooter({ backLabel = 'Back', nextLabel = 'Next', status = '', canBack = true, canNext = true, onBack, onNext, tone = 'read' }) {
+function FlowFooter({ backLabel = 'Back', nextLabel = 'Next', status = '', canBack = true, canNext = true, hidePrimaryAction = false, onBack, onNext, tone = 'read' }) {
   const run = tone === 'run';
   const btn = { border: '1px solid #cbd5e1', borderRadius: 6, background: '#fff', color: '#475569', padding: '6px 12px', fontSize: 12, fontWeight: 800, cursor: 'pointer', fontFamily: FLOW_FONT, whiteSpace: 'nowrap' };
   return (
@@ -179,7 +196,9 @@ function FlowFooter({ backLabel = 'Back', nextLabel = 'Next', status = '', canBa
       </span>
       <span style={{ flex: 1, fontFamily: FLOW_MONO, fontSize: 10, color: '#94a3b8', textAlign: 'center', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{status}</span>
       <button type="button" disabled={!canBack} onClick={onBack} style={{ ...btn, opacity: canBack ? 1 : 0.35, cursor: canBack ? 'pointer' : 'default' }}>{backLabel}</button>
-      <button type="button" disabled={!canNext} onClick={onNext} style={{ ...btn, border: 'none', background: run ? '#059669' : '#2563eb', color: '#fff', opacity: canNext ? 1 : 0.4, cursor: canNext ? 'pointer' : 'default' }}>{run ? '▶ ' : ''}{nextLabel}</button>
+      {!hidePrimaryAction && (
+        <button type="button" disabled={!canNext} onClick={onNext} style={{ ...btn, border: 'none', background: run ? '#059669' : '#2563eb', color: '#fff', opacity: canNext ? 1 : 0.4, cursor: canNext ? 'pointer' : 'default' }}>{run ? '▶ ' : ''}{nextLabel}</button>
+      )}
     </div>
   );
 }
@@ -204,10 +223,11 @@ function FlowStageFrame({ chrome = 'standalone', intent, controls = {}, sequence
       backLabel: controls.backLabel,
       nextLabel: controls.nextLabel,
       status: controls.status,
+      hidePrimaryAction: controls.hidePrimaryAction,
       onBack: runBack,
       onNext: runNext,
     });
-  }, [chrome, registerControls, controls.canBack, controls.canNext, controls.backLabel, controls.nextLabel, controls.status, runBack, runNext]);
+  }, [chrome, registerControls, controls.canBack, controls.canNext, controls.backLabel, controls.nextLabel, controls.status, controls.hidePrimaryAction, runBack, runNext]);
 
   if (chrome === 'sequence') {
     return (
@@ -225,9 +245,9 @@ function FlowStageFrame({ chrome = 'standalone', intent, controls = {}, sequence
 
 /* Tap-to-place chip. Deliberately never crossed out or dimmed after use:
    reusable answers remove process-of-elimination shortcuts. */
-function FlowTapChip({ value, label, onClick, selected, mono = true }) {
+function FlowTapChip({ value, label, ariaLabel, onClick, selected, mono = true }) {
   return (
-    <button type="button" onClick={onClick} style={{
+    <button type="button" onClick={onClick} aria-label={ariaLabel} aria-pressed={selected == null ? undefined : Boolean(selected)} style={{
       display: 'inline-flex', alignItems: 'center', fontFamily: mono ? FLOW_MONO : FLOW_FONT, fontSize: 11, fontWeight: 700,
       padding: '4px 10px', borderRadius: 4, cursor: 'pointer', background: selected ? '#fffbeb' : '#fff',
       border: `1.5px solid ${selected ? '#f59e0b' : '#cbd5e1'}`, boxShadow: selected ? '0 0 0 3px rgba(245,158,11,0.16)' : 'none', color: '#1e293b',
@@ -242,7 +262,7 @@ function FlowChoiceBtn({ text, mono = false, onClick, chosen, isCorrect, reveale
   else if (revealed && isCorrect) { border = '1.5px solid #86efac'; bg = '#f0fdf4'; color = '#166534'; }
   else if (chosen) { border = '1.5px solid #2563eb'; bg = '#eff6ff'; }
   return (
-    <button type="button" onClick={onClick} disabled={disabled} style={{
+    <button type="button" onClick={onClick} disabled={disabled} aria-pressed={Boolean(chosen)} style={{
       display: 'flex', alignItems: 'center', gap: 8, width: '100%', textAlign: 'left', border, background: bg, color, borderRadius: 7,
       padding: '8px 11px', fontFamily: mono ? FLOW_MONO : FLOW_FONT, fontSize: mono ? 12 : 13, lineHeight: 1.4, fontWeight: chosen ? 700 : 500,
       minWidth: 0, maxWidth: '100%', overflow: 'hidden', cursor: disabled ? 'default' : 'pointer',
@@ -254,14 +274,50 @@ function FlowChoiceBtn({ text, mono = false, onClick, chosen, isCorrect, reveale
   );
 }
 
-function FlowExplain({ correct, children }) {
+function flowFeedbackPresentation(correct, context = 'Answer') {
+  const isCorrect = Boolean(correct);
+  const heading = isCorrect ? 'Correct.' : 'Not yet.';
+  return {
+    state: isCorrect ? 'correct' : 'incorrect',
+    heading,
+    announcement: `${context}. ${heading}`,
+  };
+}
+
+function flowAssessmentItemSemantics({ current = false, completed = false, available = true } = {}) {
+  const states = [];
+  if (current) states.push('current');
+  if (completed) states.push('completed');
+  if (!available) states.push('unavailable');
+  if (!states.length) states.push('available');
+  return {
+    ...(current ? { 'aria-current': 'step' } : {}),
+    ...(!available ? { 'aria-disabled': 'true' } : {}),
+    'data-assessment-state': states.join(' '),
+  };
+}
+
+function FlowAssessmentFeedback({ correct, context = 'Answer', children }) {
+  const feedback = flowFeedbackPresentation(correct, context);
   return (
-    <div style={{
+    <div
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      data-feedback-state={feedback.state}
+      style={{
       borderRadius: 6, padding: '8px 10px', fontSize: 12.2, lineHeight: 1.45,
       background: correct ? '#f0fdf4' : '#fff7ed', color: correct ? '#166534' : '#9a3412',
       border: `1px solid ${correct ? '#bbf7d0' : '#fed7aa'}`,
-    }}>{children}</div>
+    }}>
+      <span style={{ position: 'absolute', width: 1, height: 1, padding: 0, margin: -1, overflow: 'hidden', clip: 'rect(0, 0, 0, 0)', whiteSpace: 'nowrap', border: 0 }}>{context}. </span>
+      <strong>{feedback.heading}</strong>{' '}{children}
+    </div>
   );
+}
+
+function FlowExplain(props) {
+  return <FlowAssessmentFeedback {...props} />;
 }
 
 function FlowTypeTag({ children }) {
@@ -273,6 +329,17 @@ function FlowPaneLabel({ children, style }) {
 }
 
 const FLOW_ORDINALS = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th'];
+
+function flowOrderItemLabel(question, id) {
+  const item = question.items?.[id];
+  if (typeof item === 'string') return item;
+  return item?.label || item?.title || String(id);
+}
+
+function flowOrderRemovalLabel(question, id, slot) {
+  const label = flowOrderItemLabel(question, id).replace(/[.!?]\s*$/, '');
+  return `Remove ${label} from position ${slot + 1}`;
+}
 
 function FlowOrderQuestion({ question, value, onChange, revealed }) {
   const { FuncsSubgoalTag } = window;
@@ -303,7 +370,12 @@ function FlowOrderQuestion({ question, value, onChange, revealed }) {
                   ? (tagStyle ? <FuncsSubgoalTag subgoal={items[id]} active /> : id)
                   : <span style={{ fontSize: 11.5, fontStyle: 'italic', color: '#c1c8d4', fontFamily: FLOW_FONT }}>{question.placeholder || 'tap an option below'}</span>}
                 {id && !revealed && (
-                  <button type="button" onClick={() => onChange(picked.filter(x => x !== id))} style={{ marginLeft: 'auto', border: 'none', background: 'none', color: '#94a3b8', fontSize: 13, cursor: 'pointer', lineHeight: 1 }}>×</button>
+                  <button
+                    type="button"
+                    aria-label={flowOrderRemovalLabel(question, id, slot)}
+                    onClick={() => onChange(picked.filter((_, index) => index !== slot))}
+                    style={{ marginLeft: 'auto', border: 'none', background: 'none', color: '#64748b', fontSize: 13, cursor: 'pointer', lineHeight: 1 }}
+                  >×</button>
                 )}
                 {wrong && items[question.correct[slot]]?.why && (
                   <span style={{ marginLeft: 'auto', fontFamily: FLOW_FONT, fontSize: 11, fontWeight: 400, color: '#b91c1c', lineHeight: 1.3 }}>{items[question.correct[slot]].why}</span>
@@ -326,7 +398,7 @@ function FlowOrderQuestion({ question, value, onChange, revealed }) {
                 }}><FuncsSubgoalTag subgoal={items[id]} /></button>
               );
             }
-            return <FlowTapChip key={id} value={id} selected={used} onClick={() => (used ? onChange(picked.filter(x => x !== id)) : place(id))} />;
+            return <FlowTapChip key={id} value={id} selected={used} ariaLabel={used ? flowOrderRemovalLabel(question, id, picked.indexOf(id)) : undefined} onClick={() => (used ? onChange(picked.filter(x => x !== id)) : place(id))} />;
           })}
         </div>
       </div>
@@ -395,6 +467,7 @@ Object.assign(window, {
   FLOW_FONT, FLOW_MONO, FLOW_LABEL, FLOW_ORDINALS, FLOW_QUESTION_KINDS, FLOW_RESPONSIVE_STYLES,
   FUNCS_FLOW_LESSON_KIT_DOC_BREADCRUMBS,
   flowQuestionKind, flowQuestionDone, flowQuestionRight, flowQuestionScore, flowQuestionSlots, flowQuestionSummary,
-  FlowShell, FlowFooter, FlowStageFrame, FlowTapChip, FlowChoiceBtn, FlowExplain, FlowTypeTag, FlowPaneLabel,
+  flowFeedbackPresentation, flowAssessmentItemSemantics, flowOrderRemovalLabel,
+  FlowShell, FlowFooter, FlowStageFrame, FlowTapChip, FlowChoiceBtn, FlowAssessmentFeedback, FlowExplain, FlowTypeTag, FlowPaneLabel,
   FlowOrderQuestion, FlowRowQuestion, FlowQuestion,
 });

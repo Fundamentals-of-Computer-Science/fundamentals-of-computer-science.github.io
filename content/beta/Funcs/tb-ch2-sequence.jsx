@@ -152,11 +152,9 @@ const CH2_FULL_STATES = [
       layout: 'verticalStack',
       blocks: [
         {
-          showAt: 0,
           levels: [
             {
               expression: 'int originalSeats = seats',
-              showAt: 0,
               activeAt: [
                 0,
                 1,
@@ -167,12 +165,10 @@ const CH2_FULL_STATES = [
                 25
               ],
               label: 'var',
-              lineShowAt: 1,
               lineActiveAt: [
                 1
               ],
               strike: {
-                showAt: 2,
                 activeAt: [
                   2
                 ],
@@ -184,25 +180,21 @@ const CH2_FULL_STATES = [
             },
             {
               expression: '24',
-              showAt: 1,
               activeAt: [
                 1
               ]
             }
           ],
           arrowAfter: {
-            showAt: 2,
             activeAt: [
               2
             ]
           }
         },
         {
-          showAt: 2,
           levels: [
             {
               expression: 'int originalSeats = 24',
-              showAt: 2,
               activeAt: [
                 2,
                 3
@@ -243,11 +235,9 @@ const CH2_FULL_STATES = [
       layout: 'verticalStack',
       blocks: [
         {
-          showAt: 0,
           levels: [
             {
               expression: 'seats = 30',
-              showAt: 0,
               activeAt: [
                 0,
                 1,
@@ -258,12 +248,10 @@ const CH2_FULL_STATES = [
                 10
               ],
               label: 'literal',
-              lineShowAt: 1,
               lineActiveAt: [
                 1
               ],
               strike: {
-                showAt: 2,
                 activeAt: [
                   2
                 ],
@@ -275,25 +263,21 @@ const CH2_FULL_STATES = [
             },
             {
               expression: '30',
-              showAt: 1,
               activeAt: [
                 1
               ]
             }
           ],
           arrowAfter: {
-            showAt: 2,
             activeAt: [
               2
             ]
           }
         },
         {
-          showAt: 2,
           levels: [
             {
               expression: 'write seats = 30',
-              showAt: 2,
               activeAt: [
                 2
               ]
@@ -329,19 +313,13 @@ const CH2_FULL_STATES = [
           label: 'Substitute',
           note: 'Substitute `24` as the argument to Console.WriteLine.',
         },
-        {
-          label: 'Print',
-          note: 'WriteLine displays the evaluated integer value.',
-        },
       ],
       layout: 'verticalStack',
       blocks: [
         {
-          showAt: 0,
           levels: [
             {
               expression: 'Console.WriteLine(originalSeats)',
-              showAt: 0,
               activeAt: [
                 0,
                 1,
@@ -352,12 +330,10 @@ const CH2_FULL_STATES = [
                 31
               ],
               label: 'var',
-              lineShowAt: 1,
               lineActiveAt: [
                 1
               ],
               strike: {
-                showAt: 2,
                 activeAt: [
                   2
                 ],
@@ -369,46 +345,23 @@ const CH2_FULL_STATES = [
             },
             {
               expression: '24',
-              showAt: 1,
               activeAt: [
                 1
               ]
             }
           ],
           arrowAfter: {
-            showAt: 2,
             activeAt: [
               2
             ]
           }
         },
         {
-          showAt: 2,
           levels: [
             {
               expression: 'Console.WriteLine(24)',
-              showAt: 2,
               activeAt: [
-                2,
-                3
-              ]
-            }
-          ],
-          arrowAfter: {
-            showAt: 3,
-            activeAt: [
-              3
-            ]
-          }
-        },
-        {
-          showAt: 3,
-          levels: [
-            {
-              expression: 'stdout: 24',
-              showAt: 3,
-              activeAt: [
-                3
+                2
               ]
             }
           ]
@@ -442,19 +395,13 @@ const CH2_FULL_STATES = [
           label: 'Substitute',
           note: 'Substitute `12.50` as the argument to Console.WriteLine.',
         },
-        {
-          label: 'Print',
-          note: 'WriteLine displays the evaluated decimal value.',
-        },
       ],
       layout: 'verticalStack',
       blocks: [
         {
-          showAt: 0,
           levels: [
             {
               expression: 'Console.WriteLine(ticketPrice)',
-              showAt: 0,
               activeAt: [
                 0,
                 1,
@@ -465,12 +412,10 @@ const CH2_FULL_STATES = [
                 29
               ],
               label: 'var',
-              lineShowAt: 1,
               lineActiveAt: [
                 1
               ],
               strike: {
-                showAt: 2,
                 activeAt: [
                   2
                 ],
@@ -482,46 +427,23 @@ const CH2_FULL_STATES = [
             },
             {
               expression: '12.50',
-              showAt: 1,
               activeAt: [
                 1
               ]
             }
           ],
           arrowAfter: {
-            showAt: 2,
             activeAt: [
               2
             ]
           }
         },
         {
-          showAt: 2,
           levels: [
             {
               expression: 'Console.WriteLine(12.50)',
-              showAt: 2,
               activeAt: [
-                2,
-                3
-              ]
-            }
-          ],
-          arrowAfter: {
-            showAt: 3,
-            activeAt: [
-              3
-            ]
-          }
-        },
-        {
-          showAt: 3,
-          levels: [
-            {
-              expression: 'stdout: 12.50',
-              showAt: 3,
-              activeAt: [
-                3
+                2
               ]
             }
           ]
@@ -1663,53 +1585,48 @@ const CH2_RECURSION_LESSON = {
           ],
           blocks: [
             {
-              showAt: 0,
               levels: [
-                { expression: 'int answer = SumTo(3)', slot: 0, showAt: 0, activeAt: [0, 1], evalSpan: [13, 21], lineShowAt: 1, label: 'eval' },
-                { expression: '3 + SumTo(2)', slot: 1, showAt: 1, activeAt: [1, 2], evalSpan: [4, 12], lineShowAt: 2, label: 'eval' },
-                { expression: '2 + SumTo(1)', slot: 2, showAt: 2, activeAt: [2, 3], evalSpan: [4, 12], lineShowAt: 3, label: 'eval' },
-                { expression: '1 + SumTo(0)', slot: 3, showAt: 3, activeAt: [3, 4, 5], evalSpan: [4, 12], lineShowAt: 4, label: 'base', strike: { showAt: 5, activeAt: [5], span: [4, 12] } },
-                { expression: '0', showAt: 4, activeAt: [4] },
+                { expression: 'int answer = SumTo(3)', slot: 0, activeAt: [0, 1], evalSpan: [13, 21], label: 'eval' },
+                { expression: '3 + SumTo(2)', slot: 1, activeAt: [1, 2], evalSpan: [4, 12], label: 'eval' },
+                { expression: '2 + SumTo(1)', slot: 2, activeAt: [2, 3], evalSpan: [4, 12], label: 'eval' },
+                { expression: '1 + SumTo(0)', slot: 3, activeAt: [3, 4, 5], evalSpan: [4, 12], label: 'base', strike: { activeAt: [5], span: [4, 12] } },
+                { expression: '0', activeAt: [4] },
               ],
-              arrowAfter: { showAt: 5, activeAt: [5], level: 3 },
+              arrowAfter: { activeAt: [5], level: 3 },
             },
             {
-              showAt: 5,
               baseLevelCount: 4,
               levels: [
-                { expression: 'int answer = SumTo(3)', slot: 0, showAt: 5, activeAt: [] },
-                { expression: '3 + SumTo(2)', slot: 1, showAt: 5, activeAt: [] },
-                { expression: '2 + SumTo(1)', slot: 2, showAt: 5, activeAt: [], strike: { showAt: 8, activeAt: [8], span: [4, 12] } },
-                { expression: '1 + 0', slot: 3, showAt: 5, activeAt: [5, 6], evalSpan: [0, 5], lineShowAt: 6, label: '+' },
-                { expression: '1', showAt: 6, activeAt: [6] },
+                { expression: 'int answer = SumTo(3)', slot: 0, activeAt: [] },
+                { expression: '3 + SumTo(2)', slot: 1, activeAt: [] },
+                { expression: '2 + SumTo(1)', slot: 2, activeAt: [], strike: { activeAt: [8], span: [4, 12] } },
+                { expression: '1 + 0', slot: 3, activeAt: [5, 6], evalSpan: [0, 5], label: '+' },
+                { expression: '1', activeAt: [6] },
               ],
-              arrowAfter: { showAt: 8, activeAt: [8], level: 2 },
+              arrowAfter: { activeAt: [8], level: 2 },
             },
             {
-              showAt: 8,
               baseLevelCount: 3,
               levels: [
-                { expression: 'int answer = SumTo(3)', slot: 0, showAt: 8, activeAt: [] },
-                { expression: '3 + SumTo(2)', slot: 1, showAt: 8, activeAt: [], strike: { showAt: 11, activeAt: [11], span: [4, 12] } },
-                { expression: '2 + 1', slot: 2, showAt: 8, activeAt: [8, 9], evalSpan: [0, 5], lineShowAt: 9, label: '+' },
-                { expression: '3', showAt: 9, activeAt: [9] },
+                { expression: 'int answer = SumTo(3)', slot: 0, activeAt: [] },
+                { expression: '3 + SumTo(2)', slot: 1, activeAt: [], strike: { activeAt: [11], span: [4, 12] } },
+                { expression: '2 + 1', slot: 2, activeAt: [8, 9], evalSpan: [0, 5], label: '+' },
+                { expression: '3', activeAt: [9] },
               ],
-              arrowAfter: { showAt: 11, activeAt: [11], level: 1 },
+              arrowAfter: { activeAt: [11], level: 1 },
             },
             {
-              showAt: 11,
               baseLevelCount: 2,
               levels: [
-                { expression: 'int answer = SumTo(3)', slot: 0, showAt: 11, activeAt: [], strike: { showAt: 14, activeAt: [14], span: [13, 21] } },
-                { expression: '3 + 3', slot: 1, showAt: 11, activeAt: [11, 12], evalSpan: [0, 5], lineShowAt: 12, label: '+' },
-                { expression: '6', showAt: 12, activeAt: [12] },
+                { expression: 'int answer = SumTo(3)', slot: 0, activeAt: [], strike: { activeAt: [14], span: [13, 21] } },
+                { expression: '3 + 3', slot: 1, activeAt: [11, 12], evalSpan: [0, 5], label: '+' },
+                { expression: '6', activeAt: [12] },
               ],
-              arrowAfter: { showAt: 14, activeAt: [14], level: 0 },
+              arrowAfter: { activeAt: [14], level: 0 },
             },
             {
-              showAt: 14,
               levels: [
-                { expression: 'int answer = 6', slot: 0, slotAlign: 'start', showAt: 14, activeAt: [14, 15] },
+                { expression: 'int answer = 6', slot: 0, slotAlign: 'start', activeAt: [14, 15] },
               ],
             },
           ],

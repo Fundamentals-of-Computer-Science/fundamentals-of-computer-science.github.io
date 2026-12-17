@@ -310,19 +310,15 @@ const CH1_REMAINING_LESSON_CONFIGS = [
       { label: 'After line 3', desc: 'OR short-circuits after hasKey evaluates to true.', memory: [{ name: 'hasKey', type: 'bool', value: 'true' }, { name: 'knowsCode', type: 'bool', value: 'false' }, { name: 'canEnter', type: 'bool', value: 'true' }], console: [], evalDetail: { title: 'OR short-circuit', sourceLine: 'bool canEnter = hasKey || knowsCode;', steps: [{ label: 'Start', note: 'Start with the complete declaration. The evaluation bar marks the left operand.' }, { label: 'Read left', note: 'Read true from hasKey. That value already determines the OR result, so knowsCode is not evaluated.' }, { label: 'Substitute result', note: 'Substitute true into the declaration. The completed declaration stores true in canEnter.' }], layout: 'verticalStack',
         blocks: [
           {
-            showAt: 0,
             levels: [
               {
                 expression: 'bool canEnter = hasKey || knowsCode',
-                showAt: 0,
                 evalSpan: [
                   16,
                   22
                 ],
                 label: 'var',
-                lineShowAt: 0,
                 strike: {
-                  showAt: 1,
                   span: [
                     16,
                     35
@@ -331,19 +327,15 @@ const CH1_REMAINING_LESSON_CONFIGS = [
               },
               {
                 expression: 'true',
-                showAt: 0
               }
             ],
             arrowAfter: {
-              showAt: 1
             }
           },
           {
-            showAt: 1,
             levels: [
               {
                 expression: 'bool canEnter = true',
-                showAt: 1
               }
             ]
           }
@@ -415,19 +407,15 @@ const CH1_REMAINING_LESSON_CONFIGS = [
       { label: 'After line 3', desc: 'The if condition is true, so the assignment inside the block runs.', memory: [{ name: 'loggedIn', type: 'bool', value: 'true' }, { name: 'canEnter', type: 'bool', value: 'true' }], console: [], evalDetail: { title: 'Choose the branch', sourceLine: 'if (loggedIn) { canEnter = true; }', steps: [{ label: 'Start', note: 'Start with the if condition. The evaluation bar marks loggedIn.' }, { label: 'Read condition', note: 'Read true from loggedIn.' }, { label: 'Select scope', note: 'Use the true condition to select the if scope, whose assignment writes true into canEnter.' }], layout: 'verticalStack',
         blocks: [
           {
-            showAt: 0,
             levels: [
               {
                 expression: 'if (loggedIn)',
-                showAt: 0,
                 evalSpan: [
                   4,
                   12
                 ],
                 label: 'var',
-                lineShowAt: 0,
                 strike: {
-                  showAt: 1,
                   span: [
                     4,
                     12
@@ -436,19 +424,15 @@ const CH1_REMAINING_LESSON_CONFIGS = [
               },
               {
                 expression: 'true',
-                showAt: 0
               }
             ],
             arrowAfter: {
-              showAt: 1
             }
           },
           {
-            showAt: 2,
             levels: [
               {
                 expression: 'canEnter = true',
-                showAt: 2
               }
             ]
           }
@@ -540,19 +524,15 @@ const CH1_REMAINING_LESSON_CONFIGS = [
       { text: 'while (!done) {', translation: 'Check !done before deciding whether the body runs.', state: { label: 'Line 3 guard', desc: '!done evaluates to true, so execution enters the loop body. No body assignment has run yet.', memory: [{ name: 'done', type: 'bool', value: 'false' }, { name: 'triedOnce', type: 'bool', value: 'false' }], console: [], evalDetail: { title: 'Evaluate the loop guard', sourceLine: 'while (!done) {', steps: [{ label: 'Start', note: 'Start with the complete guard. The evaluation bar marks done.' }, { label: 'Read', note: 'Read false from done.' }, { label: 'Substitute', note: 'Substitute false for done, preserving the surrounding NOT operator.' }, { label: 'Apply NOT', note: 'Evaluate !false to the Boolean value true.' }, { label: 'Substitute result', note: 'Substitute true into the while condition. Control flow can now use the completed guard value.' }], layout: 'verticalStack',
         blocks: [
           {
-            showAt: 0,
             levels: [
               {
                 expression: 'while (!done)',
-                showAt: 0,
                 evalSpan: [
                   8,
                   12
                 ],
                 label: 'var',
-                lineShowAt: 0,
                 strike: {
-                  showAt: 1,
                   span: [
                     7,
                     12
@@ -561,94 +541,76 @@ const CH1_REMAINING_LESSON_CONFIGS = [
               },
               {
                 expression: 'false',
-                showAt: 0
               }
             ],
             arrowAfter: {
-              showAt: 1
             }
           },
           {
-            showAt: 1,
             levels: [
               {
                 expression: 'while (!false)',
-                showAt: 1,
                 evalSpan: [7, 13],
                 label: 'not',
-                strike: { showAt: 2, span: [7, 13] },
+                strike: { span: [7, 13] },
               },
               {
                 expression: 'true',
-                showAt: 2
               }
             ],
             arrowAfter: {
-              showAt: 3
             }
           },
           {
-            showAt: 3,
             levels: [
               {
                 expression: 'while (true)',
-                showAt: 3
               }
             ]
           }
         ], minCanvasWidth: 720 } }, scope: [{ text: 'triedOnce = true;', translation: 'Record that the loop body ran once.', state: { label: 'After line 3.1', desc: 'triedOnce changes to true. done is still false until the progress line runs.', memory: [{ name: 'done', type: 'bool', value: 'false' }, { name: 'triedOnce', type: 'bool', value: 'true' }], console: [], evalDetail: { title: 'Write the body marker', sourceLine: 'triedOnce = true;', steps: [{ label: 'Start', note: 'Start with the complete assignment. The evaluation bar marks the right side.' }, { label: 'Read value', note: 'The literal true is already a Boolean value.' }, { label: 'Write', note: 'Use the completed right-side value to store true in triedOnce.' }], layout: 'verticalStack',
         blocks: [
           {
-            showAt: 0,
             levels: [
               {
                 expression: 'triedOnce = true',
-                showAt: 0,
                 activeAt: [0, 1],
                 evalSpan: [12, 16],
                 label: 'literal',
-                lineShowAt: 0,
                 lineActiveAt: [0],
-                strike: { showAt: 1, activeAt: [1], span: [12, 16] },
+                strike: { activeAt: [1], span: [12, 16] },
               },
-              { expression: 'true', showAt: 0, activeAt: [0, 1] },
+              { expression: 'true', activeAt: [0, 1] },
             ],
-            arrowAfter: { showAt: 1, activeAt: [1], label: 'write' },
+            arrowAfter: { activeAt: [1], label: 'write' },
           },
           {
-            showAt: 1,
             levels: [
               {
                 expression: 'triedOnce stores true',
-                showAt: 1
               }
             ]
           }
         ], minCanvasWidth: 620 } } }, { text: 'done = true;', translation: 'Update the guard variable so the next check can stop.', state: { label: 'After line 3.2', desc: 'done changes to true. The next guard check would now stop the loop.', memory: [{ name: 'done', type: 'bool', value: 'true' }, { name: 'triedOnce', type: 'bool', value: 'true' }], console: [], evalDetail: { title: 'Write the progress update', sourceLine: 'done = true;', steps: [{ label: 'Start', note: 'Start with the complete assignment. The evaluation bar marks the right side.' }, { label: 'Read value', note: 'The literal true is already a Boolean value.' }, { label: 'Write', note: 'Use the completed right-side value to store true in done. The lesson trace handles the next guard check separately.' }], layout: 'verticalStack',
         blocks: [
           {
-            showAt: 0,
             levels: [
               {
                 expression: 'done = true',
-                showAt: 0,
                 activeAt: [0, 1],
                 evalSpan: [7, 11],
                 label: 'literal',
-                lineShowAt: 0,
                 lineActiveAt: [0],
-                strike: { showAt: 1, activeAt: [1], span: [7, 11] },
+                strike: { activeAt: [1], span: [7, 11] },
               },
-              { expression: 'true', showAt: 0, activeAt: [0, 1] },
+              { expression: 'true', activeAt: [0, 1] },
             ],
-            arrowAfter: { showAt: 1, activeAt: [1], label: 'write' },
+            arrowAfter: { activeAt: [1], label: 'write' },
           },
           {
-            showAt: 1,
             levels: [
               {
                 expression: 'done stores true',
-                showAt: 1
               }
             ]
           }
@@ -688,19 +650,15 @@ const CH1_REMAINING_LESSON_CONFIGS = [
       { label: 'After line 3', desc: 'IsOpen receives true, returns false, and open stores false.', memory: [{ name: 'IsOpen', type: 'method', value: 'bool(bool)' }, { name: 'locked', type: 'bool', value: 'true' }, { name: 'open', type: 'bool', value: 'false' }], console: [], evalDetail: { title: 'Call and return a bool', sourceLine: 'bool open = IsOpen(locked);', steps: [{ label: 'Start', note: 'Start with the complete declaration. The evaluation bar marks the argument locked.' }, { label: 'Read argument', note: 'Read true from locked.' }, { label: 'Substitute argument', note: 'Substitute true into the call. IsOpen receives that value through its parameter.' }, { label: 'Return value', note: 'Evaluate IsOpen(true). Its return expression !true produces false.' }, { label: 'Substitute result', note: 'Substitute false for the completed call. The declaration stores false in open.' }], layout: 'verticalStack',
         blocks: [
           {
-            showAt: 0,
             levels: [
               {
                 expression: 'bool open = IsOpen(locked)',
-                showAt: 0,
                 evalSpan: [
                   19,
                   25
                 ],
                 label: 'arg',
-                lineShowAt: 0,
                 strike: {
-                  showAt: 1,
                   span: [
                     19,
                     25
@@ -709,39 +667,30 @@ const CH1_REMAINING_LESSON_CONFIGS = [
               },
               {
                 expression: 'true',
-                showAt: 0
               }
             ],
             arrowAfter: {
-              showAt: 1
             }
           },
           {
-            showAt: 1,
             levels: [
               {
                 expression: 'bool open = IsOpen(true)',
-                showAt: 1,
                 evalSpan: [12, 24],
                 label: 'call',
-                lineShowAt: 1,
-                strike: { showAt: 3, span: [12, 24] },
+                strike: { span: [12, 24] },
               },
               {
                 expression: 'false',
-                showAt: 2
               }
             ],
             arrowAfter: {
-              showAt: 3
             }
           },
           {
-            showAt: 3,
             levels: [
               {
                 expression: 'bool open = false',
-                showAt: 3
               }
             ]
           }
@@ -795,19 +744,15 @@ const CH1_EXTRA_CONFIGS = [
     states: [{ label: 'Before execution', desc: 'Door is available from the previous lesson.', memory: [{ name: 'Door', type: 'struct', value: 'Open, Locked' }], console: [] }, { label: 'After line 1', desc: 'first has default field values.', memory: [{ name: 'first.Open', type: 'bool', value: 'false' }, { name: 'first.Locked', type: 'bool', value: 'false' }], console: [] }, { label: 'After line 2', desc: 'first.Open is true.', memory: [{ name: 'first.Open', type: 'bool', value: 'true' }, { name: 'first.Locked', type: 'bool', value: 'false' }], console: [] }, { label: 'After line 3', desc: 'copy receives the current field values from first.', memory: [{ name: 'first.Open', type: 'bool', value: 'true' }, { name: 'first.Locked', type: 'bool', value: 'false' }, { name: 'copy.Open', type: 'bool', value: 'true' }, { name: 'copy.Locked', type: 'bool', value: 'false' }], console: [], evalDetail: { title: 'Struct value copy', sourceLine: 'Door copy = first;', steps: [{ label: 'Start', note: 'Start with the complete declaration. The evaluation bar marks first as the value to read.' }, { label: 'Read fields', note: 'Read first as the field values Open=true and Locked=false.' }, { label: 'Substitute copy', note: 'Use those completed field values to create copy. Later writes to first do not rewrite the separate copy.' }], layout: 'verticalStack',
       blocks: [
         {
-          showAt: 0,
           levels: [
             {
               expression: 'Door copy = first',
-              showAt: 0,
               evalSpan: [
                 12,
                 17
               ],
               label: 'fields',
-              lineShowAt: 0,
               strike: {
-                showAt: 1,
                 span: [
                   12,
                   17
@@ -816,19 +761,15 @@ const CH1_EXTRA_CONFIGS = [
             },
             {
               expression: 'Open=true, Locked=false',
-              showAt: 0
             }
           ],
           arrowAfter: {
-            showAt: 1
           }
         },
         {
-          showAt: 1,
           levels: [
             {
               expression: 'copy.Open = true; copy.Locked = false',
-              showAt: 1
             }
           ]
         }

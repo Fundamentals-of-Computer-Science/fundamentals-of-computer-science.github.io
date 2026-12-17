@@ -22,7 +22,7 @@
     ],
     [
       "console",
-      "Console",
+      "Console input and output",
       "Read what the user types, or print to the screen"
     ],
     [
@@ -105,7 +105,7 @@
     ],
     [
       "recursion",
-      "recursion",
+      "Recursion",
       [
         "repeat"
       ],
@@ -138,7 +138,7 @@
     ],
     [
       "lambda",
-      "lambdas",
+      "Lambdas",
       [
         "behavior"
       ],
@@ -146,7 +146,7 @@
     ],
     [
       "array",
-      "arrays",
+      "Arrays",
       [
         "many"
       ],
@@ -154,7 +154,7 @@
     ],
     [
       "list",
-      "linked lists",
+      "Linked lists",
       [
         "many"
       ],
@@ -162,7 +162,7 @@
     ],
     [
       "string",
-      "strings",
+      "Strings",
       [
         "many",
         "digits"
@@ -179,7 +179,7 @@
     ],
     [
       "console",
-      "Console",
+      "Console input and output",
       [
         "console"
       ],
@@ -187,7 +187,7 @@
     ],
     [
       "class",
-      "classes and structs",
+      "Classes and structs",
       [
         "objects"
       ],
