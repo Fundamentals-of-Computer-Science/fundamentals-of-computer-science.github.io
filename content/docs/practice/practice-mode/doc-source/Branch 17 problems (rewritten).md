@@ -288,7 +288,7 @@ Write a method `TopScorerByName` that takes an array of `Athlete` values and ret
 
 You may assume the array isn't empty.
 
-Structure: use 17.4-A's `Athlete` and `Best`.
+Structure: use `Athlete` and `Best`.
 
 Restriction: the body is a single call to `Best`, with no loop.
 
@@ -419,7 +419,7 @@ Write a generic class `ListStack<T>` with these members:
 
 `Pop` and `Peek` must not be called on an empty stack.
 
-Structure: start from 15.5-A's `IntStack`, and store the values in a private `LinkedList<T>`.
+Structure: start from `IntStack`, and store the values in a private `LinkedList<T>`.
 
 ```
 ListStack<string> s = new ListStack<string>();
@@ -535,7 +535,7 @@ IndexOf(new string[] {"a", "b"}, "b");   // returns 1
 IndexOf(new int[] {}, 4);                // returns -1
 
 Point[] pts = { new Point(0, 0), new Point(1, 2) };
-IndexOf(pts, new Point(1, 2));   // returns 1 with 17.7-A's Equals override, and -1 without it
+IndexOf(pts, new Point(1, 2));   // returns 1 with a coordinate-based Equals override, and -1 without it
 ```
 
 > Instructor note: `arr[i] == target` doesn't compile for an unconstrained `T`, which is chapter 4.5's lesson. With `Equals` it compiles, and the `Point` example shows that the answer depends on how the element type defines equality.
@@ -654,7 +654,7 @@ Rectangle r = Best([new Rectangle(2, 3), new Rectangle(4, 1), new Rectangle(2, 2
 // r.Width is 2, r.Height is 3
 ```
 
-> Instructor note: this generalizes chapter 3.5's `Best` over both the comparison and the element type, and the last example reuses 17.5-A's `Rectangle`. There's no identity value for an arbitrary `T`, so the loop starts from the first element, which is why the list can't be empty.
+> Instructor note: this generalizes chapter 3.5's `Best` over both the comparison and the element type, and the last example reuses `Rectangle`. There's no identity value for an arbitrary `T`, so the loop starts from the first element, which is why the list can't be empty.
 
 ### M6 FilterRec
 

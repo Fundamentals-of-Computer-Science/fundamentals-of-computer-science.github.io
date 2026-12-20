@@ -363,7 +363,32 @@ body {
   gap: 0.9rem !important;
 }
 
-/* Main Lesson language support: keep definitions and translations beside use. */
+/* Main Lesson language support: inline definitions and keep translations beside use. */
+.flow-authoring-canonical .flow-main-lesson-reading {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.flow-authoring-canonical .flow-main-lesson-reading > p {
+  margin: 0;
+  color: #334155;
+  font-size: 0.875rem;
+  line-height: 1.58;
+}
+
+.flow-authoring-canonical .flow-inline-definition {
+  color: #334155;
+}
+
+.flow-authoring-canonical .flow-inline-definition strong {
+  color: var(--flow-ink);
+  font-weight: 800;
+}
+
+.flow-authoring-canonical .flow-inline-definition-paragraph {
+  margin: 0;
+}
+
 .flow-authoring-canonical .flow-definition-callout,
 .flow-authoring-canonical .flow-translation-callout {
   padding: 0.9rem 1rem;

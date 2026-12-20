@@ -6,6 +6,8 @@ sources, generator, and problem ID lock.
 
 ## Updating the bank
 
+Keep [contracts.json](contracts.json) alongside the notes. It owns held-back cases, tool constraints, structural checks and dependencies. Legacy note labels flag missing checks. Expand any referenced exercise in the independent prompt. Use `--contracts` for a different contract file. For a deliberate removal, remove the contract and incoming references, inspect the bank diff and pass `--allow-removals` to reserve its slot.
+
 The authoring document is *Spec-Given Method Problems: A Tree of Solution
 Shapes*. The supplied [Markdown snapshot](doc-source/) includes the rewritten
 problem tabs, restriction variants, and the tools and roles tables. The
@@ -15,7 +17,7 @@ adopting a fresh export from the authoring document.
 Export the rewritten tabs, Restriction variants, and Tools and roles into
 `doc-source/`. Start each problem with `### <id> <Name>`. Put the example
 calls and expected results in the final code block. Use `latex` fences for
-math and instructor note blockquotes for optional extra checks or role
+math and instructor note blockquotes for explanatory notes or role
 overrides. Keep restriction variants in their table so the sync script can
 build each one from its original.
 
@@ -25,6 +27,11 @@ From the repository root, regenerate the student data with:
 python3 content/docs/practice/practice-mode/sync_bank.py \
   content/docs/practice/practice-mode/doc-source content/beta/practice/data
 ```
+
+For each problem with a single target method, check the C# header in
+`signatures.json`. The sync script leaves these headers in place. Add a version
+entry when its header differs from the original. Run the interaction and
+compatibility checks with `node content/docs/practice/practice-mode/practice.test.cjs`.
 
 Review the changes to the problem data, tool metadata, and
 [problem ID lock](bank-ids.json). Problem, plan, tool, and course-section

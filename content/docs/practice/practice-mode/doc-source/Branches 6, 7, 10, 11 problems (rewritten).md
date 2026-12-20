@@ -136,7 +136,7 @@ Write a method `Intersection` that takes two arrays of integers, `a` and `b`, an
 
 You may assume neither array has repeated values.
 
-Structure: use 6.3-A's `Contains`.
+Structure: use `Contains`.
 
 ```
 Intersection({5, 1, 3}, {3, 5, 9});   // returns {5, 3}
@@ -150,7 +150,7 @@ Intersection({}, {1});                // returns {}
 
 Write a method `Difference` that takes two arrays of integers, `a` and `b`, and returns a new array of the values in `a` that don't appear in `b`, in `a`'s order. The original arrays are left unchanged.
 
-Structure: use 6.3-A's `Contains`.
+Structure: use `Contains`.
 
 ```
 Difference({1, 2, 3, 4}, {2, 4});   // returns {1, 3}
@@ -391,7 +391,7 @@ Write a struct `Date` and a static method `DayOfYear`:
 
 You may assume the date is valid.
 
-Structure: use 1.2a-C's `IsLeapYear`.
+Structure: use `IsLeapYear`.
 
 ```
 DayOfYear(new Date(2024, 1, 1));     // returns 1
@@ -529,7 +529,7 @@ CheapestInStock(soldOut);   // returns ""
 
 Write a method `InventoryValue` that takes an array of `Product` values and returns the total of price times quantity across all of them, as a double. The original array is left unchanged.
 
-Structure: use your `Product` struct and `LineTotal` method from 10.1-A.
+Structure: use your `Product` struct and `LineTotal` method for the price times the quantity.
 
 ```
 Product[] items =
@@ -696,7 +696,7 @@ FillRange(b, 0, 0, 9);
 // b is still {1, 2}
 ```
 
-> Instructor note: the same exclusive end as 4.2-B's `Slice`, and matching the two conventions is worth pointing out.
+> Instructor note: the same exclusive end as `Slice`, and matching the two conventions is worth pointing out.
 
 ### 11.1-C ShiftLeftInPlace
 
@@ -722,11 +722,11 @@ ShiftLeftInPlace(c);
 
 ### 11.2-A ClampInPlace
 
-Write a method `ClampInPlace` that takes an array of integers and two integers, `lo` and `hi`, and returns nothing. It does what 3.1-C's `ClampAll` does, but changes the array in place instead of returning a new one.
+Write a method `ClampInPlace` that takes an array of integers and two integers, `lo` and `hi`, and returns nothing. In the original array, replace values below `lo` with `lo` and values above `hi` with `hi`. Leave the other values unchanged.
 
 You may assume `lo <= hi`.
 
-Structure: use 3.1-C's `Clamp`.
+Structure: use `Clamp`.
 
 ```
 int[] a = {-5, 3, 12};
@@ -738,11 +738,11 @@ ClampInPlace(b, 0, 1);
 // b is still {}
 ```
 
-> Instructor note: each slot depends only on its own old value, so changing it in place is safe. That's the property 11.2-B and 3.3-B's `Smooth` test.
+> Instructor note: each slot depends only on its own old value, so changing it in place is safe. That's the property 11.2-B and `Smooth` test.
 
 ### 11.2-B RunningTotalInPlace
 
-Write a method `RunningTotalInPlace` that takes an array of integers and returns nothing. It does what 3.4-A's `RunningTotal` does, but changes the array in place.
+Write a method `RunningTotalInPlace` that takes an array of integers and returns nothing. Replace each value in place with the sum of the original values from the start through that position.
 
 ```
 int[] a = {3, 1, 4};
@@ -754,7 +754,7 @@ RunningTotalInPlace(b);
 // b is still {}
 ```
 
-> Instructor note: the body is `values[i] += values[i - 1]` for i from 1. It works in place because each step needs the previous slot's new value. 3.3-B's `Smooth` breaks in place because it needs old values. Asking students to predict which of the two survives an in-place rewrite tests whether they understand why.
+> Instructor note: the body is `values[i] += values[i - 1]` for i from 1. It works in place because each step needs the previous slot's new value. `Smooth` breaks in place because it needs old values. Asking students to predict which of the two survives an in-place rewrite tests whether they understand why.
 
 ### 11.2-C RemoveInPlace
 
@@ -794,7 +794,7 @@ Write a method `IsAnagram` that takes two strings and returns true if one is a r
 
 You may assume both strings hold only lowercase letters from a to z.
 
-Structure: use 7.1-C's `LetterCounts` and 6.1-C's `ArraysEqual`.
+Structure: use `LetterCounts` and `ArraysEqual`.
 
 ```
 IsAnagram("listen", "silent");   // returns true
@@ -836,7 +836,7 @@ TwoSumSorted({5}, 10);               // returns false
 
 ### Q4 TopThree
 
-Write a method `TopThree` that takes an array of 10.3-C's `Result` values and returns a new array of strings holding the names of the three highest scorers, highest first. If there are fewer than three results, it returns all of the names, highest first. The original array is left unchanged.
+Write a method `TopThree` that takes an array of `Result` values (each with a string `Name` and an integer `Score`) and returns a new array of strings holding the names of the three highest scorers, highest first. If there are fewer than three results, it returns all of the names, highest first. The original array is left unchanged.
 
 You may assume no two scores are equal.
 
@@ -883,7 +883,7 @@ Write a method `CategoryReport` that takes an array of category names, an array 
 
 You may assume the last two arrays have the same length, every category number is a valid index into `names`, and no two totals are equal.
 
-Structure: compute the totals with 7.2-B's `SumByCategory`.
+Structure: compute the totals with `SumByCategory`.
 
 ```
 CategoryReport({"food", "rent", "fun"}, {0, 1, 0, 2}, {30, 500, 20, 40});

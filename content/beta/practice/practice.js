@@ -28,6 +28,7 @@ class Practice extends View {
     const secUrl = (num) => sections[secIdx(num)].url
     // Tombstones reserve their original positions in saved progress codes.
     const P = problems.map((problem) => (problem.removed ? null : problem))
+    const signatures = this.bank.signatures
     const TOOLMETA = toolMetadata
     const coveredSet = (upTo) =>
       Object.fromEntries(
@@ -123,7 +124,7 @@ class Practice extends View {
         return null
       }
     }
-    // ---- share links: a practice set is only its picks, its size and the harder-problems switch
+    // Links carry topics, features, set size and the mixed-problem setting. Review history stays local.
     const b64u = (bytes) =>
       btoa(String.fromCharCode.apply(null, bytes))
         .replace(/\+/g, "-")
@@ -148,25 +149,48 @@ class Practice extends View {
       return out
     }
     const encodeSet = (sel, count, combine, tools) => {
-      const bytes = [1, count & 255, combine ? 1 : 0].concat(
-        bits(LEAVES, sel),
-        bits(TOOLKEYS, tools || {}),
-      )
+      // V1 always reserved ten bytes for 80 leaves. Keep existing bookmarks byte-identical.
+      const header =
+        LEAVES.length === 80
+          ? [1, count, combine ? 1 : 0]
+          : [
+              2,
+              count,
+              combine ? 1 : 0,
+              LEAVES.length >> 8,
+              LEAVES.length & 255,
+              TOOLKEYS.length >> 8,
+              TOOLKEYS.length & 255,
+            ]
+      const bytes = header.concat(bits(LEAVES, sel), bits(TOOLKEYS, tools || {}))
       return b64u(bytes)
     }
     const decodeSet = (str) => {
       try {
         const bytes = unb64u(str)
-        if (bytes[0] !== 1 || bytes.length < 3 || bytes[1] < 1 || bytes[1] > 16 || bytes[2] > 1)
+        if (
+          ![1, 2].includes(bytes[0]) ||
+          bytes.length < 3 ||
+          bytes[1] < 1 ||
+          bytes[1] > 16 ||
+          bytes[2] > 1
+        )
           return null
+        const legacy = bytes[0] === 1
+        const head = legacy ? 3 : 7,
+          n = legacy ? 80 : (bytes[3] << 8) | bytes[4],
+          t = legacy ? (bytes.length - 13) * 8 : (bytes[5] << 8) | bytes[6]
+        if (!legacy && (!n || bytes.length !== head + Math.ceil(n / 8) + Math.ceil(t / 8)))
+          return null
+        if (legacy && bytes.length < 13) return null
         const sel = {}
-        LEAVES.forEach((c, i) => {
-          const v = bytes[3 + (i >> 3)]
+        LEAVES.slice(0, n).forEach((c, i) => {
+          const v = bytes[head + (i >> 3)]
           if (v !== undefined && (v >> (i & 7)) & 1) sel[c] = true
         })
-        const tb = 3 + Math.ceil(LEAVES.length / 8),
+        const tb = head + Math.ceil(n / 8),
           tools = {}
-        TOOLKEYS.forEach((t, i) => {
+        TOOLKEYS.slice(0, t).forEach((t, i) => {
           const v = bytes[tb + (i >> 3)]
           if (v !== undefined && (v >> (i & 7)) & 1) tools[t] = true
         })
@@ -186,6 +210,7 @@ class Practice extends View {
       secIdx,
       P,
       TOOLMETA,
+      signatures,
       coveredSet,
       LEAVES,
       INT,
@@ -235,6 +260,7 @@ class Practice extends View {
       advancedOpen: false,
       progressOpen: false,
       openP: null,
+      query: "",
       count: shared ? shared.count : 4,
       tools: shared ? shared.tools : {},
       sel: shared ? shared.sel : coveredSet(upTo),
@@ -271,6 +297,7 @@ class Practice extends View {
       secIdx,
       P,
       TOOLMETA,
+      signatures,
       coveredSet,
       LEAVES,
       INT,
@@ -399,7 +426,11 @@ class Practice extends View {
     }
     const picked = Object.keys(s.tools || {}).filter((t) => s.tools[t] && TOOL[t])
     const toolUses = (k) =>
-      picked.filter((t) => TOOL[t].roles.some((r) => (P[k].needs || []).indexOf(r) >= 0))
+      picked.filter(
+        (t) =>
+          !P[k].forbid?.includes(t) &&
+          TOOL[t].roles.some((r) => (P[k].needs || []).indexOf(r) >= 0),
+      )
     const fitsTools = (k) =>
       !picked.length ||
       ((P[k].pins || []).every((g) => g.some((t) => picked.indexOf(t) >= 0)) &&
@@ -407,15 +438,19 @@ class Practice extends View {
     const inPool = (k) =>
       !!P[k] && fitsTools(k) && P[k].plans.every((c) => s.sel[c]) && (s.combine || !isComp(k))
     const N = s.count >= 16 ? Infinity : s.count // 16 on the slider means no limit
+    const pool = s.frozen ? [] : P.map((_, k) => k).filter(inPool)
+    const matchCount = new Set(pool.map(baseOf)).size
     const build = () => {
-      const pool = P.map((p, k) => k).filter((k) => P[k] && inPool(k))
       const tier = (k) => {
-        const st = P[k].plans.map(status)
-        if (s.review && st.indexOf("ready") >= 0) return 0
-        if (st.indexOf("new") >= 0) return 1
+        const st = status(P[k].primary || P[k].plans[0])
+        if (s.review && st === "ready") return 0
+        if (st === "new") return 1
         return 2
       }
-      const urgency = (k) => Math.max(...P[k].plans.map((c) => overdue(c) + (s.prog[c]?.f ? 2 : 0)))
+      const urgency = (k) => {
+        const c = P[k].primary || P[k].plans[0]
+        return overdue(c) + (s.prog[c]?.f ? 2 : 0)
+      }
       const lastSeen = (k) => (s.seen[k] ? T0 - s.seen[k].d : 999)
       // ties break on a per-day shuffle, so originals and their restriction variants take turns across days
       const shuffle = (k) => {
@@ -493,26 +528,26 @@ class Practice extends View {
         j = s.combine
           ? first(free.filter((j) => isComp(j) && P[j].plans.some((c) => leaves.indexOf(c) >= 0)))
           : undefined
-        why = "a harder one"
+        why = "a mixed problem"
         if (j === undefined) {
           const used = new Set(session.map(mainB))
           j = free.find((x) => inPool(x) && !used.has(mainB(x)))
-          why = "something from a different group"
+          why = "a different problem shape"
         }
       } else if (r === "hard" || r === "not") {
         if (comp === "t") {
           j = first(
             free.filter((x) => P[x].refs.some((t) => P[k].refs.indexOf(t) >= 0 && t !== "loops")),
           )
-          why = "another that uses the same C# tools"
+          why = "similar"
         }
         if (j === undefined) {
           j = first(free.filter((x) => P[x].plans[0] === main && !isComp(x)))
-          why = "another one like it"
+          why = "similar"
         }
         if (j === undefined) {
           j = first(free.filter((x) => mainB(x) === mainB(k) && !isComp(x)))
-          why = "another one like it"
+          why = "similar"
         }
       }
       return j === undefined ? null : { j, why }
@@ -543,19 +578,29 @@ class Practice extends View {
     }
     const moveOn = (st) => {
       if (s.i + 1 >= (st.frozen ?? s.frozen).length) finish(st)
-      else this.setState({ ...st, i: s.i + 1, stage: "solve", second: false })
+      else
+        this.setState({
+          ...st,
+          i: s.i + 1,
+          stage: "solve",
+          second: false,
+          methodLabel: "",
+          addNote: "",
+        })
     }
     const rate = (r, comp) => {
       const prog = { ...s.prog },
         seen = { ...s.seen }
-      cur.plans.forEach((c) => {
+      // One self-rating applies to the primary skill. The seen record captures exposure to the rest.
+      {
+        const c = cur.primary || cur.plans[0]
         const e = prog[c] || { b: 0, f: 0, d: -1 }
         const movedToday = e.d === T0
         // a plan moves up at most once a day, so two easy problems on the same plan don't jump it weeks ahead
         const up = r === "easy" ? Math.min(5, e.b + 2) : r === "ok" ? Math.min(5, e.b + 1) : null
         const b = up !== null ? (movedToday ? e.b : up) : r === "hard" ? Math.min(e.b, 1) : 0
         prog[c] = { b, f: comp === "u" ? 1 : comp === "p" ? 2 : comp === "t" ? 4 : 0, d: T0 }
-      })
+      }
       seen[ck] = { d: T0, r: r === "not" ? 1 : 0 }
       const res = { ...s.res, [s.i]: { r, c: comp || "" } }
       let frozen = session.slice(),
@@ -565,7 +610,6 @@ class Practice extends View {
       if (x && r === "easy") {
         frozen.push(x.j)
         added[x.j] = x.why
-        addNote = "Added to the end of this set: " + x.why + "."
       } else if (x) {
         // space it out: a couple of unrelated problems first, then the fresh one on the same plan
         const after = frozen.length - (s.i + 1)
@@ -579,14 +623,9 @@ class Practice extends View {
         frozen.splice(at, 0, x.j)
         added[x.j] = x.why
         const gap = at - (s.i + 1)
-        addNote =
-          gap === 0
-            ? "Next up: " + x.why + "."
-            : "Coming back after " +
-              gap +
-              (gap === 1 ? " other problem: " : " other problems: ") +
-              x.why +
-              "."
+        addNote = gap
+          ? `You’ll get a similar problem after ${gap} more.`
+          : "You’ll get a similar problem next."
       }
       const next = { prog, seen, res, frozen, added, addNote }
       if (r === "hard" || r === "not") this.setState({ ...next, stage: "read" })
@@ -597,33 +636,33 @@ class Practice extends View {
     const coveredTopics = Object.keys(coveredSet(s.upTo))
     const usingCoveredTopics =
       coveredTopics.length === nSel && coveredTopics.every((code) => s.sel[code])
-    const setCoverage = (upTo, applyToSet) => {
+    const setCoverage = (upTo) => {
       if (!SECS[upTo]) return
       try {
         localStorage.setItem("funcs-course-section", String(upTo))
       } catch {}
-      const sel = applyToSet ? coveredSet(upTo) : s.sel
-      this.setState({ upTo, sel, focus: null, shareUrl: "" })
+      this.setState({ upTo, sel: coveredSet(upTo), focus: null, shareUrl: "" })
     }
+    const featureNames = picked.map((key) => TOOL[key].name).join(", ")
     const scopes = [
-      usingCoveredTopics ? "" : "Move the review slider to use book sections.",
-      picked.length ? "Using " + picked.map((key) => TOOL[key].name).join(", ") + "." : "",
+      usingCoveredTopics ? "" : "Moving this slider replaces your custom topics.",
+      picked.length ? "C# features: " + featureNames + "." : "",
     ].filter(Boolean)
 
     // ---- the picking matrix: rows are branches (grouped by trunk), columns are book sections with plans in them
     const COLS = SECS.map((x, k) => k).filter((k) =>
       Object.keys(LEAF).some((c) => LEAF[c].sec === SECS[k][0]),
     )
-    // Advanced can save a cutoff in a section that does not add new topics.
+    // Preserve an older saved section even when that section introduces no plans.
     const reviewStops = COLS.includes(s.upTo) ? COLS : [...COLS, s.upTo].sort((a, b) => a - b)
-    const sectionLabel = (index) => SECS[index].join(" · ")
+    const sectionLabel = (index) => "Section " + SECS[index].join(" · ")
     const countLabel = (count) =>
       count === 16 ? "Unlimited" : count + (count === 1 ? " problem" : " problems")
     const previewRange = (labelFor) => (event) => {
       const input = event.currentTarget
       const label = labelFor(input.valueAsNumber)
       document.getElementById(input.id + "-label").textContent = label
-      input.setAttribute("aria-valuetext", label)
+      input.setAttribute("aria-valuetext", label.replace(" · ", ", "))
     }
     const RW = BR.map((b, bi) => bi)
     const cellCodes = (r, c) =>
@@ -638,6 +677,10 @@ class Practice extends View {
     }
     const allRows = RW.map((x, r) => r),
       allCols = COLS.map((x, c) => c)
+    const topicCount = RW.reduce(
+      (n, r) => n + COLS.filter((_, c) => cellCodes(r, c).some((code) => s.sel[code])).length,
+      0,
+    )
     const rangeCodes = (kind, a, b) => {
       let rows = allRows,
         cols = allCols
@@ -678,13 +721,13 @@ class Practice extends View {
       })
       this.setState({ sel, shareUrl: "" })
     }
-    const toggleCodes = (codes, extra) => {
+    const toggleCodes = (codes) => {
       const on = codes.length > 0 && codes.every((c) => s.sel[c])
       const sel = { ...s.sel }
       codes.forEach((c) => {
         sel[c] = !on
       })
-      this.setState({ sel, shareUrl: "", ...(extra || {}) })
+      this.setState({ sel, shareUrl: "" })
     }
     const stateOf = (codes) => {
       const n = codes.filter((c) => s.sel[c]).length
@@ -692,10 +735,10 @@ class Practice extends View {
     }
     const covC = (c) => COLS[c] <= s.upTo
     const pressState = (state) => (state === "some" ? "mixed" : state === "all")
-    const clickToggle = (codes, extra) => (event) => {
+    const clickToggle = (codes) => (event) => {
       // A mouse click already took effect on pointerdown. Touch and keyboard use click.
       if (event.detail === 0 || event.pointerType === "touch" || event.pointerType === "pen") {
-        toggleCodes(codes, extra)
+        toggleCodes(codes)
       }
     }
     const mrows = TR.flatMap((trunk, ti) => {
@@ -731,12 +774,18 @@ class Practice extends View {
                 focused: s.focus?.[0] === r && s.focus?.[1] === c,
                 aria:
                   branch[2] +
-                  ", " +
+                  ", section " +
                   SECS[k][0] +
                   ": " +
                   codes.map((code) => LEAF[code].name).join(", ") +
-                  (covered ? "" : " (beyond your class section)"),
-                pick: clickToggle(codes, { focus: [r, c] }),
+                  (covered ? "" : " (not covered in class yet)"),
+                pick: clickToggle(codes),
+                inspect: () => {
+                  const closing = s.focus?.[0] === r && s.focus?.[1] === c
+                  this.setState({ focus: closing ? null : [r, c] })
+                  if (!closing)
+                    queueMicrotask(() => document.getElementById("topic-detail")?.focus())
+                },
                 dots: codes.map((code) => ({ picked: !!s.sel[code] })),
               }
             }),
@@ -750,6 +799,66 @@ class Practice extends View {
       s.focus && RW[fr] !== undefined && COLS[fc] !== undefined ? cellCodes(fr, fc) : []
     const focusB = focusCodes.length ? BR[RW[fr]] : null
 
+    const untried = session.length - Object.keys(res).length
+    const comingBack = session.slice(s.i + 1).filter((k) => s.added[k] === "similar").length
+    const similarCount = Object.values(s.added).filter((reason) => reason === "similar").length
+    const stepLine =
+      `Problem ${s.i + 1} of ${session.length}` + (comingBack ? ` · ${comingBack} coming back` : "")
+    const signature = cur && (signatures[cur.id] || signatures[cur.base])
+    const copyText = async (value, success, failure) => {
+      try {
+        await navigator.clipboard.writeText(value)
+        this.setState(success)
+      } catch {
+        this.setState(failure)
+      }
+    }
+    const start = () => {
+      if (session.length)
+        this.setState({
+          screen: "session",
+          shareUrl: "",
+          frozen: session.slice(),
+          i: 0,
+          res: {},
+          stage: "solve",
+          added: {},
+          addNote: "",
+          second: false,
+          methodLabel: "",
+          copyFailed: false,
+        })
+    }
+    const query = s.query.trim().toLowerCase()
+    // A search can match just one version (even a different method name).
+    // Keep the other eligible versions available, but open the matching one first.
+    const versions = new Map()
+    const matches = new Map()
+    if (s.mode === "browse") {
+      P.forEach((pr, k) => {
+        if (!pr || !fitsTools(k)) return
+        if (!versions.has(pr.base)) versions.set(pr.base, [])
+        versions.get(pr.base).push(k)
+        if (matches.has(pr.base)) return
+        const sec = LEAF[pr.plans[0]].sec
+        const searchable = [
+          pr.name,
+          pr.variant,
+          ...pr.plans.map((c) => LEAF[c].name),
+          "Section " + sec + " " + SECS[secIdx(sec)][1],
+          BR[mainB(k)][2],
+          ...pr.statement.map((block) => block.text),
+        ]
+        if (!query || searchable.some((text) => text?.toLowerCase().includes(query)))
+          matches.set(pr.base, k)
+      })
+    }
+    const versionName = (variant) => {
+      if (variant === "in place") return "In place"
+      if (variant === "new copy") return "Return a new copy"
+      if (variant === "while loop") return "With a while loop"
+      return "With " + variant
+    }
     return {
       isStart: s.screen === "start",
       isSession: s.screen === "session",
@@ -757,30 +866,26 @@ class Practice extends View {
       advancedOpen: s.advancedOpen,
       toggleAdvanced: () => this.setState({ advancedOpen: !s.advancedOpen }),
       progressOpen: s.progressOpen,
-      toggleProgress: () => this.setState({ progressOpen: !s.progressOpen }),
+      toggleProgress: () =>
+        this.setState({ progressOpen: !s.progressOpen, copied: false, copyFailed: false }),
       scopeDetail: scopes.join(" "),
       reviewThroughMax: reviewStops.length - 1,
       reviewThroughIndex: reviewStops.indexOf(s.upTo),
+      customTopics: !usingCoveredTopics,
       reviewThroughLabel: usingCoveredTopics
         ? sectionLabel(s.upTo)
-        : nSel
-          ? nSel + (nSel === 1 ? " custom topic" : " custom topics")
-          : "No topics selected",
+        : `Custom topics (${topicCount})`,
+      reviewThroughAria:
+        sectionLabel(s.upTo).replace(" · ", ", ") +
+        (usingCoveredTopics ? "" : `, custom topics (${topicCount})`),
       previewReviewThrough: previewRange((index) => sectionLabel(reviewStops[index])),
-      setReviewThrough: (event) =>
-        setCoverage(reviewStops[event.currentTarget.valueAsNumber], true),
+      setReviewThrough: (event) => setCoverage(reviewStops[event.currentTarget.valueAsNumber]),
       count: s.count,
       countLabel: countLabel(s.count),
       previewCount: previewRange(countLabel),
       setCount: (event) =>
         this.setState({ count: event.currentTarget.valueAsNumber, shareUrl: "" }),
 
-      courseSections: SECS.map((_, index) => ({
-        index,
-        label: sectionLabel(index),
-        selected: index === s.upTo,
-      })),
-      setUpTo: (event) => setCoverage(Number(event.currentTarget.value), usingCoveredTopics),
       clearTopics: () => this.setState({ sel: {}, focus: null, shareUrl: "" }),
       pickCovered: () => this.setState({ sel: coveredSet(s.upTo), shareUrl: "" }),
       gridStyle: "--topic-columns:" + COLS.length,
@@ -791,7 +896,7 @@ class Practice extends View {
         return [
           {
             index,
-            name: count === 1 ? "Ch " + chapter[0] : chapter[1],
+            name: chapter[1],
             label: chapter[1],
             on: pressState(stateOf(codes)),
             style: "grid-column: span " + count,
@@ -812,7 +917,8 @@ class Practice extends View {
       }),
       mrows,
       hasFocus: focusCodes.length > 0,
-      focusTitle: focusB ? focusB[2] + " · " + SECS[COLS[fc]].join(" ") : "",
+      focusTitle: focusB ? focusB[2] + ", in section " + SECS[COLS[fc]][0] : "",
+      focusSection: focusB ? SECS[COLS[fc]][0] : "",
       focusUrl: focusB ? secUrl(SECS[COLS[fc]][0]) : "",
       focusLeaves: focusCodes.map((code) => ({
         code,
@@ -836,7 +942,6 @@ class Practice extends View {
           mode: !codes.every((c) => base[c]),
           base,
           last: h.key,
-          moved: false,
         }
         applyDrag(h.v)
       },
@@ -849,21 +954,20 @@ class Practice extends View {
         const h = readT(t)
         if (!h || h.kind !== dr.kind || h.key === dr.last) return
         dr.last = h.key
-        dr.moved = true
+
         applyDrag(h.v)
       },
       gridUp: () => {
-        const dr = this.drag
         this.drag = null
-        if (dr && dr.kind === "cell" && !dr.moved) this.setState({ focus: dr.a })
       },
       gridCancel: () => {
         this.drag = null
       },
       combine: s.combine,
       toggleCombine: () => this.setState({ combine: !s.combine, shareUrl: "" }),
-      hasProgress: tracked > 0,
-      noProgress: tracked === 0,
+      hasProgress: tracked > 0 || s.setsDone > 0,
+      hasReviewHistory: tracked > 0,
+      noProgress: !tracked && !s.setsDone,
       progressLine:
         "Tracking " +
         tracked +
@@ -896,6 +1000,9 @@ class Practice extends View {
           sel: coveredSet(d.upTo),
           shareUrl: "",
           codeIn: "",
+          copied: false,
+          copyFailed: false,
+          shared: false,
           codeMsg:
             "Loaded " + loadedPlans + (loadedPlans === 1 ? " plan" : " plans") + " from your code.",
         })
@@ -907,32 +1014,23 @@ class Practice extends View {
         ? "Choose topics to start."
         : !session.length
           ? "No problems match these settings."
-          : unlimited
-            ? "Unlimited set"
-            : session.length < s.count
-              ? session.length + " of " + s.count + " problems available"
-              : session.length + (session.length === 1 ? " problem ready" : " problems ready"),
-      start: () => {
-        if (session.length)
-          this.setState({
-            screen: "session",
-            shareUrl: "",
-            frozen: session.slice(),
-            i: 0,
-            res: {},
-            stage: "solve",
-            added: {},
-            addNote: "",
-            second: false,
-          })
+          : matchCount +
+            (matchCount === 1 ? " problem matches your picks" : " problems match your picks"),
+      start,
+      repeatSet: start,
+      endDescription:
+        untried === 1 ? "1 problem hasn’t been tried." : `${untried} problems haven’t been tried.`,
+      quit: () => (untried ? document.getElementById("end-set").showModal() : finish()),
+      confirmEnd: () => {
+        // Leaving before recording any answers should not create a saved set.
+        if (untried === session.length) this.setState({ screen: "done", copied: false })
+        else finish()
       },
-      quit: () => finish(),
 
       // the queue: finished problems join a crowd in their category colour, waiting ones stand in line (grey, so they give nothing away)
       ...(() => {
         const colOf = (k) => TR[BR[LEAF[P[k].plans[0]].bi][1]][1]
-        const doneN = s.i,
-          waiting = session.slice(s.i)
+        const waiting = session.slice(s.i)
         return {
           doneFigs: session.slice(Math.max(0, s.i - 6), s.i).map((k, i, recent) => ({
             face: face(s.res[s.i - recent.length + i]),
@@ -953,15 +1051,9 @@ class Practice extends View {
                     ? "; animation: funcsWalkIn 0.6s ease-out"
                     : ""),
             ),
-          progressLabel:
-            doneN + " finished, " + waiting.length + " in line, including the current problem",
-          stepLine:
-            doneN +
-            " done · " +
-            (unlimited ? "stop whenever you like" : waiting.length - 1 + " waiting"),
+          stepLine,
           moreWaiting: waiting.length > 8 && !unlimited ? "+" + (waiting.length - 8) : "",
           hasMoreWaiting: waiting.length > 8 && !unlimited,
-          isUnlimited: unlimited,
         }
       })(),
       addNote: s.addNote,
@@ -969,7 +1061,13 @@ class Practice extends View {
       p: cur
         ? { name: cur.name, blocks: blocksOf(cur.statement), ex: cur.examples }
         : { blocks: [] },
-      sessionTitle: "Problem " + (s.i + 1),
+      signature: s.hideHeader && s.stage === "solve" ? "" : signature,
+      canToggleHeader: !!signature && s.stage === "solve",
+      headerLabel: s.hideHeader ? "Show method header" : "Practice writing the header",
+      toggleHeader: () => this.setState({ hideHeader: !s.hideHeader }),
+      methodLabel: s.methodLabel || "Copy",
+      copyMethod: () =>
+        copyText(signature, { methodLabel: "Copied" }, { methodLabel: "Select and copy manually" }),
       isSolve: s.stage === "solve",
       isRate: s.stage === "rate",
       isWhy: s.stage === "hard" || s.stage === "not",
@@ -989,12 +1087,12 @@ class Practice extends View {
       hasSolveHint: !!s.second,
       readLine: (() => {
         if (!cur) return ""
-        const plan = LEAF[cur.plans[0]].name
-        return (
-          "This problem uses the “" +
-          plan +
-          "” plan. Review the related section, then try it again."
-        )
+        const { name, sec } = LEAF[cur.plans[0]]
+        if (res[s.i]?.c === "u")
+          return "Reread the examples. What goes in, and what comes out? Then try again."
+        if (res[s.i]?.c === "t")
+          return `Stuck on syntax? Compare with the examples in section ${sec}, then try again.`
+        return `This one uses the ${name} plan. Reread section ${sec}, then try again.`
       })(),
       read: cur
         ? {
@@ -1003,34 +1101,25 @@ class Practice extends View {
             refs: cur.refs.map((r) => ({ label: REF[r][0], url: REF[r][1] })),
           }
         : { refs: [] },
-      // solved but hard: moving on is the main action; not solved: trying again is
-      ...(() => {
-        const solved = (s.res[s.i] || {}).r === "hard"
-        const retry = () => this.setState({ stage: "solve", second: true }),
-          on = () => moveOn({ addNote: s.addNote })
-        return solved
-          ? {
-              readPrimary: on,
-              readPrimaryLabel: "Got it, move on",
-              readSecondary: retry,
-              readSecondaryLabel: "Try this one again",
-            }
-          : {
-              readPrimary: retry,
-              readPrimaryLabel: "Try this one again",
-              readSecondary: on,
-              readSecondaryLabel: "Move on",
-            }
-      })(),
+      retry: () => this.setState({ stage: "solve", second: true, addNote: "" }),
+      advance: () => moveOn({}),
+      advanceLabel:
+        s.i + 1 === session.length
+          ? "End set"
+          : res[s.i]?.r === "hard" || !s.addNote
+            ? "Next problem"
+            : "Skip for now",
       hasMore: !!(cur && cur.extraChecks),
       moreEx: cur ? cur.extraChecks : "",
       moreFails: () => this.setState({ stage: "not" }),
       isSetMode: s.mode !== "browse",
       isBrowse: s.mode === "browse",
       viewMode: s.mode,
-      startTitle: s.mode === "browse" ? "Browse problems" : "Build a practice set",
+      startTitle: s.mode === "browse" ? "All problems" : "Build a practice set",
       showSet: () => this.setState({ mode: "set" }),
       showBrowse: () => this.setState({ mode: "browse" }),
+      query: s.query,
+      search: (e) => this.setState({ query: e.target.value, openP: null, openVer: {} }),
       browse:
         s.mode !== "browse"
           ? []
@@ -1041,14 +1130,8 @@ class Practice extends View {
                 .filter((o) => o.b[1] === ti)
                 .map((o) => {
                   const order = o.b[4].map((l) => l[0])
-                  // no tools picked: each original once, its variants inside it. Tools picked: every version that fits, as its own row
-                  const ks = P.map((p, k) => k)
-                    .filter(
-                      (k) =>
-                        P[k] &&
-                        LEAF[P[k].plans[0]].bi === o.bi &&
-                        (picked.length ? fitsTools(k) : !P[k].isVariant),
-                    )
+                  const ks = [...matches.values()]
+                    .filter((k) => mainB(k) === o.bi)
                     .sort(
                       (a, b) =>
                         isComp(a) - isComp(b) ||
@@ -1061,40 +1144,33 @@ class Practice extends View {
                     name: o.b[2],
                     sig: o.b[3],
                     items: ks.map((k) => {
-                      const vers = picked.length
-                        ? [k]
-                        : [k].concat(
-                            P.map((p, j) => j).filter(
-                              (j) => P[j] && j !== k && P[j].isVariant && baseOf(j) === P[k].id,
-                            ),
-                          )
-                      const shown = vers.indexOf((s.openVer || {})[k]) >= 0 ? s.openVer[k] : k
+                      const vers = versions.get(baseOf(k))
+                      const selected = s.openVer?.[k]
+                      const shown = vers.includes(selected) ? selected : k
                       const pr = P[shown],
                         open = s.openP === k,
                         sec = LEAF[pr.plans[0]].sec
                       return {
                         index: k,
-                        name: P[k].name,
+                        name: pr.name,
                         open,
                         plans:
-                          P[k].plans.map((c) => c + " " + LEAF[c].name).join(" + ") +
-                          (isComp(k) ? " · combines plans" : "") +
-                          (P[k].variant ? " · restriction: " + P[k].variant : "") +
+                          (isComp(shown)
+                            ? pr.plans.length > 1
+                              ? `Mixed: uses ${pr.plans.length} plans · `
+                              : "Mixed · Plan: "
+                            : "Plan: ") +
+                          pr.plans.map((c) => LEAF[c].name).join(" + ") +
+                          (pr.variant ? " · " + versionName(pr.variant) : "") +
                           (vers.length > 1
-                            ? " · " +
-                              (vers.length - 1) +
-                              (vers.length === 2 ? " variation" : " variations")
+                            ? ` · ${vers.length - 1} extra version${vers.length === 2 ? "" : "s"}`
                             : ""),
                         hasVersions: vers.length > 1,
                         versions: vers.map((j) => {
                           const on = j === shown
                           return {
                             index: j,
-                            name:
-                              j === k
-                                ? "As written"
-                                : (P[j].variant || P[j].id) +
-                                  (P[j].name !== P[k].name ? ": " + P[j].name : ""),
+                            name: P[j].isVariant ? versionName(P[j].variant) : "As written",
                             on,
                             pick: () =>
                               this.setState({ openVer: { ...(s.openVer || {}), [k]: j } }),
@@ -1144,48 +1220,57 @@ class Practice extends View {
         }))
         .filter((g) => g.tools.length),
       clearTools: () => this.setState({ tools: {}, shareUrl: "" }),
-      browseEmpty: s.mode === "browse" && !P.some((problem, k) => problem && fitsTools(k)),
-      toolLine: !picked.length
-        ? "Any tools: every problem in your picks can come up."
-        : (() => {
-            const all = P.map((p, k) => k).filter((k) => P[k] && fitsTools(k)),
-              inPicks = all.filter((k) => inPool(k))
-            return (
-              all.length +
-              (all.length === 1 ? " problem fits " : " problems fit ") +
-              (picked.length === 1 ? "this tool" : "these tools") +
-              ", " +
-              inPicks.length +
-              " of them in the plans you picked."
-            )
-          })(),
+      browseLine: matches.size
+        ? matches.size + (matches.size === 1 ? " problem" : " problems")
+        : "No problems match. Try another search or clear the features.",
+      toolLine: picked.length
+        ? "Problems that can use: " + featureNames + "."
+        : s.mode === "browse"
+          ? "No features picked. Search all problems."
+          : "No features picked, so any problem in your topics can come up.",
       hasToolNote: !!(cur && picked.length && toolUses(ck).length),
+      // A pinned version may forbid another picked feature (e.g. loops vs recursion).
       toolNote:
-        cur && picked.length
-          ? "Your tools here: " +
-            toolUses(ck)
-              .map(
-                (t) =>
-                  TOOL[t].name +
-                  " to " +
-                  TOOL[t].roles
-                    .filter((r) => (cur.needs || []).indexOf(r) >= 0)
-                    .map((r) => VERB[r] || ROLE[r] || r)
-                    .join(" or "),
+        cur?.pins?.length && picked.length
+          ? "Required for this version: " +
+            cur.pins
+              .map((group) =>
+                group
+                  .filter((t) => s.tools[t])
+                  .map((t) => TOOL[t].name)
+                  .join(" or "),
               )
-              .join(", ") +
+              .join(" and ") +
             "."
-          : "",
-      showMixNote: (s.setsDone || 0) <= 3,
+          : cur && picked.length
+            ? "C# features you can use: " +
+              toolUses(ck)
+                .map(
+                  (t) =>
+                    TOOL[t].name +
+                    " to " +
+                    TOOL[t].roles
+                      .filter((r) => (cur.needs || []).indexOf(r) >= 0)
+                      .map((r) => VERB[r] || ROLE[r] || r)
+                      .join(" or "),
+                )
+                .join(", ") +
+              "."
+            : "",
+      showMixNote:
+        s.i === 0 &&
+        s.stage === "solve" &&
+        !s.second &&
+        new Set(session.map((k) => mainB(k) + ":" + LEAF[P[k].plans[0]].sec)).size > 1,
       hasShared: !!s.shared,
       sharedLine:
         "Set from a shared link: " +
-        nSel +
-        (nSel === 1 ? " plan, " : " plans, ") +
+        topicCount +
+        (topicCount === 1 ? " topic, " : " topics, ") +
         (s.count >= 16
           ? "no limit on problems"
           : s.count + (s.count === 1 ? " problem" : " problems")) +
-        (s.combine ? ", harder problems included" : "") +
+        (s.combine ? ", mixed problems included" : "") +
         ".",
       useOwn: () => {
         try {
@@ -1206,26 +1291,28 @@ class Practice extends View {
           base = window.location.href.split("#")[0]
         } catch (e) {}
         const url = base + "#set=" + encodeSet(s.sel, s.count, s.combine, s.tools)
-        try {
-          navigator.clipboard.writeText(url).then(
-            () => this.setState({ shareCopied: true }),
-            () => {},
-          )
-        } catch (e) {}
-        this.setState({ shareUrl: url, shareCopied: false })
+        this.setState({ shareUrl: url, shareCopied: false, shareFailed: false })
       },
+      copyLink: () =>
+        copyText(
+          s.shareUrl,
+          { shareCopied: true, shareFailed: false },
+          { shareFailed: true, shareCopied: false },
+        ),
       hasShareUrl: !!s.shareUrl,
       shareUrl: s.shareUrl,
       shareMsg: s.shareCopied
-        ? "Copied. Anyone who opens it starts from these picks."
-        : "Copy this link to share these picks.",
+        ? "Link copied. Anyone who opens it gets the same topics and settings."
+        : s.shareFailed
+          ? "Select the link and copy it manually."
+          : "Share these topics and settings without your progress.",
       rateEasy: () => rate("easy"),
       rateOk: () => rate("ok"),
       rateHard: () => this.setState({ stage: "hard" }),
       whys: [
-        ["u", "Understanding what it asks"],
-        ["p", "Finding a plan"],
-        ["t", "Writing it in C#"],
+        ["u", "Understanding the question"],
+        ["p", "Knowing how to start"],
+        ["t", "Writing the C#"],
         ["", "Not sure"],
       ].map((w) => ({
         key: w[0],
@@ -1262,7 +1349,10 @@ class Practice extends View {
       })(),
       gotCount: Object.values(res).filter((r) => r.r !== "not").length,
       notCount: Object.values(res).filter((r) => r.r === "not").length,
-      addedCount: Object.keys(s.added).filter((k) => session.indexOf(+k) >= 0).length,
+      untried,
+      summaryTitle: untried ? "Set ended early" : "Set complete",
+      addedCount: similarCount,
+      addedLabel: similarCount === 1 ? "Similar problem added" : "Similar problems added",
       rows: session
         .map((k, i) => ({ k, i }))
         .filter((o) => res[o.i])
@@ -1273,9 +1363,9 @@ class Practice extends View {
             sec = LEAF[lf].sec,
             rr = res[o.i]
           const comp = {
-            u: "understanding what it asks",
-            p: "finding a plan",
-            t: "writing it in C#",
+            u: "understanding the question",
+            p: "knowing how to start",
+            t: "writing the C#",
           }[rr.c]
           const out =
             (rr.r === "easy"
@@ -1301,8 +1391,8 @@ class Practice extends View {
               " › " +
               b[2] +
               " › " +
-              pr.plans.map((c) => c + " " + LEAF[c].name).join(" + ") +
-              (pr.variant ? " · restriction: " + pr.variant : ""),
+              pr.plans.map((c) => `${LEAF[c].name} (section ${LEAF[c].sec})`).join(" + ") +
+              (pr.variant ? " · " + versionName(pr.variant) : ""),
             out,
             rating: rr.r,
             bookUrl: secUrl(sec),
@@ -1311,17 +1401,14 @@ class Practice extends View {
             style: "--group-color:" + TR[b[1]][1],
           }
         }),
-      code: s.screen === "done" ? encode(s) : "",
-      copyLabel: s.copied ? "Copied" : "Copy code",
-      copyCode: () => {
-        const c = encode(this.state)
-        try {
-          navigator.clipboard.writeText(c).then(
-            () => this.setState({ copied: true }),
-            () => {},
-          )
-        } catch (e) {}
-      },
+      code: s.screen === "done" || s.progressOpen ? encode(s) : "",
+      copyLabel: s.copied ? "Copied" : s.copyFailed ? "Select and copy manually" : "Copy code",
+      copyCode: () =>
+        copyText(
+          encode(s),
+          { copied: true, copyFailed: false },
+          { copyFailed: true, copied: false },
+        ),
       selectAll: (e) => {
         try {
           e.target.select()
@@ -1348,12 +1435,13 @@ async function loadBank() {
     if (!response.ok) throw new Error("Practice data failed to load: " + name)
     return response.json()
   }
-  const [problems, taxonomy, tools] = await Promise.all([
+  const [problems, taxonomy, tools, signatures] = await Promise.all([
     load("problems"),
     load("taxonomy"),
     load("tools"),
+    load("signatures"),
   ])
-  Practice.bank = { problems, taxonomy, tools }
+  Practice.bank = { problems, taxonomy, tools, signatures }
   mount(
     document.getElementById("practice-app"),
     document.getElementById("practice-view"),

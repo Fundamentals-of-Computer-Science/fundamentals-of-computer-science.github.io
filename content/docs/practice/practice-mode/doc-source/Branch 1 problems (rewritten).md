@@ -88,7 +88,7 @@ Hypotenuse(5, 12);   // returns 13.0
 Hypotenuse(1, 1);    // returns 1.414 (within 0.001)
 ```
 
-> Instructor note: `Math.Sqrt(a * a + b * b)`. 14.5-B's `DistanceTo` reuses it.
+> Instructor note: `Math.Sqrt(a * a + b * b)`. `DistanceTo` reuses it.
 
 ### 1.1-C RingArea
 
@@ -251,7 +251,7 @@ IsPrime(9);    // returns false
 IsPrime(1);    // returns false
 ```
 
-> Instructor note: the 1 is the vacuous-truth trap from the original `sumPrimes` spec. For 2 the loop runs zero times, which has to come out true. Hidden tests: `IsPrime(0)` and `IsPrime(-7)` return false. 4.5-B, 12.2-A, K3 and K4 reuse it.
+> Instructor note: the 1 is the vacuous-truth trap from the original `sumPrimes` spec. For 2 the loop runs zero times, which has to come out true. 4.5-B, 12.2-A, K3 and K4 reuse it. Hidden tests: `IsPrime(0)` and `IsPrime(-7)` return false.
 
 ### 1.3b-B IsPerfectSquare
 
@@ -329,7 +329,7 @@ CountWithRemainder(5, 5, 2, 1);    // returns 1
 
 ## 1.4a Digits
 
-> Instructor note for 1.4a: all three problems allow n = 0, where a `while (n > 0)` loop runs zero times. The answer still has to come out right, which it does here but not for 4.5-A's `CountDigits`.
+> Instructor note for 1.4a: all three problems allow n = 0, where a `while (n > 0)` loop runs zero times. The answer still has to come out right, which it does here but not for `CountDigits`.
 
 ### 1.4a-A LargestDigit
 
@@ -367,7 +367,7 @@ Write a method `IsPalindromeNumber` that takes an integer `n` and returns true i
 
 You may assume `n >= 0`.
 
-Structure: use 1.4a-B's `ReverseNumber`.
+Structure: use `ReverseNumber`.
 
 ```
 IsPalindromeNumber(12321);   // returns true
@@ -549,11 +549,11 @@ These are listed from least to most intertwined. K6 reaches into branches 7 and 
 
 ### K1 MatineePrice
 
-Write a method `MatineePrice` that takes an age and a true/false value `matinee`, and returns the ticket price. Without a matinee the price is 1.2a-A's. At a matinee every ticket costs 3 less, but never less than 0.
+Write a method `MatineePrice` that takes an age and a true/false value `matinee`, and returns the ticket price. The regular price is 0 for ages under 3, 8 for ages 3 to 12, 15 for ages 13 to 64, and 10 for ages 65 and up. At a matinee every ticket costs 3 less, but never less than 0.
 
 You may assume `age >= 0`.
 
-Structure: use 1.2a-A's `TicketPrice`.
+Structure: use `TicketPrice`.
 
 ```
 MatineePrice(30, false);   // returns 15
@@ -583,7 +583,7 @@ IsPerfect(1);    // returns false
 
 Write a method `CountPrimesUpTo` that takes an integer `n` and returns how many primes are less than or equal to `n`.
 
-Structure: use 1.3b-A's `IsPrime`.
+Structure: use `IsPrime`.
 
 ```
 CountPrimesUpTo(10);   // returns 4
@@ -597,7 +597,7 @@ CountPrimesUpTo(1);    // returns 0
 
 Write a method `NextPrime` that takes an integer `n` and returns the smallest prime strictly greater than `n`.
 
-Structure: use 1.3b-A's `IsPrime`.
+Structure: use `IsPrime`.
 
 ```
 NextPrime(7);    // returns 11

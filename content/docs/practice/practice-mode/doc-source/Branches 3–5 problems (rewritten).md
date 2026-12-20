@@ -6,7 +6,7 @@ Every problem from the original Branches 3–5 tab is here (42 leaves and 6 comp
 
 - Methods that return a new array say "The original array is left unchanged.", and the instructor note adds a hidden test that checks the input afterward. Examples for in-place methods are real C#: declare an array, call the method, and a comment says what the array holds afterward. (Decided in review.)
 
-- When a problem needs a type, either the student writes it as part of the problem (5.4-A's `Team`, because creating types is a skill worth assessing) or the type is given and the examples use real C# with it (5.4-B's `Pair`). Which one depends on whether the type is part of the point. (Decided in review.)
+- When a problem needs a type, either the student writes it as part of the problem (`Team`, because creating types is a skill worth assessing) or the type is given and the examples use real C# with it (`Pair`). Which one depends on whether the type is part of the point. (Decided in review.)
 
 - A required algorithm ("use selection sort") goes on a Restriction line, since it's a tool rule. When the output can't show it, the note says to check it by reading the code. (Decided in review.)
 
@@ -254,7 +254,7 @@ Write a method `LastN` that takes an array of integers and an integer `n`, and r
 
 You may assume `n >= 0`.
 
-Structure: use 4.2-B's `Slice`.
+Structure: use `Slice`.
 
 ```
 LastN({1, 2, 3, 4}, 2);   // returns {3, 4}
@@ -289,7 +289,7 @@ DropLeadingZeros({0, 0});            // returns {}
 DropLeadingZeros({});                // returns {}
 ```
 
-> Instructor note: the plan is a 2.4 search for the first nonzero index, then 4.2-B's `Slice` from there. With all zeros the search finds nothing, so the slice has to start at `values.Length`. A search that returns -1 for "not found" needs translating before the slice.
+> Instructor note: the plan is a 2.4 search for the first nonzero index, then `Slice` from there. With all zeros the search finds nothing, so the slice has to start at `values.Length`. A search that returns -1 for "not found" needs translating before the slice.
 
 ### 4.3-C TrimTrailing
 

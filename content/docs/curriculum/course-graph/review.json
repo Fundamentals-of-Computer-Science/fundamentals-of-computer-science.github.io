@@ -1,0 +1,81 @@
+{
+  "mastery": {
+    "reading": "Demonstrate the stated act in two unfamiliar contexts, once without a supplied answer. Recheck a confident error on a fresh case.",
+    "writing": "Construct independently and justify the result on a second input or specification. Check the contract and side effects. A self-rating alone is insufficient."
+  },
+  "evidence": {
+    "Recognize": [1, 24], "Translate": [3, 19], "Model": [5, 8, 33], "Trace": [8, 9, 10, 11],
+    "Summarize": [13, 16, 18], "Analyze": [24, 27, 28, 30, 31, 33, 35],
+    "Evaluate": [37, 38, 39, 40, 41, 42], "Apply": [19, 20, 21], "Create": [43, 44, 45, 46], "Style": [42, 47, 49]
+  },
+  "decisions": [
+    {
+      "id": "CALL", "title": "Give a rule a name before repeating it",
+      "case": "A Boolean method has a finite input space. A student can check every input, then call that same rule inside a loop. Keeping the policy separate makes a stuck loop easier to diagnose.",
+      "cost": "Headers and call frames delay the first substantial conversation. WHILE and RETRY can both move ahead of CALL. Keep their acceptance conditions inline on that route.",
+      "test": "If a student can explain the rule but loses track of the first read and recheck, move the retry loop earlier. If they duplicate inconsistent acceptance rules, keep CALL first.",
+      "compare": ["PROVE","WHILE","RETRY"]
+    },
+    {
+      "id": "STRUCT", "title": "Keep structs in the Boolean chapter",
+      "case": "A record of flags gives copying a visible purpose. A copy of a Door can change independently. That prediction becomes a useful point of comparison when a later copy shares an array.",
+      "cost": "A new declaration form lands before arithmetic. The first numeric lessons only require stored values, so STRUCT and DOOR could follow DIV instead.",
+      "test": "Keep the early placement if students can distinguish changing a copied record from changing a shared object later. Move it if the vocabulary displaces practice with decisions.",
+      "compare": ["DOOR","BIND","INSIDE","CLASS"]
+    },
+    {
+      "id": "FOR", "title": "Move for into the chapter on numbers",
+      "case": "Teach the second notation when the range is already familiar. Then the first array traversal can focus on why an access is safe. The current book introduces for in the section on array methods.",
+      "cost": "Two spellings can compete before students can reliably produce either. Delaying FOR until after VISIT means writing the first array loops with while and replacing the FOR edges into VISIT with COUNT edges.",
+      "test": "Ask for the visited sequence before asking for indexing. If students still lose the final update during translation, keep a single loop notation for longer.",
+      "compare": ["COUNT","VISIT","AGG"]
+    },
+    {
+      "id": "RECUR", "title": "Introduce recursion on numbers, then let it rest",
+      "case": "A changing argument and a pending addition suffice to explain a call frame. Keep numeric recursion off the path into arrays. Bring back frames when Next makes the smaller problem visible.",
+      "cost": "The gap before REST is long. One alternative is to move RECUR and REDUCE directly before REST. The entire array chapter would still be available.",
+      "test": "Can a student identify the pending operation and the smaller input in a new recursive call? A memorized factorial body gives weak evidence for keeping this early.",
+      "compare": ["REDUCE","ARR","REST","LFOLD"]
+    },
+    {
+      "id": "SELECT", "title": "Teach two sorts without making either a gate",
+      "case": "Selection fixes one final position. Insertion preserves a sorted prefix that may still move. Both deserve a first explanation. Neither invariant is required to traverse a list or pass a function.",
+      "cost": "Two complete implementations consume practice time. A shorter route could require construction of one and a trace plus comparison of the other, losing one independent construction claim.",
+      "test": "Before merging them, ask what remains true after each pass and which values may still move. If one explanation covers both without hiding the difference, pair them.",
+      "compare": ["BEST","INSERT","AUDIT","CLASS"]
+    },
+    {
+      "id": "USE", "title": "Separate using a traversal from inventing it",
+      "case": "First supply the traversal and ask the caller for the right behavior. Then require the implementation. Separate Fold because argument order and the seed create errors that a successful Map call cannot reveal.",
+      "cost": "Returning to the same methods can feel repetitive. An alternative pairs each client with its implementation immediately. The graph permits BUILD before USE.",
+      "test": "Compare a successful client with a fresh implementation. Merge only if success transfers to placing the callback, allocating the result and preserving order.",
+      "compare": ["BEHAV","BUILD","FOLD","LCOPY"]
+    },
+    {
+      "id": "CLASS", "title": "Try classes as soon as aliases make sense",
+      "case": "The default order completes arrays first to keep the book familiar. The earliest useful detour is ARR → CLASS → THIS. A copied struct and a copied reference can be compared while the difference is fresh.",
+      "cost": "An early detour interrupts array traversal and introduces another kind of declaration. Returning after THIS preserves the later list sequence.",
+      "test": "Compare the same field update on a copied struct and an aliased class. If students need a long recap of copies by Chapter 4, I would take the detour.",
+      "compare": ["ARR","THIS","INSIDE","NODE"]
+    },
+    {
+      "id": "GEN", "title": "Finish with two kinds of generality",
+      "case": "Changing the element type leaves the traversal intact. Changing the result type changes storage or the accumulator. Give students a chance to succeed at one and struggle with the other.",
+      "cost": "The final unit carries substantial notation. Generic storage can move just after HEAD. Postpone generic equality, behavior and new result types until list operations are familiar.",
+      "test": "Ask where each type comes from across two chained calls. If students cannot separate the element type from the result type, retain both milestones and shorten the final pipeline.",
+      "compare": ["HEAD","EQUAL","OUT","INFER"]
+    }
+  ],
+  "issues": {
+    "source-signatures": ["LOGIC","Establish operator input and output types explicitly. CALL turns the idea into a header."],
+    "function-notation": ["BEHAV","Use ordinary named methods for numeric records. Revisit the original delegates here."],
+    "empty-max": ["FAIL","The public empty maximum throws. A helper base value is internal to a proven nonempty call."],
+    "account-type": ["CLASS","Keep Balance in integer units throughout. Use a deliberate conversion when a later result is double."],
+    "index-domain": ["SPLICE","Accept insertion at 0 through Count and removal at 0 through Count minus one. Invalid indices leave the list unchanged."],
+    "sort-bug": ["SELECT","Separate a redundant comparison with the current candidate from an actual wrong ordering."],
+    "tail-stack": ["LFOLD","Analyze pending work separately from runtime stack use."],
+    "arithmetic-context": ["DIV","State the checked or unchecked context and distinguish constants from runtime arithmetic."],
+    "numeric-domains": ["DIGIT","Set the zero policy and sign domain for digits. REDUCE owns the recurrence domain, BEST and MEAN the empty-input rules."],
+    "generic-null": ["EQUAL","Specify null eligibility. Use an explicit comparison policy for nullable elements."]
+  }
+}

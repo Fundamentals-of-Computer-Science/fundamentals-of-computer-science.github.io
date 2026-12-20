@@ -1,0 +1,338 @@
+[
+  { "name": "Hermosa Pink", "hex": "#F9C1CE", "plates": [176, 227, 273] },
+  {
+    "name": "Corinthian Pink",
+    "hex": "#F8B6BA",
+    "plates": [27, 43, 87, 97, 128, 169, 174, 206, 246, 254, 264, 342]
+  },
+  { "name": "Cameo Pink", "hex": "#E0B3B6", "plates": [101, 105, 116, 120, 165, 231] },
+  { "name": "Fawn", "hex": "#D1B0A7", "plates": [18, 125, 308] },
+  {
+    "name": "Light Brown Drab",
+    "hex": "#B59392",
+    "plates": [35, 68, 185, 191, 223, 239, 244, 268, 285, 321]
+  },
+  { "name": "Coral Red", "hex": "#F58E84", "plates": [92, 123, 320, 332] },
+  { "name": "Fresh Color", "hex": "#F6917E", "plates": [240] },
+  {
+    "name": "Grenadine Pink",
+    "hex": "#F48067",
+    "plates": [6, 21, 112, 166, 193, 201, 230, 300, 315, 341]
+  },
+  {
+    "name": "Eosine Pink",
+    "hex": "#F37F94",
+    "plates": [34, 59, 90, 108, 134, 153, 197, 242, 248, 276, 287, 314, 327, 336]
+  },
+  { "name": "Spinel Red", "hex": "#F27291", "plates": [14, 147, 165, 184, 195, 224, 277] },
+  { "name": "Old Rose", "hex": "#D46D7A", "plates": [55, 162, 260, 265] },
+  { "name": "Eugenia Red | A", "hex": "#E2625E", "plates": [284] },
+  { "name": "Eugenia Red | B", "hex": "#DA525D", "plates": [17, 77, 252, 262, 270, 280, 282, 325] },
+  {
+    "name": "Raw Sienna",
+    "hex": "#BB7125",
+    "plates": [
+      3, 13, 33, 70, 86, 130, 131, 182, 243, 247, 252, 255, 268, 269, 279, 293, 298, 319, 327
+    ]
+  },
+  { "name": "Vinaceous Tawny", "hex": "#C56127", "plates": [40, 85, 244] },
+  { "name": "Jasper Red", "hex": "#EB5324", "plates": [155, 194, 216, 219] },
+  { "name": "Spectrum Red", "hex": "#E31F26", "plates": [257, 266, 301, 322] },
+  { "name": "Red Orange", "hex": "#DD4027", "plates": [31, 164, 179, 241, 264] },
+  { "name": "Etruscan Red", "hex": "#C55347", "plates": [25, 47, 97, 137, 152, 185, 275] },
+  {
+    "name": "Burnt Sienna",
+    "hex": "#AE5224",
+    "plates": [198, 242, 263, 285, 286, 297, 312, 333, 343]
+  },
+  { "name": "Ochre Red", "hex": "#AB544D", "plates": [199, 283] },
+  { "name": "Scarlet", "hex": "#CB2F43", "plates": [136, 308, 332] },
+  { "name": "Carmine", "hex": "#CC1236", "plates": [39, 117, 122, 154, 225, 232, 307, 313] },
+  { "name": "Indian Lake", "hex": "#C53C69", "plates": [299, 331] },
+  { "name": "Rosolanc Purple", "hex": "#B73F74", "plates": [48, 144, 170, 204, 277, 346] },
+  { "name": "Pomegranite Purple", "hex": "#B71F57", "plates": [220, 271] },
+  { "name": "Hydrangea Red", "hex": "#A94151", "plates": [142] },
+  { "name": "Brick Red", "hex": "#A84222", "plates": [37, 108, 246, 322, 328] },
+  {
+    "name": "Carmine Red",
+    "hex": "#A62C37",
+    "plates": [35, 51, 104, 130, 181, 200, 221, 228, 233, 237, 245, 338]
+  },
+  { "name": "Pompeian Red", "hex": "#AB2439", "plates": [30, 71, 120, 212, 311, 324] },
+  { "name": "Red", "hex": "#A72144", "plates": [251, 261] },
+  { "name": "Brown", "hex": "#7C4226", "plates": [110, 121, 145, 161] },
+  {
+    "name": "Hay's Russet",
+    "hex": "#793327",
+    "plates": [58, 82, 95, 152, 186, 231, 249, 304, 314, 336, 345]
+  },
+  { "name": "Vandyke Red", "hex": "#82241F", "plates": [16, 133, 147, 316, 335] },
+  { "name": "Pansy Purple", "hex": "#7D133A", "plates": [157, 273] },
+  {
+    "name": "Pale Burnt Lake",
+    "hex": "#802626",
+    "plates": [124, 171, 177, 205, 217, 258, 269, 283]
+  },
+  { "name": "Violet Red", "hex": "#642D5E", "plates": [9] },
+  { "name": "Vistoris Lake", "hex": "#6D4145", "plates": [63, 91, 165, 226, 290, 337] },
+  {
+    "name": "Sulpher Yellow",
+    "hex": "#F5ECC2",
+    "plates": [
+      52, 72, 80, 104, 132, 135, 151, 208, 246, 254, 270, 294, 296, 310, 315, 320, 321, 326
+    ]
+  },
+  {
+    "name": "Pale Lemon Yellow",
+    "hex": "#FFEFAE",
+    "plates": [
+      3, 31, 60, 76, 99, 109, 111, 169, 185, 195, 203, 228, 241, 261, 272, 281, 290, 292, 336
+    ]
+  },
+  { "name": "Naples Yellow", "hex": "#FBE6A0", "plates": [14, 115, 166, 193, 303, 325] },
+  {
+    "name": "Ivory Buff",
+    "hex": "#EBD3A2",
+    "plates": [11, 50, 94, 102, 126, 178, 184, 190, 209, 214, 235, 243, 262, 266, 301, 343]
+  },
+  {
+    "name": "Seashell Pink",
+    "hex": "#FDD4BD",
+    "plates": [45, 84, 88, 113, 150, 176, 194, 276, 334]
+  },
+  { "name": "Light Pinkish Cinnamon", "hex": "#FCC79B", "plates": [317] },
+  {
+    "name": "Pinkish Cinnamon",
+    "hex": "#EEB480",
+    "plates": [78, 161, 175, 232, 258, 263, 292, 305, 310]
+  },
+  {
+    "name": "Cinnamon Buff",
+    "hex": "#FDC57E",
+    "plates": [23, 127, 137, 180, 210, 234, 246, 323, 344]
+  },
+  {
+    "name": "Cream Yellow",
+    "hex": "#FDBF68",
+    "plates": [122, 192, 215, 226, 267, 278, 294, 295, 300, 302, 304, 311, 329, 342]
+  },
+  {
+    "name": "Golden Yellow",
+    "hex": "#F3A257",
+    "plates": [26, 81, 132, 138, 140, 179, 206, 229, 309, 315]
+  },
+  { "name": "Vinaceous Cinnamon", "hex": "#EEA78C", "plates": [203, 205, 213, 256, 260, 279, 299] },
+  {
+    "name": "Ochraceous Salmon",
+    "hex": "#D8A37B",
+    "plates": [32, 71, 121, 186, 217, 220, 223, 238, 296, 339]
+  },
+  { "name": "Isabella Color", "hex": "#C5A56E", "plates": [4, 12, 241, 292] },
+  { "name": "Maple", "hex": "#C59F6B", "plates": [282] },
+  { "name": "Olive Buff", "hex": "#C1C494", "plates": [83, 175, 200, 330, 348] },
+  { "name": "Ecru", "hex": "#C2AE93", "plates": [167, 249, 275, 279, 292, 302, 317, 327] },
+  { "name": "Yellow", "hex": "#FFF200", "plates": [22, 62, 68, 154, 240, 251, 295, 313] },
+  {
+    "name": "Lemon Yellow",
+    "hex": "#F8ED43",
+    "plates": [45, 123, 138, 158, 168, 173, 189, 210, 253, 259, 289, 298, 306, 317, 333]
+  },
+  {
+    "name": "Apricot Yellow",
+    "hex": "#FFDD00",
+    "plates": [107, 129, 163, 198, 213, 247, 265, 284, 305, 319]
+  },
+  { "name": "Pyrite Yellow", "hex": "#CAB356", "plates": [239, 250, 255, 287] },
+  { "name": "Olive Ocher", "hex": "#D6B43E", "plates": [66, 148, 149, 156, 157, 249, 278] },
+  { "name": "Yellow Ocher", "hex": "#E2B540", "plates": [42, 96, 118, 124, 126, 191, 222, 325] },
+  { "name": "Orange Yellow", "hex": "#FCB315", "plates": [114, 148, 153, 164, 170, 257, 286, 338] },
+  {
+    "name": "Yellow Orange",
+    "hex": "#F99D1B",
+    "plates": [2, 53, 89, 151, 171, 209, 222, 235, 267, 288, 297, 312, 319, 335]
+  },
+  { "name": "Apricot Orange", "hex": "#F68C50", "plates": [211, 253, 309, 328] },
+  { "name": "Orange", "hex": "#F37420", "plates": [7, 46, 141, 144, 149, 256, 272] },
+  { "name": "Peach Red", "hex": "#F15A30", "plates": [115, 250, 274, 285, 298, 303, 326, 340] },
+  { "name": "English Red", "hex": "#D96629", "plates": [1, 131, 190, 308, 339] },
+  { "name": "Cinnamon Rufous", "hex": "#C27544", "plates": [8, 10, 103, 158, 172, 204, 206] },
+  { "name": "Orange Rufous", "hex": "#C16B27", "plates": [91, 102, 222] },
+  { "name": "Sulphine Yellow", "hex": "#C19F2C", "plates": [36, 65, 142, 160, 252] },
+  { "name": "Khaki", "hex": "#BC892B", "plates": [129, 146, 159, 236, 248] },
+  { "name": "Citron Yellow", "hex": "#B2B73E", "plates": [40, 87, 145, 150, 153, 196, 305, 323] },
+  { "name": "Citrine", "hex": "#B09F36", "plates": [59, 93, 132, 133, 262] },
+  { "name": "Buffy Citrine", "hex": "#96874D", "plates": [100, 177, 233] },
+  { "name": "Dark Citrine", "hex": "#8B835B", "plates": [10, 41, 274, 304] },
+  { "name": "Light Grayish Olive", "hex": "#848061", "plates": [107, 184] },
+  { "name": "Krongbergs Green", "hex": "#84875E", "plates": [29] },
+  { "name": "Olive", "hex": "#837E31", "plates": [96, 201, 254, 258, 277, 310, 334] },
+  { "name": "Orange Citrine", "hex": "#986F2D", "plates": [212, 342] },
+  { "name": "Sudan Brown", "hex": "#A36752", "plates": [207, 214, 273] },
+  { "name": "Olive Green", "hex": "#6B7140", "plates": [66, 243, 270, 297] },
+  { "name": "Light Brownish Olive", "hex": "#806E4B", "plates": [199, 318] },
+  { "name": "Deep Grayish Olive", "hex": "#635A3A", "plates": [146, 343] },
+  { "name": "Pale Raw Umber", "hex": "#71502F", "plates": [26, 73, 160, 234, 296] },
+  { "name": "Sepia", "hex": "#644B1E", "plates": [24, 288] },
+  { "name": "Madder Brown", "hex": "#762C19", "plates": [28, 79, 98, 173, 237, 275, 323] },
+  { "name": "Mars Brown Tobacco", "hex": "#653514", "plates": [19] },
+  { "name": "Vandyke Brown", "hex": "#4B3317", "plates": [110, 113, 118, 182, 192, 328] },
+  {
+    "name": "Turquoise Green",
+    "hex": "#B5DECC",
+    "plates": [36, 74, 147, 163, 173, 202, 223, 230, 263, 272, 285, 293, 300, 305, 317, 346]
+  },
+  { "name": "Glaucous Green", "hex": "#B4CDC2", "plates": [7, 150, 171, 207, 239, 260] },
+  { "name": "Dark Greenish Glaucous", "hex": "#B7C2A9", "plates": [264, 311] },
+  { "name": "Yellow Green", "hex": "#AFD472", "plates": [111, 141, 276, 326, 334] },
+  { "name": "Light Green Yellow", "hex": "#C7D14F", "plates": [61, 289, 291, 311, 346] },
+  { "name": "Night Green", "hex": "#87C540", "plates": [19, 32, 158, 326] },
+  { "name": "Olive Yellow", "hex": "#A6A159", "plates": [124, 211, 265, 347] },
+  { "name": "Artemesia Green", "hex": "#709390", "plates": [293, 312] },
+  { "name": "Andover Green", "hex": "#6D7E77", "plates": [244, 346] },
+  { "name": "Rainette Green", "hex": "#8FA071", "plates": [73, 162, 188, 266, 301] },
+  { "name": "Chromium Green", "hex": "#719470", "plates": [105, 200, 219, 283] },
+  { "name": "Pistachio Green", "hex": "#648F7B", "plates": [127, 137] },
+  {
+    "name": "Sea Green",
+    "hex": "#00B49B",
+    "plates": [17, 21, 58, 86, 133, 250, 260, 284, 291, 340, 347]
+  },
+  {
+    "name": "Benzol Green",
+    "hex": "#00978D",
+    "plates": [15, 54, 92, 122, 155, 247, 266, 267, 281, 304, 306]
+  },
+  { "name": "Light Porcelain Green", "hex": "#00908A", "plates": [44, 193, 328] },
+  { "name": "Green", "hex": "#489B6E", "plates": [198, 216, 293] },
+  { "name": "Dull Viridian Green", "hex": "#009465", "plates": [136, 256, 306, 316] },
+  { "name": "Oil Green", "hex": "#819238", "plates": [245, 299, 320] },
+  { "name": "Diamine Green", "hex": "#1A7444", "plates": [38, 146, 217, 242, 251, 313] },
+  {
+    "name": "Cossack Green",
+    "hex": "#437742",
+    "plates": [5, 135, 262, 270, 278, 294, 319, 341, 348]
+  },
+  { "name": "Lincoln Green", "hex": "#555832", "plates": [70, 121, 203, 210, 280, 290] },
+  { "name": "Blackish Olive", "hex": "#42533E", "plates": [109, 318, 336] },
+  {
+    "name": "Deep Slate Olive",
+    "hex": "#253122",
+    "plates": [189, 229, 268, 303, 310, 321, 332, 341, 342, 348]
+  },
+  { "name": "Nile Blue", "hex": "#BCE4E5", "plates": [25, 250, 268, 302, 306, 330, 345] },
+  {
+    "name": "Pale King's Blue",
+    "hex": "#A7D4E4",
+    "plates": [16, 49, 72, 75, 167, 196, 213, 234, 287]
+  },
+  {
+    "name": "Light Glaucous Blue",
+    "hex": "#A5C8D1",
+    "plates": [54, 93, 119, 152, 178, 204, 227, 320, 339, 341]
+  },
+  {
+    "name": "Salvia Blue",
+    "hex": "#97ACC8",
+    "plates": [29, 129, 135, 139, 142, 188, 209, 212, 237, 272, 294, 321, 330]
+  },
+  {
+    "name": "Cobalt Green",
+    "hex": "#96D1AA",
+    "plates": [156, 188, 201, 202, 230, 271, 281, 282, 290, 291, 308, 333]
+  },
+  {
+    "name": "Calamine BLue",
+    "hex": "#78CDD0",
+    "plates": [20, 41, 65, 159, 176, 255, 261, 287, 291, 300]
+  },
+  { "name": "Venice Green", "hex": "#62C6BF", "plates": [78, 128, 138, 189, 283, 345] },
+  { "name": "Cerulian Blue", "hex": "#0093A5", "plates": [1, 63, 99, 125, 148, 227, 240, 264] },
+  { "name": "Peacock Blue", "hex": "#00939B", "plates": [131, 286] },
+  { "name": "Green Blue", "hex": "#099197", "plates": [12, 74, 79, 178, 208, 252, 259, 271, 330] },
+  { "name": "Olympic Blue", "hex": "#5A82B3", "plates": [44, 67, 157, 194, 231, 274, 324] },
+  {
+    "name": "Blue",
+    "hex": "#006EB8",
+    "plates": [49, 51, 88, 143, 154, 186, 191, 215, 257, 267, 295, 333]
+  },
+  {
+    "name": "Antwarp Blue",
+    "hex": "#007190",
+    "plates": [85, 106, 114, 140, 163, 172, 208, 244, 258, 281, 299, 302, 334]
+  },
+  { "name": "Helvetia Blue", "hex": "#005B8D", "plates": [39, 48, 161, 187, 218, 259, 312, 347] },
+  { "name": "Dark Medici Blue", "hex": "#547076", "plates": [160, 224, 241, 249] },
+  { "name": "Dusky Green", "hex": "#004F46", "plates": [94, 219, 225, 278, 284, 318, 332, 338] },
+  {
+    "name": "Deep Lyons Blue",
+    "hex": "#1C4286",
+    "plates": [22, 38, 101, 126, 179, 199, 236, 247, 314, 344]
+  },
+  {
+    "name": "Violet Blue",
+    "hex": "#40456A",
+    "plates": [75, 83, 89, 98, 125, 233, 286, 289, 297, 309, 339]
+  },
+  { "name": "Vandar Poel's Blue", "hex": "#064F6E", "plates": [5, 77, 151, 167, 168, 309, 343] },
+  { "name": "Dark Tyrian Blue", "hex": "#12354E", "plates": [2, 60, 67, 119, 141, 245, 279] },
+  {
+    "name": "Dull Violet Black",
+    "hex": "#1E0E3F",
+    "plates": [95, 106, 145, 265, 277, 289, 295, 331]
+  },
+  { "name": "Deep Indigo", "hex": "#051230", "plates": [6, 28, 139, 155, 182, 211, 232] },
+  { "name": "Deep Slate Green", "hex": "#112F2C", "plates": [84, 149, 166, 271, 318, 325] },
+  { "name": "Grayish Lavender - A", "hex": "#B5B1D8", "plates": [8, 15, 159, 177, 218, 248, 307] },
+  {
+    "name": "Grayish Lavender - B",
+    "hex": "#C0A9B3",
+    "plates": [47, 56, 174, 187, 235, 327, 329, 338]
+  },
+  { "name": "Laelia Pink", "hex": "#CA92A8", "plates": [20, 254, 280, 337] },
+  { "name": "Lilac", "hex": "#B984AF", "plates": [143, 162, 282, 347] },
+  { "name": "Eupatorium Purple", "hex": "#BF5892", "plates": [215, 315, 322] },
+  { "name": "Light Mauve", "hex": "#9A72AA", "plates": [23, 80, 128, 134, 180, 274, 331] },
+  {
+    "name": "Aconite Violet",
+    "hex": "#A36AA5",
+    "plates": [43, 64, 90, 187, 220, 257, 269, 301, 307, 324, 344]
+  },
+  { "name": "Dull Blue Violet", "hex": "#80719E", "plates": [9, 100] },
+  { "name": "Dark Soft Violet", "hex": "#66629C", "plates": [64, 127, 197] },
+  { "name": "Blue Violet", "hex": "#6450A1", "plates": [116, 175, 196, 322, 345] },
+  { "name": "Purple Drab", "hex": "#84565B", "plates": [236] },
+  { "name": "Deep Violet / Plumbeous", "hex": "#70727C", "plates": [183, 192, 218] },
+  { "name": "Veronia Purple", "hex": "#8C4C62", "plates": [13, 24, 168, 183] },
+  { "name": "Dark Slate Purple", "hex": "#704357", "plates": [225, 248] },
+  { "name": "Taupe Brown", "hex": "#7A4456", "plates": [57, 123, 174, 224, 275, 280, 288] },
+  { "name": "Violet Carmine", "hex": "#713B4C", "plates": [337] },
+  {
+    "name": "Violet",
+    "hex": "#4F4086",
+    "plates": [42, 56, 130, 156, 164, 181, 205, 214, 226, 316, 331, 335]
+  },
+  { "name": "Red Violet", "hex": "#59256A", "plates": [4, 37, 134, 136, 170, 172, 183, 316] },
+  { "name": "Cotinga Purple", "hex": "#501345", "plates": [61, 181, 238, 253, 307, 329, 348] },
+  { "name": "Dusky Madder Violet", "hex": "#4E1D4C", "plates": [18, 50, 53, 82, 103, 314] },
+  { "name": "White", "hex": "#FFFFFF", "plates": [55] },
+  {
+    "name": "Neutral Gray",
+    "hex": "#B6BFC1",
+    "plates": [34, 139, 180, 195, 197, 221, 228, 229, 273, 303, 324, 340]
+  },
+  { "name": "Mineral Gray", "hex": "#A2B0AD", "plates": [11, 30] },
+  { "name": "Warm Gray", "hex": "#A1A39A", "plates": [69, 76, 81, 143, 169, 238, 259, 261] },
+  {
+    "name": "Slate Color",
+    "hex": "#34454C",
+    "plates": [27, 33, 57, 140, 202, 243, 245, 251, 253, 263, 296, 329, 335]
+  },
+  {
+    "name": "Black",
+    "hex": "#111314",
+    "plates": [
+      46, 52, 62, 69, 112, 117, 144, 190, 207, 216, 221, 242, 255, 256, 269, 276, 288, 298, 313,
+      323, 337, 340, 344
+    ]
+  }
+]

@@ -1,6 +1,6 @@
 /* flow-lesson-template.jsx — copy this, rename it, fill it in.
    A lesson is one JSON-compatible object; the flow kit draws every screen.
-   Read FLOW_AUTHORING.md and Backlog doc-22 alongside this template.
+   Read FLOW_AUTHORING.md alongside this template.
    Run flowValidateLesson(LESSON) after flow-lesson-stages.jsx loads. */
 
 const TEMPLATE_GOALS = {
@@ -102,18 +102,19 @@ const TEMPLATE_LESSON = {
   flow: {
     /* Omit sequence and intros for the standard five-page lesson. Chapter 0
        uses a data-only sequence like the one below, with exactly one of each
-       canonical blockType and any number of shared intro pages.
+       canonical blockType, one canonical phaseId per page, and any number of
+       shared intro pages.
 
     sequence: [
-      { id: 'intro-start', blockType: 'intro', intro: 'start', kicker: 'Start', title: 'How This Lesson Works' },
-      { id: 'goal', blockType: 'fullExample' },
-      { id: 'intro-pre-quiz', blockType: 'intro', intro: 'preQuiz', kicker: 'Prepare', title: 'How to Answer the Pre-Quiz' },
-      { id: 'pre-quiz', blockType: 'preQuiz' },
-      { id: 'main-lesson', blockType: 'mainLesson' },
-      { id: 'intro-rigorous-quiz', blockType: 'intro', intro: 'rigorousQuiz', kicker: 'Prepare', title: 'Try the Same Procedure' },
-      { id: 'rigorous-quiz', blockType: 'rigorousQuiz', title: 'Post-Reading Quiz' },
-      { id: 'intro-exercises', blockType: 'intro', intro: 'exercises', kicker: 'Prepare', title: 'Practice Independently' },
-      { id: 'exercises', blockType: 'exercises' },
+      { id: 'intro-start', phaseId: 'full-example', blockType: 'intro', intro: 'start', kicker: 'Start', title: 'How This Lesson Works' },
+      { id: 'goal', phaseId: 'full-example', blockType: 'fullExample' },
+      { id: 'intro-pre-quiz', phaseId: 'pre-quiz', blockType: 'intro', intro: 'preQuiz', kicker: 'Prepare', title: 'How to Answer the Pre-Quiz' },
+      { id: 'pre-quiz', phaseId: 'pre-quiz', blockType: 'preQuiz' },
+      { id: 'main-lesson', phaseId: 'main-lesson', blockType: 'mainLesson' },
+      { id: 'intro-rigorous-quiz', phaseId: 'post-reading-quiz', blockType: 'intro', intro: 'rigorousQuiz', kicker: 'Prepare', title: 'Try the Same Procedure' },
+      { id: 'rigorous-quiz', phaseId: 'post-reading-quiz', blockType: 'rigorousQuiz', title: 'Post-Reading Quiz' },
+      { id: 'intro-exercises', phaseId: 'exercises', blockType: 'intro', intro: 'exercises', kicker: 'Prepare', title: 'Practice Independently' },
+      { id: 'exercises', phaseId: 'exercises', blockType: 'exercises' },
     ],
     intros: {
       start: {
@@ -130,9 +131,7 @@ const TEMPLATE_LESSON = {
       activeGoal: 'first',
       activeSubgoal: 'step1',
       activeKey: 'line-1',
-      startLabel: 'Continue — start running',
       startStatus: 'goal · nothing has run',
-      runLabel: 'Run next line',
       note: '',
     },
 

@@ -7,7 +7,23 @@ Edit the authoring document, export its tabs, and run [the sync script](sync_ban
 | `problems.json` | The problem bank with named fields. Use this one. |
 | `bank-ids.json` | Problem ids in their fixed order. Append-only (see below). |
 | `tools.json` | Roles, tools and which roles each tool fills. From the doc's "Tools and roles" tab. |
+| `signatures.json` | Hand-authored C# headers keyed by problem ID. Versions inherit their base header unless they change the method. Omit entries for tasks without a single target method. |
 | `taxonomy.json` | Trunks, branches, plans (leaves), book sections, chapters, C# reference links. |
+
+## Authoring contracts
+
+[contracts.json](contracts.json) supplies checks, restrictions and prerequisite IDs keyed by stable exercise ID. Keep the student statement self-contained. The compiler rejects unresolved inline references, dangling links, cycles, invalid tools and incompatible groups. It also rejects newly missing problem IDs unless removal is explicit. Use a changed variant's own checks for mutation or signature changes.
+
+| Field | Meaning |
+| --- | --- |
+| `requires` | Exercises whose descriptions can be included in Studio |
+| `primary` | Plan scheduled from the self-rating, defaulting to the first listed plan |
+| `constraints.requireAny` | Groups of alternative tool IDs, one selection needed per group |
+| `constraints.forbid` | Tool IDs that cannot qualify the exercise |
+| `constraints.algorithm`, `structure`, `inspect` | Required strategy, helpers and checks that need code inspection |
+| `checks` | Held-back cases with `input`, `expected`, optional `effect`, or a manual `inspect` |
+
+The compiler derives compatibility fields `pins`, `forbid`, `requires` and `extraChecks`. A composite records exposure to all participating plans while advancing its primary plan. FC1 codes import as snapshots. V1 set links reserve exactly 80 plan positions. V2 carries both bit counts so an 81st plan cannot move a tool bit.
 
 ## problems.json
 
@@ -21,7 +37,7 @@ An array of 321 entries. Position matters: `index` equals the entry's position, 
   "base": "15.7-A",             // id without the variant tag. Never put two problems with the same base in one set.
   "variant": "a loop",          // human label of the restriction, or null for originals
   "isVariant": true,
-  "kind": "leaf",               // "leaf" (one plan) or "composite" (combines several plans; harder)
+  "kind": "leaf",               // "leaf" (one plan) or "composite" (combines steps and may reference multiple plans)
   "where": "Variant 15.7-A/loop",  // display label used by the prototype
   "name": "CountGreaterThan",   // method name, also the problem title
   "statement": [                // what the student sees, in order
@@ -43,12 +59,12 @@ A removed problem stays in the array as `{ "index": n, "removed": true }` so lat
 
 ### pins and tool matching
 
-`pins` is a list of groups. Each group is a list of tool keys, and the problem requires at least one tool from every group (an AND of ORs). Pins come from the problem's `Restriction:` line: "use recursion" pins `[["recursion"]]`, "use a loop" pins any loop, and so on. Most originals have no pins.
+`pins` is a list of groups. Each group is a list of tool keys, and the problem requires at least one tool from every group (an AND of ORs). Pins come from the structured constraints. For example, "use recursion" pins `[["recursion"]]`, "use a loop" pins any loop, and so on. Most originals have no pins.
 
 When a student picks tools to practice, a problem is offered only if both hold:
 
 1. every pin group contains at least one picked tool, and
-2. at least one picked tool fills a role in the problem's `needs`.
+2. at least one picked tool fills a role in the problem's `needs` and is not forbidden.
 
 With no tools picked, every problem qualifies. Rule 2 is what keeps "practice switch" from offering problems where `switch` would be decoration: the tool has to fill a role the solution actually needs.
 
@@ -73,7 +89,7 @@ The order of `tools` is append-only, because share links store picked tools as a
 - `csharpRefs`: reference links for the `refs` field.
 - `reviewIntervalsDays`: `[0, 1, 3, 7, 14, 30]`, days before a plan in each review box comes due.
 
-Review links resolve to Primary book sections. Plan-to-section assignments are provisional. The review links and “Class is through” selector both read this mapping.
+Review links resolve to Primary book sections. Plan-to-section assignments are provisional. The review links and the “Review up to” slider both read this mapping. A topic is one problem shape in one section and can contain several plans. Checking a topic selects its plans. Opening it lets students change individual plans without changing the section cutoff.
 
 ## bank-ids.json and why order is fixed
 

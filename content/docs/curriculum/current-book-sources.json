@@ -1,0 +1,2203 @@
+{
+  "snapshot_date": "2026-10-30",
+  "scope": "Current book linked from content/index.md; archived FunCS and draft current trees excluded",
+  "files": [
+    {
+      "path": "index.md",
+      "sha256": "871798554ff23718a59eb548a7bc333c1bf8d325f3fa7f9eb43145d3f6fd0178",
+      "lines": 35,
+      "headings": [
+        {
+          "line": 6,
+          "level": 1,
+          "title": "Fundamentals of Computer Science"
+        },
+        {
+          "line": 14,
+          "level": 2,
+          "title": "What to Expect"
+        },
+        {
+          "line": 23,
+          "level": 2,
+          "title": "Where to Start"
+        }
+      ]
+    },
+    {
+      "path": "ch0/index.md",
+      "sha256": "c469bf348b709110f0b9e1e45390a8027f63c76154cd063b670edda35ae86ff0",
+      "lines": 162,
+      "headings": [
+        {
+          "line": 8,
+          "level": 1,
+          "title": "Chapter 0: Before You Begin"
+        },
+        {
+          "line": 10,
+          "level": 2,
+          "title": "What is Programming?"
+        },
+        {
+          "line": 47,
+          "level": 2,
+          "title": "Finding a Book in a Library"
+        },
+        {
+          "line": 61,
+          "level": 2,
+          "title": "How This Book is Organized"
+        },
+        {
+          "line": 77,
+          "level": 2,
+          "title": "How to Read This Book"
+        },
+        {
+          "line": 81,
+          "level": 3,
+          "title": "Definitions"
+        },
+        {
+          "line": 87,
+          "level": 3,
+          "title": "Translations"
+        },
+        {
+          "line": 100,
+          "level": 3,
+          "title": "Visualizations"
+        },
+        {
+          "line": 106,
+          "level": 2,
+          "title": "How to Practice"
+        },
+        {
+          "line": 110,
+          "level": 3,
+          "title": "The Two Directions"
+        },
+        {
+          "line": 122,
+          "level": 3,
+          "title": "The Protocol"
+        },
+        {
+          "line": 154,
+          "level": 2,
+          "title": "Summary"
+        }
+      ]
+    },
+    {
+      "path": "ch1/ch1-1.md",
+      "sha256": "992d82eaadcd82ce7f555982735b9d27f41dc49b76d517fd98dec201eb9984fe",
+      "lines": 423,
+      "headings": [
+        {
+          "line": 6,
+          "level": 2,
+          "title": "Data and Memory"
+        },
+        {
+          "line": 10,
+          "level": 3,
+          "title": "Types and Values"
+        },
+        {
+          "line": 22,
+          "level": 3,
+          "title": "Booleans"
+        },
+        {
+          "line": 36,
+          "level": 3,
+          "title": "Variables and Binding"
+        },
+        {
+          "line": 81,
+          "level": 3,
+          "title": "What Happens When Code Runs"
+        },
+        {
+          "line": 111,
+          "level": 3,
+          "title": "The Mechanism: What `bool flag = true;` Actually Does"
+        },
+        {
+          "line": 146,
+          "level": 3,
+          "title": "Rebinding Variables"
+        },
+        {
+          "line": 172,
+          "level": 3,
+          "title": "Reading vs Writing"
+        },
+        {
+          "line": 233,
+          "level": 3,
+          "title": "Two Operations, One Symbol"
+        },
+        {
+          "line": 268,
+          "level": 3,
+          "title": "Value Types"
+        },
+        {
+          "line": 298,
+          "level": 3,
+          "title": "Observing Values"
+        },
+        {
+          "line": 350,
+          "level": 3,
+          "title": "Review"
+        },
+        {
+          "line": 354,
+          "level": 4,
+          "title": "Part 1: Definitions"
+        },
+        {
+          "line": 367,
+          "level": 4,
+          "title": "Part 2: Translations"
+        },
+        {
+          "line": 378,
+          "level": 4,
+          "title": "Part 3: Writing Code"
+        },
+        {
+          "line": 388,
+          "level": 4,
+          "title": "Part 4: State Tables"
+        }
+      ]
+    },
+    {
+      "path": "ch1/ch1-2.md",
+      "sha256": "c1c0fb029e9272a86afc09ced854b8b3f1f4830b3a0d799753409fa126ba97d1",
+      "lines": 635,
+      "headings": [
+        {
+          "line": 6,
+          "level": 1,
+          "title": "Computation"
+        },
+        {
+          "line": 12,
+          "level": 3,
+          "title": "Computation Transforms State"
+        },
+        {
+          "line": 42,
+          "level": 3,
+          "title": "Expressions"
+        },
+        {
+          "line": 58,
+          "level": 3,
+          "title": "Logical NOT"
+        },
+        {
+          "line": 142,
+          "level": 3,
+          "title": "Logical AND"
+        },
+        {
+          "line": 227,
+          "level": 3,
+          "title": "Logical OR"
+        },
+        {
+          "line": 308,
+          "level": 3,
+          "title": "Equality Operators"
+        },
+        {
+          "line": 382,
+          "level": 3,
+          "title": "Compound Expressions"
+        },
+        {
+          "line": 495,
+          "level": 3,
+          "title": "Short-Circuit Evaluation"
+        },
+        {
+          "line": 543,
+          "level": 3,
+          "title": "Review"
+        },
+        {
+          "line": 547,
+          "level": 4,
+          "title": "Part 1: Definitions"
+        },
+        {
+          "line": 559,
+          "level": 4,
+          "title": "Part 2: Truth Tables"
+        },
+        {
+          "line": 590,
+          "level": 4,
+          "title": "Part 3: Translations"
+        },
+        {
+          "line": 601,
+          "level": 4,
+          "title": "Part 4: Evaluate Expressions"
+        },
+        {
+          "line": 612,
+          "level": 4,
+          "title": "Part 5: Short-Circuit"
+        }
+      ]
+    },
+    {
+      "path": "ch1/ch1-3.md",
+      "sha256": "55b13ef22e31e258b66757fd7cec3f2a7105a53d11fab67ee68ffbf619341511",
+      "lines": 1368,
+      "headings": [
+        {
+          "line": 6,
+          "level": 2,
+          "title": "How Do Booleans Control Program Behavior?"
+        },
+        {
+          "line": 16,
+          "level": 3,
+          "title": "Branching with if"
+        },
+        {
+          "line": 125,
+          "level": 3,
+          "title": "Scope"
+        },
+        {
+          "line": 273,
+          "level": 3,
+          "title": "How if Executes"
+        },
+        {
+          "line": 352,
+          "level": 3,
+          "title": "if-else"
+        },
+        {
+          "line": 417,
+          "level": 3,
+          "title": "How if-else Executes"
+        },
+        {
+          "line": 488,
+          "level": 3,
+          "title": "if-else if-else"
+        },
+        {
+          "line": 562,
+          "level": 3,
+          "title": "How if-else if-else Executes"
+        },
+        {
+          "line": 646,
+          "level": 3,
+          "title": "Nested Conditionals"
+        },
+        {
+          "line": 754,
+          "level": 3,
+          "title": "Nesting vs Compound Conditions"
+        },
+        {
+          "line": 805,
+          "level": 3,
+          "title": "Strings for User Input"
+        },
+        {
+          "line": 827,
+          "level": 3,
+          "title": "Displaying Messages"
+        },
+        {
+          "line": 841,
+          "level": 3,
+          "title": "Reading Input"
+        },
+        {
+          "line": 881,
+          "level": 3,
+          "title": "Branching on Input"
+        },
+        {
+          "line": 940,
+          "level": 3,
+          "title": "Loops with while"
+        },
+        {
+          "line": 1014,
+          "level": 3,
+          "title": "How while Executes"
+        },
+        {
+          "line": 1107,
+          "level": 3,
+          "title": "Loop-Until-Valid"
+        },
+        {
+          "line": 1126,
+          "level": 3,
+          "title": "What Makes a Loop Work?"
+        },
+        {
+          "line": 1162,
+          "level": 3,
+          "title": "Loop Requirements"
+        },
+        {
+          "line": 1222,
+          "level": 3,
+          "title": "Review"
+        },
+        {
+          "line": 1226,
+          "level": 4,
+          "title": "Part 1: Definitions"
+        },
+        {
+          "line": 1239,
+          "level": 4,
+          "title": "Part 2: Translations"
+        },
+        {
+          "line": 1255,
+          "level": 4,
+          "title": "Part 3: Writing Code"
+        },
+        {
+          "line": 1269,
+          "level": 4,
+          "title": "Part 4: Branching Trace"
+        },
+        {
+          "line": 1304,
+          "level": 4,
+          "title": "Part 5: Loop Trace"
+        },
+        {
+          "line": 1343,
+          "level": 4,
+          "title": "Part 6: Complete Programs"
+        }
+      ]
+    },
+    {
+      "path": "ch1/ch1-4.md",
+      "sha256": "78284fbad6689d1b1d2ac1c5c1c0aa7f5d7c068082d360f20743e94979ee7f49",
+      "lines": 771,
+      "headings": [
+        {
+          "line": 14,
+          "level": 2,
+          "title": "Type Signatures in Code"
+        },
+        {
+          "line": 40,
+          "level": 2,
+          "title": "Defining a Method"
+        },
+        {
+          "line": 112,
+          "level": 2,
+          "title": "Calling Methods"
+        },
+        {
+          "line": 198,
+          "level": 2,
+          "title": "Methods with Multiple Parameters"
+        },
+        {
+          "line": 275,
+          "level": 2,
+          "title": "Methods That Return Nothing"
+        },
+        {
+          "line": 356,
+          "level": 2,
+          "title": "Building New Operations"
+        },
+        {
+          "line": 360,
+          "level": 3,
+          "title": "XOR Through Composition"
+        },
+        {
+          "line": 412,
+          "level": 3,
+          "title": "NOR Through Branching"
+        },
+        {
+          "line": 462,
+          "level": 3,
+          "title": "Comparing the Strategies"
+        },
+        {
+          "line": 494,
+          "level": 2,
+          "title": "Later Function Values"
+        },
+        {
+          "line": 499,
+          "level": 2,
+          "title": "Practice: Implement Boolean Operations"
+        },
+        {
+          "line": 503,
+          "level": 3,
+          "title": "XOR with Branching"
+        },
+        {
+          "line": 564,
+          "level": 3,
+          "title": "NOR with Composition"
+        },
+        {
+          "line": 596,
+          "level": 3,
+          "title": "NAND"
+        },
+        {
+          "line": 640,
+          "level": 3,
+          "title": "Implication"
+        },
+        {
+          "line": 684,
+          "level": 3,
+          "title": "Review"
+        },
+        {
+          "line": 688,
+          "level": 4,
+          "title": "Part 1: Definitions"
+        },
+        {
+          "line": 699,
+          "level": 4,
+          "title": "Part 2: Method Headers"
+        },
+        {
+          "line": 710,
+          "level": 4,
+          "title": "Part 3: Translations"
+        },
+        {
+          "line": 721,
+          "level": 4,
+          "title": "Part 4: Writing Code"
+        },
+        {
+          "line": 732,
+          "level": 4,
+          "title": "Part 5: Implement Operations"
+        }
+      ]
+    },
+    {
+      "path": "ch1/ch1-5.md",
+      "sha256": "452d0f71c813714ce22a5738a06814aa7fbd2544a59aad7cb421ea2fcd443f00",
+      "lines": 862,
+      "headings": [
+        {
+          "line": 32,
+          "level": 2,
+          "title": "Defining a Struct"
+        },
+        {
+          "line": 119,
+          "level": 2,
+          "title": "The public Keyword"
+        },
+        {
+          "line": 144,
+          "level": 2,
+          "title": "Creating Objects"
+        },
+        {
+          "line": 205,
+          "level": 2,
+          "title": "Binding to Fields"
+        },
+        {
+          "line": 282,
+          "level": 2,
+          "title": "Evaluating Fields"
+        },
+        {
+          "line": 336,
+          "level": 2,
+          "title": "Structs Are Value Types"
+        },
+        {
+          "line": 394,
+          "level": 2,
+          "title": "Methods That Take Objects"
+        },
+        {
+          "line": 482,
+          "level": 2,
+          "title": "Methods That Return Objects"
+        },
+        {
+          "line": 573,
+          "level": 2,
+          "title": "Methods That Display Objects"
+        },
+        {
+          "line": 654,
+          "level": 2,
+          "title": "Bringing It Together"
+        },
+        {
+          "line": 763,
+          "level": 3,
+          "title": "Review"
+        },
+        {
+          "line": 767,
+          "level": 4,
+          "title": "Part 1: Definitions"
+        },
+        {
+          "line": 778,
+          "level": 4,
+          "title": "Part 2: Translations"
+        },
+        {
+          "line": 791,
+          "level": 4,
+          "title": "Part 3: Writing Code"
+        },
+        {
+          "line": 803,
+          "level": 4,
+          "title": "Part 4: State Tables"
+        },
+        {
+          "line": 829,
+          "level": 4,
+          "title": "Part 5: Complete Programs"
+        },
+        {
+          "line": 841,
+          "level": 3,
+          "title": "Chapter 1 Complete"
+        }
+      ]
+    },
+    {
+      "path": "ch1/index.md",
+      "sha256": "7201fb6ee64e4c3ed15edecab15a093b74af36281c1c60b0769d3dbe02d21df6",
+      "lines": 23,
+      "headings": [
+        {
+          "line": 7,
+          "level": 1,
+          "title": "Chapter 1: Booleans"
+        },
+        {
+          "line": 15,
+          "level": 2,
+          "title": "Chapter Sections"
+        }
+      ]
+    },
+    {
+      "path": "ch2/ch2-1.md",
+      "sha256": "beab3530b6b4b127407637485843b3abc409569ae7d888d3e79a3705df359f3e",
+      "lines": 410,
+      "headings": [
+        {
+          "line": 6,
+          "level": 2,
+          "title": "How Does C# Represent Numbers?"
+        },
+        {
+          "line": 10,
+          "level": 3,
+          "title": "Integers"
+        },
+        {
+          "line": 37,
+          "level": 3,
+          "title": "The Mechanism"
+        },
+        {
+          "line": 89,
+          "level": 3,
+          "title": "Doubles"
+        },
+        {
+          "line": 162,
+          "level": 3,
+          "title": "Choosing Between int and double"
+        },
+        {
+          "line": 209,
+          "level": 3,
+          "title": "Type Constraints"
+        },
+        {
+          "line": 270,
+          "level": 3,
+          "title": "Evaluating and Rebinding"
+        },
+        {
+          "line": 332,
+          "level": 3,
+          "title": "Observing Values"
+        },
+        {
+          "line": 351,
+          "level": 3,
+          "title": "Review"
+        }
+      ]
+    },
+    {
+      "path": "ch2/ch2-2.md",
+      "sha256": "47755f0caf9e46982b0f39b6bd472bdde0b6d8824e9d6f59b07034778a311359",
+      "lines": 993,
+      "headings": [
+        {
+          "line": 6,
+          "level": 2,
+          "title": "How Do We Compute With Integers and Doubles?"
+        },
+        {
+          "line": 12,
+          "level": 3,
+          "title": "Computation Transforms State"
+        },
+        {
+          "line": 42,
+          "level": 3,
+          "title": "Addition, Subtraction, and Multiplication"
+        },
+        {
+          "line": 177,
+          "level": 3,
+          "title": "Integer Division"
+        },
+        {
+          "line": 263,
+          "level": 3,
+          "title": "Modulo (Remainder)"
+        },
+        {
+          "line": 354,
+          "level": 3,
+          "title": "Double Division"
+        },
+        {
+          "line": 428,
+          "level": 3,
+          "title": "Mixing Integers and Doubles"
+        },
+        {
+          "line": 569,
+          "level": 3,
+          "title": "Precision Limits"
+        },
+        {
+          "line": 630,
+          "level": 3,
+          "title": "Comparison Operators"
+        },
+        {
+          "line": 759,
+          "level": 3,
+          "title": "Compound Conditions"
+        },
+        {
+          "line": 847,
+          "level": 3,
+          "title": "Order of Operations"
+        },
+        {
+          "line": 885,
+          "level": 3,
+          "title": "From Computation to Control"
+        },
+        {
+          "line": 915,
+          "level": 3,
+          "title": "Review"
+        }
+      ]
+    },
+    {
+      "path": "ch2/ch2-3.md",
+      "sha256": "c1fce0aca681e83a746ba7f4e27a626e8374276d3725a06a08eebc57d5d415a2",
+      "lines": 1206,
+      "headings": [
+        {
+          "line": 6,
+          "level": 2,
+          "title": "Control Flow with Numbers"
+        },
+        {
+          "line": 14,
+          "level": 3,
+          "title": "Branching on Numeric Ranges"
+        },
+        {
+          "line": 145,
+          "level": 3,
+          "title": "Switch Expressions"
+        },
+        {
+          "line": 262,
+          "level": 3,
+          "title": "Choosing Between if-else and switch"
+        },
+        {
+          "line": 335,
+          "level": 3,
+          "title": "Reading Numeric Input"
+        },
+        {
+          "line": 404,
+          "level": 3,
+          "title": "Counting Loops"
+        },
+        {
+          "line": 538,
+          "level": 3,
+          "title": "Shorthands for Updating"
+        },
+        {
+          "line": 562,
+          "level": 3,
+          "title": "The Accumulator Pattern"
+        },
+        {
+          "line": 662,
+          "level": 3,
+          "title": "Filtering with Modulo"
+        },
+        {
+          "line": 762,
+          "level": 3,
+          "title": "FizzBuzz"
+        },
+        {
+          "line": 823,
+          "level": 3,
+          "title": "Wrapping Loops in Methods"
+        },
+        {
+          "line": 893,
+          "level": 3,
+          "title": "The Search Pattern"
+        },
+        {
+          "line": 991,
+          "level": 3,
+          "title": "Digit Manipulation"
+        },
+        {
+          "line": 1097,
+          "level": 3,
+          "title": "Review"
+        },
+        {
+          "line": 1101,
+          "level": 4,
+          "title": "Part 1: Definitions"
+        },
+        {
+          "line": 1117,
+          "level": 4,
+          "title": "Part 2: Translations"
+        }
+      ]
+    },
+    {
+      "path": "ch2/ch2-4.md",
+      "sha256": "4ec2a99909fba2158d5ab3e391f675bc9145fa3131e91459ad6e6e56a552a7ba",
+      "lines": 866,
+      "headings": [
+        {
+          "line": 6,
+          "level": 2,
+          "title": "Methods with Numbers"
+        },
+        {
+          "line": 12,
+          "level": 3,
+          "title": "Small Methods"
+        },
+        {
+          "line": 158,
+          "level": 3,
+          "title": "How a Method Call Executes"
+        },
+        {
+          "line": 218,
+          "level": 3,
+          "title": "Multi-Statement Method Bodies"
+        },
+        {
+          "line": 370,
+          "level": 3,
+          "title": "Methods Calling Methods"
+        },
+        {
+          "line": 478,
+          "level": 3,
+          "title": "Recursion"
+        },
+        {
+          "line": 691,
+          "level": 3,
+          "title": "Loops vs. Recursion"
+        },
+        {
+          "line": 757,
+          "level": 3,
+          "title": "Review"
+        },
+        {
+          "line": 761,
+          "level": 4,
+          "title": "Part 1: Definitions"
+        },
+        {
+          "line": 777,
+          "level": 4,
+          "title": "Part 2: Method Headers"
+        },
+        {
+          "line": 788,
+          "level": 4,
+          "title": "Part 3: Translations"
+        },
+        {
+          "line": 820,
+          "level": 4,
+          "title": "Part 4: Writing Code"
+        },
+        {
+          "line": 832,
+          "level": 4,
+          "title": "Part 5: Tracing"
+        },
+        {
+          "line": 847,
+          "level": 4,
+          "title": "Part 6: Complete Programs"
+        }
+      ]
+    },
+    {
+      "path": "ch2/ch2-5.md",
+      "sha256": "70b9a54b1993c1160cdfa9f0d9d04340a05c9c36dc7146b674c74d57acd17a1b",
+      "lines": 1002,
+      "headings": [
+        {
+          "line": 6,
+          "level": 2,
+          "title": "Custom Types with Numbers"
+        },
+        {
+          "line": 30,
+          "level": 3,
+          "title": "Structs with Integer Fields"
+        },
+        {
+          "line": 98,
+          "level": 3,
+          "title": "Mixed-Type Structs"
+        },
+        {
+          "line": 174,
+          "level": 3,
+          "title": "Value Type Semantics"
+        },
+        {
+          "line": 247,
+          "level": 3,
+          "title": "Arithmetic with Fields"
+        },
+        {
+          "line": 305,
+          "level": 3,
+          "title": "Functions That Take Objects"
+        },
+        {
+          "line": 402,
+          "level": 3,
+          "title": "Functions That Return Objects"
+        },
+        {
+          "line": 490,
+          "level": 3,
+          "title": "Functions That Display Objects"
+        },
+        {
+          "line": 543,
+          "level": 3,
+          "title": "Combining Struct Fields with Control Flow"
+        },
+        {
+          "line": 605,
+          "level": 3,
+          "title": "Putting It Together: Student Grade Report"
+        },
+        {
+          "line": 609,
+          "level": 4,
+          "title": "The Functions"
+        },
+        {
+          "line": 641,
+          "level": 4,
+          "title": "The Main Program"
+        },
+        {
+          "line": 662,
+          "level": 4,
+          "title": "Tracing the Program"
+        },
+        {
+          "line": 845,
+          "level": 3,
+          "title": "Review"
+        },
+        {
+          "line": 849,
+          "level": 4,
+          "title": "Part 1: Definitions"
+        },
+        {
+          "line": 860,
+          "level": 4,
+          "title": "Part 2: Translations"
+        },
+        {
+          "line": 902,
+          "level": 4,
+          "title": "Part 3: Writing Code"
+        },
+        {
+          "line": 916,
+          "level": 4,
+          "title": "Part 4: State Tables"
+        },
+        {
+          "line": 941,
+          "level": 4,
+          "title": "Part 5: Complete Programs"
+        },
+        {
+          "line": 981,
+          "level": 3,
+          "title": "Chapter 2 Complete"
+        }
+      ]
+    },
+    {
+      "path": "ch2/index.md",
+      "sha256": "84d0b177bd349ac9beb61636fe443e8e5d1fcbdca1488f72b2e02af997a941ab",
+      "lines": 23,
+      "headings": [
+        {
+          "line": 7,
+          "level": 1,
+          "title": "Chapter 2: Integers and Doubles"
+        },
+        {
+          "line": 15,
+          "level": 2,
+          "title": "Chapter Sections"
+        }
+      ]
+    },
+    {
+      "path": "ch3/ch3-1.md",
+      "sha256": "bdd86f34e2c4a77ed7331acc67e55387d80326e35e3c913411d06dea57afd14c",
+      "lines": 625,
+      "headings": [
+        {
+          "line": 6,
+          "level": 2,
+          "title": "Data and Memory"
+        },
+        {
+          "line": 24,
+          "level": 3,
+          "title": "Arrays"
+        },
+        {
+          "line": 40,
+          "level": 3,
+          "title": "What Happens in That Line"
+        },
+        {
+          "line": 72,
+          "level": 3,
+          "title": "Reference Types vs Value Types"
+        },
+        {
+          "line": 98,
+          "level": 3,
+          "title": "Accessing Elements: The Shift Model"
+        },
+        {
+          "line": 126,
+          "level": 3,
+          "title": "Two Operations, One Notation"
+        },
+        {
+          "line": 169,
+          "level": 3,
+          "title": "Why Indices Start at 0"
+        },
+        {
+          "line": 182,
+          "level": 3,
+          "title": "Fixed Size"
+        },
+        {
+          "line": 195,
+          "level": 3,
+          "title": "Default Values"
+        },
+        {
+          "line": 215,
+          "level": 3,
+          "title": "The .Length Property"
+        },
+        {
+          "line": 226,
+          "level": 3,
+          "title": "A First Glimpse: Loops and Arrays"
+        },
+        {
+          "line": 243,
+          "level": 3,
+          "title": "Valid Index Range"
+        },
+        {
+          "line": 286,
+          "level": 3,
+          "title": "The Mechanism: Token-by-Token"
+        },
+        {
+          "line": 310,
+          "level": 3,
+          "title": "How References Change Assignment"
+        },
+        {
+          "line": 406,
+          "level": 3,
+          "title": "Comparing the Two Models"
+        },
+        {
+          "line": 465,
+          "level": 3,
+          "title": "Rebinding References"
+        },
+        {
+          "line": 518,
+          "level": 3,
+          "title": "Review"
+        },
+        {
+          "line": 522,
+          "level": 4,
+          "title": "Part 1: Definitions"
+        },
+        {
+          "line": 535,
+          "level": 4,
+          "title": "Part 2: Translations"
+        },
+        {
+          "line": 549,
+          "level": 4,
+          "title": "Part 3: Mechanism Breakdown"
+        },
+        {
+          "line": 558,
+          "level": 4,
+          "title": "Part 4: Writing Code"
+        },
+        {
+          "line": 572,
+          "level": 4,
+          "title": "Part 5: State Tables"
+        },
+        {
+          "line": 598,
+          "level": 4,
+          "title": "Part 6: Diagrams"
+        }
+      ]
+    },
+    {
+      "path": "ch3/ch3-2.md",
+      "sha256": "af3909524707dfcd1a6494a7c27dfd2ee4306c1c4a377d508a7c63c13b815b21",
+      "lines": 894,
+      "headings": [
+        {
+          "line": 6,
+          "level": 2,
+          "title": "Basic Computation"
+        },
+        {
+          "line": 12,
+          "level": 3,
+          "title": "Traversal"
+        },
+        {
+          "line": 50,
+          "level": 3,
+          "title": "Iteration Tables"
+        },
+        {
+          "line": 69,
+          "level": 3,
+          "title": "The Loop Variable as an Index"
+        },
+        {
+          "line": 87,
+          "level": 3,
+          "title": "Shorter Translations"
+        },
+        {
+          "line": 142,
+          "level": 3,
+          "title": "Backward Traversal"
+        },
+        {
+          "line": 236,
+          "level": 3,
+          "title": "Writing During Traversal"
+        },
+        {
+          "line": 263,
+          "level": 3,
+          "title": "Write-Traversal and References"
+        },
+        {
+          "line": 289,
+          "level": 3,
+          "title": "Filling an Array with Computed Values"
+        },
+        {
+          "line": 308,
+          "level": 3,
+          "title": "Reading Values from the User"
+        },
+        {
+          "line": 365,
+          "level": 3,
+          "title": "Swapping Two Elements"
+        },
+        {
+          "line": 424,
+          "level": 3,
+          "title": "Counting with a Condition"
+        },
+        {
+          "line": 468,
+          "level": 3,
+          "title": "Summing All Elements"
+        },
+        {
+          "line": 567,
+          "level": 3,
+          "title": "Off-by-One Errors"
+        },
+        {
+          "line": 605,
+          "level": 3,
+          "title": "Out-of-Bounds Errors in Context"
+        },
+        {
+          "line": 690,
+          "level": 3,
+          "title": "Putting It Together"
+        },
+        {
+          "line": 773,
+          "level": 3,
+          "title": "Review"
+        },
+        {
+          "line": 777,
+          "level": 4,
+          "title": "Part 1: Definitions"
+        },
+        {
+          "line": 785,
+          "level": 4,
+          "title": "Part 2: Translations"
+        },
+        {
+          "line": 795,
+          "level": 4,
+          "title": "Part 3: Iteration Tables"
+        },
+        {
+          "line": 823,
+          "level": 4,
+          "title": "Part 4: Writing Code"
+        },
+        {
+          "line": 835,
+          "level": 4,
+          "title": "Part 5: Bug Identification"
+        },
+        {
+          "line": 879,
+          "level": 4,
+          "title": "Part 6: Complete Program"
+        }
+      ]
+    },
+    {
+      "path": "ch3/ch3-3.md",
+      "sha256": "902a580cab4a813949681790f69be0213498c9e10b9a19b19de8ce5c8f611390",
+      "lines": 1496,
+      "headings": [
+        {
+          "line": 6,
+          "level": 2,
+          "title": "Problem Solving with Arrays"
+        },
+        {
+          "line": 14,
+          "level": 3,
+          "title": "The Accumulation Pattern"
+        },
+        {
+          "line": 78,
+          "level": 3,
+          "title": "Finding Maximum and Minimum"
+        },
+        {
+          "line": 151,
+          "level": 3,
+          "title": "Practice Round 1: Accumulation Patterns"
+        },
+        {
+          "line": 298,
+          "level": 3,
+          "title": "Linear Search"
+        },
+        {
+          "line": 397,
+          "level": 3,
+          "title": "Any and All Checks"
+        },
+        {
+          "line": 480,
+          "level": 3,
+          "title": "Index of Maximum"
+        },
+        {
+          "line": 553,
+          "level": 3,
+          "title": "Practice Round 2: Search and Check Problems"
+        },
+        {
+          "line": 674,
+          "level": 3,
+          "title": "Filtering: Building a New Array"
+        },
+        {
+          "line": 826,
+          "level": 3,
+          "title": "Reversing into a New Array"
+        },
+        {
+          "line": 884,
+          "level": 3,
+          "title": "Selection Sort"
+        },
+        {
+          "line": 979,
+          "level": 3,
+          "title": "Insertion Sort"
+        },
+        {
+          "line": 1044,
+          "level": 3,
+          "title": "Common Bugs Revisited"
+        },
+        {
+          "line": 1081,
+          "level": 3,
+          "title": "Practice Round 3: Problem Solving"
+        },
+        {
+          "line": 1288,
+          "level": 3,
+          "title": "Review"
+        },
+        {
+          "line": 1292,
+          "level": 4,
+          "title": "Part 1: Definitions"
+        },
+        {
+          "line": 1300,
+          "level": 4,
+          "title": "Part 2: Translations (Code \u2192 English)"
+        },
+        {
+          "line": 1377,
+          "level": 4,
+          "title": "Part 3: Writing Code (English \u2192 Code)"
+        },
+        {
+          "line": 1393,
+          "level": 4,
+          "title": "Part 4: Iteration Tables"
+        },
+        {
+          "line": 1420,
+          "level": 4,
+          "title": "Part 5: Bug Identification"
+        },
+        {
+          "line": 1477,
+          "level": 4,
+          "title": "Part 6: State Tables"
+        },
+        {
+          "line": 1481,
+          "level": 4,
+          "title": "Part 7: Complete Program"
+        }
+      ]
+    },
+    {
+      "path": "ch3/ch3-4.md",
+      "sha256": "30f665a16ad44ade7a16303f17382ea206e1ed4fcef4366eea36f0b7c9c3c427",
+      "lines": 1272,
+      "headings": [
+        {
+          "line": 12,
+          "level": 2,
+          "title": "The `for` Loop"
+        },
+        {
+          "line": 130,
+          "level": 2,
+          "title": "Methods That Read Arrays"
+        },
+        {
+          "line": 171,
+          "level": 2,
+          "title": "Methods That Modify Arrays"
+        },
+        {
+          "line": 217,
+          "level": 2,
+          "title": "Reference Semantics in Method Calls"
+        },
+        {
+          "line": 261,
+          "level": 2,
+          "title": "Practice Round 1: Code to English"
+        },
+        {
+          "line": 329,
+          "level": 2,
+          "title": "Methods That Return New Arrays"
+        },
+        {
+          "line": 364,
+          "level": 2,
+          "title": "Packaging Familiar Patterns as Methods"
+        },
+        {
+          "line": 370,
+          "level": 3,
+          "title": "Max"
+        },
+        {
+          "line": 393,
+          "level": 3,
+          "title": "SelectionSort"
+        },
+        {
+          "line": 424,
+          "level": 2,
+          "title": "Practice Round 2: English to Code"
+        },
+        {
+          "line": 562,
+          "level": 2,
+          "title": "Composing Methods"
+        },
+        {
+          "line": 598,
+          "level": 2,
+          "title": "Spotting the Repetition"
+        },
+        {
+          "line": 669,
+          "level": 2,
+          "title": "ForEach: Abstracting Effects"
+        },
+        {
+          "line": 703,
+          "level": 2,
+          "title": "Fold: The Definition"
+        },
+        {
+          "line": 746,
+          "level": 3,
+          "title": "Tracing Fold"
+        },
+        {
+          "line": 775,
+          "level": 2,
+          "title": "Reading Behavior Parameter Types"
+        },
+        {
+          "line": 849,
+          "level": 2,
+          "title": "Map: Abstracting Element Transformation"
+        },
+        {
+          "line": 883,
+          "level": 3,
+          "title": "Tracing Map"
+        },
+        {
+          "line": 896,
+          "level": 2,
+          "title": "Filter: Abstracting Selection"
+        },
+        {
+          "line": 944,
+          "level": 3,
+          "title": "Tracing Filter"
+        },
+        {
+          "line": 973,
+          "level": 2,
+          "title": "Composing Higher-Order Methods"
+        },
+        {
+          "line": 993,
+          "level": 2,
+          "title": "Practice Round 3: Higher-Order Methods"
+        },
+        {
+          "line": 995,
+          "level": 3,
+          "title": "Trace and Predict"
+        },
+        {
+          "line": 1053,
+          "level": 3,
+          "title": "Write Code"
+        },
+        {
+          "line": 1120,
+          "level": 2,
+          "title": "Common Bugs"
+        },
+        {
+          "line": 1122,
+          "level": 3,
+          "title": "Wrong Initial Value in Fold"
+        },
+        {
+          "line": 1132,
+          "level": 3,
+          "title": "Confusing Parameter Order in the Combine Function"
+        },
+        {
+          "line": 1142,
+          "level": 3,
+          "title": "Forgetting That Map Returns a New Array"
+        },
+        {
+          "line": 1156,
+          "level": 3,
+          "title": "Passing Behavior with the Wrong Type"
+        },
+        {
+          "line": 1163,
+          "level": 2,
+          "title": "Review"
+        },
+        {
+          "line": 1167,
+          "level": 3,
+          "title": "Part 1: Definitions"
+        },
+        {
+          "line": 1179,
+          "level": 3,
+          "title": "Part 2: Reading Method Signatures"
+        },
+        {
+          "line": 1191,
+          "level": 3,
+          "title": "Part 3: Descriptions and Translations"
+        },
+        {
+          "line": 1202,
+          "level": 3,
+          "title": "Part 4: Write Code"
+        },
+        {
+          "line": 1212,
+          "level": 3,
+          "title": "Part 5: Trace"
+        },
+        {
+          "line": 1227,
+          "level": 3,
+          "title": "Part 6: Bug Identification"
+        }
+      ]
+    },
+    {
+      "path": "ch3/ch3-5.md",
+      "sha256": "1d6bcfe7feebdbecfc793033bccd4ee22b90acbdafa72f77dcac4f6862245391",
+      "lines": 949,
+      "headings": [
+        {
+          "line": 9,
+          "level": 2,
+          "title": "The Parallel Array Problem"
+        },
+        {
+          "line": 55,
+          "level": 2,
+          "title": "Arrays of Structs"
+        },
+        {
+          "line": 88,
+          "level": 2,
+          "title": "Two-Level Access"
+        },
+        {
+          "line": 121,
+          "level": 2,
+          "title": "Value Type Behavior"
+        },
+        {
+          "line": 144,
+          "level": 2,
+          "title": "Practice: Arrays of Structs"
+        },
+        {
+          "line": 232,
+          "level": 2,
+          "title": "Structs Containing Arrays"
+        },
+        {
+          "line": 279,
+          "level": 2,
+          "title": "The Copying Question"
+        },
+        {
+          "line": 333,
+          "level": 2,
+          "title": "Practice: Structs Containing Arrays"
+        },
+        {
+          "line": 415,
+          "level": 2,
+          "title": "Higher-Order Functions with Structured Data"
+        },
+        {
+          "line": 507,
+          "level": 2,
+          "title": "Separating Traversal from Action"
+        },
+        {
+          "line": 622,
+          "level": 2,
+          "title": "Finding the Best by Criterion"
+        },
+        {
+          "line": 667,
+          "level": 2,
+          "title": "Practice: Higher-Order Functions with Structs"
+        },
+        {
+          "line": 749,
+          "level": 2,
+          "title": "Composing Across Nested Data"
+        },
+        {
+          "line": 861,
+          "level": 2,
+          "title": "Review"
+        },
+        {
+          "line": 865,
+          "level": 3,
+          "title": "Part 1: Concepts"
+        },
+        {
+          "line": 873,
+          "level": 3,
+          "title": "Part 2: Translations"
+        },
+        {
+          "line": 884,
+          "level": 3,
+          "title": "Part 3: Memory Diagrams"
+        },
+        {
+          "line": 892,
+          "level": 3,
+          "title": "Part 4: Write Code"
+        },
+        {
+          "line": 901,
+          "level": 3,
+          "title": "Part 5: Predict and Trace"
+        },
+        {
+          "line": 926,
+          "level": 3,
+          "title": "Part 6: Composition"
+        }
+      ]
+    },
+    {
+      "path": "ch3/index.md",
+      "sha256": "05bd1ef0f70f1dcfec344ae1b98989870f00480415b2a2a26ed5d04aa217b991",
+      "lines": 25,
+      "headings": [
+        {
+          "line": 7,
+          "level": 1,
+          "title": "Chapter 3: Arrays"
+        },
+        {
+          "line": 17,
+          "level": 2,
+          "title": "Chapter Sections"
+        }
+      ]
+    },
+    {
+      "path": "ch4/ch4-1.md",
+      "sha256": "616d7c3d972d2698b3f07c4dddc5378d6a9e993004aac8348178cc0876b985a7",
+      "lines": 982,
+      "headings": [
+        {
+          "line": 6,
+          "level": 2,
+          "title": "Data and Memory"
+        },
+        {
+          "line": 19,
+          "level": 3,
+          "title": "Classes"
+        },
+        {
+          "line": 50,
+          "level": 3,
+          "title": "Creating Objects with new"
+        },
+        {
+          "line": 115,
+          "level": 3,
+          "title": "Constructors"
+        },
+        {
+          "line": 225,
+          "level": 3,
+          "title": "Copying: Reference Semantics"
+        },
+        {
+          "line": 307,
+          "level": 3,
+          "title": "The Class Boundary"
+        },
+        {
+          "line": 396,
+          "level": 3,
+          "title": "What a Class Contains"
+        },
+        {
+          "line": 414,
+          "level": 2,
+          "title": "Linked Lists"
+        },
+        {
+          "line": 482,
+          "level": 3,
+          "title": "Building a Node"
+        },
+        {
+          "line": 588,
+          "level": 3,
+          "title": "Building a Chain"
+        },
+        {
+          "line": 750,
+          "level": 3,
+          "title": "Copying Linked List Nodes"
+        },
+        {
+          "line": 832,
+          "level": 3,
+          "title": "Arrays vs Linked Lists"
+        },
+        {
+          "line": 845,
+          "level": 3,
+          "title": "Review"
+        },
+        {
+          "line": 849,
+          "level": 4,
+          "title": "Part 1: Definitions"
+        },
+        {
+          "line": 865,
+          "level": 4,
+          "title": "Part 2: Translations"
+        },
+        {
+          "line": 890,
+          "level": 4,
+          "title": "Part 3: Writing Code"
+        },
+        {
+          "line": 902,
+          "level": 4,
+          "title": "Part 4: Memory Diagrams"
+        },
+        {
+          "line": 917,
+          "level": 4,
+          "title": "Part 5: Predict the State"
+        },
+        {
+          "line": 935,
+          "level": 4,
+          "title": "Part 6: Struct vs Class"
+        },
+        {
+          "line": 939,
+          "level": 4,
+          "title": "Part 7: The Class Boundary"
+        },
+        {
+          "line": 963,
+          "level": 4,
+          "title": "Part 8: Arrays vs Linked Lists"
+        }
+      ]
+    },
+    {
+      "path": "ch4/ch4-2.md",
+      "sha256": "5313e6c7aed8cdae85f0dfab3bc1bd06868ed9b3e90c357f812837bba1bf4f1d",
+      "lines": 916,
+      "headings": [
+        {
+          "line": 6,
+          "level": 2,
+          "title": "Basic Computation"
+        },
+        {
+          "line": 37,
+          "level": 3,
+          "title": "From Standalone Functions to Methods"
+        },
+        {
+          "line": 124,
+          "level": 3,
+          "title": "Methods That Return Values"
+        },
+        {
+          "line": 217,
+          "level": 3,
+          "title": "Void Methods"
+        },
+        {
+          "line": 417,
+          "level": 3,
+          "title": "Tracing `this` with Two Objects"
+        },
+        {
+          "line": 553,
+          "level": 3,
+          "title": "The Dot Operator"
+        },
+        {
+          "line": 601,
+          "level": 3,
+          "title": "Properties"
+        },
+        {
+          "line": 743,
+          "level": 3,
+          "title": "Methods on LinkedListNode"
+        },
+        {
+          "line": 784,
+          "level": 3,
+          "title": "Review"
+        },
+        {
+          "line": 788,
+          "level": 4,
+          "title": "Part 1: Definitions"
+        },
+        {
+          "line": 798,
+          "level": 4,
+          "title": "Part 2: Translations"
+        },
+        {
+          "line": 816,
+          "level": 4,
+          "title": "Part 3: Writing Code"
+        },
+        {
+          "line": 826,
+          "level": 4,
+          "title": "Part 4: Tracing `this`"
+        },
+        {
+          "line": 883,
+          "level": 4,
+          "title": "Part 5: Compile or Error"
+        },
+        {
+          "line": 897,
+          "level": 4,
+          "title": "Part 6: Concept Connections"
+        }
+      ]
+    },
+    {
+      "path": "ch4/ch4-3.md",
+      "sha256": "1efcbfd9fb54fa7dc203664fc0de12b34be708bd3b97f7b3483067e26660a211",
+      "lines": 1394,
+      "headings": [
+        {
+          "line": 6,
+          "level": 2,
+          "title": "Problem Solving with Linked Lists"
+        },
+        {
+          "line": 17,
+          "level": 3,
+          "title": "The Traversal Pattern"
+        },
+        {
+          "line": 138,
+          "level": 3,
+          "title": "Standalone Traversal Problems"
+        },
+        {
+          "line": 300,
+          "level": 3,
+          "title": "The LinkedList Wrapper Class"
+        },
+        {
+          "line": 335,
+          "level": 3,
+          "title": "Prepend"
+        },
+        {
+          "line": 430,
+          "level": 3,
+          "title": "Display and Count"
+        },
+        {
+          "line": 508,
+          "level": 3,
+          "title": "Throwing for Invalid State"
+        },
+        {
+          "line": 582,
+          "level": 3,
+          "title": "Contains"
+        },
+        {
+          "line": 642,
+          "level": 3,
+          "title": "Append"
+        },
+        {
+          "line": 737,
+          "level": 3,
+          "title": "RemoveFirst"
+        },
+        {
+          "line": 793,
+          "level": 3,
+          "title": "Why Encapsulation Matters"
+        },
+        {
+          "line": 813,
+          "level": 3,
+          "title": "InsertAt"
+        },
+        {
+          "line": 899,
+          "level": 3,
+          "title": "RemoveAt"
+        },
+        {
+          "line": 984,
+          "level": 3,
+          "title": "Building a Complete Program"
+        },
+        {
+          "line": 1041,
+          "level": 3,
+          "title": "The Full LinkedList Class"
+        },
+        {
+          "line": 1234,
+          "level": 3,
+          "title": "Review"
+        },
+        {
+          "line": 1238,
+          "level": 4,
+          "title": "Part 1: Definitions"
+        },
+        {
+          "line": 1252,
+          "level": 4,
+          "title": "Part 2: Translations"
+        },
+        {
+          "line": 1274,
+          "level": 4,
+          "title": "Part 3: Writing Methods"
+        },
+        {
+          "line": 1288,
+          "level": 4,
+          "title": "Part 4: Predict the State"
+        },
+        {
+          "line": 1309,
+          "level": 4,
+          "title": "Part 5: Memory Diagrams"
+        },
+        {
+          "line": 1323,
+          "level": 4,
+          "title": "Part 6: Bug Identification"
+        },
+        {
+          "line": 1375,
+          "level": 4,
+          "title": "Part 7: Encapsulation"
+        }
+      ]
+    },
+    {
+      "path": "ch4/ch4-4.md",
+      "sha256": "c95a26c310818c76719f2fba0040dcd9c95eb0a8c2eb7f9632ad88cdd91437f1",
+      "lines": 896,
+      "headings": [
+        {
+          "line": 6,
+          "level": 2,
+          "title": "Higher-Order Methods"
+        },
+        {
+          "line": 15,
+          "level": 3,
+          "title": "Recursive List Processing"
+        },
+        {
+          "line": 154,
+          "level": 3,
+          "title": "ForEach"
+        },
+        {
+          "line": 276,
+          "level": 3,
+          "title": "Filter"
+        },
+        {
+          "line": 362,
+          "level": 3,
+          "title": "Map"
+        },
+        {
+          "line": 462,
+          "level": 3,
+          "title": "Fold"
+        },
+        {
+          "line": 665,
+          "level": 3,
+          "title": "Composing Higher-Order Methods"
+        },
+        {
+          "line": 757,
+          "level": 3,
+          "title": "Review"
+        },
+        {
+          "line": 761,
+          "level": 4,
+          "title": "Part 1: Definitions"
+        },
+        {
+          "line": 778,
+          "level": 4,
+          "title": "Part 2: Translations"
+        },
+        {
+          "line": 806,
+          "level": 4,
+          "title": "Part 3: Writing Code"
+        },
+        {
+          "line": 826,
+          "level": 4,
+          "title": "Part 4: Tracing"
+        },
+        {
+          "line": 832,
+          "level": 4,
+          "title": "Part 5: Bug Identification"
+        },
+        {
+          "line": 867,
+          "level": 4,
+          "title": "Part 6: Concept Connections"
+        }
+      ]
+    },
+    {
+      "path": "ch4/ch4-5.md",
+      "sha256": "beb76f205c21582738130f2b7e6857c158e031ae99e19e24aad7c53edbbc3767",
+      "lines": 850,
+      "headings": [
+        {
+          "line": 6,
+          "level": 2,
+          "title": "Generics"
+        },
+        {
+          "line": 49,
+          "level": 3,
+          "title": "Type Parameters"
+        },
+        {
+          "line": 126,
+          "level": 3,
+          "title": "A Generic LinkedList"
+        },
+        {
+          "line": 228,
+          "level": 3,
+          "title": "Contains and Equality"
+        },
+        {
+          "line": 304,
+          "level": 3,
+          "title": "ForEach and Filter"
+        },
+        {
+          "line": 412,
+          "level": 3,
+          "title": "Map with Two Type Parameters"
+        },
+        {
+          "line": 500,
+          "level": 3,
+          "title": "Fold with Two Type Parameters"
+        },
+        {
+          "line": 607,
+          "level": 3,
+          "title": "Type Inference"
+        },
+        {
+          "line": 684,
+          "level": 3,
+          "title": "Putting It Together"
+        },
+        {
+          "line": 763,
+          "level": 3,
+          "title": "Review"
+        },
+        {
+          "line": 767,
+          "level": 4,
+          "title": "Part 1: Definitions"
+        },
+        {
+          "line": 777,
+          "level": 4,
+          "title": "Part 2: Translations"
+        },
+        {
+          "line": 795,
+          "level": 4,
+          "title": "Part 3: Writing Code"
+        },
+        {
+          "line": 811,
+          "level": 4,
+          "title": "Part 4: Tracing"
+        },
+        {
+          "line": 817,
+          "level": 4,
+          "title": "Part 5: Type Inference"
+        },
+        {
+          "line": 827,
+          "level": 4,
+          "title": "Part 6: Concept Connections"
+        }
+      ]
+    },
+    {
+      "path": "ch4/index.md",
+      "sha256": "cad52c20dfe519acbfe9289573416c0e3473bdcfbf2449c4eb665dd8ee5d8a0d",
+      "lines": 21,
+      "headings": [
+        {
+          "line": 7,
+          "level": 1,
+          "title": "Chapter 4: Classes and Linked Lists"
+        },
+        {
+          "line": 13,
+          "level": 2,
+          "title": "Chapter Sections"
+        }
+      ]
+    }
+  ]
+}

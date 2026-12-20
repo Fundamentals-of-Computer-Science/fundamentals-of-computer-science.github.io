@@ -1,0 +1,339 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+.beta-home-hero,
+.beta-home-contents {
+  --beta-ink: #13161b;
+  --beta-muted: #5f6875;
+  --beta-line: #d9dde4;
+  --beta-paper: #ffffff;
+  --beta-blue: #4a7a0c;
+  --beta-blue-dark: #4a7a0c;
+  --beta-blue-soft: rgba(132, 204, 22, 0.16);
+  --beta-bg: #f5f6f8;
+  --beta-panel2: #eceef2;
+  --beta-well: #ebedf1;
+  --beta-cyan: #0b6f88;
+  color: var(--beta-ink);
+  font-family: "Instrument Sans", sans-serif;
+}
+
+.beta-home-hero {
+  margin: 0 0 3.5rem;
+  padding: clamp(1.4rem, 4vw, 3.4rem);
+  border: 1px solid var(--beta-line);
+  border-radius: 1rem;
+  background: var(--beta-bg);
+  box-shadow: none;
+}
+
+.beta-home-eyebrow,
+.beta-home-lesson-directory > span {
+  margin: 0 0 0.7rem;
+  color: var(--beta-blue);
+  font-size: 0.74rem;
+  font-weight: 850;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.beta-home-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+}
+
+.beta-home-hero h2,
+.beta-home-contents h2,
+.beta-home-chapter h3 {
+  margin: 0;
+  color: var(--beta-ink);
+  font-family: "Instrument Sans", sans-serif;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+.beta-home-hero h2 {
+  max-width: 15ch;
+  font-size: clamp(2rem, 4.6vw, 3.8rem);
+}
+
+.beta-home-hero h2 + p {
+  max-width: 62ch;
+  margin: 1.1rem 0 1.35rem;
+  color: var(--beta-muted);
+  font-size: 1.03rem;
+  line-height: 1.65;
+}
+
+.beta-home-start,
+.beta-home-chapter--released > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 2.8rem;
+  padding: 0.65rem 1rem;
+  border-radius: 0.45rem;
+  background: var(--beta-blue-dark);
+  color: var(--beta-bg);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.beta-home-start:hover,
+.beta-home-chapter--released > a:hover {
+  filter: brightness(1.1);
+}
+
+.beta-home-console {
+  width: min(100%, 32rem);
+  overflow: hidden;
+  border: 1px solid var(--beta-line);
+  border-radius: 0.7rem;
+  background: var(--beta-well);
+  box-shadow: none;
+  color: var(--beta-ink);
+}
+
+.beta-home-console-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--beta-line);
+  background: var(--beta-panel2);
+}
+
+.beta-home-console-bar span {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--beta-muted);
+}
+
+.beta-home-console-bar strong {
+  margin-left: auto;
+  color: var(--beta-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.beta-home-console pre {
+  margin: 0;
+  padding: 1.1rem;
+  background: transparent;
+  color: var(--beta-ink);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.beta-home-console > p {
+  margin: 0;
+  padding: 0.65rem 1.1rem;
+  border-top: 1px solid var(--beta-line);
+  color: var(--beta-cyan);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+}
+
+.beta-home-section-heading {
+  max-width: 52rem;
+  margin-bottom: 1.4rem;
+}
+
+.beta-home-section-heading h2 {
+  font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+}
+
+.beta-home-section-heading > p:last-child {
+  margin: 0.7rem 0 0;
+  color: var(--beta-muted);
+  line-height: 1.55;
+}
+
+.beta-home-chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.beta-home-chapter {
+  position: relative;
+  min-height: 16rem;
+  padding: 1.35rem;
+  overflow: hidden;
+  border: 1px solid var(--beta-line);
+  border-radius: 0.75rem;
+  background: var(--beta-paper);
+}
+
+.beta-home-chapter--released {
+  grid-row: span 2;
+  display: flex;
+  flex-direction: column;
+  border-color: var(--beta-blue);
+  background: var(--beta-paper);
+}
+
+.beta-home-chapter-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+  color: var(--beta-blue-dark);
+  font-size: 0.76rem;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.beta-home-chapter-heading strong {
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: var(--beta-blue-soft);
+  color: var(--beta-blue);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+}
+
+.beta-home-chapter h3 {
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+}
+
+.beta-home-chapter h3 + p {
+  color: var(--beta-muted);
+  line-height: 1.55;
+}
+
+.beta-home-lesson-directory {
+  margin: 1rem 0 1.4rem;
+  padding: 1rem;
+  border-left: 0.22rem solid var(--beta-blue);
+  background: var(--beta-blue-soft);
+}
+
+.beta-home-lesson-directory > span {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.beta-home-lesson-directory p {
+  margin: 0;
+  color: var(--beta-blue-dark);
+  font-weight: 750;
+}
+
+.beta-home-chapter--released > a {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.beta-home-card-preview {
+  filter: blur(2.2px);
+  opacity: 0.28;
+  user-select: none;
+}
+
+.beta-home-coming-soon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 0.35rem;
+  padding: 1.5rem;
+  background: color-mix(in srgb, var(--beta-bg) 65%, transparent);
+  text-align: center;
+}
+
+.beta-home-coming-soon strong {
+  color: var(--beta-muted);
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.beta-home-coming-soon span {
+  max-width: 28ch;
+  color: var(--beta-muted);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 760px) {
+  .beta-home-chapter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .beta-home-chapter--released {
+    grid-row: auto;
+  }
+}
+
+:root[saved-theme="dark"] :is(.beta-home-hero, .beta-home-contents) {
+  --beta-ink: #e7eaee;
+  --beta-muted: #8791a0;
+  --beta-line: #262e3a;
+  --beta-paper: #141922;
+  --beta-blue: #c8f25a;
+  --beta-blue-dark: #c8f25a;
+  --beta-blue-soft: rgba(200, 242, 90, 0.1);
+  --beta-bg: #0d1015;
+  --beta-panel2: #1a212b;
+  --beta-well: #07090c;
+  --beta-cyan: #6fd3ea;
+}
+.beta-home-eyebrow,
+.beta-home-lesson-directory > span,
+.beta-home-start,
+.beta-home-chapter--released > a {
+  font-family: "JetBrains Mono", monospace;
+}
+.beta-home-start:focus-visible,
+.beta-home-chapter--released > a:focus-visible {
+  outline: 2px solid var(--beta-blue);
+  outline-offset: 3px;
+}
+
+/* This stylesheet can survive Quartz navigation. Scope shell changes to the
+   beta entry content so Primary pages keep their original layout and controls. */
+body:has(.beta-home-hero) #quartz-body {
+  display: block;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 24px;
+}
+body:has(.beta-home-hero)
+  #quartz-body
+  :is(.sidebar.left, .sidebar.right, .breadcrumb-container, .content-meta) {
+  display: none;
+}
+body:has(.beta-home-hero) #quartz-body .page-header {
+  margin-top: 0;
+}
+.beta-home-hero {
+  padding: clamp(20px, 3vw, 32px);
+  margin-bottom: 32px;
+}
+.beta-home-hero h2 {
+  max-width: 22ch;
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: 1.12;
+}
+@media (min-width: 800px) {
+  .beta-home-hero-grid {
+    grid-template-columns: minmax(0, 1.5fr) minmax(240px, 1fr);
+    gap: 28px;
+  }
+}
+@media (max-width: 760px) {
+  body:has(.beta-home-hero) #quartz-body {
+    padding: 16px;
+  }
+}

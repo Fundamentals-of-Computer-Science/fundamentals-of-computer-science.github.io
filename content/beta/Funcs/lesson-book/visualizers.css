@@ -1,0 +1,419 @@
+/* Presentation overlays for the existing source and memory tools. */
+.lesson-book .lb-book-code {
+  --lb-source-row-height: 32px;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 12px;
+}
+.lesson-book .lb-source-scroll {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  scrollbar-gutter: auto;
+  padding: 3px;
+}
+.lesson-book .lb-source-compact {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+.lesson-book .lb-source-compact .lb-source-scroll {
+  max-height: calc(var(--lb-source-rows) * var(--lb-source-row-height));
+  scrollbar-gutter: stable;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  padding: 0;
+}
+.lesson-book .lb-source-compact .lb-source-row,
+.lesson-book .lb-source-annotations .lb-source-row {
+  grid-template-columns: 30px minmax(0, 1fr);
+}
+.lesson-book .lb-source-compact .lb-source-row,
+.lesson-book .lb-source-compact .lb-source-text {
+  min-height: var(--lb-source-row-height);
+}
+.lesson-book .lb-source-compact .lb-source-text,
+.lesson-book .lb-source-compact .lb-source-number {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.lesson-book .lb-source-elision {
+  color: var(--mute);
+  padding: 4px 8px 4px 40px;
+  font: 11px/1.4 var(--bk-mono);
+  display: grid;
+  gap: 2px;
+  overflow-wrap: anywhere;
+}
+.lesson-book .lb-source-wrap-guide {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.lesson-book .lb-source-wrap-guide .lb-source-continuation {
+  height: 16px;
+  flex: 0 0 16px;
+}
+.lesson-book .lb-source-row {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: start;
+  gap: 6px 10px;
+  min-height: 44px;
+  border-radius: 8px;
+  padding: 0 6px;
+}
+.lesson-book .lb-source-row.active,
+.lesson-book .lb-coach.active .lb-line-subgoal {
+  background: var(--lime-soft);
+  box-shadow: inset 0 0 0 1.5px var(--lime);
+}
+.lesson-book :is(.lb-line-reading, .lb-source-translation, .lb-source-explanation p) code {
+  font: 0.92em var(--bk-mono);
+  white-space: pre-wrap;
+}
+.lesson-book .lb-source-row.has-explanation {
+  grid-template-columns: 30px minmax(0, 1fr) 44px;
+}
+/* Static source is reading material; only actionable rows need touch height. */
+.lesson-book .lb-source-row:not(:has(button)),
+.lesson-book .lb-source-row:not(:has(button)) .lb-source-text {
+  min-height: var(--lb-source-row-height);
+}
+.lesson-book .lb-source-row:not(:has(button)) :is(.lb-source-text, .lb-source-number) {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.lesson-book .lb-source-number {
+  color: var(--dim);
+  text-align: right;
+  font: 12px var(--bk-mono);
+  padding-top: 6px;
+  user-select: none;
+}
+.lesson-book .lb-source-number > span,
+.lesson-book .lb-source-number > .lb-source-continuation {
+  display: block;
+  height: var(--lb-source-row-height);
+  line-height: var(--lb-source-row-height);
+  margin-left: auto;
+}
+.lesson-book .lb-source-continuation {
+  width: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  user-select: none;
+}
+.lesson-book .lb-source-row.active .lb-source-number {
+  color: var(--lime-ink);
+}
+.lesson-book .lb-source-action,
+.lesson-book .lb-source-text {
+  min-width: 0;
+  min-height: 44px;
+  display: flex;
+  align-items: flex-start;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+}
+.lesson-book .lb-source-line-content {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  font: inherit;
+  line-height: var(--lb-source-row-height);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding-left: 2ch;
+  text-indent: -2ch;
+}
+.lesson-book .lb-source-explain {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--mute);
+  font: 14px var(--bk-mono);
+}
+.lesson-book .lb-source-explain:hover,
+.lesson-book .lb-source-explain[aria-expanded="true"] {
+  color: var(--cyan);
+  background: var(--hover-6);
+}
+.lesson-book .lb-source-goals {
+  border-bottom: 1px solid var(--m-line);
+  padding: 6px 4px 12px;
+  margin-bottom: 10px;
+  display: grid;
+  gap: 8px;
+}
+.lesson-book .lb-source-label {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  color: var(--mute);
+  font: 600 12px/1.4 var(--bk-sans);
+}
+.lesson-book .lb-source-label small {
+  min-width: 24px;
+  padding: 2px 5px;
+  border: 1px solid var(--m-line);
+  border-radius: 5px;
+  font: 11px var(--bk-mono);
+  text-align: center;
+}
+.lesson-book .lb-source-label.active {
+  color: var(--text);
+}
+.lesson-book .lb-source-label.active small {
+  color: var(--lime);
+  border-color: var(--lime);
+  background: var(--lime-soft);
+}
+.lesson-book .lb-source-goals p {
+  margin: 3px 0 0 32px;
+  color: var(--mute);
+  font: 13px/1.45 var(--bk-sans);
+}
+.lesson-book .lb-source-group {
+  border: 1px solid var(--m-line);
+  border-radius: 10px;
+  padding: 8px 4px;
+  margin-bottom: 8px;
+  min-width: 0;
+}
+.lesson-book .lb-source-group > .lb-source-label {
+  padding: 0 8px 8px;
+}
+.lesson-book .lb-source-group.active {
+  border-color: var(--lime);
+  background: var(--lime-soft);
+}
+.lesson-book .lb-source-group.inset {
+  margin-left: 16px;
+}
+.lesson-book .lb-source-scope {
+  border-left: 2px solid var(--m-line);
+  margin: 4px 0 4px 18px;
+  padding-left: 8px;
+  min-width: 0;
+}
+.lesson-book .lb-source-role,
+.lesson-book .lb-source-row-label {
+  grid-column: 2 / -1;
+  color: var(--mute);
+  font: 11px/1.45 var(--bk-mono);
+  padding: 0 0 5px;
+  white-space: normal;
+}
+.lesson-book .lb-source-role {
+  color: var(--m-acc);
+}
+.lesson-book .lb-source-group .lb-source-row-label {
+  display: none;
+}
+.lesson-book .lb-source-translation,
+.lesson-book .lb-source-explanation {
+  grid-column: 2 / -1;
+  min-width: 0;
+  max-width: min(680px, calc(100vw - 94px));
+  white-space: normal;
+  font: 14px/1.5 var(--bk-sans);
+  overflow-wrap: anywhere;
+}
+.lesson-book .lb-source-translation {
+  color: var(--body);
+  padding-bottom: 8px;
+}
+.lesson-book .lb-source-explanation {
+  margin: 0 0 10px;
+  padding: 12px;
+  background: var(--m-panel2);
+  border: 1px solid var(--m-line);
+  border-radius: 8px;
+  color: var(--body);
+}
+.lesson-book .lb-source-explanation[hidden] {
+  display: none;
+}
+.lesson-book .lb-source-explanation p {
+  font: inherit;
+}
+.lesson-book .lb-source-explanation dl {
+  margin: 0;
+  display: grid;
+  gap: 5px;
+}
+.lesson-book .lb-source-explanation p + dl {
+  margin-top: 12px;
+}
+.lesson-book .lb-source-explanation dt {
+  color: var(--cyan);
+  font: 13px var(--bk-mono);
+}
+.lesson-book .lb-source-explanation dd {
+  margin: 0 0 8px;
+  color: var(--body);
+}
+.lesson-book .lb-source-token-definitions {
+  border-top: 1px solid var(--m-line);
+  margin-top: 16px;
+  padding-top: 16px;
+  color: var(--body);
+  font: 14px/1.5 var(--bk-sans);
+}
+.lesson-book .lb-source-token-definitions dl {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0 0;
+}
+.lesson-book .lb-source-token-definitions dt {
+  color: var(--cyan);
+  font: 13px var(--bk-mono);
+}
+.lesson-book .lb-source-token-definitions dd {
+  margin: 0 0 8px;
+}
+.lesson-book .lb-token-keyword {
+  color: var(--tok-kw);
+}
+.lesson-book .lb-book-memory {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+.lesson-book .lb-book-memory .lb-memory {
+  min-width: 0;
+}
+.lesson-book .lb-book-memory .lb-memory > span,
+.lesson-book .lb-book-memory .lb-memory > strong {
+  overflow-wrap: anywhere;
+}
+.lesson-book .lb-memory-prior {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  grid-column: 2;
+  grid-row: 2;
+  font: 11px var(--bk-mono);
+  color: var(--mute);
+}
+.lesson-book .lb-memory:has(.lb-memory-prior) > strong {
+  grid-row: 1;
+}
+.lesson-book .lb-memory-prior del {
+  color: var(--amber);
+}
+.lesson-book .lb-structured-memory {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 3px;
+}
+/* Keep the shared shape renderer and its authored data; retheme its inline presentation. */
+.lesson-book .lb-structured-memory div {
+  color: var(--text) !important;
+  background: var(--m-panel) !important;
+  border-color: var(--m-line) !important;
+  min-width: 0;
+}
+.lesson-book .lb-structured-memory span {
+  color: var(--text) !important;
+  background: transparent !important;
+  font-family: var(--bk-mono) !important;
+  overflow-wrap: anywhere;
+}
+.lesson-book .lb-structured-memory span[style*="border:"] {
+  background: var(--m-panel2) !important;
+  border-color: var(--cyan) !important;
+  color: var(--cyan) !important;
+  white-space: normal !important;
+}
+.lesson-book .lb-structured-memory > div > div > div:first-child {
+  color: var(--mute) !important;
+  background: transparent !important;
+  font: 11px/1.5 var(--bk-mono) !important;
+}
+@media (max-width: 760px) {
+  .lesson-book .lb-book-code {
+    padding: 6px;
+  }
+  .lesson-book .lb-source-row {
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 5px;
+    padding: 0 3px;
+  }
+  .lesson-book .lb-source-compact .lb-source-row,
+  .lesson-book .lb-source-annotations .lb-source-row {
+    grid-template-columns: 20px minmax(0, 1fr);
+  }
+  .lesson-book .lb-source-row.has-explanation {
+    grid-template-columns: 20px minmax(0, 1fr) 44px;
+  }
+  .lesson-book .lb-book-code {
+    --lb-source-row-height: 28px;
+  }
+  .lesson-book .lb-source-elision {
+    padding-left: 28px;
+    font-size: 10px;
+  }
+  .lesson-book .lb-source-number {
+    font-size: 10px;
+  }
+  .lesson-book .lb-source-label {
+    font-size: 11px;
+  }
+  .lesson-book .lb-source-label small {
+    min-width: 22px;
+    font-size: 10px;
+  }
+  .lesson-book .lb-source-goals p {
+    font-size: 12px;
+  }
+  .lesson-book .lb-source-group {
+    padding: 6px 2px;
+  }
+  .lesson-book .lb-source-scope {
+    margin-left: 10px;
+    padding-left: 5px;
+  }
+  .lesson-book .lb-source-explanation,
+  .lesson-book .lb-source-translation {
+    grid-column: 1 / -1;
+    font-size: 13px;
+  }
+  .lesson-book .lb-book-memory {
+    gap: 6px;
+  }
+  .lesson-book .lb-book-memory .lb-memory small {
+    display: none;
+    font-size: 10px;
+  }
+}
+
+/* Keep closing punctuation with the preceding source token. The rest of
+   a long token still wraps; authored whitespace and token meanings are intact. */
+.lesson-book .lb-source-tail {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+  line-break: strict;
+  text-indent: 0;
+}

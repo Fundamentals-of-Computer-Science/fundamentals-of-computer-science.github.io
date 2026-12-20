@@ -136,7 +136,7 @@ CountNeighbors(one, 0, 0);   // returns 0
 
 Write a method `LifeStep` that takes a 2D array of true/false values and returns a new grid of the same size holding the next generation of Conway's Game of Life. True means alive. A live cell with 2 or 3 live neighbors stays alive, a dead cell with exactly 3 live neighbors becomes alive, and every other cell is dead. Neighbors are the up to eight cells around a cell. The original grid is left unchanged.
 
-Structure: use 8.3-A's `CountNeighbors`.
+Structure: use `CountNeighbors`.
 
 ```
 bool[,] blinker = {
@@ -152,7 +152,7 @@ bool[,] next = LifeStep(blinker);
 // }
 ```
 
-> Instructor note: the row flips to a column, the "blinker". Every cell is decided from the old grid, so the result is a new grid, for the same reason as 3.3-B's `Smooth`. Updating in place produces a different shape on the first step. Hidden test: the 2 × 2 block inside a 4 × 4 grid stays the same.
+> Instructor note: the row flips to a column, the "blinker". Every cell is decided from the old grid, so the result is a new grid, for the same reason as `Smooth`. Updating in place produces a different shape on the first step. Hidden test: the 2 × 2 block inside a 4 × 4 grid stays the same.
 
 ### 8.3-C IsLocalMax
 
@@ -160,7 +160,7 @@ Write a method `IsLocalMax` that takes a 2D array of integers and two integers, 
 
 You may assume `r` and `c` name a cell in the grid.
 
-Structure: use 8.3-A's `InBounds`.
+Structure: use `InBounds`.
 
 ```
 int[,] g = {{1, 2, 1}, {2, 5, 2}, {1, 2, 1}};
@@ -215,7 +215,7 @@ AllDigits("40a1");   // returns false
 AllDigits("");       // returns false
 ```
 
-> Instructor note: the empty string is false, which overrides a plain "all", so the statement says it outright. This is a hand-written part of what 13.2-C's `int.TryParse` does.
+> Instructor note: the empty string is false, which overrides a plain "all", so the statement says it outright. This is a hand-written part of what `int.TryParse` does.
 
 ## 9.2 Tokenizing and parsing
 
@@ -277,7 +277,7 @@ Repeat("x", 0);    // returns ""
 Repeat("", 4);     // returns ""
 ```
 
-> Instructor note: 2.1 with strings, starting from the identity "". It's the helper 13.5-A's `Row` needs.
+> Instructor note: 2.1 with strings, starting from the identity "". It's the helper `Row` needs.
 
 ### 9.3-B CapitalizeWords
 
@@ -361,7 +361,7 @@ Write a method `FirstNPrimes` that takes an integer `n` and returns a new array 
 
 You may assume `n >= 0`.
 
-Structure: test each candidate with 4.5-B's `IsPrime`.
+Structure: test each candidate with `IsPrime`.
 
 ```
 FirstNPrimes(5);   // returns {2, 3, 5, 7, 11}
@@ -369,13 +369,13 @@ FirstNPrimes(1);   // returns {2}
 FirstNPrimes(0);   // returns {}
 ```
 
-> Instructor note: the size is n, but nobody knows how far the candidates go, so this is 1.5's condition-driven loop with a fill index. The loop runs while the array isn't full. Compare with 4.5-B's `PrimesUpTo`, where the range is known and the count isn't.
+> Instructor note: the size is n, but nobody knows how far the candidates go, so this is 1.5's condition-driven loop with a fill index. The loop runs while the array isn't full. Compare with `PrimesUpTo`, where the range is known and the count isn't.
 
 ### 12.2-B PerfectNumbersUpTo
 
 Write a method `PerfectNumbersUpTo` that takes an integer `n` and returns a new array of every perfect number from 1 to `n`, in increasing order.
 
-Structure: test each number with branch 1's K2 `IsPerfect`.
+Structure: test each number with `IsPerfect`.
 
 ```
 PerfectNumbersUpTo(30);   // returns {6, 28}
@@ -390,7 +390,7 @@ Write a method `CollatzSequence` that takes an integer `n` and returns a new arr
 
 You may assume `n >= 1`.
 
-Structure: size the array with 1.5-A's `CollatzSteps`.
+Structure: size the array with `CollatzSteps`.
 
 ```
 CollatzSequence(6);   // returns {6, 3, 10, 5, 16, 8, 4, 2, 1}
@@ -481,7 +481,7 @@ int[] y = RollDice(new Random(42), 10);
 RollDice(new Random(1), 0);   // returns {}
 ```
 
-> Instructor note: the call is `rng.Next(1, 7)`, whose upper bound is exclusive, so `rng.Next(1, 6)` never rolls a 6. Hidden test: 1,000 rolls include at least one 6. Passing the generator in, instead of creating one inside, is what makes the equal-seeds check possible.
+> Instructor note: the call is `rng.Next(1, 7)`, whose upper bound is exclusive, so `rng.Next(1, 6)` never rolls a 6. Inspect the range to confirm that every face is possible. A finite sample can omit a face. Passing the generator in, instead of creating one inside, is what makes the equal-seeds check possible.
 
 ### 16.2-B Shuffle
 
@@ -566,13 +566,13 @@ MostFrequentWord("");                      // returns ""
 
 Write two methods:
 
-- `Run` takes a 2D array of true/false values and an integer `steps`, and returns a new grid after applying 8.3-B's `LifeStep` `steps` times. With 0 steps it returns a copy. The original grid is left unchanged.
+- `Run` takes a 2D array of true/false values and an integer `steps`, and returns a new grid after applying `LifeStep` `steps` times. With 0 steps it returns a copy. The original grid is left unchanged.
 
 - `GridsEqual` takes two 2D arrays of true/false values and returns true if they have the same size and the same value in every cell, and false otherwise.
 
 You may assume `steps >= 0`.
 
-Structure: use 8.3-B's `LifeStep`.
+Structure: use `LifeStep`.
 
 ```
 bool[,] blinker = {
@@ -626,7 +626,7 @@ SpiralOrder({{7}});                               // returns {7}
 
 Write a method `CountIslands` that takes a 2D array of true/false values and returns how many groups of true cells it holds, where cells connect only up, down, left and right. The original grid is left unchanged.
 
-Structure: use 8.3-A's `InBounds`.
+Structure: use `InBounds`.
 
 Restriction: fill each group with a recursive helper method.
 

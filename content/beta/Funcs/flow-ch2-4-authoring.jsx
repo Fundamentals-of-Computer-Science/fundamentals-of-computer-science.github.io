@@ -9,9 +9,7 @@ const CH2_4_FLOW = {
     activeGoal: 'define',
     activeSubgoal: 'signature',
     activeKey: 'rec-line-1',
-    startLabel: 'Continue — start running',
     startStatus: 'goal · nothing has run',
-    runLabel: 'Run next line',
     note: 'the footer says Continue, not Run — nothing executes until the learner leaves the goal',
   },
 

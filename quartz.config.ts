@@ -1,6 +1,40 @@
 import { QuartzConfig } from "./quartz/cfg"
 import * as Plugin from "./quartz/plugins"
 
+const betaRepositoryOnlyPatterns = [
+  "CONTEXT.md",
+  "docs/**",
+  "incoming_docs/**",
+  "beta/Funcs/archive/**",
+  "beta/Funcs/**/*.contract.mjs",
+  "beta/Funcs/generate-beta-release.mjs",
+  "beta/Funcs/*Sequence*.html",
+  "beta/Funcs/*Authoring Flow*.html",
+  "beta/Funcs/*Impeccable.html",
+  "beta/Funcs/*Redesign Skill.html",
+  "beta/Funcs/*Comparison.html",
+  "beta/Funcs/*Proof.html",
+  "beta/Funcs/*Prototype.html",
+  "beta/Funcs/Standalone*.html",
+  "beta/Funcs/Call Stack Evaluator.html",
+  "beta/Funcs/Diagram Vocabulary.html",
+  "beta/Funcs/Ch1 Roadmap.html",
+  "beta/Funcs/*Rationale.md",
+  "beta/Funcs/lesson-kit/FLOW_AUTHORING.md",
+  "beta/Funcs/flow-ch2-4-authoring.jsx",
+  "beta/Funcs/tb-ch1-2-sequence.jsx",
+  "beta/Funcs/tb-ch1-branching.jsx",
+  "beta/Funcs/tb-ch1-v1-sequence.jsx",
+  "beta/Funcs/tb-ch2-sequence-preframe.jsx",
+  "beta/Funcs/tb-ch2-sequence.jsx",
+  "beta/Funcs/tb-grammar-proof-sequence.jsx",
+  "beta/Funcs/tb-subgoal-code-block-prototype.jsx",
+  "beta/Funcs/lesson-kit/concept-lesson-kit-preframe.jsx",
+  "beta/Funcs/lesson-kit/flow-impeccable.css",
+  "beta/Funcs/lesson-kit/flow-lesson-template.jsx",
+  "beta/Funcs/lesson-kit/flow-redesign-skill.css",
+]
+
 /**
  * Quartz 4.0 Configuration
  *
@@ -15,7 +49,7 @@ const config: QuartzConfig = {
     analytics: null,
     locale: "en-US",
     baseUrl: "fundamentals-of-computer-science.github.io",
-    ignorePatterns: ["private", "templates", ".obsidian", "docs/practice/practice-mode/**"],
+    ignorePatterns: ["private", "templates", ".obsidian", ...betaRepositoryOnlyPatterns],
     defaultDateType: "created",
     generateSocialImages: false,
     theme: {
