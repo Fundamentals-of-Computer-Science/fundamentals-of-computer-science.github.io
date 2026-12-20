@@ -17,6 +17,6 @@ replit.nix
 **/bin/Release/
 **/obj/
 
-# Drafts live in the private funds-drafts repo (see its SYNC.md)
+# Drafts live in the private funcs-drafts repo (see its SYNC.md)
 content/beta/Funcs/
 content/docs/curriculum/root-lessons/
